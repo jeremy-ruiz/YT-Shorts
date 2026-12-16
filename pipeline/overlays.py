@@ -35,13 +35,21 @@ def _wrap(draw, text, fnt, width):
     return lines
 
 
+def plain(text):
+    """DejaVu has no emoji: drop them (and the variation selector) instead of drawing empty boxes."""
+    import re
+    return re.sub(r"[\U0001F000-\U0001FFFF\u2600-\u27BF\uFE0F\u200D]", "", str(text)).strip()
+
+
 def notification(app, text, sub=None, path="notification.png"):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     x0, x1, y0 = 60, W - 60, 170
     probe = ImageDraw.Draw(img)
     body_f, app_f, sub_f = font(46, True), font(32), font(34, True)
+    text = plain(text)
     lines = _wrap(probe, text, body_f, x1 - x0 - 200)
-    h = 70 + 58 * len(lines) + (46 if sub else 0) + 40
+    sub_lines = _wrap(probe, plain(sub), sub_f, x1 - x0 - 200) if sub else []
+    h = 70 + 58 * len(lines) + 44 * len(sub_lines) + (6 if sub_lines else 0) + 40
     box = (x0, y0, x1, y0 + h)
     img = _shadowed(img, box, 44)
     d = ImageDraw.Draw(img)
@@ -57,8 +65,8 @@ def notification(app, text, sub=None, path="notification.png"):
     for ln in lines:
         d.text((tx, y), ln, font=body_f, fill="white")
         y += 58
-    if sub:
-        d.text((tx, y + 6), sub, font=sub_f, fill=(255, 90, 90, 255))
+    for k, ln in enumerate(sub_lines):
+        d.text((tx, y + 6 + 44 * k), ln, font=sub_f, fill=(255, 90, 90, 255))
     img.save(path)
     return path
 
@@ -73,7 +81,7 @@ def chat(sender, messages, path="chat.png"):
     bubble_max = pw - 170
     rendered = []
     for who, text in messages:
-        lines = _wrap(probe, text, msg_f, bubble_max - 60)
+        lines = _wrap(probe, plain(text), msg_f, bubble_max - 60)
         bw = max(probe.textlength(ln, font=msg_f) for ln in lines) + 60
         rendered.append((who, lines, bw, 54 * len(lines) + 40))
     body_h = sum(r[3] + 22 for r in rendered)
