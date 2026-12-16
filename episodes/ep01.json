@@ -13,7 +13,8 @@
  ],
  "set": "hallway",
  "time": "day",
- "music": "tense",
+ "music": "mystery",
+ "music_track": "Investigations",
  "tail": 1.6,
  "lines": [
   {

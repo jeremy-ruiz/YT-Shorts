@@ -1,0 +1,59 @@
+name: Remix (no re-render)
+
+# Re-runs only the final edit (music, captions, overlays, sound) using the frames and voice
+# of an earlier "Episode" run. Use it after changes that do not affect the picture.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: {description: "Run id of the Episode run with the frames", required: true}
+      episode: {description: "Episode id", default: "ep01"}
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  remix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install soundfile numpy Pillow
+      - uses: actions/download-artifact@v4
+        with:
+          name: voice
+          path: build/${{ inputs.episode }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: build/${{ inputs.episode }}/frames
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Assemble
+        run: python pipeline/assemble.py build/${{ inputs.episode }} episodes/${{ inputs.episode }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.episode }}-final
+          path: |
+            build/${{ inputs.episode }}/final.mp4
+            build/${{ inputs.episode }}/credits.txt
+      - name: Keep a copy on the renders branch
+        run: |
+          ep=${{ inputs.episode }}
+          git config user.name "brickhollow-bot"
+          git config user.email "brickhollow-bot@users.noreply.github.com"
+          git fetch origin renders:refs/remotes/origin/renders
+          git worktree add -B renders /tmp/renders origin/renders
+          mkdir -p /tmp/renders/renders
+          cp build/$ep/final.mp4 /tmp/renders/renders/$ep.mp4
+          [ -f build/$ep/credits.txt ] && cp build/$ep/credits.txt /tmp/renders/renders/$ep.credits.txt
+          git -C /tmp/renders add renders && git -C /tmp/renders commit -m "Remix $ep"
+          git -C /tmp/renders push origin HEAD:renders

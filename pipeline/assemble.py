@@ -16,6 +16,7 @@ import soundfile as sf
 sys.path.insert(0, os.path.dirname(__file__))
 import episode  # noqa: E402
 import overlays  # noqa: E402
+import music as music_lib  # noqa: E402
 import sfx  # noqa: E402
 
 SR = sfx.SR
@@ -147,7 +148,20 @@ def mix_audio(ep, timing, build):
 
     music = np.zeros(n, dtype=np.float32)
     if ep.get("music"):
-        m = sfx.music(ep["music"], dur)
+        track, credit = music_lib.pick(ep)
+        if track:
+            m = load_mono(track)
+            start = int(ep.get("music_start", 0.0) * SR)
+            m = m[start:]
+            if len(m) < n:  # loop short tracks
+                m = np.tile(m, n // max(len(m), 1) + 1)
+            m = m[:n].copy()
+            fade_in = int(0.3 * SR)
+            m[:fade_in] *= np.linspace(0, 1, fade_in)
+            open(os.path.join(build, "credits.txt"), "w").write(credit + "\n")
+            print(credit)
+        else:
+            m = sfx.music(ep["music"], dur)
         music[: min(n, len(m))] = m[:n]
         # music bed ~20 dB under the voice peak level
         vref = np.percentile(np.abs(voice[voice != 0]), 99) if np.any(voice) else 0.5

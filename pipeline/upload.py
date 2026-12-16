@@ -28,10 +28,13 @@ def main():
         scopes=["https://www.googleapis.com/auth/youtube.upload"],
     )
     yt = build("youtube", "v3", credentials=creds)
+    # music credit (CC BY) written by assemble.py next to the video
+    credits_path = os.path.join(os.path.dirname(video), "credits.txt")
+    credits = open(credits_path).read().strip() if os.path.exists(credits_path) else ""
     body = {
         "snippet": {
             "title": ep["title"][:100],
-            "description": ep.get("description", "") + "\n\n" + CHANNEL.get("description_footer", ""),
+            "description": "\n\n".join(x for x in (ep.get("description", ""), CHANNEL.get("description_footer", ""), credits) if x),
             "tags": ep.get("tags", []) + CHANNEL.get("tags", []),
             "categoryId": CHANNEL.get("category_id", "1"),  # 1 = Film & Animation
             "defaultLanguage": "en",
