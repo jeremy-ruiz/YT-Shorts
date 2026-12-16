@@ -1,0 +1,333 @@
+{
+ "fps": 24,
+ "duration": 52.458333333333336,
+ "engine": "chatterbox",
+ "lines": [
+  {
+   "start": 0.0,
+   "end": 0.7083333333333334,
+   "speech_end": 0.5833333333333334,
+   "speaker": null,
+   "text": ""
+  },
+  {
+   "start": 0.7083333333333334,
+   "end": 3.2916666666666665,
+   "speech_end": 3.5833333333333335,
+   "speaker": "Milo",
+   "text": "The whole school just found out my most embarrassing secret."
+  },
+  {
+   "start": 3.2916666666666665,
+   "end": 5.166666666666667,
+   "speech_end": 5.041666666666667,
+   "speaker": "Juno",
+   "text": "Bro. A TEDDY bear?"
+  },
+  {
+   "start": 5.166666666666667,
+   "end": 10.041666666666666,
+   "speech_end": 9.916666666666666,
+   "speaker": "Milo",
+   "text": "Every night at midnight, an account called bh.secrets posts someone's secret."
+  },
+  {
+   "start": 10.041666666666666,
+   "end": 12.5,
+   "speech_end": 12.375,
+   "speaker": "Milo",
+   "text": "And I only told ONE person."
+  },
+  {
+   "start": 12.5,
+   "end": 13.833333333333334,
+   "speech_end": 14.125,
+   "speaker": "Milo",
+   "text": "Theo. Did you tell?"
+  },
+  {
+   "start": 13.833333333333334,
+   "end": 16.041666666666668,
+   "speech_end": 15.916666666666666,
+   "speaker": "Theo",
+   "text": "What? No! Dude, I swear."
+  },
+  {
+   "start": 16.041666666666668,
+   "end": 17.5,
+   "speech_end": 17.375,
+   "speaker": "Milo",
+   "text": "So I set a trap."
+  },
+  {
+   "start": 17.5,
+   "end": 19.708333333333332,
+   "speech_end": 19.583333333333332,
+   "speaker": "Milo",
+   "text": "Don't tell anyone. I'm moving away."
+  },
+  {
+   "start": 19.708333333333332,
+   "end": 21.0,
+   "speech_end": 20.875,
+   "speaker": "Theo",
+   "text": "Wait... for REAL?"
+  },
+  {
+   "start": 21.0,
+   "end": 24.416666666666668,
+   "speech_end": 24.291666666666668,
+   "speaker": "Milo",
+   "text": "I told NOBODY else. Not one person."
+  },
+  {
+   "start": 24.416666666666668,
+   "end": 27.0,
+   "speech_end": 24.916666666666668,
+   "speaker": null,
+   "text": ""
+  },
+  {
+   "start": 27.0,
+   "end": 27.791666666666668,
+   "speech_end": 27.666666666666668,
+   "speaker": "Milo",
+   "text": "THEO!"
+  },
+  {
+   "start": 27.791666666666668,
+   "end": 29.666666666666668,
+   "speech_end": 29.958333333333332,
+   "speaker": "Theo",
+   "text": "It wasn't me! I was ASLEEP!"
+  },
+  {
+   "start": 29.666666666666668,
+   "end": 32.041666666666664,
+   "speech_end": 31.916666666666668,
+   "speaker": "Milo",
+   "text": "Then explain THIS!"
+  },
+  {
+   "start": 32.041666666666664,
+   "end": 34.333333333333336,
+   "speech_end": 34.208333333333336,
+   "speaker": "Juno",
+   "text": "Okay, that's actually messed up."
+  },
+  {
+   "start": 34.333333333333336,
+   "end": 38.666666666666664,
+   "speech_end": 38.541666666666664,
+   "speaker": "Milo",
+   "text": "So that night, I set up a camera. To catch whoever's been sneaking into my room."
+  },
+  {
+   "start": 38.666666666666664,
+   "end": 41.291666666666664,
+   "speech_end": 41.166666666666664,
+   "speaker": "Milo",
+   "text": "Twelve o'clock. I'm asleep. Nobody's there."
+  },
+  {
+   "start": 41.291666666666664,
+   "end": 43.291666666666664,
+   "speech_end": 43.166666666666664,
+   "speaker": "Milo",
+   "text": "Then... wait. Why am I sitting up?"
+  },
+  {
+   "start": 43.291666666666664,
+   "end": 44.583333333333336,
+   "speech_end": 44.458333333333336,
+   "speaker": "Milo",
+   "text": "No way."
+  },
+  {
+   "start": 44.583333333333336,
+   "end": 45.125,
+   "speech_end": 45.0,
+   "speaker": null,
+   "text": ""
+  },
+  {
+   "start": 45.125,
+   "end": 47.5,
+   "speech_end": 47.375,
+   "speaker": "Milo",
+   "text": "I'm the account. I post in my SLEEP."
+  },
+  {
+   "start": 47.5,
+   "end": 48.041666666666664,
+   "speech_end": 47.916666666666664,
+   "speaker": null,
+   "text": ""
+  },
+  {
+   "start": 48.041666666666664,
+   "end": 52.458333333333336,
+   "speech_end": 50.875,
+   "speaker": "Milo",
+   "text": "Oh no. Theo told me HIS secret last week."
+  }
+ ],
+ "shots": [
+  {
+   "start": 0.0,
+   "end": 0.7083333333333334,
+   "line": 0,
+   "shot": 0
+  },
+  {
+   "start": 0.7083333333333334,
+   "end": 3.2916666666666665,
+   "line": 1,
+   "shot": 0
+  },
+  {
+   "start": 3.2916666666666665,
+   "end": 5.166666666666667,
+   "line": 2,
+   "shot": 0
+  },
+  {
+   "start": 5.166666666666667,
+   "end": 7.583333333333333,
+   "line": 3,
+   "shot": 0
+  },
+  {
+   "start": 7.583333333333333,
+   "end": 10.041666666666666,
+   "line": 3,
+   "shot": 1
+  },
+  {
+   "start": 10.041666666666666,
+   "end": 12.5,
+   "line": 4,
+   "shot": 0
+  },
+  {
+   "start": 12.5,
+   "end": 13.833333333333334,
+   "line": 5,
+   "shot": 0
+  },
+  {
+   "start": 13.833333333333334,
+   "end": 16.041666666666668,
+   "line": 6,
+   "shot": 0
+  },
+  {
+   "start": 16.041666666666668,
+   "end": 17.5,
+   "line": 7,
+   "shot": 0
+  },
+  {
+   "start": 17.5,
+   "end": 19.708333333333332,
+   "line": 8,
+   "shot": 0
+  },
+  {
+   "start": 19.708333333333332,
+   "end": 21.0,
+   "line": 9,
+   "shot": 0
+  },
+  {
+   "start": 21.0,
+   "end": 24.416666666666668,
+   "line": 10,
+   "shot": 0
+  },
+  {
+   "start": 24.416666666666668,
+   "end": 27.0,
+   "line": 11,
+   "shot": 0
+  },
+  {
+   "start": 27.0,
+   "end": 27.791666666666668,
+   "line": 12,
+   "shot": 0
+  },
+  {
+   "start": 27.791666666666668,
+   "end": 29.666666666666668,
+   "line": 13,
+   "shot": 0
+  },
+  {
+   "start": 29.666666666666668,
+   "end": 32.041666666666664,
+   "line": 14,
+   "shot": 0
+  },
+  {
+   "start": 32.041666666666664,
+   "end": 34.333333333333336,
+   "line": 15,
+   "shot": 0
+  },
+  {
+   "start": 34.333333333333336,
+   "end": 36.5,
+   "line": 16,
+   "shot": 0
+  },
+  {
+   "start": 36.5,
+   "end": 38.666666666666664,
+   "line": 16,
+   "shot": 1
+  },
+  {
+   "start": 38.666666666666664,
+   "end": 41.291666666666664,
+   "line": 17,
+   "shot": 0
+  },
+  {
+   "start": 41.291666666666664,
+   "end": 43.291666666666664,
+   "line": 18,
+   "shot": 0
+  },
+  {
+   "start": 43.291666666666664,
+   "end": 44.583333333333336,
+   "line": 19,
+   "shot": 0
+  },
+  {
+   "start": 44.583333333333336,
+   "end": 45.125,
+   "line": 20,
+   "shot": 0
+  },
+  {
+   "start": 45.125,
+   "end": 47.5,
+   "line": 21,
+   "shot": 0
+  },
+  {
+   "start": 47.5,
+   "end": 48.041666666666664,
+   "line": 22,
+   "shot": 0
+  },
+  {
+   "start": 48.041666666666664,
+   "end": 52.458333333333336,
+   "line": 23,
+   "shot": 0
+  }
+ ]
+}
