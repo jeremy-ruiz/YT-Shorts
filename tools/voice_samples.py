@@ -8,7 +8,7 @@ import sys
 
 import soundfile as sf
 
-LINE = "In Brickhollow, your shadow leaves you if you tell a lie. Rook! Did you take my bike?"
+LINE = "In Brickhollow, your shadow leaves you if you tell a lie. Rook! Did you take my bike?"  # same line for every voice
 POCKET_VOICES = ["alba", "jean", "anna", "vera", "fantine", "charles", "paul", "eponine", "azelma",
                  "george", "mary", "jane", "michael", "eve", "bill_boerst", "peter_yearsley",
                  "stuart_bell", "caro_davy", "marius", "javert", "cosette"]

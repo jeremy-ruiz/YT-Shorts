@@ -18,7 +18,7 @@ jobs:
         include:
           - engine: pocket
             python: "3.13"
-            pkgs: pocket-tts soundfile
+            pkgs: pocket-tts soundfile "tokenizers<1"
           - engine: chatterbox
             python: "3.11"
             pkgs: chatterbox-tts soundfile
@@ -43,4 +43,4 @@ jobs:
           mkdir -p samples && cp /tmp/samples/* samples/
           git add samples
           git commit -m "Voice samples: ${{ matrix.engine }}"
-          for i in 1 2 3; do git pull --rebase origin voice-samples 2>/dev/null; git push origin HEAD:voice-samples && break; sleep 5; done
+          for i in 1 2 3; do git pull --rebase origin voice-samples 2>/dev/null || true; git push origin HEAD:voice-samples && break; sleep 5; done
