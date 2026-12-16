@@ -51,6 +51,9 @@ gh api 'repos/jeremy-ruiz/YT-Shorts/issues?state=open&labels=freigabe&per_page=2
    Run `--brief` again after each save: it then gives the next free id.
    Take your time on each story: the hook, a twist that follows from the premise, a cliffhanger. Reread it
    as a 15-year-old who has never seen the series: would they get it on the first watch?
+   Each episode runs about **2 minutes** and must look different from the others: different main sets,
+   at least 4 sets each, location changes every 20–30 s with establishing shots (see the story-writer brief).
+   The three drafts of one evening should not share a main set.
 3. **Sound designer** for each of the three drafts:
    `python3 -m agents.sound_designer --brief episodes/drafts/epXX.json` → write the plan to `/tmp/sound.json`
    → `python3 -m agents.sound_designer --apply /tmp/sound.json episodes/drafts/epXX.json`.

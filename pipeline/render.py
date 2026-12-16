@@ -206,6 +206,19 @@ def camera_path(spec, actors, ox):
         if dramatic:
             return [(0, start, aim, lens), (0.6, end, aim, lens * 1.35), (1, end, aim, lens * 1.4)]
         return [(0, start, aim, lens), (1, end, aim, lens)]
+    if kind == "orbit":  # slow cinematic arc around a character
+        hx, hy, hz = head_pos(actors, arg, ox)
+        pts = []
+        for i, fr in enumerate((0, 0.5, 1)):
+            ang = math.radians(-35 + 35 * i)
+            pts.append((fr, (hx + 9.5 * math.sin(ang), hy - 9.5 * math.cos(ang), hz + 0.6), (hx, hy, hz - 0.5), 38))
+        return pts
+    if kind == "drone":  # establishing shot: flies in from high above the set
+        return [(0, (cx, -34, 24), (cx, 6, 3), 26), (1, (cx, -21, 9), (cx, 2, 3.6), 28)]
+    if kind == "dolly":  # sideways tracking shot along the scene
+        return [(0, (cx - 6, -13, 4.8), (cx - 3, 0, 3.6), 32), (1, (cx + 6, -13, 4.8), (cx + 3, 0, 3.6), 32)]
+    if kind == "top":  # straight-down overhead view
+        return [(0, (cx, -0.6, 22), (cx, 0, 0), 30), (1, (cx, -0.5, 19), (cx, 0, 0), 30)]
     if kind == "corner":  # fixed security-camera view from a high corner
         hx, hy, hz = head_pos(actors, arg, ox)
         cam = (hx - 5.0, hy - 8.0, hz + 3.2)
@@ -264,7 +277,13 @@ def main():
 
     all_shots = [ep["lines"][s["line"]]["shots"][s["shot"]] for s in timing["shots"]]
     default_set = ep.get("set", "town")
-    sets.build(sorted({s.get("set", default_set) for s in all_shots}), ep.get("time", "day"))
+    ep_time = ep.get("time", "day")
+    used = {}
+    for sh in all_shots:
+        nm = sh.get("set", default_set)
+        used.setdefault(nm, set()).add(sets.shot_time(nm, sh.get("time"), ep_time))
+    sets.build(used, ep_time, seed=ep.get("seed", ep.get("id", "")))
+    sky = sets.setup_sky()
     cast = sorted({n for s in all_shots for n in s["actors"]})
     parts = {n: characters.build(n) for n in cast}
     prop_names = sorted({n for s in all_shots for n in s["props"]})
@@ -287,8 +306,11 @@ def main():
         f1 = int(round(s["end"] * fps)) + 1
         total = f1 - 1
         line = timing["lines"][s["line"]]
-        ox = sets.SET_OFFSET[shot.get("set", default_set)]
+        set_name = shot.get("set", default_set)
+        ox = sets.SET_OFFSET[set_name]
         actors = shot["actors"]
+        if set_name in sets.OUTDOOR or f0 == 1:
+            sets.key_look(sky, sets.shot_time(set_name, shot.get("time"), ep_time), f0)
         for n in cast:
             p = parts[n]
             a = actors.get(n)
@@ -324,6 +346,10 @@ def main():
         if half:
             path = [(fr, (min(max(loc[0], ox - half), ox + half),) + tuple(loc[1:]), aim, lens)
                     for fr, loc, aim, lens in path]
+        ceil = sets.ROOM_CEIL.get(set_name)
+        if ceil:  # drone/top/crane shots would leave the room through the ceiling or the front wall
+            path = [(fr, (loc[0], max(loc[1], sets.ROOM_FRONT + 1.5), min(loc[2], ceil - 0.6)), aim, lens)
+                    for fr, loc, aim, lens in path]
         for frac, loc, aim, lens in path:
             f = f0 + int(round(frac * (f1 - 1 - f0)))
             key(cam, "location", loc, f)
@@ -339,6 +365,8 @@ def main():
         set_interp(root, "CONSTANT")
     for o in (cam, target, cam_data):
         set_interp(o, "LINEAR")
+    for o in (sky[2], sky[2].data, bpy.context.scene.world.node_tree):
+        set_interp(o, "CONSTANT")
 
     sc = bpy.context.scene
     sc.frame_start, sc.frame_end = 1, total

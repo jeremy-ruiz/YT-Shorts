@@ -123,13 +123,31 @@ def catalog():
         "actions": sorted(actions),
         "faces": ["front", "left", "right", "full_left", "full_right", "away"],
         "sets": sets,
-        "times": ["day", "sunset", "night"],
+        "times": ["day", "sunset", "dusk", "night"],
+        "set_moods": {"rooftop": "night", "neon_street": "night", "forest": "night", "beach": "sunset",
+                      "snow_town": "night", "town/park": "episode time; a shot may set 'time'"},
+        "grades": ["camcorder", "flashback", "noir", "dream", "cold", "warm"],
         "sfx": effects,
         "music": music,
         "props": props,
         "overlays": ["notification", "chat"],
         "emotions": sorted(episode.EMOTIONS),
     }
+
+
+def previous_main_sets(ep_id=None, n=3):
+    """Main sets of the n newest other episodes, so a new one can look different."""
+    found = []
+    for d in ("episodes", os.path.join("episodes", "drafts")):
+        p = os.path.join(ROOT, d)
+        for f in os.listdir(p) if os.path.isdir(p) else []:
+            m = re.fullmatch(r"ep(\d+)\.json", f)
+            if m and f[:-5] != ep_id:
+                try:
+                    found.append((int(m.group(1)), json.load(open(os.path.join(p, f))).get("set")))
+                except ValueError:
+                    pass
+    return {s for _, s in sorted(found)[-n:]}
 
 
 def past_titles():

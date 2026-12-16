@@ -195,6 +195,17 @@ def mix_audio(ep, timing, build):
 
 
 # ---------------------------------------------------------------- video
+# simple colour grades a shot can ask for with "grade"
+GRADES = {
+    "flashback": "colorchannelmixer=.393:.769:.189:0:.349:.686:.168:0:.272:.534:.131:{en},vignette=PI/3.5:{en},"
+                 "noise=alls=10:allf=t:{en}",
+    "noir": "hue=s=0:{en},eq=contrast=1.25:brightness=-0.03:{en},vignette=PI/4:{en}",
+    "dream": "gblur=sigma=2.5:{en},eq=saturation=1.3:brightness=0.06:{en},vignette=PI/4:{en}",
+    "cold": "colorbalance=bs=0.18:bm=0.12:rs=-0.08:{en}",
+    "warm": "colorbalance=rs=0.15:rm=0.08:bs=-0.1:{en}",
+}
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     build, ep_path = args[0], args[1]
@@ -220,10 +231,15 @@ def main():
     font = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
     for gi, s in enumerate(timing["shots"]):
         shot = ep["lines"][s["line"]]["shots"][s["shot"]]
-        if shot.get("grade") != "camcorder":
-            continue
+        g = shot.get("grade")
         t0, t1 = s["start"], s["end"]
         en = f"enable='between(t,{t0:.3f},{t1:.3f})'"
+        if g in GRADES:
+            chain.append(f"{last}{GRADES[g].format(en=en)}[g{gi}]")
+            last = f"[g{gi}]"
+            continue
+        if g != "camcorder":
+            continue
         stamp = shot.get("stamp", "12:00 AM").replace(":", "\\:")
         chain.append(
             f"{last}hue=s=0:{en},colorchannelmixer=rr=0.75:gg=1.0:bb=0.7:{en},"

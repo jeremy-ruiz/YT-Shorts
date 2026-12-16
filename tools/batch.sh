@@ -93,6 +93,9 @@ case "$cmd" in
     done
     gh issue edit "$issue" --remove-label rendern --add-label video
     gh issue comment "$issue" --body "$(printf '✅ **Alle Videos sind fertig.** Wähle eins:\n\n- `/ok 1`, `/ok 2` oder `/ok 3` – diese Folge sofort auf allen Plattformen posten (die anderen kommen ins Archiv)\n- `/nochmal 2 <was anders sein soll>` – Folge 2 neu schreiben und neu rendern\n- `/stop` – keine posten, alle ins Archiv, heute Abend kommen neue')"
+    # another choice may be waiting for this render slot (e.g. a second batch pushed the same evening)
+    other=$(gh issue list --label rendern --state open --json number --jq "[.[] | select(.number != $issue)] | sort_by(.number) | .[0].number // empty")
+    if [ -n "$other" ]; then "$0" next "$other"; fi
     ;;
   archive)
     labels; gh label create archiv --color 0052cc 2>/dev/null || true

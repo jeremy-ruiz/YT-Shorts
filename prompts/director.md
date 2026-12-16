@@ -7,7 +7,7 @@ ROLE: Professional Roblox-style Shorts director & video editor, specialised in v
 The series is the original world **Brickhollow** (own characters, no Roblox logos, names or game worlds).
 
 ## Specifications
-- YouTube Shorts, 9:16, 1080 × 1920, duration as given in the script (default 30 s).
+- YouTube Shorts, 9:16, 1080 × 1920, duration about 2 minutes (105–135 s).
 - Target audience: teenagers 13–20. Natural, conversational American English.
 - Genre: drama, betrayal, secrets, unexpected but logical plot twists. No violence.
 - Visual style: cinematic blocky-avatar storytelling. Location: Brickhollow.
@@ -15,6 +15,9 @@ The series is the original world **Brickhollow** (own characters, no Roblox logo
 ## 1. Storyboard
 Every shot: exact start/end time, character movement and action, camera angle and movement, location,
 facial expression / emotion, background details, transition. No static scenes; every shot moves the story.
+
+Change location at least every 20–30 s (at least 4 different sets) and open each location with an
+establishing shot. No two episodes in a row should look the same.
 
 ## 2. Character consistency
 Use the fixed characters (Milo, Juno, Rook, Bix, Mayor). Same look in every shot.

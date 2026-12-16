@@ -3,6 +3,7 @@
 Every character is a hierarchy under one empty ("<Name>_root"):
 legs and arms hang from pivot empties at hips and shoulders so they can swing.
 """
+import bmesh
 import bpy
 from mathutils import Matrix
 
@@ -62,12 +63,22 @@ def glow_material():
     return m
 
 
+def _new_mesh_object(name, fill):
+    """Create a mesh object without bpy.ops (ops refresh the whole scene each call and get slow with many objects)."""
+    me = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    fill(bm)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    return o
+
+
 def box(name, size, loc, rgba, parent=None, bevel=0.06):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0))
-    o = bpy.context.active_object
-    o.name = name
-    # bake the size into the mesh, keep the object origin at the box centre (so rotations pivot correctly)
-    o.data.transform(Matrix.Diagonal((size[0], size[1], size[2], 1.0)))
+    # the size is baked into the mesh, the object origin stays at the box centre (rotations pivot correctly)
+    o = _new_mesh_object(name, lambda bm: bmesh.ops.create_cube(
+        bm, size=1.0, matrix=Matrix.Diagonal((size[0], size[1], size[2], 1.0))))
     o.location = loc
     if bevel:
         mod = o.modifiers.new("bevel", "BEVEL")

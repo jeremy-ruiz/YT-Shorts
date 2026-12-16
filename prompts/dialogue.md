@@ -12,4 +12,4 @@ Strictly avoid: documentary narration, movie-trailer language, formal English, l
 generic AI storytelling phrases, characters explaining things they would already know, everyone sounding the same.
 
 First-person voice-over (the main character) only when needed to connect scenes.
-Keep the original plot twists. First 2 seconds must grab attention. Total length 45–60 seconds.
+Keep the original plot twists. First 2 seconds must grab attention. Total length about 2 minutes (105–135 seconds).

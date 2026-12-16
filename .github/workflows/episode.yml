@@ -1,6 +1,7 @@
 name: Render and upload episode
 
-# Renders one episode on free GitHub runners: voice (4 parallel jobs) -> 12 parallel render jobs -> assemble -> (YouTube upload).
+# Renders one episode on free GitHub runners: voice (8 parallel jobs) -> up to 20 parallel render jobs
+# (about 140 frames each, so a 2-minute episode takes about as long as a short one) -> assemble -> (upload).
 on:
   workflow_dispatch:
     inputs:
@@ -23,7 +24,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  CHUNKS: 12
+  MIN_CHUNKS: 12
+  MAX_CHUNKS: 20   # free accounts run at most 20 jobs at once
+  FRAMES_PER_CHUNK: 140
 
 jobs:
   pick:
@@ -47,14 +50,14 @@ jobs:
           echo "Episode: ${EP:-none}"
 
   voice:
-    # the voice is the slow part (Chatterbox on CPU), so 4 jobs each speak every 4th line.
+    # the voice is the slow part (Chatterbox on CPU), so 8 jobs each speak every 8th line.
     # Every line is checked with Whisper and redone until it matches the script; the run fails otherwise.
     needs: pick
     if: needs.pick.outputs.ep != ''
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -66,7 +69,7 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: chatterbox-hf-v1
-      - run: python pipeline/tts.py episodes/${{ needs.pick.outputs.ep }}.json build/ep --shard=${{ matrix.shard }}/4
+      - run: python pipeline/tts.py episodes/${{ needs.pick.outputs.ep }}.json build/ep --shard=${{ matrix.shard }}/8
       - uses: actions/upload-artifact@v4
         with:
           name: voice-lines-${{ matrix.shard }}
@@ -99,7 +102,7 @@ jobs:
           import json, math
           t = json.load(open("build/${{ needs.pick.outputs.ep }}/timing.json"))
           n = round(t["duration"] * t["fps"])
-          k = ${{ env.CHUNKS }}
+          k = min(${{ env.MAX_CHUNKS }}, max(${{ env.MIN_CHUNKS }}, math.ceil(n / ${{ env.FRAMES_PER_CHUNK }})))
           size = math.ceil(n / k)
           print("ranges=" + json.dumps([f"{i * size + 1}-{min(n, (i + 1) * size)}" for i in range(k)]))
           EOF

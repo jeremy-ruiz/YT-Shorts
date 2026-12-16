@@ -77,12 +77,16 @@ def validate(ep, cat=None):
             kind, _, arg = camera.partition(":")
             if kind not in cat["cameras"]:
                 err.append(f"{w}: unknown camera '{kind}'")
-            elif kind in ("close", "medium", "low", "corner") and arg not in actors:
+            elif kind in ("close", "medium", "low", "corner", "orbit") and arg not in actors:
                 err.append(f"{w}: camera '{camera}' points at '{arg}', who is not in the shot")
             elif kind in ("ots", "whip"):
                 pair = arg.split(">")
                 if len(pair) != 2 or any(p not in actors for p in pair):
                     err.append(f"{w}: camera '{camera}' needs 'A>B' with both in the shot")
+            if shot.get("time") and shot["time"] not in cat["times"]:
+                err.append(f"{w}: unknown time '{shot['time']}' (allowed: {cat['times']})")
+            if shot.get("grade") and shot["grade"] not in cat["grades"]:
+                err.append(f"{w}: unknown grade '{shot['grade']}' (allowed: {cat['grades']})")
             if shot.get("set") and shot["set"] not in cat["sets"]:
                 err.append(f"{w}: unknown set '{shot['set']}'")
             for cue in shot.get("sfx", []):
@@ -106,6 +110,13 @@ def validate(ep, cat=None):
     first = next((ln for ln in lines if ln.get("speaker")), None)
     if first and len(str(first.get("text", "")).split()) > 16:
         warn.append("the first spoken sentence is long; the hook should land in under 2 seconds")
+    used_sets = {s.get("set", ep.get("set", "town")) for ln in lines for s in ln.get("shots") or []}
+    if len(used_sets) < cfg.get("min_sets", 1):
+        err.append(f"only {len(used_sets)} sets {sorted(used_sets)}; use at least {cfg['min_sets']} different "
+                   "sets so the background changes during the episode")
+    prev = common.previous_main_sets(ep.get("id"))
+    if prev and ep.get("set") in prev:
+        warn.append(f"main set '{ep.get('set')}' was also the main set of a recent episode; vary the look")
     secs = estimate_seconds(ep)
     lo, hi = cfg["target_seconds"]
     if not lo <= secs <= hi:

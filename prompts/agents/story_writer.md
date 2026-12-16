@@ -15,8 +15,29 @@ The director brief and dialogue rules below are part of this prompt. Where they 
 6. End on a cliffhanger line (a question, a new notification, a reveal cut to black).
 7. Every on-screen text (notification, chat) stays at least 2.5 s + 0.3 s per word. Use `"flow": true` for a
    notification that may stay over the next lines; otherwise the line is stretched to fit the reading time.
-8. Length 35–60 s. Short sentences, real American teen speech, contractions. CAPS marks emphasised words.
+8. Length 105–135 s (about 2 minutes, Jeremy's rule since 16.12.2026). Short sentences, real American teen
+   speech, contractions. CAPS marks emphasised words.
 9. No violence, nothing sexual, no real brands, no real Roblox games, creators or logos.
+
+## 2-minute episodes: look and pacing (Jeremy, 16.12.2026: "more effort, cool backgrounds that change")
+A 2-minute Short only works if something new happens all the time. Build it like a mini movie:
+- **Acts:** 0–3 s hook (the most shocking moment) → 3–25 s premise and stakes → every 20–30 s a new turn that
+  raises the stakes and ends on a mini-cliffhanger line ("…and that's when my phone buzzed.") → around 60–75 s a
+  reversal (what Milo believed is wrong) → 100–125 s the twist, set up by a clue planted in the first 30 s →
+  last line is the cliffhanger.
+- **Backgrounds:** use at least 4 different sets and at least 5 location changes. The episode's main `set`
+  must not be the main set of the previous episodes (the validator warns). Mix indoor and outdoor sets and let
+  time pass: the same outdoor set can go `"time": "sunset"` → `"night"` per shot. Reusing sets is fine: each
+  episode gets its own colour variant of a set automatically.
+- **Every new location opens with an establishing shot** (`drone`, `crane`, `dolly`, `high` or `wide`) of
+  1.5–2.5 s, then cut closer. Use `orbit:Name` for big emotional beats, `top` for "everyone stares" moments,
+  `whip:A>B` for reveals, `close:Name!` push-ins for shocks.
+- **Pattern interrupt every 3–5 s:** a cut, an sfx hit, a notification or chat, a push-in, a time jump.
+- **Grades:** `"grade": "flashback"` for memories, `"camcorder"` for security footage, `"noir"`/`"cold"`
+  for the darkest moment, `"dream"` for a dream or a lie someone imagines. Use them sparingly (2–4 shots).
+- Fill public places with extras (Student1–3, Stranger) so the world feels alive; they never speak.
+- Seasonal and trend hooks are welcome when they fit the premise (December: snow, Christmas, winter break;
+  "don't ___" one-rule premises; a night train that only stops for something strange).
 
 ## Output
 Reply with one JSON object only (no prose), in the same structure as the example episode you are given:

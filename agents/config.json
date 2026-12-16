@@ -13,7 +13,8 @@
   "trend_region": "US",
   "trend_language": "en",
   "trend_top": 40,
-  "target_seconds": [35, 60],
+  "target_seconds": [105, 135],
+  "min_sets": 4,
   "max_main_characters": 3,
   "platforms": ["youtube", "instagram", "facebook", "tiktok"],
   "hashtags": ["#brickhollow", "#story", "#animation", "#plottwist", "#shorts"]
