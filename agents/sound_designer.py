@@ -1,9 +1,13 @@
 """Sound designer: music style, music stop, sound effects and voice emotion for a draft.
 
-Usage: python -m agents.sound_designer episodes/drafts/ep03.json   (edits the file in place)
-Needs ANTHROPIC_API_KEY.
+Usage:
+  python -m agents.sound_designer DRAFT                  plan with the Claude API and apply (edits DRAFT in place)
+  python -m agents.sound_designer --brief DRAFT          print the full job for a Claude session
+  python -m agents.sound_designer --apply PLAN.json DRAFT   apply a plan written by a Claude session
+Only the first mode needs ANTHROPIC_API_KEY.
 """
 import json
+import os
 import sys
 
 from agents import common, validator
@@ -37,17 +41,29 @@ def apply(ep, plan, cat):
     return ep
 
 
+def user_message(ep, cat):
+    brief = {k: v for k, v in ep.items() if k not in ("review_warnings",)}
+    return (f"Catalog:\n```json\n{json.dumps({k: cat[k] for k in ('music', 'sfx', 'emotions')})}\n```\n\n"
+            f"Episode:\n```json\n{json.dumps(brief, ensure_ascii=False)}\n```")
+
+
 def main():
-    path = sys.argv[1]
+    args = sys.argv[1:]
+    path = args[-1]
     ep = json.load(open(path))
     cat = common.catalog()
-    brief = {k: v for k, v in ep.items() if k not in ("review_warnings",)}
-    text, _ = common.ask(common.prompt("sound_designer"), [{
-        "role": "user",
-        "content": f"Catalog:\n```json\n{json.dumps({k: cat[k] for k in ('music', 'sfx', 'emotions')})}\n```\n\n"
-                   f"Episode:\n```json\n{json.dumps(brief, ensure_ascii=False)}\n```",
-    }], max_tokens=32000)
-    ep = apply(ep, common.extract_json(text), cat)
+    if args[0] == "--brief":
+        print(common.brief(common.prompt("sound_designer"), user_message(ep, cat)
+                           + f"\n\nWrite the plan JSON to a file, then run "
+                             f"`python -m agents.sound_designer --apply <file> {os.path.relpath(path, common.ROOT)}`."))
+        return
+    if args[0] == "--apply":
+        plan = common.extract_json(open(args[1]).read())
+    else:
+        text, _ = common.ask(common.prompt("sound_designer"), [{"role": "user", "content": user_message(ep, cat)}],
+                             max_tokens=32000)
+        plan = common.extract_json(text)
+    ep = apply(ep, plan, cat)
     errors, warnings = validator.validate(ep, cat)
     if errors:
         raise RuntimeError("sound pass broke the episode:\n" + "\n".join(errors))

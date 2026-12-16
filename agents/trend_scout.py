@@ -1,8 +1,13 @@
 """Trend scout: what works in Roblox-style story Shorts right now.
 
-Usage: python -m agents.trend_scout [out.json]
-Needs env YT_API_KEY (YouTube Data API v3 key, free: 10'000 units/day; one run uses ~600) and ANTHROPIC_API_KEY.
-Writes data/trends/<date>.json and data/trends/latest.json.
+Usage:
+  python -m agents.trend_scout                  collect + analyse with the Claude API, save the report
+  python -m agents.trend_scout --collect        only collect YouTube data -> data/trends/raw/<date>.json
+  python -m agents.trend_scout --brief RAW      print the full prompt (for a Claude session doing the analysis)
+  python -m agents.trend_scout --save ANALYSIS.json [RAW] save a report written by a Claude session
+Needs env YT_API_KEY (YouTube Data API v3 key, free: 10'000 units/day; one run uses ~600) for collecting,
+and ANTHROPIC_API_KEY only for the all-in-one mode.
+Reports go to data/trends/<date>.json and data/trends/latest.json.
 """
 import datetime as dt
 import json
@@ -77,29 +82,50 @@ def collect():
     return rows[: cfg["trend_top"]]
 
 
-def analyse(rows):
+def user_message(rows):
     data = json.dumps([{k: r[k] for k in r if k != "url"} for r in rows], ensure_ascii=False, indent=0)
-    text, _ = common.ask(common.prompt("trend_scout"), [{
-        "role": "user",
-        "content": f"Top Roblox story Shorts of the last {common.CONFIG['trend_days']} days, "
-                   f"sorted by views per hour:\n\n{data}\n\nOur past episode titles (do not repeat): "
-                   f"{json.dumps(common.past_titles(), ensure_ascii=False)}",
-    }], max_tokens=32000)
+    return (f"Top Roblox story Shorts of the last {common.CONFIG['trend_days']} days, "
+            f"sorted by views per hour:\n\n{data}\n\nOur past episode titles (do not repeat): "
+            f"{json.dumps(common.past_titles(), ensure_ascii=False)}")
+
+
+def analyse(rows):
+    text, _ = common.ask(common.prompt("trend_scout"), [{"role": "user", "content": user_message(rows)}],
+                         max_tokens=32000)
     return common.extract_json(text)
 
 
-def main():
-    rows = collect()
-    print(f"[trend_scout] {len(rows)} videos", file=sys.stderr)
-    report = analyse(rows) if rows else {"summary": "no data", "ideas": []}
+OUT = os.path.join(common.ROOT, "data", "trends")
+
+
+def save(report, rows):
     report["date"] = dt.date.today().isoformat()
     report["top_videos"] = rows[:15]
-    out_dir = os.path.join(common.ROOT, "data", "trends")
-    os.makedirs(out_dir, exist_ok=True)
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(out_dir, report["date"] + ".json")
-    for path in (out, os.path.join(out_dir, "latest.json")):
+    os.makedirs(OUT, exist_ok=True)
+    out = os.path.join(OUT, report["date"] + ".json")
+    for path in (out, os.path.join(OUT, "latest.json")):
         json.dump(report, open(path, "w"), ensure_ascii=False, indent=1)
-    print(out)
+    return out
+
+
+def main():
+    args = sys.argv[1:]
+    if args[:1] == ["--collect"]:
+        rows = collect()
+        os.makedirs(os.path.join(OUT, "raw"), exist_ok=True)
+        path = os.path.join(OUT, "raw", dt.date.today().isoformat() + ".json")
+        json.dump(rows, open(path, "w"), ensure_ascii=False, indent=1)
+        print(path)
+    elif args[:1] == ["--brief"]:
+        rows = json.load(open(args[1]))
+        print(common.brief(common.prompt("trend_scout"), user_message(rows)))
+    elif args[:1] == ["--save"]:
+        rows = json.load(open(args[2])) if len(args) > 2 else []
+        print(save(common.extract_json(open(args[1]).read()), rows))
+    else:
+        rows = collect()
+        print(f"[trend_scout] {len(rows)} videos", file=sys.stderr)
+        print(save(analyse(rows) if rows else {"summary": "no data", "ideas": []}, rows))
 
 
 if __name__ == "__main__":

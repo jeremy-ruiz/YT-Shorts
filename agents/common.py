@@ -67,6 +67,11 @@ def ask(system, messages, max_tokens=64000):
     return text, msg.content
 
 
+def brief(system, user):
+    """The whole job for one agent as one text, for a Claude session that does the work itself."""
+    return f"# ROLE AND RULES\n\n{system}\n\n# TASK INPUT\n\n{user}\n"
+
+
 def extract_json(text):
     """The first complete JSON object in a reply (inside ```json fences or bare)."""
     m = re.search(r"```(?:json)?\s*(\{.*\})\s*```", text, re.S)

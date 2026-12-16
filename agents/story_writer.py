@@ -4,7 +4,10 @@ Usage:
   python -m agents.story_writer                      -> next free id, writes episodes/drafts/epXX.json
   python -m agents.story_writer --id ep05 --feedback "make the twist darker"   -> rewrite an existing draft
   python -m agents.story_writer --idea 2             -> use idea #2 of the trend report (default: let Claude pick)
-Prints the draft path. Needs ANTHROPIC_API_KEY.
+  python -m agents.story_writer --brief [--id ..] [--feedback ..]   -> print the full job for a Claude session
+  python -m agents.story_writer --save my.json [--id ..]            -> validate a draft written by a Claude session
+                                                                     and save it (exit 1 + errors if invalid)
+Prints the draft path. Only the all-in-one mode needs ANTHROPIC_API_KEY.
 """
 import argparse
 import json
@@ -37,8 +40,7 @@ def context(cat):
     )
 
 
-def write(ep_id, idea=None, feedback=None, previous=None):
-    cat = common.catalog()
+def task(ep_id, idea=None, feedback=None, previous=None):
     ask = f"Write episode `{ep_id}`."
     if idea:
         ask += f" Use idea #{idea} from the trend report."
@@ -47,6 +49,12 @@ def write(ep_id, idea=None, feedback=None, previous=None):
     if previous:
         ask += (f"\n\nThis is a rewrite. Jeremy's feedback: {feedback}\n\nPrevious draft:\n```json\n"
                 f"{json.dumps(previous, ensure_ascii=False)}\n```")
+    return ask
+
+
+def write(ep_id, idea=None, feedback=None, previous=None):
+    cat = common.catalog()
+    ask = task(ep_id, idea, feedback, previous)
     messages = [{"role": "user", "content": [
         {"type": "text", "text": context(cat), "cache_control": {"type": "ephemeral"}},
         {"type": "text", "text": ask},
@@ -74,11 +82,27 @@ def main():
     ap.add_argument("--id")
     ap.add_argument("--idea", type=int)
     ap.add_argument("--feedback")
+    ap.add_argument("--brief", action="store_true")
+    ap.add_argument("--save")
     a = ap.parse_args()
     ep_id = a.id or common.next_episode_id()
     path = os.path.join(common.ROOT, "episodes", "drafts", ep_id + ".json")
     previous = json.load(open(path)) if a.feedback and os.path.exists(path) else None
-    ep, warnings = write(ep_id, a.idea, a.feedback, previous)
+    if a.brief:
+        print(common.brief(system_prompt(), context(common.catalog()) + "\n\n# YOUR JOB\n\n"
+                           + task(ep_id, a.idea, a.feedback, previous)
+                           + "\n\nWrite the JSON to a file, then check it with "
+                             f"`python -m agents.story_writer --save <file> --id {ep_id}`."))
+        return
+    if a.save:
+        ep = common.extract_json(open(a.save).read())
+        ep["id"] = ep_id
+        errors, warnings = validator.validate(ep)
+        if errors:
+            print("NOT SAVED - fix these and run --save again:\n- " + "\n- ".join(errors))
+            sys.exit(1)
+    else:
+        ep, warnings = write(ep_id, a.idea, a.feedback, previous)
     ep["review_warnings"] = warnings
     os.makedirs(os.path.dirname(path), exist_ok=True)
     json.dump(ep, open(path, "w"), ensure_ascii=False, indent=1)

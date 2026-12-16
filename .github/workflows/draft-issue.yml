@@ -1,0 +1,46 @@
+name: "Draft pushed -> approval issue"
+
+# The scheduled Claude session pushes episodes/drafts/epXX.json. This opens the approval issue for a new
+# draft, or puts a rewritten draft back up for approval on its existing issue.
+on:
+  push:
+    branches: [main]
+    paths: ["episodes/drafts/*.json"]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  issue:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Open or update the approval issue
+        run: |
+          for l in "freigabe:0e8a16" "skript:fbca04" "rendern:1d76db" "video:5319e7" "veroeffentlicht:0e8a16" "verworfen:cccccc" "ueberarbeiten:d93f0b"; do
+            gh label create "${l%%:*}" --color "${l##*:}" 2>/dev/null || true
+          done
+          for f in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'episodes/drafts/*.json'); do
+            ep=$(basename "$f" .json)
+            trends=""; [ -f data/trends/latest.json ] && trends=data/trends/latest.json
+            python -m agents.review "$f" $trends > /tmp/body.md
+            title=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['title'])" "$f")
+            issue=$(gh issue list --label freigabe --state open --json number,body \
+                      --jq ".[] | select(.body | contains(\"episode:$ep -->\")) | .number" | head -n1)
+            if [ -n "$issue" ]; then
+              gh issue edit "$issue" --title "Freigabe $ep: $title" --body-file /tmp/body.md \
+                --remove-label ueberarbeiten --remove-label video --remove-label rendern --add-label skript
+              gh issue comment "$issue" --body "Neue Version steht oben im Issue. \`/ok\` zum Rendern, \`/nochmal …\` für weitere Änderungen."
+            else
+              gh issue create --title "Freigabe $ep: $title" --body-file /tmp/body.md --label freigabe --label skript \
+                ${{ vars.APPROVER && format('--assignee {0}', vars.APPROVER) || '' }}
+            fi
+          done

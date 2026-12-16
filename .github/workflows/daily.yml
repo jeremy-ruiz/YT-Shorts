@@ -1,10 +1,13 @@
 name: "Daily: trends + new script"
 
-# Agents 1-3: trend scout -> story writer -> sound designer. Opens an approval issue for Jeremy.
+# Default (no ANTHROPIC_API_KEY): only collects today's YouTube trend data into data/trends/raw/.
+# The scheduled Claude session (Jeremy's Claude plan, see prompts/agents/autopilot_session.md) then does the
+# work of the trend scout, story writer and sound designer and pushes the draft; draft-issue.yml opens the issue.
+# With ANTHROPIC_API_KEY set, this workflow runs all three agents over the API itself and opens the issue.
 # Nothing is rendered or posted until Jeremy answers /ok on the issue (see approve.yml).
 on:
   schedule:
-    - cron: "0 6 * * *"  # 07:00 Zurich (winter time)
+    - cron: "37 4 * * *"  # 05:37 Zurich (winter time), before the Claude session at ~07:00
   workflow_dispatch:
     inputs:
       idea:
@@ -39,7 +42,8 @@ jobs:
         id: gate
         run: |
           if [ -z "$ANTHROPIC_API_KEY" ]; then
-            echo "::warning::ANTHROPIC_API_KEY secret missing - see SETUP.md"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
+            echo "No ANTHROPIC_API_KEY: collect trends only, the scheduled Claude session writes the script"
+            echo "go=false" >> "$GITHUB_OUTPUT"; echo "collect=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
           if [ "${{ vars.AUTOPILOT_PAUSED }}" = "true" ] && [ "${{ github.event_name }}" = "schedule" ]; then
             echo "Autopilot paused (repository variable AUTOPILOT_PAUSED)"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
@@ -50,11 +54,20 @@ jobs:
           fi
           echo "go=true" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
-        if: steps.gate.outputs.go == 'true'
+        if: steps.gate.outputs.go == 'true' || steps.gate.outputs.collect == 'true'
         with:
           python-version: "3.12"
-      - if: steps.gate.outputs.go == 'true'
+      - if: steps.gate.outputs.go == 'true' || steps.gate.outputs.collect == 'true'
         run: pip install "anthropic>=2.21" requests
+      - name: Collect trend data only (no API key mode)
+        if: steps.gate.outputs.collect == 'true' && env.YT_API_KEY != ''
+        run: |
+          python -m agents.trend_scout --collect
+          git config user.name "brickhollow-bot"
+          git config user.email "brickhollow-bot@users.noreply.github.com"
+          git add data/trends/raw
+          git commit -m "Trend data $(date -u +%F)" || exit 0
+          git pull -q --rebase origin main && git push origin HEAD:main
       - name: "Agent 1: trend scout"
         if: steps.gate.outputs.go == 'true' && env.YT_API_KEY != ''
         run: python -m agents.trend_scout

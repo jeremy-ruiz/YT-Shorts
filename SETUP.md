@@ -8,7 +8,7 @@ Du kannst Schritt für Schritt vorgehen: Jede Plattform ohne Schlüssel wird ein
 
 | # | Was | Wofür | Kosten | Zeit |
 |---|-----|-------|--------|------|
-| 1 | Anthropic API-Schlüssel | Agenten Trend-Scout, Story-Writer, Sound-Designer | ca. 0.40 CHF pro Folge mit Opus (siehe unten) | 5 Min. |
+| 1 | Nichts (läuft über dein Claude-Abo) | Agenten Trend-Scout, Story-Writer, Sound-Designer | 0 CHF, zählt zum Nutzungslimit deines Abos | – |
 | 2 | YouTube API-Schlüssel | Trend-Analyse | gratis | 5 Min. |
 | 3 | YouTube Upload-Zugang | Posten auf YouTube | gratis, Prüfung (Audit) durch YouTube dauert Tage bis Wochen | 15 Min. + Wartezeit |
 | 4 | Meta (Facebook-Seite + Instagram) | Posten auf Instagram und Facebook | gratis | 30 Min. |
@@ -17,21 +17,17 @@ Du kannst Schritt für Schritt vorgehen: Jede Plattform ohne Schlüssel wird ein
 
 ---
 
-## 1. Anthropic API-Schlüssel (Claude)
+## 1. Claude (über dein Abo, nichts einzurichten)
 
-1. Auf **console.anthropic.com** ein Konto anlegen (getrennt von claude.ai; dein Claude-Abo gilt hier nicht).
-2. **Billing** → Guthaben kaufen (Minimum 5 USD, reicht für ca. 2 Wochen täglich mit Opus).
-   Unter **Limits** ein Monatslimit setzen, z. B. 15 USD, dann kann nie mehr abgebucht werden.
-3. **API Keys** → **Create Key** → kopieren.
-4. GitHub-Secret **`ANTHROPIC_API_KEY`** = dieser Schlüssel.
+Eine **geplante Aufgabe in Claude** startet mehrmals am Tag eine Claude-Sitzung. Sie macht die Arbeit von
+Trend-Scout, Story-Writer und Sound-Designer nach `prompts/agents/autopilot_session.md` und pusht das Skript;
+GitHub öffnet daraus das Freigabe-Issue. Das kostet nichts extra, zählt aber zum Nutzungslimit deines Abos
+und läuft nur, solange das Abo aktiv ist. Die geplante Aufgabe findest du in Claude unter *Geplante Aufgaben*.
 
-Modell wählen (Repository **Variable**, nicht Secret, unter *Settings → Secrets and variables → Actions → Variables*):
-
-| `CLAUDE_MODEL` | Qualität | ca. pro Folge | ca. pro Monat (täglich) |
-|---|---|---|---|
-| `claude-opus-5-5` (Standard) | beste Geschichten | 0.40 CHF | 12 CHF |
-| `claude-sonnet-5-5` | sehr gut | 0.20 CHF | 6 CHF |
-| `claude-haiku-5-5` | einfacher | 0.02 CHF | 0.60 CHF |
+*Alternative ohne Abo-Limit:* Secret **`ANTHROPIC_API_KEY`** (console.anthropic.com, Guthaben nötig,
+ca. 0.40 CHF pro Folge mit Opus). Dann laufen die drei Agenten direkt in GitHub Actions; die geplante
+Aufgabe in Claude kann man dann löschen. Modell über die Variable `CLAUDE_MODEL`
+(`claude-opus-5-5`, `claude-sonnet-5-5` oder `claude-haiku-5-5`).
 
 ## 2. YouTube API-Schlüssel (für die Trend-Analyse)
 
@@ -41,7 +37,8 @@ Modell wählen (Repository **Variable**, nicht Secret, unter *Settings → Secre
    Bei *Schlüssel einschränken* → *API-Einschränkungen* → nur „YouTube Data API v3“.
 4. GitHub-Secret **`YT_API_KEY`** = dieser Schlüssel.
 
-Ein Durchlauf braucht ca. 600 von 10'000 Gratis-Einheiten pro Tag.
+Ein Durchlauf braucht ca. 600 von 10'000 Gratis-Einheiten pro Tag. Ohne diesen Schlüssel recherchiert
+Claude die Trends per Websuche, mit ihm sind die Zahlen genauer.
 
 ## 3. YouTube Upload-Zugang
 
@@ -121,11 +118,12 @@ ein Download-Link; das Video in der Snapchat-App unter **Spotlight** posten (ca.
 
 ## So läuft es danach jeden Tag
 
-1. **07:00** – Trend-Scout schaut die erfolgreichsten Roblox-Story-Shorts der letzten 7 Tage an,
-   Story-Writer schreibt daraus eine neue Brickhollow-Folge, Sound-Designer setzt Musik, Effekte und Stimmung.
+1. **05:37** sammelt GitHub die Zahlen der erfolgreichsten Roblox-Story-Shorts der letzten 7 Tage.
+   **~07:00** wertet Claude sie aus (Trend-Scout), schreibt daraus eine neue Brickhollow-Folge (Story-Writer)
+   und setzt Musik, Effekte und Stimmung (Sound-Designer).
 2. Du bekommst ein **GitHub-Issue „Freigabe epXX“** mit dem Skript (Benachrichtigung per Mail oder GitHub-App).
    - `/ok` → Video wird gerendert (1–2 Std.)
-   - `/nochmal mach den Twist überraschender` → neues Skript mit deinem Wunsch
+   - `/nochmal mach den Twist überraschender` → neues Skript mit deinem Wunsch (beim nächsten Claude-Durchlauf, spätestens nach 3 Std.)
    - `/stop` → verwerfen
 3. Das fertige Video erscheint als Kommentar im selben Issue. `/ok` → wird auf allen eingerichteten
    Plattformen gepostet, die Links kommen als Kommentar. Snapchat als Erinnerung.

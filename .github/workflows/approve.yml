@@ -30,7 +30,7 @@ jobs:
       AUTHOR: ${{ github.event.comment.user.login }}
       ISSUE: ${{ github.event.issue.number }}
       ISSUE_BODY: ${{ github.event.issue.body }}
-      STAGE: ${{ contains(github.event.issue.labels.*.name, 'video') && 'video' || (contains(github.event.issue.labels.*.name, 'rendern') && 'rendern' || 'skript') }}
+      STAGE: ${{ contains(github.event.issue.labels.*.name, 'video') && 'video' || (contains(github.event.issue.labels.*.name, 'rendern') && 'rendern' || (contains(github.event.issue.labels.*.name, 'ueberarbeiten') && 'ueberarbeiten' || 'skript')) }}
       APPROVERS: ${{ github.repository_owner }},${{ vars.APPROVERS }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
@@ -126,11 +126,21 @@ jobs:
           if [ -f "episodes/$ep.json" ] && [ ! -f "episodes/drafts/$ep.json" ]; then
             git mv "episodes/$ep.json" "episodes/drafts/$ep.json"   # back to draft; it gets rendered again after /ok
             sed -i "/^$ep\$/d" done.txt
+            git add -A episodes done.txt
+            git commit -m "Back to draft: $ep (issue #$ISSUE)"
+            git pull -q --rebase origin main && git push origin HEAD:main
+          fi
+          gh label create ueberarbeiten --color d93f0b 2>/dev/null || true
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            # the scheduled Claude session picks this up on its next run
+            gh issue edit "$ISSUE" --remove-label video --remove-label rendern --remove-label skript --add-label ueberarbeiten
+            gh issue comment "$ISSUE" --body "✍️ Notiert. Claude schreibt das Skript beim nächsten Durchlauf neu (spätestens in 3 Stunden) und aktualisiert es hier."
+            exit 0
           fi
           gh issue comment "$ISSUE" --body "✍️ Schreibe das Skript neu … (ca. 3 Min.)"
           python -m agents.story_writer --id "$ep" --feedback "$(cat /tmp/feedback.txt)"
           python -m agents.sound_designer "episodes/drafts/$ep.json"
-          git add -A episodes done.txt
+          git add -A episodes
           git commit -m "Rewrite $ep after feedback (issue #$ISSUE)"
           git pull -q --rebase origin main && git push origin HEAD:main
           python -m agents.review "episodes/drafts/$ep.json" > /tmp/body.md
@@ -147,6 +157,10 @@ jobs:
             gh workflow run episode.yml --ref main -f episode="${{ steps.cmd.outputs.ep }}" -f upload=false
             gh issue comment "$ISSUE" --body "🔁 Rendern neu gestartet."
           fi
+
+      - name: OK while a rewrite is pending
+        if: steps.cmd.outputs.cmd == 'ok' && env.STAGE == 'ueberarbeiten'
+        run: gh issue comment "$ISSUE" --body "⏳ Das Skript wird gerade überarbeitet. Sobald die neue Version oben steht, kannst du \`/ok\` schreiben."
 
       # ---------------------------------------------------------------- reject
       - name: Stop
