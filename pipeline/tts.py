@@ -3,7 +3,7 @@
 Usage: python tts.py episodes/ep01.json build/ep01
 Writes build/ep01/voice.wav and build/ep01/timing.json (line and shot times).
 
-Engine: env TTS_ENGINE = kokoro (default, runs anywhere), pocket (Kyutai Pocket TTS) or chatterbox.
+Engine: env TTS_ENGINE, else "engine" in voices.json (chatterbox): chatterbox, kokoro or pocket.
 pocket and chatterbox download their models from Hugging Face on first use.
 Voices per character are set in voices.json next to this file.
 """
@@ -95,6 +95,11 @@ def main():
             audio = engine.say(episode.spoken(line["text"]), v, line)
             if line.get("interrupt") and placed:
                 f = max(prev_start + frames(0.4), prev_speech_end - frames(line.get("overlap", 0.3)))
+            # even out loudness between lines and characters (whispers stay a bit quieter)
+            rms = float(np.sqrt(np.mean(audio ** 2))) if len(audio) else 0.0
+            if rms > 1e-4:
+                target = 0.07 if episode.emotion(line) == "whisper" else 0.1
+                audio = np.clip(audio * (target / rms), -1.0, 1.0)
             n = frames(len(audio) / SR)
         else:
             audio = np.zeros(0, dtype=np.float32)

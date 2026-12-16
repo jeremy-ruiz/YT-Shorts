@@ -1,5 +1,5 @@
 {
-  "engine": "kokoro",
+  "engine": "chatterbox",
   "kokoro": {
     "Narrator": {
       "voice": "am_michael",
