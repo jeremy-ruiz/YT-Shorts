@@ -1,0 +1,27 @@
+{
+  "id": "ep01",
+  "title": "In Brickhollow, your shadow leaves you if you lie 👀 #shorts",
+  "description": "In Brickhollow, liars lose their shadow. So who stole Milo's bike?\n\nNew Brickhollow story every day. Subscribe so you don't miss part 2!",
+  "tags": ["brickhollow", "story", "animation", "mystery", "in this town"],
+  "set": "town",
+  "time": "day",
+  "no_shadow": ["Mayor"],
+  "lines": [
+    {"speaker": "Narrator", "text": "In Brickhollow, your shadow leaves you if you tell a lie.",
+     "camera": "tower", "actors": {"Milo": {"x": -2, "action": "walk", "to": 0}}},
+    {"speaker": "Narrator", "text": "That's why everyone watches the ground when Rook talks.",
+     "camera": "wide", "actors": {"Milo": {"x": -2.5, "action": "idle", "face": "right"}, "Rook": {"x": 2.5, "action": "idle", "face": "left"}}},
+    {"speaker": "Milo", "text": "Rook! Did you take my bike?",
+     "camera": "close:Milo", "actors": {"Milo": {"x": -2.5, "action": "point", "face": "right"}, "Rook": {"x": 2.5, "action": "idle", "face": "left"}}},
+    {"speaker": "Rook", "text": "Nope. Never touched it. I swear.",
+     "camera": "close:Rook", "actors": {"Milo": {"x": -2.5, "action": "idle", "face": "right"}, "Rook": {"x": 2.5, "action": "talk", "face": "left"}}},
+    {"speaker": "Narrator", "text": "Milo looked down. Rook's shadow was still there.",
+     "camera": "two", "actors": {"Milo": {"x": -2.5, "action": "think", "face": "right"}, "Rook": {"x": 2.5, "action": "idle", "face": "left"}}},
+    {"speaker": "Milo", "text": "Wait. Then who took it?",
+     "camera": "close:Milo", "actors": {"Milo": {"x": -2.5, "action": "talk", "face": "front"}, "Rook": {"x": 2.5, "action": "idle", "face": "left"}}},
+    {"speaker": "Narrator", "text": "Behind them, the Mayor walked by, smiling. And he had no shadow at all.",
+     "camera": "wide", "actors": {"Milo": {"x": -2.5, "action": "shock", "face": "front"}, "Rook": {"x": 2.5, "action": "shock", "face": "front"}, "Mayor": {"x": -8, "y": 5, "action": "walk", "to": 8}}},
+    {"speaker": "Narrator", "text": "Part two tomorrow.",
+     "camera": "close:Mayor", "actors": {"Mayor": {"x": 0, "y": 0, "action": "laugh", "face": "front"}}}
+  ]
+}

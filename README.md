@@ -1,0 +1,59 @@
+# Brickhollow Shorts
+
+Automated pipeline for the original animated story series **Brickhollow**: blocky 3D characters,
+one strange town rule per episode, English voices, burned-in captions, upload to YouTube.
+Everything runs on free tools.
+
+| Step | Tool | File |
+| --- | --- | --- |
+| Story | Episode JSON (written by Claude) | `episodes/epXX.json` |
+| Voices | [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) via `kokoro-onnx` (Apache-2.0) | `pipeline/tts.py` |
+| 3D scene + render | Blender (`bpy`), Cycles on CPU | `pipeline/characters.py`, `pipeline/sets.py`, `pipeline/render.py` |
+| Captions, music, encode | FFmpeg + libass | `pipeline/assemble.py` |
+| Upload | YouTube Data API v3 | `pipeline/upload.py` |
+| Automation | GitHub Actions, daily | `.github/workflows/episode.yml` |
+
+## Run locally
+
+```bash
+pip install -r requirements.txt
+mkdir -p models && cd models
+curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+cd ..
+python pipeline/tts.py episodes/ep01.json build/ep01
+BH_SAMPLES=12 BH_RES=75 python pipeline/render.py episodes/ep01.json build/ep01/timing.json build/ep01/frames
+python pipeline/assemble.py build/ep01            # optional 2nd arg: background music mp3
+```
+
+Quick look at a few frames instead of the whole render:
+`python pipeline/render.py episodes/ep01.json build/ep01/timing.json build/ep01/stills --stills=40,200,400`
+
+## Episode format
+
+Each line of an episode is one shot. Its length comes from the spoken line.
+
+```json
+{"speaker": "Milo", "text": "Rook! Did you take my bike?",
+ "camera": "close:Milo",
+ "actors": {"Milo": {"x": -2.5, "action": "point", "face": "right"},
+            "Rook": {"x": 2.5, "action": "idle", "face": "left"}}}
+```
+
+- `speaker`: Narrator, Milo, Juno, Bix, Rook, Mayor
+- `camera`: `wide`, `two`, `close:<Name>`, `high`, `tower`
+- `action`: idle, talk, walk, run, shock, wave, point, sad, laugh, think (`walk`/`run` use `to` as the end x)
+- `face`: front, left, right, full_left, full_right, away
+- Episode-level: `set` (town, park), `time` (day, sunset, night), `no_shadow` (list of names)
+
+## YouTube setup (once)
+
+1. Google Cloud Console: new project, enable **YouTube Data API v3**, OAuth client type **Desktop app**,
+   download as `pipeline/client_secret.json`.
+2. `pip install google-auth-oauthlib && cd pipeline && python get_token.py`
+3. Add the three printed values as repository secrets `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
+
+Without these secrets the workflow still renders and keeps the video as a downloadable artifact.
+Uploads are **private** until you publish them in YouTube Studio (set repository variable `YT_PRIVACY=public` to skip review).
+
+`channel.json` sets `made_for_kids`. It must match the real audience: YouTube requires an honest setting.

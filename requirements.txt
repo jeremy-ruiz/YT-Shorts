@@ -1,0 +1,6 @@
+bpy==5.3.1
+kokoro-onnx
+soundfile
+numpy
+google-api-python-client
+google-auth

@@ -1,0 +1,111 @@
+name: Render and upload episode
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode id (e.g. ep01). Empty = next one not in done.txt"
+        required: false
+  schedule:
+    - cron: "0 9 * * *"  # daily, 10:00 Zurich (winter time)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: episode
+  cancel-in-progress: false
+
+jobs:
+  episode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      HAS_YT: ${{ secrets.YT_REFRESH_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick episode
+        id: pick
+        run: |
+          EP="${{ github.event.inputs.episode }}"
+          if [ -z "$EP" ]; then
+            touch done.txt
+            for f in $(ls episodes/*.json | sort); do
+              id=$(basename "$f" .json)
+              grep -qx "$id" done.txt || { EP="$id"; break; }
+            done
+          fi
+          if [ -z "$EP" ]; then echo "No new episode to render."; fi
+          echo "ep=$EP" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        if: steps.pick.outputs.ep != ''
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install
+        if: steps.pick.outputs.ep != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install -r requirements.txt
+
+      - name: Cache voice model
+        if: steps.pick.outputs.ep != ''
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: kokoro-v1.0
+
+      - name: Download voice model
+        if: steps.pick.outputs.ep != ''
+        run: |
+          mkdir -p models
+          base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -f models/kokoro-v1.0.onnx ] || curl -sSL -o models/kokoro-v1.0.onnx $base/kokoro-v1.0.onnx
+          [ -f models/voices-v1.0.bin ] || curl -sSL -o models/voices-v1.0.bin $base/voices-v1.0.bin
+
+      - name: Voice
+        if: steps.pick.outputs.ep != ''
+        run: python pipeline/tts.py episodes/${{ steps.pick.outputs.ep }}.json build/${{ steps.pick.outputs.ep }}
+
+      - name: Render (Blender Cycles on CPU)
+        if: steps.pick.outputs.ep != ''
+        env:
+          BH_SAMPLES: ${{ vars.BH_SAMPLES || '12' }}
+          BH_RES: ${{ vars.BH_RES || '75' }}
+        run: |
+          ep=${{ steps.pick.outputs.ep }}
+          python pipeline/render.py episodes/$ep.json build/$ep/timing.json build/$ep/frames
+
+      - name: Assemble
+        if: steps.pick.outputs.ep != ''
+        run: |
+          ep=${{ steps.pick.outputs.ep }}
+          music=$(ls music/*.mp3 2>/dev/null | shuf -n1 || true)
+          python pipeline/assemble.py build/$ep $music
+
+      - uses: actions/upload-artifact@v4
+        if: steps.pick.outputs.ep != ''
+        with:
+          name: ${{ steps.pick.outputs.ep }}
+          path: build/${{ steps.pick.outputs.ep }}/final.mp4
+          retention-days: 14
+
+      - name: Upload to YouTube (private, for review)
+        if: steps.pick.outputs.ep != '' && env.HAS_YT == 'true'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
+        run: python pipeline/upload.py episodes/${{ steps.pick.outputs.ep }}.json build/${{ steps.pick.outputs.ep }}/final.mp4
+
+      - name: Mark done
+        if: steps.pick.outputs.ep != ''
+        run: |
+          echo "${{ steps.pick.outputs.ep }}" >> done.txt
+          git config user.name "brickhollow-bot"
+          git config user.email "brickhollow-bot@users.noreply.github.com"
+          git add done.txt && git commit -m "Rendered ${{ steps.pick.outputs.ep }}" && git push

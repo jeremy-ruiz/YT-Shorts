@@ -1,0 +1,24 @@
+{
+  "id": "ep02",
+  "title": "In Brickhollow, the clock tower stops once a year ⏰ #shorts",
+  "description": "Once a year the clock tower stops. Anyone outside freezes. Milo was outside.\n\nNew Brickhollow story every day. Subscribe for part 2!",
+  "tags": ["brickhollow", "story", "animation", "mystery", "in this town"],
+  "set": "town",
+  "time": "sunset",
+  "lines": [
+    {"speaker": "Narrator", "text": "In Brickhollow, the clock tower stops once a year.",
+     "camera": "tower", "actors": {"Milo": {"x": 0, "action": "idle", "face": "away"}}},
+    {"speaker": "Narrator", "text": "Whoever is outside at that moment can't move until it starts again.",
+     "camera": "wide", "actors": {"Milo": {"x": -3, "action": "run", "to": 1}, "Juno": {"x": 3, "action": "wave", "face": "left"}}},
+    {"speaker": "Juno", "text": "Milo, hurry! It's almost midnight!",
+     "camera": "close:Juno", "actors": {"Milo": {"x": 1, "action": "idle", "face": "right"}, "Juno": {"x": 3, "action": "talk", "face": "left"}}},
+    {"speaker": "Milo", "text": "Relax. I've done this a hundred times.",
+     "camera": "close:Milo", "actors": {"Milo": {"x": 1, "action": "laugh", "face": "right"}, "Juno": {"x": 3, "action": "idle", "face": "left"}}},
+    {"speaker": "Narrator", "text": "Then the clock stopped. And Milo froze, mid laugh.",
+     "camera": "two", "actors": {"Milo": {"x": 1, "action": "shock", "face": "front"}, "Juno": {"x": 3, "action": "sad", "face": "left"}}},
+    {"speaker": "Bix", "text": "Don't worry, kid. It only lasts a year.",
+     "camera": "close:Bix", "actors": {"Bix": {"x": -3, "action": "talk", "face": "right"}, "Milo": {"x": 1, "action": "shock", "face": "front"}}},
+    {"speaker": "Narrator", "text": "Can Juno restart the clock before morning? Part two tomorrow.",
+     "camera": "high", "actors": {"Milo": {"x": 1, "action": "shock", "face": "front"}, "Juno": {"x": 3, "action": "think", "face": "left"}, "Bix": {"x": -3, "action": "idle", "face": "right"}}}
+  ]
+}
