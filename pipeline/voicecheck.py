@@ -63,6 +63,11 @@ def check(audio, sr, text):
     speech = (loud[-1] - loud[0]) / sr if len(loud) else 0.0
     spw = speech / max(len(want), 1)
     problems = []
+    # stressed words (CAPS in the script) carry the joke or the twist: they must be heard exactly
+    key = [words(w)[0] for w in text.split() if episode.emphasised(w) and words(w)]
+    missing = [w for w in key if w not in heard]
+    if missing:
+        problems.append(f"key word missing: {', '.join(missing)}")
     if match < MIN_MATCH:
         problems.append(f"words differ ({match:.2f})")
     if len(want) >= 3 and not (MIN_SPW <= spw <= MAX_SPW):
