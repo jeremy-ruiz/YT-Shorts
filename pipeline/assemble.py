@@ -288,7 +288,8 @@ def main():
         "-filter_complex", ";".join(chain),
         "-map", "[outv]", "-map", f"{k + 1}:a",
         "-t", f"{dur:.3f}",
-        "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(fps),
+        "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "5M", "-bufsize", "10M",
+        # 2-minute episodes at crf 20 reached 116 MB; the renders branch (git) refuses files over 100 MB "-pix_fmt", "yuv420p", "-r", str(fps),
         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out]
     subprocess.run(cmd, check=True)
     print("wrote", out)
