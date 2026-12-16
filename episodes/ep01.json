@@ -82,7 +82,8 @@
       }
      }
     }
-   ]
+   ],
+   "emotion": "nervous"
   },
   {
    "speaker": "Juno",
@@ -203,7 +204,8 @@
       }
      }
     }
-   ]
+   ],
+   "emotion": "angry"
   },
   {
    "speaker": "Theo",
@@ -252,7 +254,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "emotion": "calm"
   },
   {
    "speaker": "Milo",
@@ -273,7 +276,8 @@
       }
      }
     }
-   ]
+   ],
+   "emotion": "whisper"
   },
   {
    "speaker": "Theo",
@@ -431,7 +435,8 @@
       }
      }
     }
-   ]
+   ],
+   "emotion": "nervous"
   },
   {
    "speaker": "Milo",
@@ -496,7 +501,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "emotion": "whisper"
   },
   {
    "speaker": "Milo",
@@ -522,7 +528,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "emotion": "nervous"
   },
   {
    "speaker": "Milo",
@@ -546,7 +553,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "emotion": "shocked"
   },
   {
    "speaker": null,
@@ -590,7 +598,8 @@
       }
      }
     }
-   ]
+   ],
+   "emotion": "shocked"
   },
   {
    "speaker": null,
@@ -640,7 +649,8 @@
      },
      "end": "black"
     }
-   ]
+   ],
+   "emotion": "nervous"
   }
  ]
 }

@@ -68,3 +68,26 @@ def overlay_need(line):
             need = max(need, (spec.get("at", 0.0) + overlay_hold(spec)) * total_w / w)
         acc += w
     return need
+
+
+# How strongly a line is acted: (exaggeration, cfg_weight) for Chatterbox.
+# Higher exaggeration = more emotion; lower cfg_weight = slower, more dramatic delivery.
+EMOTIONS = {
+    "calm": (0.45, 0.5), "whisper": (0.3, 0.5), "sad": (0.35, 0.45), "nervous": (0.6, 0.4),
+    "excited": (0.85, 0.3), "angry": (0.95, 0.3), "shocked": (0.8, 0.35), "laugh": (0.9, 0.3),
+}
+
+
+def emotion(line):
+    """The line's emotion: set by hand with "emotion", otherwise guessed from ! ? and CAPS."""
+    if line.get("emotion"):
+        return line["emotion"]
+    text = line.get("text", "")
+    caps = any(emphasised(w) for w in text.split())
+    if "!" in text and caps:
+        return "angry"
+    if "!" in text or caps:
+        return "excited"
+    if "?" in text:
+        return "shocked" if len(text.split()) <= 4 else "nervous"
+    return "calm"

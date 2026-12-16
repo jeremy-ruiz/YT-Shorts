@@ -1,24 +1,77 @@
 {
   "engine": "kokoro",
   "kokoro": {
-    "Narrator": {"voice": "am_michael", "speed": 1.08},
-    "Milo": {"voice": "am_puck", "speed": 1.1},
-    "Juno": {"voice": "af_nova", "speed": 1.05},
-    "Bix": {"voice": "bm_george", "speed": 0.95},
-    "Rook": {"voice": "am_liam", "speed": 1.0},
-    "Mayor": {"voice": "am_onyx", "speed": 0.95},
-    "Stranger": {"voice": "am_echo", "speed": 1.0}
+    "Narrator": {
+      "voice": "am_michael",
+      "speed": 1.08
+    },
+    "Milo": {
+      "voice": "am_puck",
+      "speed": 1.1
+    },
+    "Juno": {
+      "voice": "af_nova",
+      "speed": 1.05
+    },
+    "Bix": {
+      "voice": "bm_george",
+      "speed": 0.95
+    },
+    "Rook": {
+      "voice": "am_liam",
+      "speed": 1.0
+    },
+    "Mayor": {
+      "voice": "am_onyx",
+      "speed": 0.95
+    },
+    "Stranger": {
+      "voice": "am_echo",
+      "speed": 1.0
+    },
+    "Theo": {
+      "voice": "am_michael",
+      "speed": 1.08
+    }
   },
   "pocket": {
-    "Narrator": {"voice": "george"},
-    "Milo": {"voice": "paul"},
-    "Juno": {"voice": "eve"},
-    "Bix": {"voice": "charles"},
-    "Rook": {"voice": "michael"},
-    "Mayor": {"voice": "javert"},
-    "Stranger": {"voice": "marius"}
+    "Narrator": {
+      "voice": "george"
+    },
+    "Milo": {
+      "voice": "paul"
+    },
+    "Juno": {
+      "voice": "eve"
+    },
+    "Bix": {
+      "voice": "charles"
+    },
+    "Rook": {
+      "voice": "michael"
+    },
+    "Mayor": {
+      "voice": "javert"
+    },
+    "Stranger": {
+      "voice": "marius"
+    }
   },
   "chatterbox": {
-    "Narrator": {"voice": null, "exaggeration": 0.6}
+    "Narrator": {
+      "voice": "voices/refs/narrator.wav"
+    },
+    "Milo": {
+      "voice": "voices/refs/milo.wav"
+    },
+    "Juno": {
+      "voice": "voices/refs/juno.wav"
+    },
+    "Rook": {
+      "voice": "voices/refs/rook.wav"
+    },
+    "Theo": {
+      "voice": "voices/refs/theo.wav"
+    }
   }
 }

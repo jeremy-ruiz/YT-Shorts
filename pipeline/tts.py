@@ -37,7 +37,7 @@ class Kokoro:
         d = os.environ.get("KOKORO_DIR", os.path.join(HERE, "..", "models"))
         self.k = K(os.path.join(d, "kokoro-v1.0.onnx"), os.path.join(d, "voices-v1.0.bin"))
 
-    def say(self, text, voice):
+    def say(self, text, voice, line=None):
         audio, sr = self.k.create(text, voice=voice["voice"], speed=voice.get("speed", 1.0), lang="en-us")
         return resample(audio, sr)
 
@@ -48,7 +48,7 @@ class Pocket:
         self.m = TTSModel.load_model()
         self.states = {}
 
-    def say(self, text, voice):
+    def say(self, text, voice, line=None):
         v = voice["voice"]
         if v not in self.states:
             self.states[v] = self.m.get_state_for_audio_prompt(v)
@@ -60,10 +60,14 @@ class Chatterbox:
         from chatterbox.tts import ChatterboxTTS
         self.m = ChatterboxTTS.from_pretrained(device="cpu")
 
-    def say(self, text, voice):
-        ref = voice.get("voice")  # path to a 10 s reference recording, or null for the default voice
-        wav = self.m.generate(text, audio_prompt_path=ref, exaggeration=voice.get("exaggeration", 0.6),
-                              cfg_weight=voice.get("cfg_weight", 0.5))
+    def say(self, text, voice, line=None):
+        # reference recording of the character (cloned timbre); the acting comes from the line's emotion
+        ref = voice.get("voice")
+        if ref and not os.path.isabs(ref):
+            ref = os.path.join(HERE, "..", ref)
+        ex, cfg = episode.EMOTIONS[episode.emotion(line or {})]
+        ex = min(1.2, ex * voice.get("intensity", 1.0))
+        wav = self.m.generate(text, audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg)
         return resample(wav.squeeze(0).numpy(), self.m.sr)
 
 
@@ -88,7 +92,7 @@ def main():
         f += frames(line.get("pause_before", 0)) if line.get("pause_before") else 0
         if line.get("speaker"):
             v = voices.get(line["speaker"], voices.get("Narrator"))
-            audio = engine.say(episode.spoken(line["text"]), v)
+            audio = engine.say(episode.spoken(line["text"]), v, line)
             if line.get("interrupt") and placed:
                 f = max(prev_start + frames(0.4), prev_speech_end - frames(line.get("overlap", 0.3)))
             n = frames(len(audio) / SR)
