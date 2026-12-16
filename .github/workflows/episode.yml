@@ -47,7 +47,8 @@ jobs:
           echo "Episode: ${EP:-none}"
 
   voice:
-    # the voice is the slow part (Chatterbox on CPU), so 4 jobs each speak every 4th line
+    # the voice is the slow part (Chatterbox on CPU), so 4 jobs each speak every 4th line.
+    # Every line is checked with Whisper and redone until it matches the script; the run fails otherwise.
     needs: pick
     if: needs.pick.outputs.ep != ''
     runs-on: ubuntu-latest
@@ -60,7 +61,7 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: pip install chatterbox-tts soundfile numpy
+      - run: pip install chatterbox-tts faster-whisper soundfile numpy
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface

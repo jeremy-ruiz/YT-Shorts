@@ -67,6 +67,9 @@ def check(audio, sr, text):
         problems.append(f"words differ ({match:.2f})")
     if len(want) >= 3 and not (MIN_SPW <= spw <= MAX_SPW):
         problems.append(f"speed {spw:.2f}s/word")
+    # short lines: TTS models sometimes keep babbling after one or two words
+    if speech > 0.9 + 0.6 * len(want):
+        problems.append(f"too long ({speech:.1f}s for {len(want)} words)")
     return not problems, {"text": text, "heard": heard_text, "match": round(match, 2),
                           "sec_per_word": round(spw, 2), "problems": problems}
 

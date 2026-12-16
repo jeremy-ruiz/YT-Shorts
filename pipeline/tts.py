@@ -39,7 +39,7 @@ class Kokoro:
         d = os.environ.get("KOKORO_DIR", os.path.join(HERE, "..", "models"))
         self.k = K(os.path.join(d, "kokoro-v1.0.onnx"), os.path.join(d, "voices-v1.0.bin"))
 
-    def say(self, text, voice, line=None):
+    def say(self, text, voice, line=None, attempt=0):
         audio, sr = self.k.create(text, voice=voice["voice"], speed=voice.get("speed", 1.0), lang="en-us")
         return resample(audio, sr)
 
@@ -50,7 +50,7 @@ class Pocket:
         self.m = TTSModel.load_model()
         self.states = {}
 
-    def say(self, text, voice, line=None):
+    def say(self, text, voice, line=None, attempt=0):
         v = voice["voice"]
         if v not in self.states:
             self.states[v] = self.m.get_state_for_audio_prompt(v)
@@ -62,13 +62,20 @@ class Chatterbox:
         from chatterbox.tts import ChatterboxTTS
         self.m = ChatterboxTTS.from_pretrained(device="cpu")
 
-    def say(self, text, voice, line=None):
+    def seed(self, n):
+        import torch
+        torch.manual_seed(1234 + 97 * n)
+
+    def say(self, text, voice, line=None, attempt=0):
         # reference recording of the character (cloned timbre); the acting comes from the line's emotion
         ref = voice.get("voice")
         if ref and not os.path.isabs(ref):
             ref = os.path.join(HERE, "..", ref)
         ex, cfg = episode.EMOTIONS[episode.emotion(line or {})]
         ex = min(1.2, ex * voice.get("intensity", 1.0))
+        if len(text.split()) <= 3:  # very short lines + strong emotion make Chatterbox babble
+            ex, cfg = min(ex, 0.7), max(cfg, 0.45)
+        ex = max(0.3, ex - 0.1 * attempt)  # each retry acts a little calmer
         wav = self.m.generate(text, audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg)
         return resample(wav.squeeze(0).numpy(), self.m.sr)
 
@@ -84,9 +91,46 @@ def line_wav(out_dir, i):
     return os.path.join(out_dir, "lines", f"{i:03d}.wav")
 
 
+MAX_TRIES = 5
+FAILED = []  # lines that never passed the voice check
+
+
+def _checker():
+    """voicecheck.check if Whisper is installed (VOICE_CHECK=0 turns it off), else None."""
+    if os.environ.get("VOICE_CHECK", "1") == "0":
+        return None
+    try:
+        import faster_whisper  # noqa: F401
+        import voicecheck
+        return voicecheck.check
+    except ImportError:
+        print("voice check skipped: faster-whisper is not installed")
+        return None
+
+
 def synth(engine, voices, line):
+    """Speak one line; with the voice check, retry until Whisper hears the script (best try wins)."""
     v = voices.get(line["speaker"], voices.get("Narrator"))
-    audio = engine.say(episode.spoken(line["text"]), v, line)
+    check = _checker()
+    best = None
+    for attempt in range(MAX_TRIES if check else 1):
+        if hasattr(engine, "seed"):
+            engine.seed(attempt)
+        audio = engine.say(episode.spoken(line["text"]), v, line, attempt=attempt)
+        if not check:
+            break
+        ok, d = check(audio, SR, line["text"])
+        print(f"  try {attempt + 1}: {'ok' if ok else 'BAD'} {line['text']!r} -> {d['heard']!r} {d['problems']}")
+        score = d["match"] - 0.5 * len(d["problems"])
+        if best is None or score > best[0]:
+            best = (score, audio, ok)
+        if ok:
+            break
+    if check:
+        audio = best[1]
+        if not best[2]:
+            FAILED.append(line["text"])
+            print(f"ERROR: no clean take after {MAX_TRIES} tries: {line['text']!r}")
     # even out loudness between lines and characters (whispers stay a bit quieter)
     rms = float(np.sqrt(np.mean(audio ** 2))) if len(audio) else 0.0
     if rms > 1e-4:
@@ -113,6 +157,8 @@ def main():
         for i in spoken_ids[k::n]:
             sf.write(line_wav(out_dir, i), synth(engine, voices, ep["lines"][i]), SR)
         print(f"shard {k}/{n}: {len(spoken_ids[k::n])} lines")
+        if FAILED:  # never ship a garbled line: stop the episode here
+            sys.exit(f"voice check failed for {len(FAILED)} line(s): {FAILED}")
         return
 
     # 1) place every line on a timeline (frames). Lines may overlap when "interrupt" is set.
