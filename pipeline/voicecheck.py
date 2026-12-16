@@ -30,7 +30,18 @@ def _whisper():
     return _model
 
 
-NUM = {"twelve": "12", "o'clock": "oclock", "oclock": "oclock"}
+NUM = {"o'clock": "oclock", "oclock": "oclock"}
+_ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+         "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"]
+_ORD = ["zeroth", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth",
+        "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth",
+        "nineteenth", "twentieth"]
+# Whisper writes numbers as digits ("Fourteen" -> "14", "seventh" -> "7th"); compare both as digits
+NUM.update({w: str(i) for i, w in enumerate(_ONES) if i > 1})  # "one" stays a word ("no one", "this one")
+NUM.update({w: f"{i}th" for i, w in enumerate(_ORD) if i > 3})
+NUM.update({f"{i}st": f"{i}th" for i in (1, 21)} | {"2nd": "2th", "3rd": "3th"})
+# names Whisper spells like a real word or place; the voice said them right
+SOUNDALIKE = {"juneau": "juno", "junos": "juno's", "juneaus": "juno's", "milos": "milo's", "jay": "j"}
 
 
 def words(text):
@@ -38,6 +49,9 @@ def words(text):
     out = []
     for w in re.findall(r"[a-z0-9']+", text):
         w = w.strip("'")
+        if w.endswith("'s") and w[:-2] in SOUNDALIKE:
+            w = SOUNDALIKE[w[:-2]] + "'s"
+        w = SOUNDALIKE.get(w, w)
         out.append(NUM.get(w, w))
     return [w for w in out if w]
 
