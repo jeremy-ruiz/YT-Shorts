@@ -265,21 +265,107 @@ def build_hallway(ox, rng=None):
         _area(f"hall_light{y}", (ox, y, 9.6), 6.0, 1050)
 
 
+def _text(name, body, loc, size, rgba, emit=0.6, rot=(math.radians(90), 0, 0)):
+    cu = bpy.data.curves.new(name, "FONT")
+    cu.body = body
+    cu.size = size
+    cu.align_x = "CENTER"
+    cu.extrude = 0.01
+    o = bpy.data.objects.new(name, cu)
+    bpy.context.collection.objects.link(o)
+    o.location = loc
+    o.rotation_euler = rot
+    o.data.materials.append(_emissive(rgba, emit) if emit else material(rgba))
+    return o
+
+
+def _clock(name, x, y, z, r=0.9):
+    _cylinder(f"{name}_rim", r, 0.25, (x, y, z), (math.radians(90), 0, 0), (0.1, 0.1, 0.1, 1), None)
+    _cylinder(f"{name}_face", r * 0.88, 0.27, (x, y - 0.01, z), (math.radians(90), 0, 0), (0.97, 0.97, 0.95, 1), None)
+    for k in range(12):
+        a = k * math.pi / 6
+        box(f"{name}_tick{k}", (0.06, 0.05, 0.16 if k % 3 else 0.26),
+            (x + math.sin(a) * r * 0.72, y - 0.16, z + math.cos(a) * r * 0.72), (0.1, 0.1, 0.1, 1), bevel=0
+            ).rotation_euler = (0, a, 0)
+    for ang, ln in ((300, 0.5), (60, 0.68)):
+        h = box(f"{name}_hand{ang}", (0.07, 0.05, ln), (x, y - 0.18, z), (0.08, 0.08, 0.08, 1), bevel=0)
+        a = math.radians(ang)
+        h.location = (x + math.sin(a) * ln / 2, y - 0.18, z + math.cos(a) * ln / 2)
+        h.rotation_euler = (0, a, 0)
+
+
+BOARD_TEXT = ["A B C\n1 + 1 = ?", "2x + 3 = 11\nx = ?", "TEST FRIDAY!\nch. 4-6", "H2O + CO2\n= ?",
+              "The Water Cycle", "Homework:\np. 112 #1-9"]
+
+
+def _school_desk(n, x, y, rng):
+    box(f"sdtop{n}", (2.6, 1.8, 0.16), (x, y, 2.5), (0.93, 0.80, 0.55, 1), bevel=0.05)
+    box(f"sdbox{n}", (2.3, 1.5, 0.35), (x, y + 0.05, 2.25), (0.55, 0.58, 0.62, 1), bevel=0.03)
+    for dx in (-1.1, 1.1):
+        for dy in (-0.7, 0.7):
+            box(f"sdleg{n}{dx}{dy}", (0.12, 0.12, 2.2), (x + dx, y + dy, 1.1), (0.6, 0.62, 0.66, 1), bevel=0)
+    paper = box(f"sdpaper{n}", (1.0, 1.25, 0.02), (x + rng.uniform(-0.5, 0.5), y, 2.59), (0.98, 0.98, 0.96, 1),
+                bevel=0)
+    paper.rotation_euler = (0, 0, math.radians(rng.uniform(-12, 12)))
+    pen = box(f"sdpen{n}", (1.0, 0.09, 0.09), (x + 0.5, y + 0.4, 2.62), (0.98, 0.82, 0.15, 1), bevel=0.02)
+    pen.rotation_euler = (0, 0, math.radians(rng.uniform(-40, 40)))
+    seat = rng.choice([(0.25, 0.50, 0.85, 1), (0.25, 0.45, 0.80, 1)])
+    box(f"chseat{n}", (1.6, 1.5, 0.2), (x, y + 1.7, 1.55), seat, bevel=0.08)
+    box(f"chback{n}", (1.6, 0.2, 1.3), (x, y + 2.45, 2.4), seat, bevel=0.08)
+    for dx in (-0.65, 0.65):
+        box(f"chleg{n}{dx}", (0.1, 1.3, 1.45), (x + dx, y + 1.7, 0.72), (0.6, 0.62, 0.66, 1), bevel=0)
+
+
 def build_classroom(ox, rng=None):
     rng = rng or random.Random(0)
-    _room(ox, 26, 12, 11, rng.choice(WALLS), (0.62, 0.45, 0.30, 1))
-    board = box("board", (14, 0.2, 4.5), (ox, 11.85, 5.5), (0.15, 0.35, 0.25, 1), bevel=0)
-    board.data.materials[0] = material((0.12, 0.30, 0.22, 1), 0.9)
-    box("board_frame", (14.6, 0.15, 5.1), (ox, 11.95, 5.5), (0.45, 0.32, 0.2, 1), bevel=0)
+    wall = rng.choice([(0.96, 0.91, 0.80, 1), (0.93, 0.92, 0.86, 1), (0.88, 0.93, 0.90, 1)])
+    _room(ox, 26, 12, 11, wall, (0.80, 0.56, 0.34, 1))
+    for k in range(-12, 13):  # wood planks
+        box(f"plank{k}", (0.04, 36, 0.02), (ox + k * 1.05, -6, 0.005), (0.66, 0.44, 0.26, 1), bevel=0)
+    box("baseboard", (26, 0.2, 0.5), (ox, 11.85, 0.25), (0.55, 0.42, 0.3, 1), bevel=0)
+    # chalkboard with chalk writing
+    box("board_frame", (13.6, 0.2, 5.4), (ox + 2.5, 11.9, 5.6), (0.55, 0.38, 0.22, 1), bevel=0.04)
+    board = box("board", (13, 0.25, 4.8), (ox + 2.5, 11.85, 5.6), (0.16, 0.30, 0.22, 1), bevel=0)
+    board.data.materials[0] = material((0.14, 0.30, 0.22, 1), 0.95)
+    box("chalk_tray", (13, 0.6, 0.15), (ox + 2.5, 11.55, 3.15), (0.55, 0.38, 0.22, 1), bevel=0)
+    _text("chalk", rng.choice(BOARD_TEXT), (ox + 2.5, 11.68, 6.6), 1.4, (0.95, 0.95, 0.92, 1), emit=0.8)
+    _clock("clock", ox - 6.5, 11.85, 8.6)
+    # bulletin board with notes
+    box("cork", (4, 0.15, 3), (ox - 7.5, 11.9, 5.2), (0.72, 0.52, 0.32, 1), bevel=0.03)
+    for k in range(6):
+        box(f"note{k}", (rng.uniform(0.7, 1.1), 0.05, rng.uniform(0.6, 1.0)),
+            (ox - 8.9 + (k % 3) * 1.3, 11.8, 5.9 - (k // 3) * 1.3),
+            rng.choice([(0.98, 0.95, 0.5, 1), (0.6, 0.85, 1.0, 1), (1.0, 0.7, 0.75, 1), (0.98, 0.98, 0.98, 1)]),
+            bevel=0).rotation_euler = (0, math.radians(rng.uniform(-8, 8)), 0)
+    # posters on the right wall
+    for k, y in enumerate((-4, 4)):
+        box(f"poster{k}", (0.08, 2.6, 3.2), (ox + 12.92, y, 6.2), rng.choice(NEON[:5]), bevel=0)
+        box(f"posterin{k}", (0.1, 2.0, 1.3), (ox + 12.9, y, 6.6), (0.98, 0.98, 0.96, 1), bevel=0)
+    # windows with frames on the left wall
     for y in (-8, -1, 6):
-        win = box(f"window{y}", (0.1, 4.5, 4.0), (ox - 12.9, y, 6.0), (0.7, 0.85, 1.0, 1), bevel=0)
-        win.data.materials[0] = _emissive((0.75, 0.88, 1.0, 1), 4)
-        _area(f"window_light{y}", (ox - 11.5, y, 6.0), 4.0, 900, (0.85, 0.92, 1.0)).rotation_euler = (0, math.radians(-90), 0)
-    for x in (-8, 8):
-        for y in (-4, 3):
-            _desk(ox + x, y)
-    _area("class_light1", (ox - 4, 0, 10.6), 6.0, 900)
-    _area("class_light2", (ox + 6, 4, 10.6), 6.0, 700)
+        box(f"winframe{y}", (0.25, 5.0, 4.5), (ox - 12.95, y, 6.0), TRIM, bevel=0.03)
+        win = box(f"window{y}", (0.27, 4.5, 4.0), (ox - 12.95, y, 6.0), (0.7, 0.85, 1.0, 1), bevel=0)
+        win.data.materials[0] = _emissive((0.85, 0.93, 1.0, 1), 1.6)
+        box(f"winbar{y}", (0.3, 0.12, 4.0), (ox - 12.95, y, 6.0), TRIM, bevel=0)
+        box(f"winsill{y}", (0.7, 5.2, 0.2), (ox - 12.7, y, 3.85), TRIM, bevel=0)
+        _area(f"window_light{y}", (ox - 11.5, y, 6.0), 4.5, 420, (0.95, 0.97, 1.0)).rotation_euler = (
+            0, math.radians(-90), 0)
+    # desks: rows on both sides, centre aisle free for the actors
+    n = 0
+    for x in (-10, -5.8, 5.8, 10):
+        for y in (-7, -2.5, 2.5):
+            _school_desk(n, ox + x, y, rng)
+            n += 1
+    # teacher desk
+    box("tdesk", (5, 2.4, 2.6), (ox + 8, 8.5, 1.3), (0.62, 0.42, 0.25, 1), bevel=0.05)
+    for k in range(3):
+        box(f"book{k}", (1.0, 0.7, 0.22), (ox + 6.5, 8.5, 2.72 + k * 0.23), NEON[k], bevel=0.02)
+    _sphere("apple", 0.28, (ox + 9.5, 8.3, 2.9), (0.85, 0.1, 0.1, 1))
+    for k, x in enumerate((-6, 0, 6)):
+        _glow_box(f"panel{k}", (3.5, 2.0, 0.1), (ox + x, 1, 10.95), (1, 1, 0.97, 1), 4)
+    _area("class_light1", (ox - 4, 0, 10.6), 8.0, 520)
+    _area("class_light2", (ox + 6, 4, 10.6), 8.0, 420)
+    _area("class_fill", (ox, -14, 6), 10.0, 380, (1.0, 0.97, 0.92)).rotation_euler = (math.radians(80), 0, 0)
 
 
 def build_bedroom(ox, rng=None):
@@ -685,7 +771,7 @@ BUILDERS = {"hallway": build_hallway, "classroom": build_classroom, "bedroom": b
 
 # Sky and sun for outdoor shots: (horizon, zenith, sky strength, sun energy, sun colour, sun rotation deg)
 LOOKS = {
-    "day": ((0.75, 0.86, 1.0), (0.22, 0.48, 0.95), 1.0, 3.2, (1.0, 0.96, 0.9), (50, 0, -35)),
+    "day": ((0.62, 0.80, 1.0), (0.18, 0.48, 1.0), 1.0, 3.0, (1.0, 0.96, 0.9), (42, 0, -32)),
     "sunset": ((1.0, 0.55, 0.28), (0.30, 0.22, 0.55), 1.0, 2.6, (1.0, 0.62, 0.35), (76, 0, -55)),
     "dusk": ((0.60, 0.38, 0.60), (0.06, 0.08, 0.28), 0.9, 0.9, (0.85, 0.6, 0.9), (70, 0, 30)),
     "night": ((0.05, 0.07, 0.18), (0.005, 0.01, 0.04), 0.8, 0.35, (0.55, 0.65, 1.0), (55, 0, 20)),
@@ -718,7 +804,7 @@ def setup_sky():
     out_col = [o for o in mix.outputs if o.type == "RGBA"][0]
     nt.links.new(out_col, bg.inputs["Color"])
     d = bpy.data.lights.new("sun", "SUN")
-    d.angle = math.radians(3)
+    d.angle = math.radians(10)
     sun = bpy.data.objects.new("sun", d)
     bpy.context.collection.objects.link(sun)
     return mix, bg, sun
@@ -751,7 +837,199 @@ def build(sets_used, time="day", seed=0):
     for name, looks in sets_used.items():
         ox = SET_OFFSET[name]
         rng = random.Random(f"{seed}-{name}")
-        if name in ("town", "park"):
+        if name == "town":
+            build_suburb(ox, rng, night="night" in looks)
+        elif name == "park":
             build_town(name, "night" if "night" in looks else time, seed=rng.randint(0, 9999), ox=ox)
         else:
             BUILDERS[name](ox, rng)
+
+
+# ---------------------------------------------------------------- detailed suburb (v3 look)
+def _prism(name, w, d, rise, loc, rgba, bevel=0.0):
+    """Triangular prism along X: base d deep (Y), ridge `rise` above the base. loc = centre of the base."""
+    def fill(bm):
+        hw, hd = w / 2, d / 2
+        vs = [bm.verts.new(c) for c in ((-hw, -hd, 0), (-hw, hd, 0), (-hw, 0, rise),
+                                         (hw, -hd, 0), (hw, hd, 0), (hw, 0, rise))]
+        f = bm.faces.new
+        f((vs[0], vs[2], vs[1]))
+        f((vs[3], vs[4], vs[5]))
+        f((vs[0], vs[3], vs[5], vs[2]))
+        f((vs[1], vs[2], vs[5], vs[4]))
+        f((vs[0], vs[1], vs[4], vs[3]))
+    o = _new_mesh_object(name, fill)
+    o.location = loc
+    o.data.materials.append(material(rgba))
+    if bevel:
+        mod = o.modifiers.new("bevel", "BEVEL")
+        mod.width = bevel
+    return o
+
+
+SIDING = [(0.96, 0.95, 0.90, 1), (0.98, 0.90, 0.65, 1), (0.70, 0.82, 0.92, 1), (0.95, 0.80, 0.78, 1),
+          (0.80, 0.90, 0.78, 1), (0.92, 0.86, 0.78, 1)]
+BRICK = [(0.72, 0.36, 0.22, 1), (0.80, 0.45, 0.30, 1), (0.66, 0.40, 0.32, 1)]
+ROOFS = [(0.28, 0.30, 0.34, 1), (0.55, 0.25, 0.20, 1), (0.35, 0.28, 0.24, 1), (0.30, 0.38, 0.48, 1)]
+TRIM = (0.98, 0.98, 0.96, 1)
+
+
+def _window(x, y, z, w, h, n):
+    box(f"wf{n}", (w + 0.3, 0.2, h + 0.3), (x, y - 0.06, z), TRIM, bevel=0.03)
+    g = box(f"wg{n}", (w, 0.22, h), (x, y - 0.08, z), (0.62, 0.80, 0.95, 1), bevel=0)
+    g.data.materials[0] = material((0.55, 0.75, 0.95, 1), 0.15)
+    box(f"wmv{n}", (0.1, 0.26, h), (x, y - 0.1, z), TRIM, bevel=0)
+    box(f"wmh{n}", (w, 0.26, 0.1), (x, y - 0.1, z), TRIM, bevel=0)
+    box(f"wsill{n}", (w + 0.6, 0.45, 0.14), (x, y - 0.2, z - h / 2 - 0.18), TRIM, bevel=0.02)
+
+
+def _suburb_house(n, x, y, rng):
+    w = rng.uniform(9, 11.5)
+    d = 8.0
+    floors = rng.choice((1, 2, 2))
+    h = 3.6 * floors + 0.6
+    brick = rng.random() < 0.35
+    wall = rng.choice(BRICK if brick else SIDING)
+    roof = rng.choice(ROOFS)
+    cy = y + d / 2
+    box(f"found{n}", (w + 0.2, d + 0.2, 0.6), (x, cy, 0.3), (0.62, 0.62, 0.64, 1), bevel=0.02)
+    box(f"body{n}", (w, d, h), (x, cy, 0.6 + h / 2), wall, bevel=0.02)
+    # siding boards (front only) or brick rows
+    step = 0.42 if not brick else 0.32
+    darker = tuple(c * 0.9 for c in wall[:3]) + (1,)
+    z = 0.9
+    k = 0
+    while z < h + 0.4:
+        box(f"sid{n}_{k}", (w - 0.1, 0.06, 0.05), (x, y - 0.02, z), darker, bevel=0)
+        z += step
+        k += 1
+    for sx in (-1, 1):  # corner boards
+        box(f"corner{n}{sx}", (0.3, 0.3, h), (x + sx * (w / 2 - 0.1), y + 0.05, 0.6 + h / 2), TRIM, bevel=0)
+    # roof: prism along X with overhang, gable ends in wall colour, fascia
+    rise = rng.uniform(3.0, 4.2)
+    top = 0.6 + h
+    _prism(f"roof{n}", w + 1.0, d + 1.6, rise + 0.35, (x, cy, top - 0.15), roof)
+    _prism(f"gable{n}", w - 0.02, d, rise, (x, cy, top), wall)
+    for sx in (-1, 1):
+        f = box(f"fascia{n}{sx}", (w + 1.1, 0.2, 0.35), (x, cy + sx * (d / 2 + 0.75), top - 0.1), TRIM, bevel=0)
+        f.location.z = top - 0.15
+    if floors == 2 or rng.random() < 0.5:  # round attic window in the gable end is not visible; dormer window
+        _window(x, y + 0.6, top + 0.9, 1.2, 1.0, f"{n}d")
+    if rng.random() < 0.7:  # chimney
+        cx = x + rng.choice((-1, 1)) * w * 0.3
+        box(f"chim{n}", (0.9, 0.9, rise + 1.6), (cx, cy + d * 0.18, top + (rise + 1.6) / 2), rng.choice(BRICK),
+            bevel=0.03)
+        box(f"chimcap{n}", (1.1, 1.1, 0.2), (cx, cy + d * 0.18, top + rise + 1.7), (0.4, 0.4, 0.42, 1), bevel=0)
+    # door + windows
+    door_x = x + rng.choice((-1, 1)) * w * 0.22
+    box(f"doorframe{n}", (1.7, 0.2, 2.9), (door_x, y - 0.06, 0.6 + 1.45), TRIM, bevel=0.02)
+    box(f"door{n}", (1.3, 0.24, 2.6), (door_x, y - 0.08, 0.6 + 1.3), rng.choice(
+        [(0.55, 0.15, 0.15, 1), (0.15, 0.25, 0.45, 1), (0.25, 0.4, 0.3, 1), (0.95, 0.95, 0.95, 1)]), bevel=0.02)
+    box(f"knob{n}", (0.12, 0.3, 0.12), (door_x + 0.45, y - 0.25, 0.6 + 1.25), (0.9, 0.75, 0.2, 1), bevel=0)
+    wx = x - (door_x - x)
+    _window(wx, y, 0.6 + 1.8, 1.6, 1.5, f"{n}a")
+    if floors == 2:
+        for k, xx in enumerate((x - w * 0.25, x + w * 0.25)):
+            _window(xx, y, 0.6 + 3.6 + 1.8, 1.4, 1.4, f"{n}u{k}")
+    # porch
+    if rng.random() < 0.65:
+        pw = w * 0.62
+        px = door_x if abs(door_x - x) < 1 else (x + (door_x - x) * 0.6)
+        box(f"porch{n}", (pw, 2.6, 0.5), (px, y - 1.3, 0.35), (0.75, 0.72, 0.68, 1), bevel=0.02)
+        box(f"porchroof{n}", (pw + 0.4, 3.0, 0.25), (px, y - 1.4, 0.6 + 3.3), roof, bevel=0.02)
+        box(f"porchtrim{n}", (pw + 0.45, 0.2, 0.4), (px, y - 2.9, 0.6 + 3.1), TRIM, bevel=0)
+        for k in range(4):
+            cxp = px - pw / 2 + 0.25 + k * (pw - 0.5) / 3
+            box(f"col{n}{k}", (0.28, 0.28, 3.2), (cxp, y - 2.55, 0.6 + 1.6), TRIM, bevel=0.04)
+        for sx in (-1, 1):  # railings left/right of the steps
+            box(f"rail{n}{sx}", (pw * 0.3, 0.12, 0.12), (px + sx * pw * 0.33, y - 2.55, 0.6 + 1.0), TRIM, bevel=0)
+            for k in range(5):
+                box(f"bal{n}{sx}{k}", (0.08, 0.08, 0.9), (px + sx * (pw * 0.2 + k * pw * 0.05), y - 2.55, 0.6 + 0.5),
+                    TRIM, bevel=0)
+        box(f"step{n}", (1.8, 0.8, 0.25), (door_x, y - 2.9, 0.12), (0.7, 0.7, 0.7, 1), bevel=0.02)
+    # garden: hedge, flowers, mailbox
+    if rng.random() < 0.7:
+        box(f"hedge{n}", (rng.uniform(2.5, 4), 1.1, 1.1), (wx, y - 1.2, 0.55), (0.30, 0.62, 0.28, 1), bevel=0.4)
+    if rng.random() < 0.6:
+        box(f"mailpost{n}", (0.15, 0.15, 1.3), (x + w / 2 - 0.8, 2.9, 0.65), (0.4, 0.3, 0.2, 1), bevel=0)
+        box(f"mailbox{n}", (0.5, 0.9, 0.45), (x + w / 2 - 0.8, 2.9, 1.45), rng.choice(
+            [(0.2, 0.25, 0.3, 1), (0.8, 0.15, 0.15, 1), (0.95, 0.95, 0.95, 1)]), bevel=0.15)
+
+
+def _round_tree(n, x, y, s, rng):
+    box(f"rtrunk{n}", (0.55 * s, 0.55 * s, 3.2 * s), (x, y, 1.6 * s), (0.45, 0.30, 0.18, 1), bevel=0.08)
+    g = rng.choice([(0.35, 0.68, 0.25, 1), (0.30, 0.60, 0.25, 1), (0.42, 0.72, 0.30, 1)])
+    for k, (dx, dy, dz, r) in enumerate(((0, 0, 4.2, 1.9), (-1.1, 0.3, 3.6, 1.3), (1.1, -0.2, 3.7, 1.4),
+                                         (0.2, 0.4, 5.2, 1.3))):
+        o = _sphere(f"rleaf{n}_{k}", r * s, (x + dx * s, y + dy * s, dz * s), g, segs=14)
+        for p in o.data.polygons:
+            p.use_smooth = True
+
+
+def _cloud(n, x, y, z, s, rng):
+    m = material((1, 1, 1, 1), 1.0)
+    for k in range(rng.randint(4, 6)):
+        o = _sphere(f"cloud{n}_{k}", rng.uniform(2.5, 4.2) * s,
+                    (x + rng.uniform(-6, 6) * s, y + rng.uniform(-1, 1), z + rng.uniform(-1, 1.5) * s),
+                    (1, 1, 1, 1), segs=16)
+        o.data.materials[0] = _emissive((1, 1, 1, 1), 0.9)
+        o.visible_shadow = False
+        for p in o.data.polygons:
+            p.use_smooth = True
+
+
+def _car(n, x, y, rng, face=0):
+    c = rng.choice([(0.85, 0.15, 0.15, 1), (0.15, 0.35, 0.75, 1), (0.95, 0.95, 0.95, 1), (0.2, 0.2, 0.22, 1),
+                    (0.95, 0.75, 0.2, 1)])
+    box(f"carb{n}", (5.6, 2.4, 1.2), (x, y, 1.0), c, bevel=0.35)
+    box(f"cart{n}", (3.2, 2.2, 1.1), (x - 0.3, y, 2.1), c, bevel=0.3)
+    g = box(f"carg{n}", (3.0, 2.25, 0.8), (x - 0.3, y, 2.15), (0.3, 0.4, 0.5, 1), bevel=0.2)
+    g.data.materials[0] = material((0.25, 0.35, 0.45, 1), 0.1)
+    for dx in (-1.8, 1.8):
+        for dy in (-1.15, 1.15):
+            _cylinder(f"tire{n}{dx}{dy}", 0.55, 0.4, (x + dx, y + dy, 0.55), (math.radians(90), 0, 0),
+                      (0.08, 0.08, 0.08, 1), None)
+    box(f"hl{n}", (0.1, 1.8, 0.25), (x + 2.82, y, 1.2), (1, 1, 0.85, 1), bevel=0)
+
+
+def build_suburb(ox, rng, night=False):
+    """Bright suburban street: characters stand on the sidewalk (y≈0), houses behind, road in front."""
+    box("sub_ground", (160, 220, 1), (ox, 60, -0.5), (0.33, 0.64, 0.24, 1), bevel=0)
+    # sidewalk tiles + curb
+    for k in range(-40, 41):
+        box(f"tile{k}", (1.9, 3.6, 0.2), (ox + k * 2, 0.4, 0.1), (0.84, 0.84, 0.82, 1), bevel=0.02)
+    box("curb", (160, 0.5, 0.3), (ox, -1.65, 0.15), (0.9, 0.9, 0.88, 1), bevel=0.03)
+    road = box("sub_road", (160, 10, 0.06), (ox, -7, 0.0), (0.30, 0.30, 0.33, 1), bevel=0)
+    road.data.materials[0] = material((0.3, 0.3, 0.33, 1), 0.85)
+    box("edge_line", (160, 0.2, 0.08), (ox, -2.3, 0.02), (0.95, 0.95, 0.95, 1), bevel=0)
+    for k in range(-20, 21):
+        box(f"dash{k}", (2.4, 0.22, 0.08), (ox + k * 4.5, -7, 0.02), (0.95, 0.95, 0.95, 1), bevel=0)
+    # houses on both sides along the street
+    x = -64
+    n = 0
+    while x < 64:
+        w_slot = rng.uniform(13, 16)
+        _suburb_house(n, ox + x + w_slot / 2, rng.uniform(6.2, 7.0), rng)
+        # picket fence segment between houses
+        if rng.random() < 0.5:
+            fx = ox + x + w_slot - 0.5
+            for k in range(6):
+                box(f"picket{n}_{k}", (0.15, 0.1, 1.2), (fx - k * 0.5, 2.6, 0.6), TRIM, bevel=0)
+            box(f"fencerail{n}", (2.8, 0.08, 0.12), (fx - 1.25, 2.58, 0.85), TRIM, bevel=0)
+        if rng.random() < 0.6:
+            _round_tree(n, ox + x + w_slot - rng.uniform(0.3, 1.2), rng.uniform(4.0, 5.0), rng.uniform(0.9, 1.2), rng)
+        x += w_slot
+        n += 1
+    # street lamps with an arm over the road
+    for k, lx in enumerate((-55, -33, -11, 11, 33, 55)):
+        px = ox + lx
+        box(f"slpole{k}", (0.28, 0.28, 7.5), (px, 2.7, 3.75), (0.12, 0.12, 0.13, 1), bevel=0.03)
+        box(f"slarm{k}", (0.2, 2.4, 0.2), (px, 1.6, 7.4), (0.12, 0.12, 0.13, 1), bevel=0)
+        head = box(f"slhead{k}", (0.9, 1.0, 0.3), (px, 0.5, 7.3), (0.12, 0.12, 0.13, 1), bevel=0.08)
+        if night:
+            head.data.materials[0] = _emissive((1.0, 0.85, 0.6, 1), 8)
+            _point(f"sllight{k}", (px, 0.5, 6.8), 900, (1.0, 0.8, 0.55))
+    for k in range(5):  # parked cars
+        _car(k, ox + rng.choice((-1, 1)) * rng.uniform(14, 55), -4.6, rng)
+    for k in range(9):
+        _cloud(k, ox + rng.uniform(-110, 110), rng.uniform(140, 190), rng.uniform(35, 70), rng.uniform(1.2, 2.2), rng)

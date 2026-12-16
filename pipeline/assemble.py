@@ -53,7 +53,11 @@ def chunk_words(words):
     return out
 
 
-def captions(timing):
+CAPTION_FONT = os.environ.get("BH_CAPTION_FONT", "Fredoka One")  # downloaded into fonts/ by the workflows
+FONTS_DIR = os.path.join(os.path.dirname(__file__), "..", "fonts")
+
+
+def captions(timing, mode="word"):
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -63,7 +67,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,DejaVu Sans,86,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,1,0,1,7,3,5,120,160,0,1
+Style: Cap,{{FONT}},118,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,1,0,1,9,4,5,120,160,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -76,7 +80,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         start = line["start"]
         end = min(line["speech_end"], line["end"])
         words = line["text"].split()
-        groups = chunk_words(words)
+        groups = [[w] for w in words] if mode == "word" else chunk_words(words)
         weights = [sum(len(w) + 1 for w in g) for g in groups]
         t = start
         for gi, (g, wt) in enumerate(zip(groups, weights)):
@@ -86,14 +90,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 txt = w.replace("{", "(").replace("}", ")")
                 if episode.emphasised(w):
                     parts.append("{\\c" + YELLOW + "\\fscx115\\fscy115}" + txt + "{\\r}")
-                elif gi == 0 and wi == 0 and line["speaker"] in SPEAKER_COLOURS:
+                elif mode != "word" and gi == 0 and wi == 0 and line["speaker"] in SPEAKER_COLOURS:
                     parts.append("{\\c" + SPEAKER_COLOURS[line["speaker"]] + "}" + txt + "{\\r}")
                 else:
                     parts.append(txt)
-            pop = "{\\fscx85\\fscy85\\t(0,90,\\fscx100\\fscy100)}"
+            pop = "{\\fscx70\\fscy70\\t(0,70,\\fscx108\\fscy108)\\t(70,140,\\fscx100\\fscy100)}"
             out.append(f"Dialogue: 0,{ts(t)},{ts(t + d - 0.02)},Cap,,0,0,0,,{pos}{pop}{' '.join(parts)}\n")
             t += d
-    return "".join(out)
+    font = CAPTION_FONT if os.path.isdir(FONTS_DIR) and any(
+        f.lower().endswith(".ttf") for f in os.listdir(FONTS_DIR)) else "DejaVu Sans"
+    return "".join(out).replace("{FONT}", font)
 
 
 # ---------------------------------------------------------------- audio
@@ -220,7 +226,7 @@ def main():
     dur, fps = timing["duration"], timing["fps"]
 
     ass = os.path.join(build, "captions.ass")
-    open(ass, "w").write(captions(timing))
+    open(ass, "w").write(captions(timing, ep.get("captions", "word")))
     audio = mix_audio(ep, timing, build)
 
     ov_dir = os.path.join(build, "overlays")
@@ -273,7 +279,9 @@ def main():
         chain.append(f"{last}[o{k}]overlay=x=0:y={y}:eof_action=pass:enable='between(t,{t0:.3f},{t1:.3f})'[v{k}]")
         last = f"[v{k}]"
     ass_esc = ass.replace(":", "\\:").replace("'", "\\'")
-    chain.append(f"{last}subtitles='{ass_esc}'[cap]")
+    fdir = os.path.abspath(FONTS_DIR).replace(":", "\\:")
+    fonts_opt = f":fontsdir='{fdir}'" if os.path.isdir(FONTS_DIR) else ""
+    chain.append(f"{last}subtitles='{ass_esc}'{fonts_opt}[cap]")
     end_t = max(0, dur - END_BLACK)
     last_shot = ep["lines"][timing["shots"][-1]["line"]]["shots"][timing["shots"][-1]["shot"]]
     if last_shot.get("end") == "black":

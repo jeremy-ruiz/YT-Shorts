@@ -3,11 +3,18 @@
 Every character is a hierarchy under one empty ("<Name>_root"):
 legs and arms hang from pivot empties at hips and shoulders so they can swing.
 """
+import os
+import sys
+
 import bmesh
 import bpy
+
+sys.path.insert(0, os.path.dirname(__file__))
+import faces  # noqa: E402
 from mathutils import Matrix
 
-SKIN = (1.0, 0.80, 0.62, 1)
+SKIN = (0.98, 0.70, 0.48, 1)
+SHOES = (0.12, 0.12, 0.14, 1)
 
 CHARACTERS = {
     "Milo": {"shirt": (1.0, 0.45, 0.10, 1), "pants": (0.15, 0.25, 0.55, 1),
@@ -90,6 +97,36 @@ def box(name, size, loc, rgba, parent=None, bevel=0.06):
     return o
 
 
+def face_plane(name, png, parent):
+    """A square plane facing -Y with a transparent face texture."""
+    o = _new_mesh_object(name, lambda bm: bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=0.58))
+    o.rotation_euler = (1.5708, 0, 0)
+    me = o.data
+    uv = me.uv_layers.new()
+    for poly in me.polygons:
+        for li in poly.loop_indices:
+            v = me.vertices[me.loops[li].vertex_index].co
+            uv.data[li].uv = (v.x / 1.16 + 0.5, v.y / 1.16 + 0.5)
+    key = "face_" + os.path.basename(png)
+    m = bpy.data.materials.get(key)
+    if m is None:
+        m = bpy.data.materials.new(key)
+        m.use_nodes = True
+        nt = m.node_tree
+        bsdf = nt.nodes["Principled BSDF"]
+        bsdf.inputs["Roughness"].default_value = 0.8
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        tex.image = bpy.data.images.load(png)
+        tex.interpolation = "Cubic"
+        nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+        nt.links.new(tex.outputs["Alpha"], bsdf.inputs["Alpha"])
+        m.blend_method = "BLEND" if hasattr(m, "blend_method") else None
+    me.materials.append(m)
+    o.parent = parent
+    o.visible_shadow = False
+    return o
+
+
 def empty(name, loc, parent=None):
     o = bpy.data.objects.new(name, None)
     bpy.context.collection.objects.link(o)
@@ -113,11 +150,12 @@ def build(name):
 
     for side, x in (("L", -0.5), ("R", 0.5)):
         hip = empty(f"{name}_hip{side}", (x, 0, 2.0), body)
-        add(box(f"{name}_leg{side}", (0.95, 0.95, 2.0), (0, 0, -1.0), spec["pants"], hip))
+        add(box(f"{name}_leg{side}", (0.95, 0.95, 2.0), (0, 0, -1.0), spec["pants"], hip, 0.1))
+        add(box(f"{name}_shoe{side}", (0.98, 1.05, 0.28), (0, -0.04, -1.88), spec.get("shoes", SHOES), hip, 0.1))
         parts[f"leg{side}"] = hip
         sh = empty(f"{name}_shoulder{side}", (x * 3.0, 0, 3.85), body)
-        add(box(f"{name}_arm{side}", (0.95, 0.95, 1.9), (0, 0, -0.85), spec["shirt"], sh))
-        add(box(f"{name}_hand{side}", (0.9, 0.9, 0.3), (0, 0, -1.9), skin, sh))
+        add(box(f"{name}_arm{side}", (0.95, 0.95, 1.4), (0, 0, -0.6), spec["shirt"], sh, 0.1))
+        add(box(f"{name}_hand{side}", (0.9, 0.9, 0.6), (0, 0, -1.6), skin, sh, 0.12))
         parts[f"arm{side}"] = sh
         if side == "R":
             phone = add(box(f"{name}_phone", (0.55, 0.12, 0.9), (0, -0.55, -1.95), (0.05, 0.05, 0.07, 1), sh, 0.03))
@@ -125,13 +163,19 @@ def build(name):
             screen.data.materials[0] = glow_material()
             parts["phone"] = [phone, screen]
 
-    add(box(f"{name}_torso", (2.0, 1.0, 2.0), (0, 0, 3.0), spec["shirt"], body))
+    add(box(f"{name}_torso", (2.0, 1.0, 2.0), (0, 0, 3.0), spec["shirt"], body, 0.12))
+    add(box(f"{name}_neck", (0.6, 0.6, 0.2), (0, 0, 4.05), skin, body, 0.05))
     head = empty(f"{name}_head", (0, 0, 4.0), body)
     parts["head"] = head
-    add(box(f"{name}_skull", (1.25, 1.2, 1.2), (0, 0, 0.62), skin, head, bevel=0.15))
-    for x in (-0.25, 0.25):
-        add(box(f"{name}_eye{x}", (0.14, 0.05, 0.24), (x, -0.61, 0.72), (0.03, 0.03, 0.03, 1), head, 0))
-    mouth = add(box(f"{name}_mouth", (0.42, 0.05, 0.08), (0, -0.61, 0.38), (0.25, 0.05, 0.05, 1), head, 0))
+    add(box(f"{name}_skull", (1.3, 1.22, 1.22), (0, 0, 0.62), skin, head, bevel=0.28))
+    # drawn face: one plane per expression (closed/open), render.py shows one at a time
+    parts["faces"] = {}
+    for key, png in faces.textures().items():
+        f = face_plane(f"{name}_face_{key[0]}_{int(key[1])}", png, head)
+        f.location = (0, -0.615, 0.66)
+        parts["faces"][key] = f
+        parts["meshes"].append(f)
+    mouth = empty(f"{name}_mouth", (0, -0.61, 0.38), head)  # kept so old keyframes still work
     parts["mouth"] = mouth
 
     ex = spec["extras"]
@@ -154,9 +198,7 @@ def build(name):
             add(box(f"{name}_glass{x}", (0.26, 0.05, 0.2), (x, -0.65, 0.72), (0.75, 0.9, 1.0, 1), head, 0))
     if "beard" in ex:
         add(box(f"{name}_hair", (1.3, 1.25, 0.2), (0, 0.05, 1.28), spec["hair"], head))
-        add(box(f"{name}_beard", (1.1, 0.35, 0.75), (0, -0.55, 0.05), spec["hair"], head))
-        add(box(f"{name}_brow", (0.9, 0.1, 0.12), (0, -0.62, 0.92), spec["hair"], head, 0))
-        mouth.location.z = 0.33
+        add(box(f"{name}_beard", (1.1, 0.3, 0.42), (0, -0.55, 0.12), spec["hair"], head, 0.12))
     if "ponytail" in ex:
         add(box(f"{name}_hair", (1.32, 1.28, 0.3), (0, 0.06, 1.3), spec["hair"], head))
         add(box(f"{name}_hairback", (1.32, 0.3, 1.0), (0, 0.6, 0.85), spec["hair"], head))

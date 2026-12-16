@@ -16,6 +16,7 @@ import addon_utils
 sys.path.insert(0, os.path.dirname(__file__))
 import characters  # noqa: E402
 import episode  # noqa: E402
+import faces  # noqa: E402
 import sets  # noqa: E402
 
 FACING = {"front": 0, "left": -40, "right": 40, "full_left": -90, "full_right": 90, "away": 180,
@@ -31,7 +32,7 @@ def key(obj, path, value, frame):
     obj.keyframe_insert(data_path=path, frame=frame)
 
 
-def pose(parts, f, t, action, phase, speaking):
+def pose(parts, f, t, action, phase, speaking, emotion=None):
     """Key the body pose for frame f; t = seconds since the shot started."""
     w = t * 2 * math.pi
     bob = 0.03 * math.sin(w * 0.8 + phase)
@@ -131,6 +132,14 @@ def pose(parts, f, t, action, phase, speaking):
     key(parts["legR"], "rotation_euler", legR, f)
     key(parts["head"], "rotation_euler", head, f)
     key(parts["mouth"], "scale", (1, 1, mouth), f)
+    if parts.get("faces"):
+        expr = faces.face_for(acts, emotion)
+        open_ = speaking and mouth > 1.8 or expr in ("shock", "laugh")
+        if (expr, open_) not in parts["faces"]:
+            open_ = False
+        for k, o in parts["faces"].items():
+            v = 1.0 if k == (expr, open_) else 0.0
+            key(o, "scale", (v, v, v), f)
     on = 1.0 if acts & PHONE_ACTIONS else 0.0
     for p in parts["phone"]:
         key(p, "scale", (on, on, on), f)
@@ -176,7 +185,7 @@ def setup_render(out, fps):
     s.render.image_settings.quality = 92
     s.render.filepath = os.path.join(out, "")
     s.view_settings.view_transform = "Standard"
-    s.view_settings.exposure = -0.35
+    s.view_settings.exposure = float(os.environ.get("BH_EXPOSURE", -0.1))
     s.view_settings.look = "None"
 
 
@@ -306,6 +315,7 @@ def main():
         f1 = int(round(s["end"] * fps)) + 1
         total = f1 - 1
         line = timing["lines"][s["line"]]
+        ep_line = ep["lines"][s["line"]]
         set_name = shot.get("set", default_set)
         ox = sets.SET_OFFSET[set_name]
         actors = shot["actors"]
@@ -332,7 +342,8 @@ def main():
                 key(p["root"], "location", (x0 + (x1 - x0) * k, y, 0), f)
                 key(p["root"], "rotation_euler", (0, 0, face), f)
                 pose(p, f, (f - f0) / fps, a.get("action", "idle"), phase,
-                     speaking=(line["speaker"] == n and f < speech_end))
+                     speaking=(line["speaker"] == n and f < speech_end),
+                     emotion=a.get("emotion") or (ep_line.get("emotion") if line["speaker"] == n else None))
         for n, root in props.items():
             pr = shot["props"].get(n)
             if pr is None:
