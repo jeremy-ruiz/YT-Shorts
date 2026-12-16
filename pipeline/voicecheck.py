@@ -76,12 +76,18 @@ def main():
     ep_path, build = sys.argv[1:3]
     ep = episode.load(ep_path)
     timing = json.load(open(os.path.join(build, "timing.json")))
+    full, full_sr = sf.read(os.path.join(build, "voice.wav"), dtype="float32")
     report, bad = [], 0
     for i, line in enumerate(ep["lines"]):
         if not line.get("speaker"):
             continue
         path = os.path.join(build, "lines", f"{i:03d}.wav")
-        audio, sr = sf.read(path, dtype="float32")
+        if os.path.exists(path):
+            audio, sr = sf.read(path, dtype="float32")
+        else:  # older builds have no per-line files: cut the line out of the mixed voice track
+            t = timing["lines"][i]
+            sr = full_sr
+            audio = full[int(t["start"] * sr):int(t["speech_end"] * sr)]
         ok, d = check(audio, sr, line["text"])
         d.update(line=i, speaker=line["speaker"], start=round(timing["lines"][i]["start"], 2), ok=ok)
         report.append(d)
