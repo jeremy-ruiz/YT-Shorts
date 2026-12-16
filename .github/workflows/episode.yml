@@ -166,13 +166,16 @@ jobs:
           cp build/$ep/final.mp4 /tmp/$ep.mp4
           git config user.name "brickhollow-bot"
           git config user.email "brickhollow-bot@users.noreply.github.com"
-          git fetch origin renders || true
-          git checkout -B renders origin/renders 2>/dev/null || git checkout --orphan renders
-          git rm -rq --cached . 2>/dev/null || true
-          mkdir -p renders && cp /tmp/$ep.mp4 renders/$ep.mp4
-          git add renders/$ep.mp4
-          git commit -m "Render $ep" || true
-          git push origin HEAD:renders
+          git fetch origin renders:refs/remotes/origin/renders || true
+          if git rev-parse -q --verify origin/renders >/dev/null; then
+            git worktree add -B renders /tmp/renders origin/renders
+          else
+            git worktree add --detach /tmp/renders && git -C /tmp/renders checkout --orphan renders && git -C /tmp/renders rm -rqf .
+          fi
+          mkdir -p /tmp/renders/renders && cp /tmp/$ep.mp4 /tmp/renders/renders/$ep.mp4
+          git -C /tmp/renders add renders/$ep.mp4
+          git -C /tmp/renders commit -m "Render $ep" || true
+          git -C /tmp/renders push origin HEAD:renders
       - name: Mark done
         run: |
           git checkout -q main
