@@ -11,8 +11,9 @@ on:
         description: "Upload to YouTube (needs secrets)"
         type: boolean
         default: true
-  schedule:
-    - cron: "0 9 * * *"  # daily, 10:00 Zurich (winter time)
+  # Daily schedule paused until the next episodes are approved.
+#  schedule:
+#    - cron: "0 9 * * *"  # daily, 10:00 Zurich (winter time)
 
 permissions:
   contents: write
