@@ -1,0 +1,162 @@
+name: "Approval: /ok, /nochmal, /stop"
+
+# Jeremy answers on the approval issue:
+#   script stage (label "skript"): /ok -> render (episode.yml, no upload)   /nochmal <wish> -> rewrite   /stop
+#   video stage  (label "video"):  /ok -> publish to all platforms           /nochmal <wish> -> rewrite   /stop
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: approval-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  handle:
+    if: >-
+      github.event.issue.pull_request == null &&
+      contains(github.event.issue.labels.*.name, 'freigabe') &&
+      startsWith(github.event.comment.body, '/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      COMMENT: ${{ github.event.comment.body }}
+      AUTHOR: ${{ github.event.comment.user.login }}
+      ISSUE: ${{ github.event.issue.number }}
+      ISSUE_BODY: ${{ github.event.issue.body }}
+      STAGE: ${{ contains(github.event.issue.labels.*.name, 'video') && 'video' || (contains(github.event.issue.labels.*.name, 'rendern') && 'rendern' || 'skript') }}
+      APPROVERS: ${{ github.repository_owner }},${{ vars.APPROVERS }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+      CLAUDE_EFFORT: ${{ vars.CLAUDE_EFFORT }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read command
+        id: cmd
+        run: |
+          if ! echo ",$APPROVERS," | tr '[:upper:]' '[:lower:]' | grep -q ",$(echo "$AUTHOR" | tr '[:upper:]' '[:lower:]'),"; then
+            echo "Comment by $AUTHOR, who is not an approver - ignored"; echo "cmd=none" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          first=$(printf '%s' "$COMMENT" | head -n1 | awk '{print tolower($1)}')
+          case "$first" in
+            /ok|/okay|/ja) cmd=ok ;;
+            /nochmal|/neu|/again) cmd=again ;;
+            /stop|/nein) cmd=stop ;;
+            *) cmd=none ;;
+          esac
+          ep=$(printf '%s' "$ISSUE_BODY" | grep -o 'episode:ep[0-9]*' | head -n1 | cut -d: -f2)
+          echo "cmd=$cmd" >> "$GITHUB_OUTPUT"; echo "ep=$ep" >> "$GITHUB_OUTPUT"
+          printf '%s' "$COMMENT" | sed '1s/^[^ ]* *//' > /tmp/feedback.txt
+          git config user.name "brickhollow-bot"
+          git config user.email "brickhollow-bot@users.noreply.github.com"
+      - uses: actions/setup-python@v5
+        if: steps.cmd.outputs.cmd != 'none'
+        with:
+          python-version: "3.12"
+      - if: steps.cmd.outputs.cmd != 'none'
+        run: pip install "anthropic>=2.21" requests google-api-python-client google-auth
+
+      # ---------------------------------------------------------------- script approved -> render
+      - name: Script OK -> render
+        if: steps.cmd.outputs.cmd == 'ok' && env.STAGE == 'skript'
+        run: |
+          ep=${{ steps.cmd.outputs.ep }}
+          python - "$ep" <<'PY'
+          import json, sys
+          ep = sys.argv[1]
+          d = json.load(open(f"episodes/drafts/{ep}.json"))
+          for k in ("review_warnings", "sound_notes"):
+              d.pop(k, None)
+          json.dump(d, open(f"episodes/{ep}.json", "w"), ensure_ascii=False, indent=1)
+          PY
+          git rm -q "episodes/drafts/$ep.json"
+          git add "episodes/$ep.json"
+          git commit -m "Approve script $ep (issue #$ISSUE)"
+          git pull -q --rebase origin main && git push origin HEAD:main
+          gh workflow run episode.yml --ref main -f episode="$ep" -f upload=false
+          gh issue edit "$ISSUE" --remove-label skript --add-label rendern
+          gh issue comment "$ISSUE" --body "🎬 Skript freigegeben. Das Video wird jetzt gerendert (ca. 1–2 Std.). Ich melde mich hier mit dem Video."
+
+      # ---------------------------------------------------------------- video approved -> publish
+      - name: Video OK -> publish everywhere
+        if: steps.cmd.outputs.cmd == 'ok' && env.STAGE == 'video'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PUBLISH_PRIVACY: ${{ vars.YT_PUBLISH_PRIVACY || 'public' }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_PRIVACY: ${{ vars.TIKTOK_PRIVACY || 'SELF_ONLY' }}
+          GH_ADMIN_TOKEN: ${{ secrets.GH_ADMIN_TOKEN }}
+        run: |
+          ep=${{ steps.cmd.outputs.ep }}
+          gh issue comment "$ISSUE" --body "🚀 Video freigegeben, wird jetzt gepostet …"
+          git fetch -q --depth=1 origin renders
+          git show "FETCH_HEAD:renders/$ep.mp4" > /tmp/$ep.mp4
+          set +e
+          python -m agents.publish.run "episodes/$ep.json" "/tmp/$ep.mp4" ${{ vars.PLATFORMS }} > /tmp/result.md
+          status=$?
+          set -e
+          { echo "### Veröffentlicht"; echo; cat /tmp/result.md; } > /tmp/comment.md
+          gh issue comment "$ISSUE" --body-file /tmp/comment.md
+          if [ $status -eq 0 ]; then
+            gh issue edit "$ISSUE" --remove-label video --remove-label freigabe --add-label veroeffentlicht
+            gh issue close "$ISSUE"
+          else
+            echo "::error::at least one platform failed - answer /ok again to retry"
+            exit 1
+          fi
+
+      # ---------------------------------------------------------------- rewrite with feedback
+      - name: Rewrite with Jeremy's wish
+        if: steps.cmd.outputs.cmd == 'again'
+        run: |
+          ep=${{ steps.cmd.outputs.ep }}
+          if [ -f "episodes/$ep.json" ] && [ ! -f "episodes/drafts/$ep.json" ]; then
+            git mv "episodes/$ep.json" "episodes/drafts/$ep.json"   # back to draft; it gets rendered again after /ok
+            sed -i "/^$ep\$/d" done.txt
+          fi
+          gh issue comment "$ISSUE" --body "✍️ Schreibe das Skript neu … (ca. 3 Min.)"
+          python -m agents.story_writer --id "$ep" --feedback "$(cat /tmp/feedback.txt)"
+          python -m agents.sound_designer "episodes/drafts/$ep.json"
+          git add -A episodes done.txt
+          git commit -m "Rewrite $ep after feedback (issue #$ISSUE)"
+          git pull -q --rebase origin main && git push origin HEAD:main
+          python -m agents.review "episodes/drafts/$ep.json" > /tmp/body.md
+          gh issue edit "$ISSUE" --body-file /tmp/body.md --remove-label video --remove-label rendern --add-label skript
+          gh issue comment "$ISSUE" --body "Neue Version steht oben im Issue. \`/ok\` zum Rendern, \`/nochmal …\` für weitere Änderungen."
+
+      - name: OK while rendering -> wait, or restart a failed render
+        if: steps.cmd.outputs.cmd == 'ok' && env.STAGE == 'rendern'
+        run: |
+          running=$(gh run list --workflow episode.yml --json status --jq '[.[] | select(.status != "completed")] | length')
+          if [ "$running" != "0" ]; then
+            gh issue comment "$ISSUE" --body "⏳ Das Video wird gerade gerendert. Bitte warte, bis es hier erscheint."
+          else
+            gh workflow run episode.yml --ref main -f episode="${{ steps.cmd.outputs.ep }}" -f upload=false
+            gh issue comment "$ISSUE" --body "🔁 Rendern neu gestartet."
+          fi
+
+      # ---------------------------------------------------------------- reject
+      - name: Stop
+        if: steps.cmd.outputs.cmd == 'stop'
+        run: |
+          ep=${{ steps.cmd.outputs.ep }}
+          if [ -f "episodes/drafts/$ep.json" ]; then
+            git rm -q "episodes/drafts/$ep.json"
+            git commit -m "Drop draft $ep (issue #$ISSUE)"
+            git pull -q --rebase origin main && git push origin HEAD:main
+          fi
+          gh issue edit "$ISSUE" --remove-label freigabe --add-label verworfen
+          gh issue close "$ISSUE" --comment "🗑️ Folge verworfen. Morgen früh kommt ein neues Skript."

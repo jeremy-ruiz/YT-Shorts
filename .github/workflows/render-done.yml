@@ -1,0 +1,41 @@
+name: "Render finished -> show video for approval"
+
+on:
+  workflow_run:
+    workflows: ["Render and upload episode"]
+    types: [completed]
+
+permissions:
+  issues: write
+  actions: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      RUN_URL: ${{ github.event.workflow_run.html_url }}
+      CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+    steps:
+      - name: Find the episode and its approval issue
+        run: |
+          ep=$(gh api "repos/${{ github.repository }}/actions/runs/$RUN_ID/artifacts" \
+                 --jq '.artifacts[].name | select(endswith("-final")) | sub("-final$"; "")' | head -n1)
+          if [ -z "$ep" ]; then  # failed runs have no final video; take the issue that waits for a render
+            issue=$(gh issue list --label rendern --state open --json number --jq '.[0].number // empty')
+          else
+          issue=$(gh issue list --label rendern --state open --json number,body \
+                    --jq ".[] | select(.body | contains(\"episode:$ep -->\")) | .number" | head -n1)
+          fi
+          if [ -z "$issue" ]; then
+            echo "No approval issue waiting for a render (manual run?)"; exit 0
+          fi
+          if [ "$CONCLUSION" != "success" ] || [ -z "$ep" ]; then
+            gh issue comment "$issue" --body "❌ Das Rendern ist fehlgeschlagen: $RUN_URL – \`/ok\` startet es neu, \`/stop\` verwirft die Folge."
+            exit 0
+          fi
+          video="https://github.com/${{ github.repository }}/raw/renders/renders/$ep.mp4"
+          gh issue comment "$issue" --body "$(printf '🎞️ **Video fertig:** [%s.mp4 ansehen](%s)\n\n- `/ok` – auf YouTube, Instagram, Facebook und TikTok posten (Snapchat bekommst du als Erinnerung)\n- `/nochmal <was anders sein soll>` – Skript neu schreiben und neu rendern\n- `/stop` – verwerfen' "$ep" "$video")"
+          gh issue edit "$issue" --remove-label rendern --add-label video

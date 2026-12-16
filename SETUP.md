@@ -1,0 +1,140 @@
+# Einrichtung: Konten und Schlüssel (Schritt für Schritt)
+
+Die Pipeline läuft komplett auf GitHub Actions (gratis, weil das Repo öffentlich ist).
+Alle Schlüssel kommen als **Repository Secrets** in GitHub:
+`github.com/jeremy-ruiz/YT-Shorts` → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**.
+
+Du kannst Schritt für Schritt vorgehen: Jede Plattform ohne Schlüssel wird einfach übersprungen.
+
+| # | Was | Wofür | Kosten | Zeit |
+|---|-----|-------|--------|------|
+| 1 | Anthropic API-Schlüssel | Agenten Trend-Scout, Story-Writer, Sound-Designer | ca. 0.40 CHF pro Folge mit Opus (siehe unten) | 5 Min. |
+| 2 | YouTube API-Schlüssel | Trend-Analyse | gratis | 5 Min. |
+| 3 | YouTube Upload-Zugang | Posten auf YouTube | gratis, Prüfung (Audit) durch YouTube dauert Tage bis Wochen | 15 Min. + Wartezeit |
+| 4 | Meta (Facebook-Seite + Instagram) | Posten auf Instagram und Facebook | gratis | 30 Min. |
+| 5 | TikTok-App | Posten auf TikTok | gratis, Prüfung durch TikTok dauert Tage bis Wochen | 30 Min. + Wartezeit |
+| 6 | Snapchat | – | keine offene Schnittstelle, bleibt Handarbeit | – |
+
+---
+
+## 1. Anthropic API-Schlüssel (Claude)
+
+1. Auf **console.anthropic.com** ein Konto anlegen (getrennt von claude.ai; dein Claude-Abo gilt hier nicht).
+2. **Billing** → Guthaben kaufen (Minimum 5 USD, reicht für ca. 2 Wochen täglich mit Opus).
+   Unter **Limits** ein Monatslimit setzen, z. B. 15 USD, dann kann nie mehr abgebucht werden.
+3. **API Keys** → **Create Key** → kopieren.
+4. GitHub-Secret **`ANTHROPIC_API_KEY`** = dieser Schlüssel.
+
+Modell wählen (Repository **Variable**, nicht Secret, unter *Settings → Secrets and variables → Actions → Variables*):
+
+| `CLAUDE_MODEL` | Qualität | ca. pro Folge | ca. pro Monat (täglich) |
+|---|---|---|---|
+| `claude-opus-5-5` (Standard) | beste Geschichten | 0.40 CHF | 12 CHF |
+| `claude-sonnet-5-5` | sehr gut | 0.20 CHF | 6 CHF |
+| `claude-haiku-5-5` | einfacher | 0.02 CHF | 0.60 CHF |
+
+## 2. YouTube API-Schlüssel (für die Trend-Analyse)
+
+1. **console.cloud.google.com** → oben **Projekt erstellen** (z. B. „Brickhollow“).
+2. **APIs & Dienste** → **Bibliothek** → „YouTube Data API v3“ → **Aktivieren**.
+3. **APIs & Dienste** → **Anmeldedaten** → **Anmeldedaten erstellen** → **API-Schlüssel**.
+   Bei *Schlüssel einschränken* → *API-Einschränkungen* → nur „YouTube Data API v3“.
+4. GitHub-Secret **`YT_API_KEY`** = dieser Schlüssel.
+
+Ein Durchlauf braucht ca. 600 von 10'000 Gratis-Einheiten pro Tag.
+
+## 3. YouTube Upload-Zugang
+
+Im selben Google-Cloud-Projekt:
+
+1. **APIs & Dienste** → **OAuth-Zustimmungsbildschirm**: Typ *Extern*, App-Name „Brickhollow Uploader“,
+   deine E-Mail. Unter **Testnutzer** das Google-Konto des Kanals hinzufügen.
+   Danach **App veröffentlichen** (Status „In Produktion“), sonst läuft der Zugang nach 7 Tagen ab.
+   Google zeigt dann beim Login eine Warnung „nicht überprüft“ → *Erweitert* → *Weiter* (das ist deine eigene App).
+2. **Anmeldedaten** → **OAuth-Client-ID** → Typ **Desktop-App** → JSON herunterladen,
+   als `pipeline/client_secret.json` speichern (nicht ins Repo committen).
+3. Auf deinem Laptop: `pip install google-auth-oauthlib` und `cd pipeline && python get_token.py`
+   → Browser öffnet sich, mit dem Kanal-Konto anmelden.
+4. Die drei angezeigten Werte als Secrets: **`YT_CLIENT_ID`**, **`YT_CLIENT_SECRET`**, **`YT_REFRESH_TOKEN`**.
+5. **Audit beantragen** (wichtig, gratis): Ohne Prüfung sperrt YouTube jedes per Schnittstelle hochgeladene
+   Video als *privat*, und es lässt sich nicht öffentlich stellen. Formular:
+   https://support.google.com/youtube/contact/yt_api_form → „YouTube API Services – Audit and Quota Extension“.
+   Beschreiben: eigenes Tool, lädt nur die eigenen Brickhollow-Videos auf den eigenen Kanal hoch, nach
+   manueller Freigabe; Link zu diesem Repo und zu `https://jeremy-ruiz.github.io/YT-Shorts/privacy.html`.
+   Bis die Prüfung durch ist: Repository-Variable **`PLATFORMS`** = `instagram,facebook,tiktok` setzen und das
+   Video aus dem Freigabe-Issue selbst in der YouTube-App hochladen (1 Minute). Nach dem Audit die Variable löschen.
+
+## 4. Instagram und Facebook (Meta)
+
+Instagram geht über die Facebook-Seite, darum beides zusammen. Ein Schlüssel reicht für beide.
+
+1. **Facebook-Seite** „Brickhollow“ anlegen (facebook.com → Seiten → Neue Seite).
+2. **Instagram**-Konto „brickhollow“ anlegen → Einstellungen → *Kontotyp und Tools* →
+   **Zu professionellem Konto wechseln** → *Business* (oder Creator).
+   Dann in Instagram oder in der Meta Business Suite **mit der Facebook-Seite verknüpfen**.
+3. **developers.facebook.com** → *Meine Apps* → **App erstellen** → Anwendungsfall
+   „Andere“ → Typ **Business**. Produkte hinzufügen: **Instagram** (API-Einrichtung mit Facebook Login)
+   und **Facebook Login for Business**.
+   Die App darf im **Entwicklungsmodus** bleiben: Weil du Admin der App bist, funktioniert sie für deine
+   eigenen Konten ohne App-Prüfung durch Meta.
+4. **Graph API Explorer** (developers.facebook.com/tools/explorer): deine App wählen →
+   *User Token* → Berechtigungen anhaken: `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`,
+   `instagram_basic`, `instagram_content_publish`, `business_management` → **Generate Access Token**.
+5. Auf deinem Laptop: `pip install requests` und `python tools/meta_token.py`
+   → App-ID, App-Secret (*App-Einstellungen → Allgemein*) und den Token einfügen, Seite wählen.
+6. Die drei angezeigten Werte als Secrets: **`META_PAGE_TOKEN`**, **`FB_PAGE_ID`**, **`IG_USER_ID`**.
+   Der Seiten-Token läuft nicht ab (ausser du änderst dein Facebook-Passwort).
+
+## 5. TikTok
+
+TikTok verlangt eine geprüfte App für öffentliche Posts. Bis dahin landen Videos **privat** in deinem Konto,
+und das TikTok-Konto muss solange auf *Privat* stehen. Du kannst sie dann in der TikTok-App öffentlich stellen.
+
+1. **GitHub Pages einschalten** (für Datenschutz-Seite und Login): Repo → *Settings* → *Pages* →
+   *Deploy from a branch* → `main` / `/docs` → Save. Nach 1–2 Min. ist
+   `https://jeremy-ruiz.github.io/YT-Shorts/` online (genaue Adresse steht dort).
+2. **developers.tiktok.com** → mit deinem TikTok-Konto anmelden → *Manage apps* → **Connect an app**.
+   - Terms of Service URL: `https://jeremy-ruiz.github.io/YT-Shorts/terms.html`
+   - Privacy Policy URL: `https://jeremy-ruiz.github.io/YT-Shorts/privacy.html`
+   - Plattform: **Web**, Website: `https://jeremy-ruiz.github.io/YT-Shorts/`
+   - Produkte: **Login Kit** und **Content Posting API** (mit *Direct Post* eingeschaltet).
+   - Scopes: `user.info.basic`, `video.publish`.
+   - Login Kit → Redirect URI: `https://jeremy-ruiz.github.io/YT-Shorts/tiktok-callback.html`
+3. App zur Prüfung einreichen (*Submit for review*). Das Demo-Video kann ein Bildschirm-Video sein, wie
+   die Pipeline ein Video hochlädt.
+4. Schon vor der Prüfung: unter *Sandbox* dein TikTok-Konto als Testkonto eintragen.
+   Auf deinem Laptop `python tools/tiktok_token.py` → Client Key und Secret eingeben, im Browser anmelden,
+   den angezeigten Code zurück ins Terminal kopieren.
+5. Secrets: **`TIKTOK_CLIENT_KEY`**, **`TIKTOK_CLIENT_SECRET`**, **`TIKTOK_REFRESH_TOKEN`** (365 Tage gültig).
+6. Nach bestandener Prüfung: Repository-Variable **`TIKTOK_PRIVACY`** = `PUBLIC_TO_EVERYONE`.
+
+Optional: TikTok gibt manchmal einen neuen Refresh-Token aus. Damit die Pipeline ihn selbst speichert,
+einen *Fine-grained personal access token* mit Recht „Secrets: Read and write“ für dieses Repo als
+Secret **`GH_ADMIN_TOKEN`** hinterlegen. Ohne ihn erscheint im Log eine Warnung, dann Schritt 4 wiederholen.
+
+## 6. Snapchat
+
+Snapchat hat keine offene Schnittstelle für Spotlight. Nach jeder Veröffentlichung steht im Freigabe-Issue
+ein Download-Link; das Video in der Snapchat-App unter **Spotlight** posten (ca. 1 Minute).
+
+---
+
+## So läuft es danach jeden Tag
+
+1. **07:00** – Trend-Scout schaut die erfolgreichsten Roblox-Story-Shorts der letzten 7 Tage an,
+   Story-Writer schreibt daraus eine neue Brickhollow-Folge, Sound-Designer setzt Musik, Effekte und Stimmung.
+2. Du bekommst ein **GitHub-Issue „Freigabe epXX“** mit dem Skript (Benachrichtigung per Mail oder GitHub-App).
+   - `/ok` → Video wird gerendert (1–2 Std.)
+   - `/nochmal mach den Twist überraschender` → neues Skript mit deinem Wunsch
+   - `/stop` → verwerfen
+3. Das fertige Video erscheint als Kommentar im selben Issue. `/ok` → wird auf allen eingerichteten
+   Plattformen gepostet, die Links kommen als Kommentar. Snapchat als Erinnerung.
+
+Solange eine Folge auf deine Freigabe wartet, schreibt die Pipeline keine neue.
+Pausieren: Repository-Variable **`AUTOPILOT_PAUSED`** = `true`.
+Optional: **`APPROVER`** = dein GitHub-Name (dann wirst du dem Issue zugewiesen und bekommst sicher eine
+Benachrichtigung), **`APPROVERS`** = weitere GitHub-Namen, die freigeben dürfen (Komma-getrennt),
+**`PLATFORMS`** = z. B. `youtube,tiktok`, um nur auf bestimmte Plattformen zu posten.
+
+Warum die Freigabe bleibt: YouTube zahlt seit Juli 2025 nichts für „inauthentische“ Massenware ohne
+menschliche Mitarbeit. Deine tägliche Auswahl und deine Änderungswünsche sind genau diese Mitarbeit.

@@ -1,0 +1,122 @@
+"""Check an episode draft against the renderer's catalog and the series rules.
+
+Usage: python -m agents.validator episodes/drafts/ep03.json
+Returns (errors, warnings). Errors must be fixed before rendering; warnings are shown to Jeremy.
+"""
+import json
+import re
+import sys
+
+from agents import common
+
+WORDS_PER_SECOND = 2.7  # Chatterbox, conversational pace
+
+
+def estimate_seconds(ep):
+    total = 0.0
+    for line in ep.get("lines", []):
+        if line.get("speaker"):
+            total += len(str(line.get("text", "")).split()) / WORDS_PER_SECOND + 0.12
+        else:
+            total += float(line.get("duration", 0.5))
+    return total + float(ep.get("tail", 1.0))
+
+
+def validate(ep, cat=None):
+    cat = cat or common.catalog()
+    cfg = common.CONFIG
+    err, warn = [], []
+
+    for key in ("id", "title", "description", "tags", "lines"):
+        if key not in ep:
+            err.append(f"missing top-level field '{key}'")
+    if len(ep.get("title", "")) > 100:
+        err.append("title is longer than 100 characters")
+    if ep.get("set", "town") not in cat["sets"]:
+        err.append(f"unknown episode set '{ep.get('set')}' (allowed: {cat['sets']})")
+    if ep.get("time", "day") not in cat["times"]:
+        err.append(f"unknown time '{ep.get('time')}'")
+    if ep.get("music") and ep["music"] not in cat["music"]:
+        err.append(f"unknown music '{ep['music']}' (allowed: {cat['music']})")
+
+    speakers = set()
+    lines = ep.get("lines", [])
+    for line in lines:  # old-style lines carry camera/actors directly
+        if "shots" not in line and ("camera" in line or "actors" in line):
+            line["shots"] = [{k: line[k] for k in ("camera", "actors", "props", "sfx") if k in line}]
+    for i, line in enumerate(lines):
+        where = f"line {i + 1}"
+        sp = line.get("speaker")
+        if sp is None:
+            if "duration" not in line:
+                err.append(f"{where}: a silent beat needs 'duration'")
+        else:
+            if sp not in cat["speakers"]:
+                err.append(f"{where}: speaker '{sp}' has no voice (voices: {cat['speakers']})")
+            if not str(line.get("text", "")).strip():
+                err.append(f"{where}: empty text")
+            if sp != "Narrator":
+                speakers.add(sp)
+        if line.get("emotion") and line["emotion"] not in cat["emotions"]:
+            err.append(f"{where}: unknown emotion '{line['emotion']}' (allowed: {cat['emotions']})")
+        shots = line.get("shots") or []
+        if not shots:
+            err.append(f"{where}: needs at least one shot")
+        for j, shot in enumerate(shots):
+            w = f"{where} shot {j + 1}"
+            actors = shot.get("actors", {})
+            for name, a in actors.items():
+                if name not in cat["characters"]:
+                    err.append(f"{w}: unknown character '{name}'")
+                for act in str(a.get("action", "idle")).split("+"):
+                    if act not in cat["actions"]:
+                        err.append(f"{w}: unknown action '{act}' for {name}")
+                if a.get("face", "front") not in cat["faces"]:
+                    err.append(f"{w}: unknown face '{a.get('face')}' for {name}")
+            camera = str(shot.get("camera", "wide")).rstrip("!")
+            kind, _, arg = camera.partition(":")
+            if kind not in cat["cameras"]:
+                err.append(f"{w}: unknown camera '{kind}'")
+            elif kind in ("close", "medium", "low", "corner") and arg not in actors:
+                err.append(f"{w}: camera '{camera}' points at '{arg}', who is not in the shot")
+            elif kind in ("ots", "whip"):
+                pair = arg.split(">")
+                if len(pair) != 2 or any(p not in actors for p in pair):
+                    err.append(f"{w}: camera '{camera}' needs 'A>B' with both in the shot")
+            if shot.get("set") and shot["set"] not in cat["sets"]:
+                err.append(f"{w}: unknown set '{shot['set']}'")
+            for cue in shot.get("sfx", []):
+                if not isinstance(cue, list) or len(cue) != 2 or cue[0] not in cat["sfx"]:
+                    err.append(f"{w}: bad sfx cue {cue} (allowed names: {cat['sfx']})")
+            for prop in shot.get("props", {}):
+                if prop.split("#")[0] not in cat["props"]:
+                    err.append(f"{w}: unknown prop '{prop}'")
+            ov = shot.get("overlay")
+            if ov:
+                if ov.get("type") not in cat["overlays"]:
+                    err.append(f"{w}: unknown overlay type '{ov.get('type')}'")
+                elif ov["type"] == "notification" and not ov.get("text"):
+                    err.append(f"{w}: notification overlay needs 'text'")
+                elif ov["type"] == "chat" and not ov.get("messages"):
+                    err.append(f"{w}: chat overlay needs 'messages'")
+
+    if len(speakers) > cfg["max_main_characters"]:
+        err.append(f"{len(speakers)} speaking characters {sorted(speakers)}; the rule is at most "
+                   f"{cfg['max_main_characters']}")
+    first = next((ln for ln in lines if ln.get("speaker")), None)
+    if first and len(str(first.get("text", "")).split()) > 16:
+        warn.append("the first spoken sentence is long; the hook should land in under 2 seconds")
+    secs = estimate_seconds(ep)
+    lo, hi = cfg["target_seconds"]
+    if not lo <= secs <= hi:
+        warn.append(f"estimated length {secs:.0f} s is outside {lo}-{hi} s")
+    last = next((ln for ln in reversed(lines) if ln.get("speaker")), None)
+    if last and not re.search(r"\?|!|\.\.\.|…", str(last.get("text", ""))):
+        warn.append("the last spoken line does not read like a cliffhanger")
+    return err, warn
+
+
+if __name__ == "__main__":
+    e, w = validate(json.load(open(sys.argv[1])))
+    print("\n".join(["ERROR " + x for x in e] + ["WARN  " + x for x in w]) or "ok")
+    sys.exit(1 if e else 0)

@@ -15,6 +15,22 @@ Everything runs on free tools.
 | Phone overlays | Pillow | `pipeline/overlays.py` |
 | Automation | GitHub Actions, daily, 12 parallel render jobs | `.github/workflows/episode.yml` |
 
+## Agents (daily autopilot)
+
+Each area has its own specialised agent with its own prompt in `prompts/agents/`:
+
+| Agent | What it does | Code |
+| --- | --- | --- |
+| Trend scout | Finds the fastest-growing Roblox story Shorts of the last 7 days (YouTube Data API) and has Claude explain why they work | `agents/trend_scout.py` |
+| Story writer | Writes the next episode from the trend report, the director brief and Jeremy's format rules; repairs anything the renderer cannot draw | `agents/story_writer.py`, `agents/validator.py` |
+| Sound designer | Picks the music, where it stops, sound effects and voice emotion per line | `agents/sound_designer.py` |
+| Render | Voice (Chatterbox), 3D render, captions, mix | `.github/workflows/episode.yml` (unchanged) |
+| Publishers | One per platform: YouTube, Instagram Reels, Facebook Reels, TikTok; Snapchat stays manual | `agents/publish/` |
+
+Flow: `daily.yml` (07:00 Zurich) → approval issue with the script → `/ok` → `episode.yml` renders →
+`render-done.yml` posts the video in the issue → `/ok` → `approve.yml` publishes everywhere.
+Setup of all accounts and keys (German): [SETUP.md](SETUP.md).
+
 ## Run locally
 
 ```bash
