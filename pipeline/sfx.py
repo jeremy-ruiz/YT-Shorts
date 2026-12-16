@@ -228,6 +228,17 @@ def music(style, duration):
             _place(buf, _note(chords[i % len(chords)][2] * 2, 2.5) * 0.1, tt + 1.0)
             i += 1
             tt += step
+    elif style == "eerie":
+        # ghostly: detuned high pads, music-box notes in a whole-tone scale, wind
+        for f, det in ((523.25, 1.003), (622.25, 0.997), (392.0, 1.002)):
+            buf += 0.05 * np.sin(2 * np.pi * f * det * t + 2 * np.sin(2 * np.pi * 0.13 * t)) * (
+                0.5 + 0.5 * np.sin(2 * np.pi * 0.04 * t + f))
+        buf += _bandpass_fast(rng.standard_normal(n), 250, 900) * 0.05 * (0.5 + 0.5 * np.sin(2 * np.pi * 0.06 * t))
+        scale = [523.25, 587.33, 659.25, 739.99, 830.61, 932.33, 1046.5]
+        tt = 0.8
+        while tt < duration - 1:
+            _place(buf, _note(scale[rng.integers(len(scale))], 2.0) * 0.12, tt)
+            tt += rng.choice([0.6, 0.9, 1.2])
     else:
         raise KeyError(f"unknown music style: {style}")
     out = _reverb(buf.astype(np.float32), 2.0, 0.25)[:n]

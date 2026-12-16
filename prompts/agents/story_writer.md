@@ -42,6 +42,12 @@ A 2-minute Short only works if something new happens all the time. Build it like
 - Seasonal and trend hooks are welcome when they fit the premise (December: snow, Christmas, winter break;
   "don't ___" one-rule premises; a night train that only stops for something strange).
 
+## "In this town…" format (Jeremy, 17.12.2026: currently very successful)
+Prefer premises that open with a strange town rule, spoken by Milo in the first line:
+"In this town, every time you lie, it starts to snow." Then show the rule, Milo's exception or loophole,
+escalation, and a twist that follows from the rule. Music for these: `"music": "eerie"` (mysterious,
+ghostly) unless the story is clearly sad or comedy.
+
 ## Output
 Reply with one JSON object only (no prose), in the same structure as the example episode you are given:
 `id`, `title` (≤ 70 chars, curiosity, no clickbait lies), `thumbnail_text`, `description` (2 short lines + a
