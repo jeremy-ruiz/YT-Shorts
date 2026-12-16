@@ -1,0 +1,1046 @@
+{
+ "id": "ep07",
+ "title": "My Secret Santa gift was an empty box. Then I found out why 🎁",
+ "thumbnail_text": "WHY IS IT EMPTY?",
+ "description": "In Brickhollow, every Secret Santa gift shows what someone wants most. Milo's box was empty.\n\nNew Brickhollow story every day. What would be in YOUR box?",
+ "tags": [
+  "brickhollow",
+  "story",
+  "animation",
+  "plot twist",
+  "secret santa",
+  "christmas",
+  "betrayal",
+  "school"
+ ],
+ "set": "gym",
+ "time": "night",
+ "music": "tense",
+ "tail": 1.6,
+ "lines": [
+  {
+   "speaker": null,
+   "duration": 0.7,
+   "shots": [
+    {
+     "set": "gym",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "shock",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "impact",
+       0.0
+      ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "bh.school",
+      "text": "🎁 Secret Santa: Milo",
+      "at": 0.0,
+      "flow": true,
+      "sub": "Your gift is… empty."
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "My Secret Santa gift was an EMPTY box. And the whole gym went dead silent.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "gym",
+     "camera": "drone",
+     "actors": {
+      "Student1": {
+       "x": -3.5,
+       "action": "whisper",
+       "face": "right",
+       "y": 3
+      },
+      "Student2": {
+       "x": 3.5,
+       "action": "whisper",
+       "face": "left",
+       "y": 3
+      },
+      "Student3": {
+       "x": 0,
+       "action": "shock",
+       "face": "front",
+       "y": 6
+      },
+      "Milo": {
+       "x": 0,
+       "action": "look_down",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "whoosh",
+       0.0
+      ]
+     ],
+     "weight": 1.3
+    },
+    {
+     "set": "gym",
+     "camera": "top",
+     "actors": {
+      "Student1": {
+       "x": -3.5,
+       "action": "whisper",
+       "face": "right",
+       "y": 3
+      },
+      "Student2": {
+       "x": 3.5,
+       "action": "whisper",
+       "face": "left",
+       "y": 3
+      },
+      "Student3": {
+       "x": 0,
+       "action": "shock",
+       "face": "front",
+       "y": 6
+      },
+      "Milo": {
+       "x": 0,
+       "action": "look_down",
+       "face": "front"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "At Brickhollow High, Secret Santa isn't normal. The gifts are kind of… magic.",
+   "emotion": "calm",
+   "shots": [
+    {
+     "set": "gym",
+     "camera": "dolly",
+     "actors": {
+      "Student1": {
+       "x": -3.5,
+       "action": "whisper",
+       "face": "right",
+       "y": 3
+      },
+      "Student2": {
+       "x": 3.5,
+       "action": "whisper",
+       "face": "left",
+       "y": 3
+      },
+      "Student3": {
+       "x": 0,
+       "action": "shock",
+       "face": "front",
+       "y": 6
+      },
+      "Milo": {
+       "x": -1,
+       "action": "idle",
+       "face": "front"
+      },
+      "Juno": {
+       "x": 1.5,
+       "action": "laugh",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Whatever's inside shows what somebody wants most.",
+   "emotion": "calm",
+   "shots": [
+    {
+     "set": "gym",
+     "camera": "wide",
+     "actors": {
+      "Student1": {
+       "x": -3.5,
+       "action": "whisper",
+       "face": "right",
+       "y": 3
+      },
+      "Student2": {
+       "x": 3.5,
+       "action": "whisper",
+       "face": "left",
+       "y": 3
+      },
+      "Student3": {
+       "x": 0,
+       "action": "shock",
+       "face": "front",
+       "y": 6
+      },
+      "Milo": {
+       "x": -1,
+       "action": "shrug",
+       "face": "front"
+      },
+      "Juno": {
+       "x": 1.5,
+       "action": "idle",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Rook",
+   "text": "A CROWN! See? These gifts show what the giver… I mean, what YOU want most.",
+   "emotion": "excited",
+   "shots": [
+    {
+     "set": "gym",
+     "camera": "medium:Rook",
+     "actors": {
+      "Rook": {
+       "x": 2,
+       "action": "laugh",
+       "face": "front"
+      },
+      "Student1": {
+       "x": -1,
+       "action": "wave",
+       "face": "right",
+       "y": 3
+      }
+     }
+    },
+    {
+     "set": "gym",
+     "camera": "close:Rook!",
+     "actors": {
+      "Rook": {
+       "x": 2,
+       "action": "smirk",
+       "face": "front"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Juno got a tiny golden microphone. She's wanted the winter solo for YEARS.",
+   "emotion": "excited",
+   "shots": [
+    {
+     "set": "gym",
+     "camera": "medium:Juno",
+     "actors": {
+      "Juno": {
+       "x": 1,
+       "action": "wave",
+       "face": "front"
+      },
+      "Milo": {
+       "x": -1.5,
+       "action": "idle",
+       "face": "right"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Mr. Bix got a tiny beach umbrella. He's been dreaming about vacation since SEPTEMBER.",
+   "emotion": "laugh",
+   "shots": [
+    {
+     "set": "gym",
+     "camera": "medium:Bix",
+     "actors": {
+      "Bix": {
+       "x": 0,
+       "action": "laugh",
+       "face": "front"
+      },
+      "Student2": {
+       "x": 3,
+       "action": "laugh",
+       "face": "left",
+       "y": 3
+      }
+     }
+    },
+    {
+     "set": "beach",
+     "camera": "wide",
+     "actors": {
+      "Bix": {
+       "x": 0,
+       "action": "wave",
+       "face": "front"
+      }
+     },
+     "grade": "dream",
+     "sfx": [
+      [
+       "whoosh",
+       0.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And me? Nothing. Everyone started whispering.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "gym",
+     "camera": "wide",
+     "actors": {
+      "Student1": {
+       "x": -3.5,
+       "action": "whisper",
+       "face": "right",
+       "y": 3
+      },
+      "Student2": {
+       "x": 3.5,
+       "action": "whisper",
+       "face": "left",
+       "y": 3
+      },
+      "Student3": {
+       "x": 0,
+       "action": "shock",
+       "face": "front",
+       "y": 6
+      },
+      "Milo": {
+       "x": 0,
+       "action": "nervous",
+       "face": "front"
+      }
+     }
+    },
+    {
+     "set": "gym",
+     "camera": "orbit:Milo",
+     "actors": {
+      "Student1": {
+       "x": -3.5,
+       "action": "whisper",
+       "face": "right",
+       "y": 3
+      },
+      "Student2": {
+       "x": 3.5,
+       "action": "whisper",
+       "face": "left",
+       "y": 3
+      },
+      "Student3": {
+       "x": 0,
+       "action": "shock",
+       "face": "front",
+       "y": 6
+      },
+      "Milo": {
+       "x": 0,
+       "action": "look_down",
+       "face": "front"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "People are saying it means you're empty inside. Kinda harsh.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "gym",
+     "camera": "ots:Milo>Juno",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "idle",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "nervous",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I needed to know who drew my name.",
+   "emotion": "angry",
+   "shots": [
+    {
+     "set": "gym",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "angry",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "idle",
+       "face": "left"
+      }
+     },
+     "sfx": [
+      [
+       "impact",
+       0.1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": null,
+   "duration": 0.6,
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "drone",
+     "actors": {
+      "Student1": {
+       "x": -3,
+       "action": "sit",
+       "face": "right",
+       "y": -1
+      },
+      "Student2": {
+       "x": 3,
+       "action": "idle",
+       "face": "left",
+       "y": 4
+      },
+      "Milo": {
+       "x": 0,
+       "action": "walk",
+       "face": "away",
+       "y": -3,
+       "to": 0
+      }
+     },
+     "sfx": [
+      [
+       "whoosh",
+       0.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Lunch. The Secret Santa list was in the student council binder.",
+   "emotion": "calm",
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "dolly",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "walk",
+       "face": "front",
+       "to": 0
+      },
+      "Student3": {
+       "x": 3,
+       "action": "idle",
+       "face": "left",
+       "y": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "But one page was torn out. Just MY page.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "look_down",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "ping",
+       0.0
+      ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "bh.council",
+      "text": "📄 Secret Santa list",
+      "at": 0.0,
+      "flow": true,
+      "sub": "Page 7: torn out"
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "The originals are in the basement archive. Nobody goes down there.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "ots:Milo>Juno",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "idle",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "whisper",
+       "face": "left"
+      }
+     }
+    },
+    {
+     "set": "cafeteria",
+     "camera": "close:Juno",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "idle",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "whisper",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": null,
+   "duration": 0.8,
+   "shots": [
+    {
+     "set": "basement",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "walk",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "walk",
+       "face": "left"
+      }
+     },
+     "sfx": [
+      [
+       "door",
+       0.0
+      ],
+      [
+       "tick",
+       0.3
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So that night, we snuck down there.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "basement",
+     "camera": "corner:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "nervous",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "nervous",
+       "face": "left"
+      }
+     },
+     "grade": "camcorder",
+     "stamp": "11:48 PM"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "My name was there. And right next to it… ROOK.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "basement",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "shock",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "idle",
+       "face": "left"
+      }
+     },
+     "sfx": [
+      [
+       "impact",
+       0.0
+      ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "bh.archive",
+      "text": "🎁 Milo ← drawn by: ROOK",
+      "at": 0.0,
+      "flow": true
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "Rook? But he's your BEST friend!",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "basement",
+     "camera": "medium:Juno",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "idle",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "shock",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Fine. Maybe Rook is just really bad at gifts.",
+   "emotion": "calm",
+   "shots": [
+    {
+     "set": "basement",
+     "camera": "two",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "shrug",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "cross",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then the old screens behind us flickered on. Footage from the gift shop.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "basement",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "look_up",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "look_up",
+       "face": "left"
+      }
+     },
+     "sfx": [
+      [
+       "buzz",
+       0.0
+      ]
+     ]
+    },
+    {
+     "set": "basement",
+     "camera": "low:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "shock",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "look_up",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Rook bought my box. And he SMILED when the cashier said it was empty.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "neon_street",
+     "camera": "wide",
+     "actors": {
+      "Rook": {
+       "x": -2,
+       "action": "walk",
+       "face": "front",
+       "to": 1
+      }
+     },
+     "grade": "camcorder",
+     "stamp": "DEC 14  9:41 PM"
+    },
+    {
+     "set": "neon_street",
+     "camera": "close:Rook",
+     "actors": {
+      "Rook": {
+       "x": 1,
+       "action": "smirk",
+       "face": "front"
+      }
+     },
+     "grade": "camcorder",
+     "stamp": "DEC 14  9:42 PM"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I walked to Rook's house. Through the snow. To just ASK him.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "drone",
+     "actors": {
+      "Milo": {
+       "x": -3,
+       "action": "walk",
+       "face": "front",
+       "to": 0
+      }
+     },
+     "sfx": [
+      [
+       "whoosh",
+       0.0
+      ]
+     ],
+     "weight": 1.2
+    },
+    {
+     "set": "snow_town",
+     "camera": "dolly",
+     "actors": {
+      "Milo": {
+       "x": -3,
+       "action": "walk",
+       "face": "front",
+       "to": -1.3
+      },
+      "Rook": {
+       "x": 1.3,
+       "action": "cross",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Why would you give me NOTHING?",
+   "emotion": "angry",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "ots:Milo>Rook",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "angry",
+       "face": "right"
+      },
+      "Rook": {
+       "x": 1.3,
+       "action": "cross",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Rook",
+   "text": "It's not nothing, Milo. Remember what I said in the gym?",
+   "emotion": "calm",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "close:Rook",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "idle",
+       "face": "right"
+      },
+      "Rook": {
+       "x": 1.3,
+       "action": "smirk",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Rook",
+   "text": "These gifts show what the GIVER wants most.",
+   "emotion": "calm",
+   "shots": [
+    {
+     "set": "gym",
+     "camera": "close:Rook!",
+     "actors": {
+      "Rook": {
+       "x": 2,
+       "action": "smirk",
+       "face": "front"
+      }
+     },
+     "grade": "flashback",
+     "sfx": [
+      [
+       "riser",
+       0.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Not what I want. What HE wants.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "shock",
+       "face": "right"
+      },
+      "Rook": {
+       "x": 1.3,
+       "action": "idle",
+       "face": "left"
+      }
+     },
+     "sfx": [
+      [
+       "impact",
+       0.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And what Rook wants is an empty spot. Right where I used to be.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "orbit:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "sad",
+       "face": "right"
+      },
+      "Rook": {
+       "x": 1.3,
+       "action": "smirk",
+       "face": "left"
+      }
+     },
+     "grade": "cold"
+    }
+   ]
+  },
+  {
+   "speaker": "Rook",
+   "text": "Juno gets a solo. I get a crown. And you get… out of the way.",
+   "emotion": "calm",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "close:Rook!",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "sad",
+       "face": "right"
+      },
+      "Rook": {
+       "x": 1.3,
+       "action": "smirk",
+       "face": "left"
+      }
+     }
+    },
+    {
+     "set": "snow_town",
+     "camera": "high",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "sad",
+       "face": "right"
+      },
+      "Rook": {
+       "x": 1.3,
+       "action": "cross",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": null,
+   "duration": 0.6,
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "wide",
+     "actors": {
+      "Rook": {
+       "x": 1,
+       "action": "laugh",
+       "face": "left",
+       "y": -1
+      },
+      "Juno": {
+       "x": -1,
+       "action": "idle",
+       "face": "right",
+       "y": -1
+      },
+      "Student1": {
+       "x": 4,
+       "action": "idle",
+       "face": "left",
+       "y": 4
+      }
+     },
+     "sfx": [
+      [
+       "ping",
+       0.0
+      ]
+     ],
+     "music": "stop",
+     "overlay": {
+      "type": "notification",
+      "app": "bh.school",
+      "text": "📢 Brickhollow High",
+      "at": 0.0,
+      "flow": true,
+      "sub": "Milo has been transferred. Effective today."
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Wait. Who SIGNED that?",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "hallway",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "phone_shock",
+       "face": "front"
+      }
+     },
+     "end": "black"
+    }
+   ]
+  }
+ ],
+ "review_warnings": []
+}

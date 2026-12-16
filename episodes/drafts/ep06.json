@@ -1,0 +1,1207 @@
+{
+ "id": "ep06",
+ "title": "The midnight train only stops for lost things. It stopped for me 🚆",
+ "thumbnail_text": "I WAS THE LOST THING",
+ "description": "In Brickhollow, a train shows up at 11:59 and only stops for lost things. Milo thought he was a passenger.\n\nNew Brickhollow story every day. Who would YOU send the train for?",
+ "tags": [
+  "brickhollow",
+  "story",
+  "animation",
+  "plot twist",
+  "midnight train",
+  "winter",
+  "friendship",
+  "in this town"
+ ],
+ "set": "train",
+ "time": "night",
+ "music": "tense",
+ "tail": 1.6,
+ "lines": [
+  {
+   "speaker": null,
+   "duration": 0.7,
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "phone_shock",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "ping",
+       0.0
+      ],
+      [
+       "impact",
+       0.3
+      ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "bh.town",
+      "text": "🚆 LOST & FOUND EXPRESS",
+      "at": 0.0,
+      "flow": true,
+      "sub": "Boarding now · 11:59 PM"
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "There's a train in Brickhollow that only shows up at 11:59. Tonight, it stopped for ME.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "drone",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "walk",
+       "face": "front",
+       "to": 1
+      }
+     },
+     "sfx": [
+      [
+       "whoosh",
+       0.0
+      ]
+     ],
+     "weight": 1.3
+    },
+    {
+     "set": "snow_town",
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": 1,
+       "action": "look_up",
+       "face": "front"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I'd heard the stories my whole life. I never thought I'd actually see it.",
+   "emotion": "calm",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "high",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "look_up",
+       "face": "front"
+      },
+      "Student1": {
+       "x": 3.5,
+       "action": "idle",
+       "face": "left",
+       "y": 3
+      }
+     }
+    },
+    {
+     "set": "snow_town",
+     "camera": "orbit:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "look_up",
+       "face": "front"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Everybody knows the rule. It only stops for people who LOST something.",
+   "emotion": "calm",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "dolly",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "walk",
+       "face": "front",
+       "to": 1.5
+      },
+      "Student1": {
+       "x": 3.5,
+       "action": "idle",
+       "face": "left",
+       "y": 3
+      }
+     }
+    },
+    {
+     "set": "snow_town",
+     "camera": "medium:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "sad",
+       "face": "front"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And today? I lost my best friend.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -1.5,
+       "action": "idle",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.5,
+       "action": "angry",
+       "face": "left"
+      },
+      "Student2": {
+       "x": -6,
+       "action": "sit",
+       "face": "right",
+       "y": -1
+      },
+      "Student3": {
+       "x": 6,
+       "action": "idle",
+       "face": "left",
+       "y": 4
+      }
+     },
+     "grade": "flashback",
+     "sfx": [
+      [
+       "whoosh",
+       0.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "You ditched me AGAIN. For Rook. Every single time, Milo.",
+   "emotion": "angry",
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "ots:Milo>Juno",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "idle",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "angry",
+       "face": "left"
+      }
+     },
+     "grade": "flashback"
+    },
+    {
+     "set": "cafeteria",
+     "camera": "close:Juno!",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "idle",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "point",
+       "face": "left"
+      }
+     },
+     "grade": "flashback"
+    }
+   ]
+  },
+  {
+   "speaker": "Rook",
+   "text": "Bro, come ON. The party's waiting.",
+   "emotion": "excited",
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "medium:Rook",
+     "actors": {
+      "Rook": {
+       "x": 3.5,
+       "action": "wave",
+       "face": "left",
+       "y": 3
+      },
+      "Milo": {
+       "x": -1.3,
+       "action": "idle",
+       "face": "right"
+      }
+     },
+     "grade": "flashback"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I left. I didn't even say sorry.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "walk",
+       "face": "front",
+       "to": 3.5
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "sad",
+       "face": "left"
+      },
+      "Rook": {
+       "x": 4,
+       "action": "laugh",
+       "face": "left",
+       "y": 3
+      }
+     },
+     "grade": "flashback"
+    },
+    {
+     "set": "cafeteria",
+     "camera": "close:Juno",
+     "actors": {
+      "Juno": {
+       "x": 1.3,
+       "action": "sad",
+       "face": "left"
+      }
+     },
+     "grade": "flashback"
+    }
+   ]
+  },
+  {
+   "speaker": null,
+   "duration": 1.2,
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "look_up",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "tick",
+       0.0
+      ],
+      [
+       "door",
+       0.8
+      ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "bh.town",
+      "text": "🚪 Doors opening",
+      "at": 0.0,
+      "flow": true,
+      "sub": "Please don't look back."
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I got on.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "train",
+     "camera": "hall",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "walk",
+       "face": "away",
+       "y": -6,
+       "to": 0
+      }
+     },
+     "sfx": [
+      [
+       "whoosh",
+       0.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Every seat was taken. Everyone held a ticket. And nobody would LOOK at me.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "train",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "nervous",
+       "face": "front"
+      },
+      "Stranger": {
+       "x": -1.8,
+       "action": "idle",
+       "face": "away",
+       "y": 3
+      },
+      "Student2": {
+       "x": 1.8,
+       "action": "phone",
+       "face": "away",
+       "y": 5
+      }
+     }
+    },
+    {
+     "set": "train",
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "nervous",
+       "face": "front"
+      },
+      "Stranger": {
+       "x": -1.8,
+       "action": "idle",
+       "face": "away",
+       "y": 3
+      }
+     }
+    },
+    {
+     "set": "train",
+     "camera": "orbit:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "look_down",
+       "face": "front"
+      },
+      "Student2": {
+       "x": 1.8,
+       "action": "phone",
+       "face": "away",
+       "y": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": null,
+   "duration": 0.6,
+   "shots": [
+    {
+     "set": "train",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "phone",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "buzz",
+       0.0
+      ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "lost&found",
+      "text": "🎫 Your ticket",
+      "at": 0.0,
+      "flow": true,
+      "sub": "Return to: J. · 14 Maple St"
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Return to J.? Okay. Weird. Whatever.",
+   "emotion": "calm",
+   "shots": [
+    {
+     "set": "train",
+     "camera": "medium:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "shrug",
+       "face": "front"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "First stop: the arcade street. One girl stepped off the train…",
+   "emotion": "calm",
+   "shots": [
+    {
+     "set": "train",
+     "camera": "medium:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "look_up",
+       "face": "left"
+      }
+     },
+     "sfx": [
+      [
+       "door",
+       0.0
+      ]
+     ]
+    },
+    {
+     "set": "neon_street",
+     "camera": "drone",
+     "actors": {
+      "Student2": {
+       "x": -1,
+       "action": "walk",
+       "face": "front",
+       "y": 1,
+       "to": 0.5
+      },
+      "Student3": {
+       "x": 2.5,
+       "action": "idle",
+       "face": "left",
+       "y": 1
+      }
+     },
+     "sfx": [
+      [
+       "whoosh",
+       0.0
+      ]
+     ],
+     "weight": 1.2
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "…and a little kid ran up and hugged her like he'd been looking for her for MONTHS.",
+   "emotion": "calm",
+   "shots": [
+    {
+     "set": "neon_street",
+     "camera": "two",
+     "actors": {
+      "Student2": {
+       "x": -0.8,
+       "action": "idle",
+       "face": "right"
+      },
+      "Student3": {
+       "x": 0.8,
+       "action": "laugh",
+       "face": "left"
+      }
+     }
+    },
+    {
+     "set": "neon_street",
+     "camera": "orbit:Student3",
+     "actors": {
+      "Student2": {
+       "x": -0.8,
+       "action": "idle",
+       "face": "right"
+      },
+      "Student3": {
+       "x": 0.8,
+       "action": "laugh",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Cute. Still didn't explain MY ticket.",
+   "emotion": "calm",
+   "shots": [
+    {
+     "set": "train",
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "shrug",
+       "face": "front"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then the train stopped again. On a ROOFTOP.",
+   "emotion": "excited",
+   "shots": [
+    {
+     "set": "train",
+     "camera": "two",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "look_up",
+       "face": "front"
+      },
+      "Stranger": {
+       "x": -1.8,
+       "action": "idle",
+       "face": "away",
+       "y": 3
+      }
+     },
+     "sfx": [
+      [
+       "door",
+       0.0
+      ]
+     ]
+    },
+    {
+     "set": "rooftop",
+     "camera": "drone",
+     "actors": {
+      "Rook": {
+       "x": 0,
+       "action": "laugh",
+       "face": "front",
+       "y": 4
+      },
+      "Student1": {
+       "x": -3,
+       "action": "wave",
+       "face": "right",
+       "y": 3
+      },
+      "Student3": {
+       "x": 3,
+       "action": "laugh",
+       "face": "left",
+       "y": 5
+      }
+     },
+     "sfx": [
+      [
+       "whoosh",
+       0.0
+      ]
+     ],
+     "weight": 1.3
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Rook's party. I ran straight to him.",
+   "emotion": "excited",
+   "shots": [
+    {
+     "set": "rooftop",
+     "camera": "dolly",
+     "actors": {
+      "Milo": {
+       "x": -4,
+       "action": "run",
+       "face": "front",
+       "to": -1.3
+      },
+      "Rook": {
+       "x": 1.3,
+       "action": "laugh",
+       "face": "front"
+      },
+      "Student1": {
+       "x": -3,
+       "action": "wave",
+       "face": "right",
+       "y": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Rook! Rook, it's ME!",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "rooftop",
+     "camera": "ots:Milo>Rook",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "wave",
+       "face": "right"
+      },
+      "Rook": {
+       "x": 1.3,
+       "action": "laugh",
+       "face": "front"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "He looked right through me. His friends walked through me like I was AIR.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "rooftop",
+     "camera": "close:Rook!",
+     "actors": {
+      "Rook": {
+       "x": 1.3,
+       "action": "idle",
+       "face": "front"
+      },
+      "Milo": {
+       "x": -1.3,
+       "action": "nervous",
+       "face": "right"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Rook",
+   "text": "Milo? Nah, he's off crying to Juno again. Who even cares?",
+   "emotion": "laugh",
+   "shots": [
+    {
+     "set": "rooftop",
+     "camera": "medium:Rook",
+     "actors": {
+      "Rook": {
+       "x": 1.3,
+       "action": "laugh",
+       "face": "left"
+      },
+      "Student1": {
+       "x": 3.5,
+       "action": "laugh",
+       "face": "left",
+       "y": 2
+      }
+     }
+    },
+    {
+     "set": "rooftop",
+     "camera": "whip:Rook>Milo",
+     "actors": {
+      "Rook": {
+       "x": 1.3,
+       "action": "laugh",
+       "face": "left"
+      },
+      "Milo": {
+       "x": -1.3,
+       "action": "sad",
+       "face": "right"
+      }
+     },
+     "sfx": [
+      [
+       "impact",
+       0.2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Wow. Okay. Got it.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "set": "rooftop",
+     "camera": "orbit:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "sad",
+       "face": "front"
+      }
+     },
+     "grade": "cold"
+    }
+   ]
+  },
+  {
+   "speaker": null,
+   "duration": 0.8,
+   "shots": [
+    {
+     "set": "train",
+     "camera": "hall",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "walk",
+       "face": "away",
+       "y": -6
+      }
+     },
+     "sfx": [
+      [
+       "door",
+       0.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Back on the train, I finally read the sign over the door.",
+   "emotion": "calm",
+   "shots": [
+    {
+     "set": "train",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "look_up",
+       "face": "away",
+       "y": 4
+      },
+      "Stranger": {
+       "x": -1.8,
+       "action": "idle",
+       "face": "away",
+       "y": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": null,
+   "duration": 0.5,
+   "shots": [
+    {
+     "set": "train",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "look_up",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "impact",
+       0.0
+      ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "lost&found",
+      "text": "🚆 LOST & FOUND EXPRESS",
+      "at": 0.0,
+      "flow": true,
+      "sub": "We bring lost things back to whoever misses them."
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Lost THINGS. Not people who lost something.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "train",
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "shock",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "riser",
+       0.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Nobody looked at me because I wasn't a passenger. I was the thing that got LOST.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "train",
+     "camera": "orbit:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "nervous",
+       "face": "front"
+      },
+      "Stranger": {
+       "x": -1.8,
+       "action": "idle",
+       "face": "away",
+       "y": 3
+      },
+      "Student2": {
+       "x": 1.8,
+       "action": "phone",
+       "face": "away",
+       "y": 5
+      }
+     }
+    },
+    {
+     "set": "train",
+     "camera": "top",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "look_up",
+       "face": "front"
+      },
+      "Stranger": {
+       "x": -1.8,
+       "action": "idle",
+       "face": "away",
+       "y": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": null,
+   "duration": 0.7,
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "drone",
+     "actors": {
+      "Juno": {
+       "x": 1.5,
+       "action": "sad",
+       "face": "front",
+       "y": 2
+      }
+     },
+     "sfx": [
+      [
+       "tick",
+       0.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Fourteen Maple Street. Juno's house.",
+   "emotion": "calm",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "dolly",
+     "actors": {
+      "Milo": {
+       "x": -3.5,
+       "action": "walk",
+       "face": "front",
+       "to": -1.3
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "sad",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "Milo? I wrote your name on a lost and found card. Like an idiot.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "ots:Milo>Juno",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "idle",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "nervous",
+       "face": "left"
+      }
+     }
+    },
+    {
+     "set": "snow_town",
+     "camera": "close:Juno",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "idle",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "sad",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "I sat by the window all night. I kept thinking you'd just… forget me.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "medium:Juno",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "idle",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "sad",
+       "face": "left"
+      }
+     }
+    },
+    {
+     "set": "snow_town",
+     "camera": "two",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "look_down",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "sad",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I'm sorry, Juno. For real this time.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "sad",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "idle",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "J. Return to Juno.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "smirk",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "idle",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "You came BACK.",
+   "emotion": "excited",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "orbit:Juno",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "idle",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "wave",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": null,
+   "duration": 0.5,
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "phone_shock",
+       "face": "front"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "idle",
+       "face": "left"
+      }
+     },
+     "sfx": [
+      [
+       "ping",
+       0.0
+      ]
+     ],
+     "music": "stop",
+     "overlay": {
+      "type": "notification",
+      "app": "lost&found",
+      "text": "🚆 Next pickup: ROOK",
+      "at": 0.0,
+      "flow": true,
+      "sub": "Reported lost by: Milo"
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Wait. I never reported Rook missing… did I?",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "whip:Juno>Milo",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "shock",
+       "face": "front"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "idle",
+       "face": "left"
+      }
+     },
+     "end": "black"
+    }
+   ]
+  }
+ ],
+ "review_warnings": []
+}

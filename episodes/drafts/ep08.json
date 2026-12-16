@@ -1,0 +1,1223 @@
+{
+ "id": "ep08",
+ "title": "The campfire grants your wish… to the person across from you 🔥",
+ "thumbnail_text": "WRONG PERSON?!",
+ "description": "In Brickhollow, the Founders' campfire grants one wish a year. Catch: it goes to whoever sits across from you.\n\nNew Brickhollow story every day. Who would YOU want across from you?",
+ "tags": [
+  "brickhollow",
+  "story",
+  "animation",
+  "plot twist",
+  "campfire",
+  "wish",
+  "crush",
+  "in this town"
+ ],
+ "set": "forest",
+ "time": "night",
+ "music": "tense",
+ "tail": 1.6,
+ "lines": [
+  {
+   "speaker": null,
+   "duration": 0.7,
+   "shots": [
+    {
+     "set": "forest",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": 1.2,
+       "action": "sit+phone_shock",
+       "face": "front",
+       "y": 3
+      }
+     },
+     "sfx": [
+      [
+       "ping",
+       0.0
+      ],
+      [
+       "impact",
+       0.3
+      ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "bh.campfire",
+      "text": "🔥 Wish granted",
+      "at": 0.0,
+      "flow": true,
+      "sub": "Recipient: THEO"
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I whispered a wish into a magic campfire.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "forest",
+     "camera": "drone",
+     "actors": {
+      "Milo": {
+       "x": 1.2,
+       "action": "sit",
+       "face": "right",
+       "y": 3
+      },
+      "Theo": {
+       "x": 6.8,
+       "action": "sit",
+       "face": "left",
+       "y": 3
+      },
+      "Juno": {
+       "x": 4,
+       "action": "sit",
+       "face": "front",
+       "y": 6
+      },
+      "Rook": {
+       "x": 4,
+       "action": "sit",
+       "face": "away",
+       "y": 0.2
+      }
+     },
+     "sfx": [
+      [
+       "whoosh",
+       0.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "By morning, it came true… for the WRONG guy.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "forest",
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": 1.2,
+       "action": "sit+nervous",
+       "face": "right",
+       "y": 3
+      },
+      "Theo": {
+       "x": 6.8,
+       "action": "sit",
+       "face": "left",
+       "y": 3
+      },
+      "Juno": {
+       "x": 4,
+       "action": "sit",
+       "face": "front",
+       "y": 6
+      },
+      "Rook": {
+       "x": 4,
+       "action": "sit",
+       "face": "away",
+       "y": 0.2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Me, Theo, Juno and Rook. Four friends, one fire, the last night before winter break.",
+   "emotion": "calm",
+   "shots": [
+    {
+     "set": "forest",
+     "camera": "dolly",
+     "actors": {
+      "Milo": {
+       "x": 1.2,
+       "action": "sit",
+       "face": "right",
+       "y": 3
+      },
+      "Theo": {
+       "x": 6.8,
+       "action": "sit",
+       "face": "left",
+       "y": 3
+      },
+      "Juno": {
+       "x": 4,
+       "action": "sit+laugh",
+       "face": "front",
+       "y": 6
+      },
+      "Rook": {
+       "x": 4,
+       "action": "sit",
+       "face": "away",
+       "y": 0.2
+      }
+     }
+    },
+    {
+     "set": "forest",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": 1.2,
+       "action": "sit",
+       "face": "right",
+       "y": 3
+      },
+      "Theo": {
+       "x": 6.8,
+       "action": "sit+laugh",
+       "face": "left",
+       "y": 3
+      },
+      "Juno": {
+       "x": 4,
+       "action": "sit+laugh",
+       "face": "front",
+       "y": 6
+      },
+      "Rook": {
+       "x": 4,
+       "action": "sit",
+       "face": "away",
+       "y": 0.2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Once a year, that campfire grants every wish you whisper into it.",
+   "emotion": "calm",
+   "shots": [
+    {
+     "set": "forest",
+     "camera": "orbit:Milo",
+     "actors": {
+      "Milo": {
+       "x": 1.2,
+       "action": "sit",
+       "face": "right",
+       "y": 3
+      },
+      "Theo": {
+       "x": 6.8,
+       "action": "sit",
+       "face": "left",
+       "y": 3
+      },
+      "Juno": {
+       "x": 4,
+       "action": "sit",
+       "face": "front",
+       "y": 6
+      },
+      "Rook": {
+       "x": 4,
+       "action": "sit",
+       "face": "away",
+       "y": 0.2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "But it gives your wish to whoever's sitting right ACROSS from you.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "forest",
+     "camera": "top",
+     "actors": {
+      "Milo": {
+       "x": 1.2,
+       "action": "sit",
+       "face": "right",
+       "y": 3
+      },
+      "Theo": {
+       "x": 6.8,
+       "action": "sit",
+       "face": "left",
+       "y": 3
+      },
+      "Juno": {
+       "x": 4,
+       "action": "sit",
+       "face": "front",
+       "y": 6
+      },
+      "Rook": {
+       "x": 4,
+       "action": "sit",
+       "face": "away",
+       "y": 0.2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Nobody told me that part until AFTER.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "forest",
+     "camera": "medium:Milo",
+     "actors": {
+      "Milo": {
+       "x": 1.2,
+       "action": "sit+shrug",
+       "face": "right",
+       "y": 3
+      },
+      "Theo": {
+       "x": 6.8,
+       "action": "sit",
+       "face": "left",
+       "y": 3
+      },
+      "Juno": {
+       "x": 4,
+       "action": "sit",
+       "face": "front",
+       "y": 6
+      },
+      "Rook": {
+       "x": 4,
+       "action": "sit",
+       "face": "away",
+       "y": 0.2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I leaned in and whispered: I want the whole school to finally NOTICE me.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "forest",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": 1.2,
+       "action": "sit+whisper",
+       "face": "right",
+       "y": 3
+      },
+      "Theo": {
+       "x": 6.8,
+       "action": "sit",
+       "face": "left",
+       "y": 3
+      },
+      "Juno": {
+       "x": 4,
+       "action": "sit",
+       "face": "front",
+       "y": 6
+      },
+      "Rook": {
+       "x": 4,
+       "action": "sit",
+       "face": "away",
+       "y": 0.2
+      }
+     },
+     "sfx": [
+      [
+       "riser",
+       0.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": null,
+   "duration": 0.6,
+   "shots": [
+    {
+     "set": "hallway",
+     "camera": "hall",
+     "actors": {
+      "Student1": {
+       "x": -3.5,
+       "action": "phone",
+       "face": "right",
+       "y": 2
+      },
+      "Student2": {
+       "x": 3.5,
+       "action": "wave",
+       "face": "left",
+       "y": 2
+      },
+      "Student3": {
+       "x": -1,
+       "action": "show_phone",
+       "face": "right",
+       "y": 5
+      },
+      "Theo": {
+       "x": 0,
+       "action": "walk",
+       "face": "front",
+       "y": -2,
+       "to": 0
+      }
+     },
+     "sfx": [
+      [
+       "whoosh",
+       0.0
+      ],
+      [
+       "ping",
+       0.2
+      ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "bh.social",
+      "text": "📈 @theo_bh",
+      "at": 0.0,
+      "flow": true,
+      "sub": "+48,000 followers overnight"
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Next morning, everybody knew THEO.",
+   "emotion": "angry",
+   "shots": [
+    {
+     "set": "hallway",
+     "camera": "wide",
+     "actors": {
+      "Student1": {
+       "x": -3.5,
+       "action": "phone",
+       "face": "right",
+       "y": 2
+      },
+      "Student2": {
+       "x": 3.5,
+       "action": "wave",
+       "face": "left",
+       "y": 2
+      },
+      "Student3": {
+       "x": -1,
+       "action": "show_phone",
+       "face": "right",
+       "y": 5
+      },
+      "Theo": {
+       "x": 0,
+       "action": "wave",
+       "face": "front"
+      },
+      "Milo": {
+       "x": -3.5,
+       "action": "cross",
+       "face": "right",
+       "y": -2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "People were filming him. Asking for selfies. A TEACHER asked for his autograph.",
+   "emotion": "angry",
+   "shots": [
+    {
+     "set": "hallway",
+     "camera": "medium:Theo",
+     "actors": {
+      "Student1": {
+       "x": -3.5,
+       "action": "phone",
+       "face": "right",
+       "y": 2
+      },
+      "Student2": {
+       "x": 3.5,
+       "action": "wave",
+       "face": "left",
+       "y": 2
+      },
+      "Student3": {
+       "x": -1,
+       "action": "show_phone",
+       "face": "right",
+       "y": 5
+      },
+      "Theo": {
+       "x": 0,
+       "action": "laugh",
+       "face": "front"
+      }
+     }
+    },
+    {
+     "set": "gym",
+     "camera": "drone",
+     "actors": {
+      "Student1": {
+       "x": -3.5,
+       "action": "phone",
+       "face": "right",
+       "y": 2
+      },
+      "Student2": {
+       "x": 3.5,
+       "action": "wave",
+       "face": "left",
+       "y": 2
+      },
+      "Student3": {
+       "x": -1,
+       "action": "show_phone",
+       "face": "right",
+       "y": 5
+      },
+      "Theo": {
+       "x": 0,
+       "action": "wave",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "whoosh",
+       0.0
+      ]
+     ],
+     "weight": 1.2
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "My locker? Covered in HIS posters.",
+   "emotion": "angry",
+   "shots": [
+    {
+     "set": "hallway",
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1,
+       "action": "angry",
+       "face": "right"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Theo",
+   "text": "Dude, I don't know what's happening! I literally just walked in!",
+   "emotion": "laugh",
+   "shots": [
+    {
+     "set": "gym",
+     "camera": "medium:Theo",
+     "actors": {
+      "Student1": {
+       "x": -3.5,
+       "action": "phone",
+       "face": "right",
+       "y": 2
+      },
+      "Student2": {
+       "x": 3.5,
+       "action": "wave",
+       "face": "left",
+       "y": 2
+      },
+      "Student3": {
+       "x": -1,
+       "action": "show_phone",
+       "face": "right",
+       "y": 5
+      },
+      "Theo": {
+       "x": 1.3,
+       "action": "laugh",
+       "face": "left"
+      }
+     }
+    },
+    {
+     "set": "gym",
+     "camera": "top",
+     "actors": {
+      "Student1": {
+       "x": -3.5,
+       "action": "phone",
+       "face": "right",
+       "y": 2
+      },
+      "Student2": {
+       "x": 3.5,
+       "action": "wave",
+       "face": "left",
+       "y": 2
+      },
+      "Student3": {
+       "x": -1,
+       "action": "show_phone",
+       "face": "right",
+       "y": 5
+      },
+      "Theo": {
+       "x": 0,
+       "action": "shrug",
+       "face": "front"
+      },
+      "Milo": {
+       "x": -2.5,
+       "action": "angry",
+       "face": "right"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "That was MY wish! You were sitting across from me!",
+   "emotion": "angry",
+   "shots": [
+    {
+     "set": "gym",
+     "camera": "ots:Milo>Theo",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "angry",
+       "face": "right"
+      },
+      "Theo": {
+       "x": 1.3,
+       "action": "shrug",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Theo",
+   "text": "Okay, okay. But I made a wish too. And guess who was across from ME.",
+   "emotion": "calm",
+   "shots": [
+    {
+     "set": "gym",
+     "camera": "close:Theo",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "idle",
+       "face": "right"
+      },
+      "Theo": {
+       "x": 1.3,
+       "action": "smirk",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "What did you wish for?",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "gym",
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "nervous",
+       "face": "right"
+      },
+      "Theo": {
+       "x": 1.3,
+       "action": "idle",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Theo",
+   "text": "That Juno would finally notice you.",
+   "emotion": "calm",
+   "shots": [
+    {
+     "set": "gym",
+     "camera": "close:Theo!",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "idle",
+       "face": "right"
+      },
+      "Theo": {
+       "x": 1.3,
+       "action": "smirk",
+       "face": "left"
+      }
+     },
+     "sfx": [
+      [
+       "impact",
+       0.2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": null,
+   "duration": 0.5,
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "drone",
+     "actors": {
+      "Juno": {
+       "x": 2.5,
+       "action": "walk",
+       "face": "left",
+       "to": 1.3
+      },
+      "Milo": {
+       "x": -1.3,
+       "action": "idle",
+       "face": "right"
+      },
+      "Student1": {
+       "x": -6,
+       "action": "sit",
+       "face": "right",
+       "y": -1
+      }
+     },
+     "sfx": [
+      [
+       "whoosh",
+       0.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "Milo! Hey. Wanna walk home together? Like… today?",
+   "emotion": "excited",
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "ots:Milo>Juno",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "idle",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "wave",
+       "face": "left"
+      }
+     }
+    },
+    {
+     "set": "cafeteria",
+     "camera": "close:Juno",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "idle",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "idle",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Juno had NEVER said more than three words to me.",
+   "emotion": "excited",
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "laugh",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "idle",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "I've wanted to talk to you since, like, seventh grade. I just never could.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "medium:Juno",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "idle",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "nervous",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "My brain was screaming. My mouth said: cool.",
+   "emotion": "laugh",
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "two",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "shrug",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "laugh",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": null,
+   "duration": 0.6,
+   "shots": [
+    {
+     "set": "park",
+     "camera": "drone",
+     "actors": {
+      "Milo": {
+       "x": -3,
+       "action": "walk",
+       "face": "front",
+       "to": 0
+      },
+      "Juno": {
+       "x": -1.5,
+       "action": "walk",
+       "face": "front",
+       "to": 1.5
+      }
+     },
+     "time": "sunset",
+     "sfx": [
+      [
+       "whoosh",
+       0.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "We walked through the park until the sun went down. Best day of my LIFE.",
+   "emotion": "calm",
+   "shots": [
+    {
+     "set": "park",
+     "camera": "dolly",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "walk",
+       "face": "front",
+       "to": 0
+      },
+      "Juno": {
+       "x": -0.5,
+       "action": "walk",
+       "face": "front",
+       "to": 1.5
+      }
+     },
+     "time": "sunset"
+    },
+    {
+     "set": "park",
+     "camera": "two",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "laugh",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "laugh",
+       "face": "left"
+      }
+     },
+     "time": "dusk"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then I remembered. There were FOUR of us at that fire.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "park",
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "think",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "idle",
+       "face": "left"
+      }
+     },
+     "time": "dusk",
+     "sfx": [
+      [
+       "tick",
+       0.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And Juno was sitting across from ROOK.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "forest",
+     "camera": "top",
+     "actors": {
+      "Milo": {
+       "x": 1.2,
+       "action": "sit",
+       "face": "right",
+       "y": 3
+      },
+      "Theo": {
+       "x": 6.8,
+       "action": "sit",
+       "face": "left",
+       "y": 3
+      },
+      "Juno": {
+       "x": 4,
+       "action": "sit",
+       "face": "front",
+       "y": 6
+      },
+      "Rook": {
+       "x": 4,
+       "action": "sit",
+       "face": "away",
+       "y": 0.2
+      }
+     },
+     "grade": "flashback"
+    },
+    {
+     "set": "forest",
+     "camera": "close:Rook",
+     "actors": {
+      "Milo": {
+       "x": 1.2,
+       "action": "sit",
+       "face": "right",
+       "y": 3
+      },
+      "Theo": {
+       "x": 6.8,
+       "action": "sit",
+       "face": "left",
+       "y": 3
+      },
+      "Juno": {
+       "x": 4,
+       "action": "sit",
+       "face": "front",
+       "y": 6
+      },
+      "Rook": {
+       "x": 4,
+       "action": "sit+smirk",
+       "face": "away",
+       "y": 0.2
+      }
+     },
+     "grade": "flashback"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So… what did YOU wish for?",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "park",
+     "camera": "ots:Milo>Juno",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "nervous",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "idle",
+       "face": "left"
+      }
+     },
+     "time": "night"
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "That the guy I like would get EVERYTHING he wants.",
+   "emotion": "calm",
+   "shots": [
+    {
+     "set": "park",
+     "camera": "close:Juno",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "idle",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "look_down",
+       "face": "left"
+      }
+     },
+     "time": "night"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The guy you like… that's me?",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "park",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "shock",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "idle",
+       "face": "left"
+      }
+     },
+     "time": "night"
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "Yeah. Why do you look like that?",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "park",
+     "camera": "medium:Juno",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "shock",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "nervous",
+       "face": "left"
+      }
+     },
+     "time": "night"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Because your wish didn't go to me. It went to ROOK.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "park",
+     "camera": "orbit:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "shock",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "nervous",
+       "face": "left"
+      }
+     },
+     "time": "night",
+     "grade": "cold",
+     "sfx": [
+      [
+       "impact",
+       0.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": null,
+   "duration": 0.5,
+   "shots": [
+    {
+     "set": "forest",
+     "camera": "orbit:Rook",
+     "actors": {
+      "Rook": {
+       "x": 4,
+       "action": "smirk",
+       "face": "front",
+       "y": 0.2
+      }
+     },
+     "sfx": [
+      [
+       "ping",
+       0.0
+      ]
+     ],
+     "music": "stop",
+     "overlay": {
+      "type": "chat",
+      "from": "Rook",
+      "messages": [
+       [
+        "them",
+        "thanks for the wish, Juno 😏"
+       ],
+       [
+        "them",
+        "now I get EVERYTHING I want"
+       ]
+      ],
+      "at": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Okay. But what does Rook actually WANT?",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "park",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "phone_shock",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "idle",
+       "face": "left"
+      }
+     },
+     "time": "night",
+     "end": "black"
+    }
+   ]
+  }
+ ],
+ "review_warnings": []
+}
