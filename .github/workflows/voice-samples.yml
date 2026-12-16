@@ -1,0 +1,46 @@
+name: Voice samples
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ["tools/voice_samples.py"]
+
+permissions:
+  contents: write
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: pocket
+            python: "3.13"
+            pkgs: pocket-tts soundfile
+          - engine: chatterbox
+            python: "3.11"
+            pkgs: chatterbox-tts soundfile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install ${{ matrix.pkgs }}
+      - run: python tools/voice_samples.py ${{ matrix.engine }} samples
+      - name: Commit samples to the voice-samples branch
+        if: always()
+        run: |
+          git config user.name "brickhollow-bot"
+          git config user.email "brickhollow-bot@users.noreply.github.com"
+          ls samples || exit 0
+          git fetch origin voice-samples || true
+          mv samples /tmp/samples
+          git checkout -B voice-samples origin/voice-samples 2>/dev/null || git checkout --orphan voice-samples
+          git rm -rq --cached . 2>/dev/null || true
+          mkdir -p samples && cp /tmp/samples/* samples/
+          git add samples
+          git commit -m "Voice samples: ${{ matrix.engine }}"
+          for i in 1 2 3; do git pull --rebase origin voice-samples 2>/dev/null; git push origin HEAD:voice-samples && break; sleep 5; done
