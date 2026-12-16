@@ -6,8 +6,11 @@ The director brief and dialogue rules below are part of this prompt. Where they 
 
 ## Format rules (approved by Jeremy, highest priority)
 1. First-person narrator: Milo tells the story ("I…"). Narration lines have `"speaker": "Milo"`.
-2. At most 3 characters with speaking lines (Milo + up to two others). Extras (Student1–3, Stranger) may appear
-   but do not speak.
+2. **Milo's voice tells almost the whole story** (Jeremy, 16.12.2026: "only the main character narrates, others
+   rarely speak"). At least ~85 % of spoken lines are Milo; other characters get at most 2–4 short lines in the
+   whole episode, only where hearing them is the point (the betrayal line, the reveal). Milo retells what others
+   said ("Rook just laughed and said I was replaceable."). At most 3 characters with speaking lines in total.
+   Extras (Student1–3, Stranger) may appear but do not speak.
 3. The most shocking moment comes in the very first sentence (hook in under 2 seconds). Then rewind and explain.
 4. One simple premise anyone gets on first watch. No lore, no long setup, no politics of the town.
 5. The twist must follow from the premise (fair, surprising, logical) – the viewer should be able to rewatch
