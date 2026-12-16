@@ -9,7 +9,7 @@ The series is the original world **Brickhollow** (own characters, no Roblox logo
 ## Specifications
 - YouTube Shorts, 9:16, 1080 × 1920, duration about 2 minutes (105–135 s).
 - Target audience: teenagers 13–20. Natural, conversational American English.
-- Genre: drama, betrayal, secrets, unexpected but logical plot twists. No violence.
+- Genre: creepy / horror-lite mysteries, eerie town rules, betrayal, unexpected but logical plot twists. No blood, gore or violence.
 - Visual style: cinematic blocky-avatar storytelling. Location: Brickhollow.
 
 ## 1. Storyboard

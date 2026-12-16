@@ -20,7 +20,7 @@ The director brief and dialogue rules below are part of this prompt. Where they 
    notification that may stay over the next lines; otherwise the line is stretched to fit the reading time.
 8. Length 105–135 s (about 2 minutes, Jeremy's rule since 16.12.2026). Short sentences, real American teen
    speech, contractions. CAPS marks emphasised words.
-9. No violence, nothing sexual, no real brands, no real Roblox games, creators or logos.
+9. No violence or gore (creepy is fine, see Genre), nothing sexual, no real brands, no real Roblox games, creators or logos.
 
 ## 2-minute episodes: look and pacing (Jeremy, 16.12.2026: "more effort, cool backgrounds that change")
 A 2-minute Short only works if something new happens all the time. Build it like a mini movie:
@@ -41,6 +41,13 @@ A 2-minute Short only works if something new happens all the time. Build it like
 - Fill public places with extras (Student1–3, Stranger) so the world feels alive; they never speak.
 - Seasonal and trend hooks are welcome when they fit the premise (December: snow, Christmas, winter break;
   "don't ___" one-rule premises; a night train that only stops for something strange).
+
+## Genre: creepy / horror-lite (Jeremy, 17.12.2026)
+Stories lean towards horror: eerie town rules, things that are not what they seem, something watching,
+someone who isn't who they claim to be, a rule with a terrible catch, a final reveal that gives chills.
+Build dread with silence, night, empty places, flickering lights, a repeated detail that is suddenly wrong.
+Keep it YouTube-safe for teens: **no blood, gore, weapons, death shown on screen, self-harm or real-world
+violence**; the scare comes from the idea and the reveal, not from injury. Betrayal and drama still welcome.
 
 ## "In this town…" format (Jeremy, 17.12.2026: currently very successful)
 Prefer premises that open with a strange town rule, spoken by Milo in the first line:
