@@ -56,4 +56,4 @@ Each line of an episode is one shot. Its length comes from the spoken line.
 Without these secrets the workflow still renders and keeps the video as a downloadable artifact.
 Uploads are **private** until you publish them in YouTube Studio (set repository variable `YT_PRIVACY=public` to skip review).
 
-`channel.json` sets `made_for_kids`. It must match the real audience: YouTube requires an honest setting.
+`channel.json` sets `made_for_kids` (false: the target audience is 13–20). It must match the real audience: YouTube requires an honest setting. Episodes follow `prompts/director.md`.
