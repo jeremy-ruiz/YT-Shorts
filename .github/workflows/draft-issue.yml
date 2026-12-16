@@ -1,0 +1,45 @@
+name: "Drafts pushed -> render for the daily choice"
+
+# The scheduled Claude session pushes new drafts (episodes/drafts/epXX.json, usually 3 in one commit) in the
+# evening. New drafts open one choice issue and are rendered one after the other overnight; a rewritten draft
+# of an open choice is rendered again. Jeremy only approves the finished video (approve.yml).
+on:
+  push:
+    branches: [main]
+    paths: ["episodes/drafts/*.json"]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: draft-issue
+  cancel-in-progress: false
+
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      APPROVER: ${{ vars.APPROVER }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Open the choice issue or re-render a rewrite
+        run: |
+          new=()
+          for f in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'episodes/drafts/*.json'); do
+            [ -f "$f" ] || continue
+            ep=$(basename "$f" .json)
+            if gh issue list --label freigabe --state open --json body --jq '.[].body' | grep -q "batch:[a-z0-9,]*\b$ep\b"; then
+              tools/batch.sh requeue "$ep"
+            else
+              new+=("$ep")
+            fi
+          done
+          if [ ${#new[@]} -gt 0 ]; then tools/batch.sh open "${new[@]}"; fi

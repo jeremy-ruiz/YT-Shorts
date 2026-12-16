@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>TikTok login</title>
+<body style="font-family:system-ui;max-width:640px;margin:40px auto;padding:0 16px;line-height:1.5">
+<h1>TikTok login</h1>
+<p id="msg">Reading code …</p>
+<textarea id="code" rows="4" style="width:100%" readonly></textarea>
+<script>
+  const p = new URLSearchParams(location.search);
+  const code = p.get("code");
+  document.getElementById("msg").textContent = code
+    ? "Copy this code into the terminal (tools/tiktok_token.py):"
+    : "No code received: " + (p.get("error_description") || p.get("error") || "unknown error");
+  document.getElementById("code").value = code || "";
+</script>
+</body></html>

@@ -1,0 +1,94 @@
+name: "Daily: trends + new script"
+
+# Default (no ANTHROPIC_API_KEY): only collects today's YouTube trend data into data/trends/raw/.
+# The scheduled Claude session (Jeremy's Claude plan, see prompts/agents/autopilot_session.md) then does the
+# work of the trend scout, story writer and sound designer for 3 episodes and pushes the drafts;
+# draft-issue.yml opens the choice issue and renders them overnight.
+# With ANTHROPIC_API_KEY set, this workflow runs the agents over the API itself.
+# Nothing is posted until Jeremy picks one with /ok N (see approve.yml).
+on:
+  schedule:
+    - cron: "7 16 * * *"  # 17:07 Zurich (winter time), before the Claude session at ~18:47
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Write a new script even if one is still waiting for approval"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: daily-script
+  cancel-in-progress: false
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      YT_API_KEY: ${{ secrets.YT_API_KEY }}
+      CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+      CLAUDE_EFFORT: ${{ vars.CLAUDE_EFFORT }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Should we write today?
+        id: gate
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "No ANTHROPIC_API_KEY: collect trends only, the scheduled Claude session writes the script"
+            echo "go=false" >> "$GITHUB_OUTPUT"; echo "collect=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ "${{ vars.AUTOPILOT_PAUSED }}" = "true" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "Autopilot paused (repository variable AUTOPILOT_PAUSED)"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          open=$(gh issue list --label freigabe --state open --json number --jq length)
+          if [ "$open" != "0" ] && [ "${{ inputs.force }}" != "true" ]; then
+            echo "An episode is still waiting for approval - no new script today"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "go=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.go == 'true' || steps.gate.outputs.collect == 'true'
+        with:
+          python-version: "3.12"
+      - if: steps.gate.outputs.go == 'true' || steps.gate.outputs.collect == 'true'
+        run: pip install "anthropic>=2.21" requests
+      - name: Collect trend data only (no API key mode)
+        if: steps.gate.outputs.collect == 'true' && env.YT_API_KEY != ''
+        run: |
+          python -m agents.trend_scout --collect
+          git config user.name "brickhollow-bot"
+          git config user.email "brickhollow-bot@users.noreply.github.com"
+          git add data/trends/raw
+          git commit -m "Trend data $(date -u +%F)" || exit 0
+          git pull -q --rebase origin main && git push origin HEAD:main
+      - name: "Agent 1: trend scout"
+        if: steps.gate.outputs.go == 'true' && env.YT_API_KEY != ''
+        run: python -m agents.trend_scout
+      - name: "Agents 2+3: story writer and sound designer, 3 options"
+        id: write
+        if: steps.gate.outputs.go == 'true'
+        run: |
+          eps=""
+          for idea in 1 2 3; do
+            path=$(python -m agents.story_writer --idea $idea)
+            python -m agents.sound_designer "$path"
+            eps="$eps $(basename "$path" .json)"
+          done
+          echo "eps=$eps" >> "$GITHUB_OUTPUT"
+      - name: Save drafts, open the choice issue, start rendering
+        if: steps.gate.outputs.go == 'true'
+        env:
+          APPROVER: ${{ vars.APPROVER }}
+        run: |
+          git config user.name "brickhollow-bot"
+          git config user.email "brickhollow-bot@users.noreply.github.com"
+          git add episodes/drafts data/trends
+          git commit -m "Drafts${{ steps.write.outputs.eps }} (trend scout + story writer + sound designer)"
+          git pull -q --rebase origin main && git push origin HEAD:main
+          tools/batch.sh open ${{ steps.write.outputs.eps }}

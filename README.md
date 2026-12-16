@@ -15,6 +15,21 @@ Everything runs on free tools.
 | Phone overlays | Pillow | `pipeline/overlays.py` |
 | Automation | GitHub Actions, daily, 12 parallel render jobs | `.github/workflows/episode.yml` |
 
+## Agents (daily autopilot)
+
+Each area has its own specialised agent with its own prompt in `prompts/agents/`:
+
+| Agent | What it does | Code |
+| --- | --- | --- |
+| Trend scout | Finds the fastest-growing Roblox story Shorts of the last 7 days (YouTube Data API) and has Claude explain why they work | `agents/trend_scout.py` |
+| Story writer | Writes the next episode from the trend report, the director brief and Jeremy's format rules; repairs anything the renderer cannot draw | `agents/story_writer.py`, `agents/validator.py` |
+| Sound designer | Picks the music, where it stops, sound effects and voice emotion per line | `agents/sound_designer.py` |
+| Render | Voice (Chatterbox), 3D render, captions, mix | `.github/workflows/episode.yml` (unchanged) |
+| Publishers | One per platform: YouTube, Instagram Reels, Facebook Reels, TikTok; Snapchat stays manual | `agents/publish/` |
+
+Flow: `daily.yml` collects trend data → a scheduled Claude session on Jeremy's plan does the three writing agents' work (`prompts/agents/autopilot_session.md`) and pushes 3 drafts in the evening → `draft-issue.yml` opens the choice issue and `episode.yml` renders them one after the other overnight (`tools/batch.sh`) → `render-done.yml` posts each video in the issue → in the morning `/ok N` → `approve.yml` publishes option N everywhere; the others go to the archive issue (`/post epXX` there). With `ANTHROPIC_API_KEY` set, `daily.yml` runs the agents over the API instead of the Claude session.
+Setup of all accounts and keys (German): [SETUP.md](SETUP.md).
+
 ## Run locally
 
 ```bash

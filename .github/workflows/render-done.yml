@@ -1,0 +1,47 @@
+name: "Render finished -> show video, render the next one"
+
+on:
+  workflow_run:
+    workflows: ["Render and upload episode"]
+    types: [completed]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      RUN_URL: ${{ github.event.workflow_run.html_url }}
+      CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Post the video and continue the queue
+        run: |
+          ep=$(gh api "repos/${{ github.repository }}/actions/runs/$RUN_ID/artifacts" \
+                 --jq '.artifacts[].name | select(endswith("-final")) | sub("-final$"; "")' | head -n1)
+          if [ -n "$ep" ]; then
+            issue=$(gh issue list --label freigabe --state open --json number,body \
+                      --jq ".[] | select(.body | test(\"batch:[^ ]*\\\\b$ep\\\\b\")) | .number" | head -n1)
+          else  # a failed run has no video; take the choice that is rendering
+            issue=$(gh issue list --label rendern --state open --json number --jq '.[0].number // empty')
+          fi
+          if [ -z "$issue" ]; then echo "No open choice issue (manual run?)"; exit 0; fi
+          if [ "$CONCLUSION" != "success" ] || [ -z "$ep" ]; then
+            gh issue comment "$issue" --body "❌ Ein Video konnte nicht gerendert werden: $RUN_URL – \`/ok\` versucht es nochmal, \`/stop\` verwirft alle."
+            exit 0
+          fi
+          n=0; for e in $(gh issue view "$issue" --json body --jq .body | grep -o 'batch:[a-z0-9,]*' | head -n1 | cut -d: -f2 | tr ',' ' '); do
+            n=$((n + 1)); [ "$e" = "$ep" ] && break
+          done
+          title=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['title'])" "episodes/$ep.json" 2>/dev/null || echo "$ep")
+          video="https://github.com/${{ github.repository }}/raw/renders/renders/$ep.mp4"
+          gh issue comment "$issue" --body "🎞️ **Option $n: $title** – [Video ansehen]($video)"
+          tools/batch.sh next "$issue"
