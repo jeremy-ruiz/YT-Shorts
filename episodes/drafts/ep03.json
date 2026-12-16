@@ -1,0 +1,562 @@
+{
+ "id": "ep03",
+ "title": "In my town, every lie you SAY pops up on everyone's phone 📱",
+ "thumbnail_text": "SHE LIED?!",
+ "description": "In Brickhollow, every lie you say out loud goes straight to everyone's phone. Today the alert said Milo lied.\n\nNew Brickhollow story every day. Did YOU catch the clue?",
+ "tags": [
+  "brickhollow",
+  "story",
+  "animation",
+  "plot twist",
+  "school",
+  "lie detector",
+  "in this town",
+  "crush"
+ ],
+ "set": "hallway",
+ "time": "day",
+ "music": "tense",
+ "tail": 1.6,
+ "lines": [
+  {
+   "speaker": null,
+   "duration": 0.6,
+   "shots": [
+    {
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "phone_shock",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "ping",
+       0.0
+      ],
+      [
+       "impact",
+       0.25
+      ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "bh.truth",
+      "text": "🚨 LIE DETECTED: Milo",
+      "at": 0.0,
+      "flow": true
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The whole school just got an alert that I LIED.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "camera": "hall",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": 2,
+       "action": "phone_shock",
+       "face": "front"
+      },
+      "Student1": {
+       "x": -3,
+       "y": 0,
+       "action": "point+laugh",
+       "face": "right"
+      },
+      "Student2": {
+       "x": 3,
+       "y": 1,
+       "action": "phone",
+       "face": "left"
+      },
+      "Student3": {
+       "x": 2.5,
+       "y": 9,
+       "action": "laugh",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Rook",
+   "text": "Bro. What did you DO?",
+   "interrupt": true,
+   "shots": [
+    {
+     "camera": "close:Rook",
+     "actors": {
+      "Rook": {
+       "x": 1.5,
+       "action": "laugh",
+       "face": "left"
+      },
+      "Milo": {
+       "x": -1.5,
+       "action": "nervous",
+       "face": "right"
+      }
+     }
+    }
+   ],
+   "emotion": "laugh"
+  },
+  {
+   "speaker": "Milo",
+   "text": "In Brickhollow, every lie you say OUT LOUD shows up on everyone's phone.",
+   "shots": [
+    {
+     "weight": 1,
+     "camera": "hall",
+     "actors": {
+      "Student1": {
+       "x": -2.5,
+       "y": 0,
+       "action": "phone_shock",
+       "face": "front"
+      },
+      "Student2": {
+       "x": 2.5,
+       "y": 3,
+       "action": "phone_shock",
+       "face": "front"
+      },
+      "Student3": {
+       "x": 0,
+       "y": 8,
+       "action": "phone",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "ping",
+       0.0
+      ]
+     ]
+    },
+    {
+     "weight": 1,
+     "camera": "medium:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": 4,
+       "action": "show_phone",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "whoosh",
+       0.0
+      ]
+     ]
+    }
+   ],
+   "emotion": "calm"
+  },
+  {
+   "speaker": "Milo",
+   "text": "So nobody here lies. Like, EVER.",
+   "shots": [
+    {
+     "camera": "two",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "shrug",
+       "face": "right"
+      },
+      "Rook": {
+       "x": 1.3,
+       "action": "cross",
+       "face": "left"
+      }
+     }
+    }
+   ],
+   "emotion": "calm"
+  },
+  {
+   "speaker": "Rook",
+   "text": "Okay, so what'd you lie about?",
+   "shots": [
+    {
+     "camera": "ots:Milo>Rook",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "idle",
+       "face": "right"
+      },
+      "Rook": {
+       "x": 1.3,
+       "action": "talk",
+       "face": "left"
+      }
+     }
+    }
+   ],
+   "emotion": "calm"
+  },
+  {
+   "speaker": "Milo",
+   "text": "NOTHING! I swear!",
+   "emotion": "angry",
+   "shots": [
+    {
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "angry",
+       "face": "right"
+      },
+      "Rook": {
+       "x": 1.3,
+       "action": "idle",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": null,
+   "duration": 0.4,
+   "shots": [
+    {
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "phone_shock",
+       "face": "front"
+      },
+      "Rook": {
+       "x": 1.3,
+       "action": "idle",
+       "face": "left"
+      }
+     },
+     "sfx": [
+      [
+       "ping",
+       0.0
+      ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "bh.truth",
+      "text": "Milo said: \"I'm fine.\"",
+      "sub": "Result: FALSE",
+      "at": 0.0,
+      "flow": true
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Wait. This morning.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "camera": "medium:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": 4,
+       "action": "think",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "whoosh",
+       0.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "You good? You've been staring at your phone all day.",
+   "shots": [
+    {
+     "set": "classroom",
+     "camera": "close:Juno",
+     "actors": {
+      "Juno": {
+       "x": 1.5,
+       "action": "sit+talk",
+       "face": "left"
+      },
+      "Milo": {
+       "x": -1.5,
+       "action": "sit+phone",
+       "face": "right"
+      }
+     }
+    }
+   ],
+   "emotion": "calm"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Yeah. I'm fine.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "set": "classroom",
+     "camera": "close:Milo",
+     "actors": {
+      "Juno": {
+       "x": 1.5,
+       "action": "sit+idle",
+       "face": "left"
+      },
+      "Milo": {
+       "x": -1.5,
+       "action": "sit+look_down",
+       "face": "right"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Rook",
+   "text": "Dude. Your phone thinks you're NOT fine.",
+   "shots": [
+    {
+     "camera": "close:Rook",
+     "actors": {
+      "Rook": {
+       "x": 1.3,
+       "action": "point",
+       "face": "left"
+      },
+      "Milo": {
+       "x": -1.3,
+       "action": "sad",
+       "face": "right"
+      }
+     }
+    }
+   ],
+   "emotion": "shocked"
+  },
+  {
+   "speaker": "Milo",
+   "text": "...It's right. Look what Juno sent the group chat last night.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "camera": "ots:Rook>Milo",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "show_phone+sad",
+       "face": "right"
+      },
+      "Rook": {
+       "x": 1.3,
+       "action": "idle",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": null,
+   "duration": 0.5,
+   "shots": [
+    {
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "phone",
+       "face": "front"
+      }
+     },
+     "overlay": {
+      "type": "chat",
+      "messages": [
+       [
+        "them",
+        "Ava: so do u like Milo or not"
+       ],
+       [
+        "them",
+        "Juno: lol no. I don't like Milo like that"
+       ]
+      ],
+      "at": 0.0,
+      "flow": true,
+      "from": "the squad 🔒"
+     },
+     "sfx": [
+      [
+       "buzz",
+       0.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Rook",
+   "text": "Oof. Okay, that's rough.",
+   "shots": [
+    {
+     "camera": "two",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "sad",
+       "face": "front"
+      },
+      "Rook": {
+       "x": 1.3,
+       "action": "nervous",
+       "face": "left"
+      }
+     }
+    }
+   ],
+   "emotion": "sad"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then Juno walked up. And said it to my FACE.",
+   "shots": [
+    {
+     "weight": 1,
+     "camera": "hall",
+     "actors": {
+      "Juno": {
+       "x": 0,
+       "y": 8,
+       "action": "walk",
+       "face": "front",
+       "to": 3
+      },
+      "Milo": {
+       "x": -1.3,
+       "y": 2,
+       "action": "nervous",
+       "face": "full_left"
+      }
+     },
+     "sfx": [
+      [
+       "riser",
+       0.0
+      ]
+     ]
+    }
+   ],
+   "emotion": "sad"
+  },
+  {
+   "speaker": "Juno",
+   "text": "Milo. For the record? I don't like you. Okay?",
+   "emotion": "calm",
+   "shots": [
+    {
+     "camera": "close:Juno!",
+     "actors": {
+      "Juno": {
+       "x": 1.3,
+       "action": "cross",
+       "face": "left"
+      },
+      "Milo": {
+       "x": -1.3,
+       "action": "sad",
+       "face": "right"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": null,
+   "duration": 0.6,
+   "shots": [
+    {
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "phone_shock",
+       "face": "front"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "nervous",
+       "face": "left"
+      }
+     },
+     "sfx": [
+      [
+       "ping",
+       0.0
+      ],
+      [
+       "impact",
+       0.2
+      ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "bh.truth",
+      "text": "🚨 LIE DETECTED: Juno",
+      "at": 0.0,
+      "hold": 2.8
+     },
+     "music": "stop"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Wait... she LIED?",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "camera": "whip:Milo>Juno",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "shock",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 1.3,
+       "action": "nervous",
+       "face": "full_left"
+      }
+     },
+     "end": "black"
+    }
+   ]
+  }
+ ],
+ "review_warnings": [],
+ "sound_notes": "Tense bed under the lie alerts; it cuts out on Juno's alert so the twist ping lands in silence."
+}

@@ -1,0 +1,533 @@
+{
+ "id": "ep05",
+ "title": "Whoever finds the gold key runs the school. I found it 🔑",
+ "thumbnail_text": "IT FLIPPED?!",
+ "description": "Once a year a gold key is hidden at Brickhollow High. Whoever finds it makes the rules. Milo should have read the tag.\n\nNew Brickhollow story every day. What would YOUR first rule be?",
+ "tags": [
+  "brickhollow",
+  "story",
+  "animation",
+  "plot twist",
+  "school",
+  "betrayal",
+  "in this town",
+  "rules"
+ ],
+ "set": "hallway",
+ "time": "day",
+ "music": "tense",
+ "tail": 1.6,
+ "lines": [
+  {
+   "speaker": null,
+   "duration": 0.6,
+   "shots": [
+    {
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "phone_shock",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "ping",
+       0.0
+      ],
+      [
+       "impact",
+       0.25
+      ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "bh.school",
+      "text": "🔑 GOLD KEY FOUND by Milo",
+      "at": 0.0,
+      "flow": true
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I found the gold key. Now the WHOLE school has to do what I say.",
+   "emotion": "excited",
+   "shots": [
+    {
+     "camera": "hall",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": 2,
+       "action": "show_phone",
+       "face": "front"
+      },
+      "Student1": {
+       "x": -3,
+       "y": 0,
+       "action": "shock",
+       "face": "right"
+      },
+      "Student2": {
+       "x": 3,
+       "y": 1,
+       "action": "phone_shock",
+       "face": "left"
+      },
+      "Student3": {
+       "x": 2.5,
+       "y": 9,
+       "action": "point",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Once a year, a gold key gets hidden at school. Whoever finds it makes the rules.",
+   "shots": [
+    {
+     "weight": 1,
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "walk",
+       "face": "right",
+       "to": 0
+      }
+     },
+     "sfx": [
+      [
+       "whoosh",
+       0.0
+      ]
+     ]
+    },
+    {
+     "weight": 1,
+     "camera": "low:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "smirk",
+       "face": "front"
+      }
+     }
+    }
+   ],
+   "emotion": "calm"
+  },
+  {
+   "speaker": "Theo",
+   "text": "Dude, it was just sitting in your locker? Lucky.",
+   "emotion": "calm",
+   "shots": [
+    {
+     "camera": "close:Theo",
+     "actors": {
+      "Theo": {
+       "x": 1.3,
+       "action": "lean",
+       "face": "left"
+      },
+      "Milo": {
+       "x": -1.3,
+       "action": "idle",
+       "face": "right"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "There's a tag. 'Rules end at midnight.' Whatever.",
+   "shots": [
+    {
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "look_down",
+       "face": "front"
+      },
+      "Theo": {
+       "x": 1.3,
+       "action": "idle",
+       "face": "left"
+      }
+     },
+     "overlay": {
+      "type": "notification",
+      "app": "Gold Key",
+      "text": "Rules end at midnight.",
+      "sub": "Or they flip.",
+      "at": 0.0
+     },
+     "sfx": [
+      [
+       "ping",
+       0.0
+      ]
+     ]
+    }
+   ],
+   "emotion": "calm"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Rule one, no homework. Rule two, Juno sits with me at lunch.",
+   "emotion": "excited",
+   "shots": [
+    {
+     "weight": 1,
+     "camera": "two",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "point",
+       "face": "right"
+      },
+      "Theo": {
+       "x": 1.3,
+       "action": "laugh",
+       "face": "left"
+      }
+     }
+    },
+    {
+     "weight": 1,
+     "set": "classroom",
+     "camera": "close:Juno",
+     "actors": {
+      "Juno": {
+       "x": 1.5,
+       "action": "sit+cross",
+       "face": "left"
+      },
+      "Milo": {
+       "x": -1.5,
+       "action": "sit+smirk",
+       "face": "right"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "Wow. Okay. Romantic.",
+   "emotion": "calm",
+   "shots": [
+    {
+     "set": "classroom",
+     "camera": "ots:Milo>Juno",
+     "actors": {
+      "Juno": {
+       "x": 1.5,
+       "action": "sit+shrug",
+       "face": "left"
+      },
+      "Milo": {
+       "x": -1.5,
+       "action": "sit+idle",
+       "face": "right"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Theo",
+   "text": "Bro, go BIGGER. Make it last forever.",
+   "shots": [
+    {
+     "camera": "close:Theo!",
+     "actors": {
+      "Theo": {
+       "x": 1.3,
+       "action": "smirk",
+       "face": "left"
+      },
+      "Milo": {
+       "x": -1.3,
+       "action": "think",
+       "face": "right"
+      }
+     },
+     "sfx": [
+      [
+       "tick",
+       0.0
+      ]
+     ]
+    }
+   ],
+   "emotion": "calm"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Rule three. My rules last FOREVER.",
+   "emotion": "excited",
+   "shots": [
+    {
+     "camera": "low:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "point",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "impact",
+       0.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": null,
+   "duration": 0.5,
+   "shots": [
+    {
+     "set": "bedroom",
+     "camera": "medium:Milo",
+     "actors": {
+      "Milo": {
+       "x": 3.0,
+       "y": 5.2,
+       "action": "sit+phone",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "tick",
+       0.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": null,
+   "duration": 0.6,
+   "shots": [
+    {
+     "set": "bedroom",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": 3.0,
+       "y": 5.2,
+       "action": "sit+phone_shock",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "ping",
+       0.0
+      ],
+      [
+       "impact",
+       0.2
+      ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "Gold Key",
+      "text": "12:00 AM. Your rules can't end.",
+      "sub": "So they FLIP. Forever.",
+      "at": 0.0,
+      "flow": true
+     },
+     "music": "stop"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Flip? What do you mean, FLIP?",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "bedroom",
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": 3.0,
+       "y": 5.2,
+       "action": "sit+shock",
+       "face": "front"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "Milo, I literally can't sit near you. Like, EVER.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "camera": "hall",
+     "actors": {
+      "Juno": {
+       "x": 1,
+       "y": 3,
+       "action": "walk",
+       "face": "away",
+       "to": 3
+      },
+      "Milo": {
+       "x": -1.3,
+       "y": 2,
+       "action": "sad",
+       "face": "full_right"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": null,
+   "duration": 0.4,
+   "shots": [
+    {
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "phone_shock",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "ping",
+       0.0
+      ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "bh.school",
+      "text": "Homework for Milo: DOUBLE",
+      "sub": "Forever",
+      "at": 0.0,
+      "flow": true
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Theo",
+   "text": "Yeah. Same thing happened to me last year.",
+   "emotion": "calm",
+   "shots": [
+    {
+     "camera": "medium:Theo",
+     "actors": {
+      "Theo": {
+       "x": 0,
+       "y": 5,
+       "action": "lean",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "whoosh",
+       0.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Wait. YOU put the key in my locker?",
+   "emotion": "angry",
+   "interrupt": true,
+   "shots": [
+    {
+     "camera": "ots:Theo>Milo",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "angry",
+       "face": "right"
+      },
+      "Theo": {
+       "x": 1.3,
+       "action": "idle",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Theo",
+   "text": "Only the next key holder can break the old curse. Thanks, bro.",
+   "shots": [
+    {
+     "camera": "close:Theo!",
+     "actors": {
+      "Theo": {
+       "x": 1.3,
+       "action": "smirk",
+       "face": "left"
+      },
+      "Milo": {
+       "x": -1.3,
+       "action": "shock",
+       "face": "right"
+      }
+     },
+     "sfx": [
+      [
+       "riser",
+       0.0
+      ]
+     ]
+    }
+   ],
+   "emotion": "calm"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then what was YOUR rule?",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "camera": "whip:Milo>Theo",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "action": "shock",
+       "face": "right"
+      },
+      "Theo": {
+       "x": 1.3,
+       "action": "smirk",
+       "face": "left"
+      }
+     },
+     "end": "black"
+    }
+   ]
+  }
+ ],
+ "review_warnings": [],
+ "sound_notes": "Tense bed with ticks toward midnight; music drops on the flip notification."
+}
