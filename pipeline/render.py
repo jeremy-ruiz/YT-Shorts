@@ -206,6 +206,11 @@ def camera_path(spec, actors, ox):
         if dramatic:
             return [(0, start, aim, lens), (0.6, end, aim, lens * 1.35), (1, end, aim, lens * 1.4)]
         return [(0, start, aim, lens), (1, end, aim, lens)]
+    if kind == "corner":  # fixed security-camera view from a high corner
+        hx, hy, hz = head_pos(actors, arg, ox)
+        cam = (hx - 5.0, hy - 8.0, hz + 3.2)
+        aim = (hx, hy, hz - 1.0)
+        return [(0, cam, aim, 26), (1, cam, aim, 26)]
     if kind == "ots":  # camera behind A's shoulder, looking at B
         a, b = arg.split(">")
         ax, ay, az = head_pos(actors, a, ox)

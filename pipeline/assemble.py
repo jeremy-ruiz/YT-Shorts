@@ -202,6 +202,26 @@ def main():
     os.makedirs(ov_dir, exist_ok=True)
     inputs, chain, last = [], [], "[base]"
     chain.append(f"[0:v]scale={W}:{H}:flags=lanczos,setsar=1[base]")
+    # camera-footage look ("grade": "camcorder"): grey-green, grainy, blinking REC + timestamp
+    font = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
+    for gi, s in enumerate(timing["shots"]):
+        shot = ep["lines"][s["line"]]["shots"][s["shot"]]
+        if shot.get("grade") != "camcorder":
+            continue
+        t0, t1 = s["start"], s["end"]
+        en = f"enable='between(t,{t0:.3f},{t1:.3f})'"
+        stamp = shot.get("stamp", "12:00 AM").replace(":", "\\:")
+        chain.append(
+            f"{last}hue=s=0:{en},colorchannelmixer=rr=0.75:gg=1.0:bb=0.7:{en},"
+            f"noise=alls=22:allf=t:{en},vignette=PI/4:{en},"
+            f"drawtext=fontfile={font}:text='REC':fontcolor=red:fontsize=72:x=70:y=140:"
+            f"enable='between(t,{t0:.3f},{t1:.3f})*lt(mod(t,1),0.6)',"
+            f"drawtext=fontfile={font}:text='{stamp}':fontcolor=white:fontsize=60:x=w-tw-70:y=146:{en}"
+            f"[g{gi}]")
+        last = f"[g{gi}]"
+    # start time of every overlay, so a "flow" overlay can make way for the next one
+    ov_starts = sorted(s["start"] + ep["lines"][s["line"]]["shots"][s["shot"]]["overlay"].get("at", 0.0)
+                       for s in timing["shots"] if ep["lines"][s["line"]]["shots"][s["shot"]].get("overlay"))
     k = 0
     for s in timing["shots"]:
         shot = ep["lines"][s["line"]]["shots"][s["shot"]]
@@ -211,6 +231,9 @@ def main():
         k += 1
         png = overlays.render(spec, os.path.join(ov_dir, f"ov{k:02d}.png"))
         t0, t1 = s["start"] + spec.get("at", 0.0), s["end"]
+        if spec.get("flow"):
+            t1 = min(max(t1, t0 + episode.overlay_hold(spec)), dur)
+            t1 = min([t1] + [x for x in ov_starts if x > t0 + 0.01])
         inputs += ["-loop", "1", "-framerate", str(fps), "-t", f"{t1 - t0 + 0.1:.3f}", "-i", png]
         idx = k  # input 0 is the frames, overlay k is input k
         notif = spec["type"] == "notification"

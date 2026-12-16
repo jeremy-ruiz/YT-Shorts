@@ -42,3 +42,29 @@ def emphasised(word):
 def shot_times(timing):
     """Flatten timing.json into a list of (start, end, line_index, shot_index)."""
     return [(s["start"], s["end"], s["line"], s["shot"]) for s in timing["shots"]]
+
+
+def overlay_hold(spec):
+    """Seconds an overlay must stay readable: 2.5 s plus 0.3 s per word."""
+    if "hold" in spec:
+        return float(spec["hold"])
+    words = len(str(spec.get("text", "")).split()) + len(str(spec.get("sub", "")).split())
+    for m in spec.get("messages", []):
+        words += len(str(m[-1]).split())
+    return 2.5 + 0.3 * words
+
+
+def overlay_need(line):
+    """Minimum length of a line in seconds so its overlays can be read (0 if none)."""
+    need, shots = 0.0, line.get("shots", [])
+    total_w = sum(s.get("weight", 1) for s in shots) or 1
+    acc = 0.0
+    for s in shots:
+        w = s.get("weight", 1)
+        spec = s.get("overlay")
+        if spec and not spec.get("flow"):
+            # "flow" overlays stay up over the following lines instead of pausing the story.
+            # the overlay shot gets w/total_w of the line; scale so that share fits the hold
+            need = max(need, (spec.get("at", 0.0) + overlay_hold(spec)) * total_w / w)
+        acc += w
+    return need

@@ -272,6 +272,7 @@ def build_bedroom(ox):
     box("poster_a", (2.0, 0.05, 2.8), (ox + 2.5, 8.95, 5.8), (0.85, 0.25, 0.3, 1), bevel=0)
     box("desk_b", (3.5, 1.8, 0.2), (ox - 5.5, 3, 2.6), (0.6, 0.45, 0.3, 1))
     _area("fill", (ox, -6, 7), 6.0, 550, (0.6, 0.65, 1.0))
+    _area("face_fill", (ox + 3, -2, 5), 4.0, 600, (1.0, 0.95, 0.9))  # keeps faces readable in close-ups
 
 
 def build(sets_used, time="day"):

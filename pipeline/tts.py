@@ -97,8 +97,10 @@ def main():
             n = frames(line.get("duration", 1.0))
         placed.append((f, n, audio))
         prev_start, prev_speech_end = f, f + n
-        f = f + n + frames(line.get("gap", GAP))
-    total = placed[-1][0] + placed[-1][1] + frames(ep.get("tail", 0.6))
+        # keep the line on screen long enough to read its phone overlay
+        slot = max(n + frames(line.get("gap", GAP)), frames(episode.overlay_need(line)))
+        f = f + slot
+    total = max(placed[-1][0] + placed[-1][1] + frames(ep.get("tail", 0.6)), f)
 
     # 2) mix the audio and work out line windows (a line lasts until the next one starts)
     mix = np.zeros(int(total / FPS * SR) + SR, dtype=np.float32)
