@@ -2,17 +2,15 @@ name: "Daily: trends + new script"
 
 # Default (no ANTHROPIC_API_KEY): only collects today's YouTube trend data into data/trends/raw/.
 # The scheduled Claude session (Jeremy's Claude plan, see prompts/agents/autopilot_session.md) then does the
-# work of the trend scout, story writer and sound designer and pushes the draft; draft-issue.yml opens the issue.
-# With ANTHROPIC_API_KEY set, this workflow runs all three agents over the API itself and opens the issue.
-# Nothing is rendered or posted until Jeremy answers /ok on the issue (see approve.yml).
+# work of the trend scout, story writer and sound designer for 3 episodes and pushes the drafts;
+# draft-issue.yml opens the choice issue and renders them overnight.
+# With ANTHROPIC_API_KEY set, this workflow runs the agents over the API itself.
+# Nothing is posted until Jeremy picks one with /ok N (see approve.yml).
 on:
   schedule:
-    - cron: "37 4 * * *"  # 05:37 Zurich (winter time), before the Claude session at ~07:00
+    - cron: "7 16 * * *"  # 17:07 Zurich (winter time), before the Claude session at ~18:47
   workflow_dispatch:
     inputs:
-      idea:
-        description: "Use idea number N from the trend report (empty = Claude picks)"
-        required: false
       force:
         description: "Write a new script even if one is still waiting for approval"
         type: boolean
@@ -21,6 +19,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write
 
 concurrency:
   group: daily-script
@@ -71,33 +70,25 @@ jobs:
       - name: "Agent 1: trend scout"
         if: steps.gate.outputs.go == 'true' && env.YT_API_KEY != ''
         run: python -m agents.trend_scout
-      - name: "Agent 2: story writer"
+      - name: "Agents 2+3: story writer and sound designer, 3 options"
         id: write
         if: steps.gate.outputs.go == 'true'
         run: |
-          path=$(python -m agents.story_writer ${{ inputs.idea && format('--idea {0}', inputs.idea) || '' }})
-          echo "path=$path" >> "$GITHUB_OUTPUT"
-          echo "ep=$(basename "$path" .json)" >> "$GITHUB_OUTPUT"
-      - name: "Agent 3: sound designer"
+          eps=""
+          for idea in 1 2 3; do
+            path=$(python -m agents.story_writer --idea $idea)
+            python -m agents.sound_designer "$path"
+            eps="$eps $(basename "$path" .json)"
+          done
+          echo "eps=$eps" >> "$GITHUB_OUTPUT"
+      - name: Save drafts, open the choice issue, start rendering
         if: steps.gate.outputs.go == 'true'
-        run: python -m agents.sound_designer "${{ steps.write.outputs.path }}"
-      - name: Save draft and trends
-        if: steps.gate.outputs.go == 'true'
+        env:
+          APPROVER: ${{ vars.APPROVER }}
         run: |
           git config user.name "brickhollow-bot"
           git config user.email "brickhollow-bot@users.noreply.github.com"
           git add episodes/drafts data/trends
-          git commit -m "Draft ${{ steps.write.outputs.ep }} (trend scout + story writer + sound designer)"
+          git commit -m "Drafts${{ steps.write.outputs.eps }} (trend scout + story writer + sound designer)"
           git pull -q --rebase origin main && git push origin HEAD:main
-      - name: Open approval issue
-        if: steps.gate.outputs.go == 'true'
-        run: |
-          ep=${{ steps.write.outputs.ep }}
-          for l in "freigabe:0e8a16" "skript:fbca04" "rendern:1d76db" "video:5319e7" "veroeffentlicht:0e8a16" "verworfen:cccccc"; do
-            gh label create "${l%%:*}" --color "${l##*:}" 2>/dev/null || true
-          done
-          trends=""; [ -f data/trends/latest.json ] && trends=data/trends/latest.json
-          python -m agents.review "episodes/drafts/$ep.json" $trends > /tmp/body.md
-          title=$(python -c "import json;print(json.load(open('episodes/drafts/$ep.json'))['title'])")
-          gh issue create --title "Freigabe $ep: $title" --body-file /tmp/body.md --label freigabe --label skript \
-            ${{ vars.APPROVER && format('--assignee {0}', vars.APPROVER) || '' }}
+          tools/batch.sh open ${{ steps.write.outputs.eps }}

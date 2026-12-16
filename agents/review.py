@@ -1,23 +1,25 @@
 """Turn an episode draft into a short, readable script for Jeremy's approval (Markdown, for a GitHub issue).
 
-Usage: python -m agents.review episodes/drafts/ep03.json > body.md
+Usage: python -m agents.review --batch ep05 ep06 ep07 [--trends data/trends/latest.json] > body.md
 """
+import argparse
 import json
-import sys
+import os
 
-from agents import validator
+from agents import common, validator
 
 HELP = """
 ---
-**So gibst du frei** (Kommentar unter diesem Issue, auch aus der GitHub-App am Handy):
-- `/ok` – Skript passt, Video wird gerendert (dauert ca. 1–2 Stunden). Danach kommt das Video hier als Kommentar.
-- `/nochmal <was anders sein soll>` – das Skript wird mit deinem Wunsch neu geschrieben.
-- `/stop` – diese Folge verwerfen.
+🎬 Die Videos werden nacheinander gerendert (je ca. 30 Min.) und erscheinen hier als Kommentare.
+Wenn alle fertig sind, antwortest du (auch aus der GitHub-App am Handy):
+- `/ok 1`, `/ok 2` oder `/ok 3` – diese Folge sofort auf allen Plattformen posten, die anderen kommen ins Archiv
+- `/nochmal 2 <was anders sein soll>` – Folge 2 neu schreiben und neu rendern
+- `/stop` – keine posten, alle fertigen kommen ins Archiv
 """
 
 
-def script_md(ep):
-    out = [f"## {ep.get('title', '')}", "",
+def script_md(ep, heading="##"):
+    out = [f"{heading} {ep.get('title', '')}", "",
            f"*Thumbnail-Text:* **{ep.get('thumbnail_text', '')}**  ·  *Musik:* {ep.get('music', '-')}  ·  "
            f"*Länge ca.* {validator.estimate_seconds(ep):.0f} s", ""]
     for line in ep.get("lines", []):
@@ -42,13 +44,34 @@ def script_md(ep):
     return "\n".join(out)
 
 
-if __name__ == "__main__":
-    ep = json.load(open(sys.argv[1]))
-    trends = sys.argv[2] if len(sys.argv) > 2 else None
-    body = script_md(ep)
+def load(ep_id):
+    for d in ("episodes", "episodes/drafts"):
+        path = os.path.join(common.ROOT, d, ep_id + ".json")
+        if os.path.exists(path):
+            return json.load(open(path))
+    raise FileNotFoundError(ep_id)
+
+
+def batch_md(ids, trends=None):
+    out = [f"<!-- batch:{','.join(ids)} -->",
+           f"Heute stehen **{len(ids)} Folgen** zur Auswahl. Skripte zum Aufklappen:", ""]
+    for n, ep_id in enumerate(ids, 1):
+        ep = load(ep_id)
+        out += [f"<details><summary><b>Option {n}</b> ({ep_id}): {ep.get('title', '')}</summary>", "",
+                script_md(ep, "####"), "", "</details>", ""]
     if trends:
         t = json.load(open(trends))
-        body += f"\n\n<details><summary>Trend-Analyse von heute</summary>\n\n{t.get('summary', '')}\n\n" + \
-                "\n".join(f"- [{v['title']}]({v['url']}) – {v['views_per_hour']:,} Aufrufe/Std."
-                          for v in t.get("top_videos", [])[:8]) + "\n</details>"
-    print(f"<!-- episode:{ep['id']} -->\n" + body + "\n" + HELP)
+        out += ["<details><summary>Trend-Analyse von heute</summary>", "", t.get("summary", ""), ""]
+        out += [f"- [{v['title']}]({v['url']}) – {v['views_per_hour']:,} Aufrufe/Std."
+                for v in t.get("top_videos", [])[:8]]
+        out += ["</details>"]
+    return "\n".join(out) + "\n" + HELP
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("ids", nargs="+")
+    ap.add_argument("--batch", action="store_true")
+    ap.add_argument("--trends")
+    a = ap.parse_args()
+    print(batch_md(a.ids, a.trends))

@@ -118,17 +118,21 @@ ein Download-Link; das Video in der Snapchat-App unter **Spotlight** posten (ca.
 
 ## So läuft es danach jeden Tag
 
-1. **05:37** sammelt GitHub die Zahlen der erfolgreichsten Roblox-Story-Shorts der letzten 7 Tage.
-   **~07:00** wertet Claude sie aus (Trend-Scout), schreibt daraus eine neue Brickhollow-Folge (Story-Writer)
+1. **17:07** sammelt GitHub die Zahlen der erfolgreichsten Roblox-Story-Shorts der letzten 7 Tage.
+2. **~18:47** wertet Claude sie aus (Trend-Scout), schreibt daraus **drei verschiedene Folgen** (Story-Writer)
    und setzt Musik, Effekte und Stimmung (Sound-Designer).
-2. Du bekommst ein **GitHub-Issue „Freigabe epXX“** mit dem Skript (Benachrichtigung per Mail oder GitHub-App).
-   - `/ok` → Video wird gerendert (1–2 Std.)
-   - `/nochmal mach den Twist überraschender` → neues Skript mit deinem Wunsch (beim nächsten Claude-Durchlauf, spätestens nach 3 Std.)
-   - `/stop` → verwerfen
-3. Das fertige Video erscheint als Kommentar im selben Issue. `/ok` → wird auf allen eingerichteten
-   Plattformen gepostet, die Links kommen als Kommentar. Snapchat als Erinnerung.
+3. **Über Nacht** rendert GitHub die drei Videos nacheinander (je ca. 30 Min.). Jedes fertige Video kommt als
+   Kommentar ins Issue **„Auswahl TT.MM.: 3 Folgen“** (Benachrichtigung per Mail oder GitHub-App).
+4. **Am Morgen** schaust du sie an und antwortest im Issue:
+   - `/ok 2` → Option 2 wird sofort auf allen eingerichteten Plattformen gepostet, die Links kommen als
+     Kommentar, für Snapchat ein Download-Link. Die anderen zwei kommen ins **Archiv**.
+   - `/nochmal 2 mach den Twist überraschender` → Option 2 wird neu geschrieben (beim nächsten
+     Claude-Durchlauf, spätestens nach 3 Std.) und neu gerendert.
+   - `/stop` → nichts posten, alle fertigen Videos kommen ins Archiv.
+5. **Archiv:** Das Issue „📦 Archiv“ listet alle fertigen, nicht geposteten Folgen mit Video-Link.
+   Dort `/post ep05` kommentieren, um eine davon später zu posten.
 
-Solange eine Folge auf deine Freigabe wartet, schreibt die Pipeline keine neue.
+Solange eine Auswahl auf deine Entscheidung wartet, schreibt die Pipeline keine neuen Folgen.
 Pausieren: Repository-Variable **`AUTOPILOT_PAUSED`** = `true`.
 Optional: **`APPROVER`** = dein GitHub-Name (dann wirst du dem Issue zugewiesen und bekommst sicher eine
 Benachrichtigung), **`APPROVERS`** = weitere GitHub-Namen, die freigeben dürfen (Komma-getrennt),

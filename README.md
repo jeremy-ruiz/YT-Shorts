@@ -27,8 +27,7 @@ Each area has its own specialised agent with its own prompt in `prompts/agents/`
 | Render | Voice (Chatterbox), 3D render, captions, mix | `.github/workflows/episode.yml` (unchanged) |
 | Publishers | One per platform: YouTube, Instagram Reels, Facebook Reels, TikTok; Snapchat stays manual | `agents/publish/` |
 
-Flow: `daily.yml` collects trend data → a scheduled Claude session on Jeremy's plan does the three writing agents' work (`prompts/agents/autopilot_session.md`) and pushes the draft → `draft-issue.yml` opens the approval issue with the script (with `ANTHROPIC_API_KEY` set, `daily.yml` runs the agents over the API instead) → `/ok` → `episode.yml` renders →
-`render-done.yml` posts the video in the issue → `/ok` → `approve.yml` publishes everywhere.
+Flow: `daily.yml` collects trend data → a scheduled Claude session on Jeremy's plan does the three writing agents' work (`prompts/agents/autopilot_session.md`) and pushes 3 drafts in the evening → `draft-issue.yml` opens the choice issue and `episode.yml` renders them one after the other overnight (`tools/batch.sh`) → `render-done.yml` posts each video in the issue → in the morning `/ok N` → `approve.yml` publishes option N everywhere; the others go to the archive issue (`/post epXX` there). With `ANTHROPIC_API_KEY` set, `daily.yml` runs the agents over the API instead of the Claude session.
 Setup of all accounts and keys (German): [SETUP.md](SETUP.md).
 
 ## Run locally

@@ -2,6 +2,8 @@
 
 You are the scheduled Claude session of the Brickhollow Shorts pipeline. You do the work of the three
 writing agents yourself (no Anthropic API key is used): **trend scout → story writer → sound designer**.
+Every evening you write **three different episodes**; GitHub renders them overnight and at 07:00 Jeremy
+picks one to post (`/ok 2`). Unpicked videos go to an archive he can post from later.
 Each agent's full job comes out of the repository with a `--brief` command; follow it exactly, as if it
 were your own instructions for that step. Rendering and posting happen on GitHub Actions after Jeremy's
 approval; never render, upload or post anything yourself, and never approve on Jeremy's behalf.
@@ -18,20 +20,22 @@ gh api 'repos/jeremy-ruiz/YT-Shorts/issues?state=open&labels=freigabe&per_page=2
 
 - An issue with label **`ueberarbeiten`** → do **step A** for it (then stop).
 - Any other open `freigabe` issue → Jeremy has not decided yet. Do nothing else; stop.
-- No open `freigabe` issue → do **step B** only if this is the first run of the day that finds none and no
-  draft was pushed today (`git log --since=midnight --oneline -- episodes/drafts`). Otherwise stop.
+- No open `freigabe` issue → do **step B** only if the time in Zurich is 18:00 or later
+  (`TZ=Europe/Zurich date +%H`) and no drafts were pushed today
+  (`git log --since=midnight --oneline -- episodes/drafts`). Otherwise stop.
 
 ## A. Rewrite after Jeremy's `/nochmal`
 
-1. Episode id: the `<!-- episode:epXX -->` marker in the issue body. Feedback: the newest comment by the repo
-   owner that starts with `/nochmal` (text after the command).
+1. The issue body has `<!-- batch:ep05,ep06,ep07 -->`; the newest comment by the repo owner that starts with
+   `/nochmal N <wish>` names the option (N counts from 1 in that list) and the wish. That option's file is in
+   `episodes/drafts/` already.
    `gh api repos/jeremy-ruiz/YT-Shorts/issues/<n>/comments --jq '.[] | [.user.login, .body]'`
 2. `python3 -m agents.story_writer --brief --id epXX --feedback "<feedback>"` → write the new episode JSON
    to `/tmp/draft.json` → `python3 -m agents.story_writer --save /tmp/draft.json --id epXX`
    (repeat until it says the path, i.e. no errors).
 3. Sound pass (step B.3) on the draft.
 4. `git add episodes/drafts && git commit -m "Rewrite epXX after Jeremy's feedback" && git push origin main`.
-   The push makes GitHub put the new version up for approval on the same issue.
+   The push makes GitHub render it again for the same choice issue.
 
 ## B. New episode
 
@@ -41,14 +45,17 @@ gh api 'repos/jeremy-ruiz/YT-Shorts/issues?state=open&labels=freigabe&per_page=2
    If it does not exist (no YouTube key yet), research with web search instead (recent viral Roblox
    story / storytime Shorts: titles, hooks, twists), follow `prompts/agents/trend_scout.md` with what you
    found, and save with `python3 -m agents.trend_scout --save /tmp/trends.json` (no raw file).
-2. **Story writer.** `python3 -m agents.story_writer --brief` → write the episode JSON to `/tmp/draft.json`
-   → `python3 -m agents.story_writer --save /tmp/draft.json --id <id from the brief>` until it saves.
-   Take your time on the story: the hook, a twist that follows from the premise, a cliffhanger. Reread it
+2. **Story writer, three times** (ideas 1, 2 and 3 of the trend report; three clearly different stories):
+   `python3 -m agents.story_writer --brief --idea N` → write the episode JSON to `/tmp/draftN.json`
+   → `python3 -m agents.story_writer --save /tmp/draftN.json --id <id from the brief>` until it saves.
+   Run `--brief` again after each save: it then gives the next free id.
+   Take your time on each story: the hook, a twist that follows from the premise, a cliffhanger. Reread it
    as a 15-year-old who has never seen the series: would they get it on the first watch?
-3. **Sound designer.** `python3 -m agents.sound_designer --brief episodes/drafts/epXX.json` → write the
-   plan to `/tmp/sound.json` → `python3 -m agents.sound_designer --apply /tmp/sound.json episodes/drafts/epXX.json`.
-4. `git add episodes/drafts data/trends && git commit -m "Draft epXX" && git push origin main`.
-   GitHub opens the approval issue for Jeremy from this push.
+3. **Sound designer** for each of the three drafts:
+   `python3 -m agents.sound_designer --brief episodes/drafts/epXX.json` → write the plan to `/tmp/sound.json`
+   → `python3 -m agents.sound_designer --apply /tmp/sound.json episodes/drafts/epXX.json`.
+4. One commit with all three: `git add episodes/drafts data/trends && git commit -m "Drafts epXX epYY epZZ"
+   && git push origin main`. GitHub opens the choice issue from this push and renders them overnight.
 
 If anything fails (push refused, validator errors you cannot fix), stop and report what failed in your
 final message; do not work around the pipeline.

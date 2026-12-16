@@ -1,21 +1,28 @@
-name: "Draft pushed -> approval issue"
+name: "Drafts pushed -> render for the daily choice"
 
-# The scheduled Claude session pushes episodes/drafts/epXX.json. This opens the approval issue for a new
-# draft, or puts a rewritten draft back up for approval on its existing issue.
+# The scheduled Claude session pushes new drafts (episodes/drafts/epXX.json, usually 3 in one commit) in the
+# evening. New drafts open one choice issue and are rendered one after the other overnight; a rewritten draft
+# of an open choice is rendered again. Jeremy only approves the finished video (approve.yml).
 on:
   push:
     branches: [main]
     paths: ["episodes/drafts/*.json"]
 
 permissions:
-  contents: read
+  contents: write
   issues: write
+  actions: write
+
+concurrency:
+  group: draft-issue
+  cancel-in-progress: false
 
 jobs:
-  issue:
+  queue:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
+      APPROVER: ${{ vars.APPROVER }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,24 +30,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Open or update the approval issue
+      - name: Open the choice issue or re-render a rewrite
         run: |
-          for l in "freigabe:0e8a16" "skript:fbca04" "rendern:1d76db" "video:5319e7" "veroeffentlicht:0e8a16" "verworfen:cccccc" "ueberarbeiten:d93f0b"; do
-            gh label create "${l%%:*}" --color "${l##*:}" 2>/dev/null || true
-          done
+          new=()
           for f in $(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'episodes/drafts/*.json'); do
+            [ -f "$f" ] || continue
             ep=$(basename "$f" .json)
-            trends=""; [ -f data/trends/latest.json ] && trends=data/trends/latest.json
-            python -m agents.review "$f" $trends > /tmp/body.md
-            title=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['title'])" "$f")
-            issue=$(gh issue list --label freigabe --state open --json number,body \
-                      --jq ".[] | select(.body | contains(\"episode:$ep -->\")) | .number" | head -n1)
-            if [ -n "$issue" ]; then
-              gh issue edit "$issue" --title "Freigabe $ep: $title" --body-file /tmp/body.md \
-                --remove-label ueberarbeiten --remove-label video --remove-label rendern --add-label skript
-              gh issue comment "$issue" --body "Neue Version steht oben im Issue. \`/ok\` zum Rendern, \`/nochmal …\` für weitere Änderungen."
+            if gh issue list --label freigabe --state open --json body --jq '.[].body' | grep -q "batch:[a-z0-9,]*\b$ep\b"; then
+              tools/batch.sh requeue "$ep"
             else
-              gh issue create --title "Freigabe $ep: $title" --body-file /tmp/body.md --label freigabe --label skript \
-                ${{ vars.APPROVER && format('--assignee {0}', vars.APPROVER) || '' }}
+              new+=("$ep")
             fi
           done
+          if [ ${#new[@]} -gt 0 ]; then tools/batch.sh open "${new[@]}"; fi
