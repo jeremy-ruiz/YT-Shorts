@@ -1,0 +1,228 @@
+[
+ {
+  "text": "The whole school just found out my most embarrassing secret.",
+  "heard": "The whole school just found out my most embarrassing secret.",
+  "match": 1.0,
+  "sec_per_word": 0.28,
+  "problems": [],
+  "line": 1,
+  "speaker": "Milo",
+  "start": 0.71,
+  "ok": true
+ },
+ {
+  "text": "Bro. A TEDDY bear?",
+  "heard": "Bro a teddy bear",
+  "match": 1.0,
+  "sec_per_word": 0.41,
+  "problems": [],
+  "line": 2,
+  "speaker": "Juno",
+  "start": 3.42,
+  "ok": true
+ },
+ {
+  "text": "Every night at midnight, an account called bh.secrets posts someone's secret.",
+  "heard": "Every night at midnight an account called bh.secrets posts someone's secret",
+  "match": 1.0,
+  "sec_per_word": 0.36,
+  "problems": [],
+  "line": 3,
+  "speaker": "Milo",
+  "start": 5.33,
+  "ok": true
+ },
+ {
+  "text": "And I only told ONE person.",
+  "heard": "and I only told one person",
+  "match": 1.0,
+  "sec_per_word": 0.2,
+  "problems": [],
+  "line": 4,
+  "speaker": "Milo",
+  "start": 10.29,
+  "ok": true
+ },
+ {
+  "text": "Theo. Did you tell?",
+  "heard": "Dio, did you tell?  What?",
+  "match": 0.67,
+  "sec_per_word": 0.34,
+  "problems": [
+   "words differ (0.67)"
+  ],
+  "line": 5,
+  "speaker": "Milo",
+  "start": 11.83,
+  "ok": false
+ },
+ {
+  "text": "What? No! Dude, I swear.",
+  "heard": "What? No. Dude, I swear.",
+  "match": 1.0,
+  "sec_per_word": 0.4,
+  "problems": [],
+  "line": 6,
+  "speaker": "Theo",
+  "start": 13.08,
+  "ok": true
+ },
+ {
+  "text": "So I set a trap.",
+  "heard": "So I set a trap.",
+  "match": 1.0,
+  "sec_per_word": 0.19,
+  "problems": [],
+  "line": 7,
+  "speaker": "Milo",
+  "start": 15.33,
+  "ok": true
+ },
+ {
+  "text": "Don't tell anyone. I'm moving away.",
+  "heard": "Don't tell anyone. I'm moving away.",
+  "match": 1.0,
+  "sec_per_word": 0.27,
+  "problems": [],
+  "line": 8,
+  "speaker": "Milo",
+  "start": 16.67,
+  "ok": true
+ },
+ {
+  "text": "Wait... for REAL?",
+  "heard": "Wait for real?",
+  "match": 1.0,
+  "sec_per_word": 0.2,
+  "problems": [],
+  "line": 9,
+  "speaker": "Theo",
+  "start": 18.67,
+  "ok": true
+ },
+ {
+  "text": "I told NOBODY else. Not one person.",
+  "heard": "I told nobody else, not one person.",
+  "match": 1.0,
+  "sec_per_word": 0.32,
+  "problems": [],
+  "line": 10,
+  "speaker": "Milo",
+  "start": 19.79,
+  "ok": true
+ },
+ {
+  "text": "THEO!",
+  "heard": "Please Like, Share, Subscribe",
+  "match": 0.0,
+  "sec_per_word": 5.33,
+  "problems": [
+   "words differ (0.00)"
+  ],
+  "line": 12,
+  "speaker": "Milo",
+  "start": 24.92,
+  "ok": false
+ },
+ {
+  "text": "It wasn't me! I was ASLEEP!",
+  "heard": "It wasn't me. I was asleep.",
+  "match": 1.0,
+  "sec_per_word": 0.38,
+  "problems": [],
+  "line": 13,
+  "speaker": "Theo",
+  "start": 30.5,
+  "ok": true
+ },
+ {
+  "text": "Then explain THIS!",
+  "heard": "And then explain this.",
+  "match": 0.86,
+  "sec_per_word": 0.44,
+  "problems": [],
+  "line": 14,
+  "speaker": "Milo",
+  "start": 32.58,
+  "ok": true
+ },
+ {
+  "text": "Okay, that's actually messed up.",
+  "heard": "Okay, that's actually messed up.",
+  "match": 1.0,
+  "sec_per_word": 0.34,
+  "problems": [],
+  "line": 15,
+  "speaker": "Juno",
+  "start": 34.12,
+  "ok": true
+ },
+ {
+  "text": "So that night, I set up a camera. To catch whoever's been sneaking into my room.",
+  "heard": "So that night, I set up a camera to catch whoever's been sneaking into my room.",
+  "match": 1.0,
+  "sec_per_word": 0.22,
+  "problems": [],
+  "line": 16,
+  "speaker": "Milo",
+  "start": 36.33,
+  "ok": true
+ },
+ {
+  "text": "Twelve o'clock. I'm asleep. Nobody's there.",
+  "heard": "12 o'clock. I'm asleep. Nobody's there.",
+  "match": 1.0,
+  "sec_per_word": 0.35,
+  "problems": [],
+  "line": 17,
+  "speaker": "Milo",
+  "start": 40.21,
+  "ok": true
+ },
+ {
+  "text": "Then... wait. Why am I sitting up?",
+  "heard": "Then, wait, why am I sitting up?",
+  "match": 1.0,
+  "sec_per_word": 0.33,
+  "problems": [],
+  "line": 18,
+  "speaker": "Milo",
+  "start": 42.79,
+  "ok": true
+ },
+ {
+  "text": "No way.",
+  "heard": "Nowhere to...",
+  "match": 0.0,
+  "sec_per_word": 0.36,
+  "problems": [
+   "words differ (0.00)"
+  ],
+  "line": 19,
+  "speaker": "Milo",
+  "start": 45.5,
+  "ok": false
+ },
+ {
+  "text": "I'm the account. I post in my SLEEP.",
+  "heard": "I'm the account. I post in my sleep.",
+  "match": 1.0,
+  "sec_per_word": 0.22,
+  "problems": [],
+  "line": 21,
+  "speaker": "Milo",
+  "start": 47.04,
+  "ok": true
+ },
+ {
+  "text": "Oh no. Theo told me HIS secret last week.",
+  "heard": "No, Theo told me his secret last week",
+  "match": 0.94,
+  "sec_per_word": 0.3,
+  "problems": [],
+  "line": 23,
+  "speaker": "Milo",
+  "start": 49.79,
+  "ok": true
+ }
+]
