@@ -175,6 +175,8 @@ def _emissive(rgba, strength):
     b.inputs["Base Color"].default_value = rgba
     b.inputs["Emission Color"].default_value = rgba
     b.inputs["Emission Strength"].default_value = strength
+    if hasattr(m.cycles, "emission_sampling"):
+        m.cycles.emission_sampling = "NONE"  # glow only, real light comes from the area lights
     return m
 
 
@@ -234,7 +236,9 @@ def build_hallway(ox):
     for y in range(-14, 34, 7):
         lamp = box(f"lamp{y}", (3.0, 0.8, 0.1), (ox, y, 9.95), (1, 1, 1, 1), bevel=0)
         lamp.data.materials[0] = _emissive((1, 0.97, 0.9, 1), 6)
-        _area(f"hall_light{y}", (ox, y, 9.6), 3.0, 480)
+    # few big lights render much faster on CPU than one light per ceiling lamp
+    for y in (-10, 4, 20):
+        _area(f"hall_light{y}", (ox, y, 9.6), 6.0, 1050)
 
 
 def build_classroom(ox):

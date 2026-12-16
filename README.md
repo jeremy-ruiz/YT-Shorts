@@ -13,7 +13,7 @@ Everything runs on free tools.
 | Upload | YouTube Data API v3 | `pipeline/upload.py` |
 | Sound effects + music | synthesized with numpy (license-free) | `pipeline/sfx.py` |
 | Phone overlays | Pillow | `pipeline/overlays.py` |
-| Automation | GitHub Actions, daily, 6 parallel render jobs | `.github/workflows/episode.yml` |
+| Automation | GitHub Actions, daily, 12 parallel render jobs | `.github/workflows/episode.yml` |
 
 ## Run locally
 

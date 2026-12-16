@@ -160,6 +160,8 @@ def setup_render(out, fps):
     s.cycles.device = "CPU"
     s.cycles.samples = int(os.environ.get("BH_SAMPLES", 16))
     s.cycles.use_denoising = True
+    s.cycles.use_adaptive_sampling = True
+    s.cycles.adaptive_threshold = 0.05
     s.cycles.max_bounces = 3
     s.cycles.diffuse_bounces = 2
     s.cycles.glossy_bounces = 1

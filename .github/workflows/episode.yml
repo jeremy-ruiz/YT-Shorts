@@ -1,6 +1,6 @@
 name: Render and upload episode
 
-# Renders one episode on free GitHub runners: voice -> 6 parallel render jobs -> assemble -> (YouTube upload).
+# Renders one episode on free GitHub runners: voice -> 12 parallel render jobs -> assemble -> (YouTube upload).
 on:
   workflow_dispatch:
     inputs:
@@ -22,7 +22,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  CHUNKS: 6
+  CHUNKS: 12
 
 jobs:
   prepare:
@@ -107,7 +107,7 @@ jobs:
           path: build/${{ needs.prepare.outputs.ep }}
       - name: Render frames ${{ matrix.range }}
         env:
-          BH_SAMPLES: ${{ vars.BH_SAMPLES || '14' }}
+          BH_SAMPLES: ${{ vars.BH_SAMPLES || '8' }}
           BH_RES: ${{ vars.BH_RES || '75' }}
         run: |
           ep=${{ needs.prepare.outputs.ep }}
