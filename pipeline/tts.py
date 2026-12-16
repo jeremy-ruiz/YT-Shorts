@@ -1,7 +1,11 @@
-"""Generate the voice track for an episode with Kokoro (free, Apache-2.0, runs on CPU).
+"""Generate the voice track for an episode.
 
 Usage: python tts.py episodes/ep01.json build/ep01
-Writes build/ep01/voice.wav and build/ep01/timing.json (one shot per line).
+Writes build/ep01/voice.wav and build/ep01/timing.json (line and shot times).
+
+Engine: env TTS_ENGINE = kokoro (default, runs anywhere), pocket (Kyutai Pocket TTS) or chatterbox.
+pocket and chatterbox download their models from Hugging Face on first use.
+Voices per character are set in voices.json next to this file.
 """
 import json
 import os
@@ -9,47 +13,113 @@ import sys
 
 import numpy as np
 import soundfile as sf
-from kokoro_onnx import Kokoro
 
-MODEL_DIR = os.environ.get("KOKORO_DIR", os.path.join(os.path.dirname(__file__), "..", "models"))
+sys.path.insert(0, os.path.dirname(__file__))
+import episode  # noqa: E402
+
+HERE = os.path.dirname(__file__)
 FPS = 24
-GAP = 0.25  # silence after each line, seconds
+GAP = 0.12  # default silence between lines, seconds
+SR = 24000
+VOICES = json.load(open(os.path.join(HERE, "voices.json")))
 
-VOICES = {  # speaker -> (kokoro voice, speed)
-    "Narrator": ("am_michael", 1.05),
-    "Milo": ("am_puck", 1.1),
-    "Juno": ("af_nova", 1.1),
-    "Bix": ("bm_george", 0.95),
-    "Rook": ("am_liam", 1.1),
-    "Mayor": ("am_onyx", 0.95),
-}
+
+def resample(audio, sr):
+    if sr == SR:
+        return audio.astype(np.float32)
+    x = np.linspace(0, len(audio), int(len(audio) * SR / sr), endpoint=False)
+    return np.interp(x, np.arange(len(audio)), audio).astype(np.float32)
+
+
+class Kokoro:
+    def __init__(self):
+        from kokoro_onnx import Kokoro as K
+        d = os.environ.get("KOKORO_DIR", os.path.join(HERE, "..", "models"))
+        self.k = K(os.path.join(d, "kokoro-v1.0.onnx"), os.path.join(d, "voices-v1.0.bin"))
+
+    def say(self, text, voice):
+        audio, sr = self.k.create(text, voice=voice["voice"], speed=voice.get("speed", 1.0), lang="en-us")
+        return resample(audio, sr)
+
+
+class Pocket:
+    def __init__(self):
+        from pocket_tts import TTSModel
+        self.m = TTSModel.load_model()
+        self.states = {}
+
+    def say(self, text, voice):
+        v = voice["voice"]
+        if v not in self.states:
+            self.states[v] = self.m.get_state_for_audio_prompt(v)
+        return resample(self.m.generate_audio(self.states[v], text).numpy(), self.m.sample_rate)
+
+
+class Chatterbox:
+    def __init__(self):
+        from chatterbox.tts import ChatterboxTTS
+        self.m = ChatterboxTTS.from_pretrained(device="cpu")
+
+    def say(self, text, voice):
+        ref = voice.get("voice")  # path to a 10 s reference recording, or null for the default voice
+        wav = self.m.generate(text, audio_prompt_path=ref, exaggeration=voice.get("exaggeration", 0.6),
+                              cfg_weight=voice.get("cfg_weight", 0.5))
+        return resample(wav.squeeze(0).numpy(), self.m.sr)
+
+
+ENGINES = {"kokoro": Kokoro, "pocket": Pocket, "chatterbox": Chatterbox}
+
+
+def frames(seconds):
+    return max(1, int(round(seconds * FPS)))
 
 
 def main():
     ep_path, out_dir = sys.argv[1:3]
     os.makedirs(out_dir, exist_ok=True)
-    ep = json.load(open(ep_path))
-    k = Kokoro(os.path.join(MODEL_DIR, "kokoro-v1.0.onnx"), os.path.join(MODEL_DIR, "voices-v1.0.bin"))
-    chunks, shots, t = [], [], 0.0
-    sr = 24000
+    ep = episode.load(ep_path)
+    name = os.environ.get("TTS_ENGINE", VOICES.get("engine", "kokoro"))
+    engine = ENGINES[name]()
+    voices = VOICES[name]
+
+    # 1) place every line on a timeline (frames). Lines may overlap when "interrupt" is set.
+    placed, f, prev_speech_end, prev_start = [], 0, 0, 0
     for line in ep["lines"]:
-        voice, speed = VOICES.get(line["speaker"], VOICES["Narrator"])
-        audio, sr = k.create(line["text"], voice=voice, speed=speed, lang="en-us")
-        audio = np.concatenate([audio, np.zeros(int(GAP * sr), dtype=audio.dtype)])
-        dur = len(audio) / sr
-        # snap shot length to whole frames so audio and video stay in sync
-        frames = int(round(dur * FPS))
-        pad = int(frames / FPS * sr) - len(audio)
-        if pad > 0:
-            audio = np.concatenate([audio, np.zeros(pad, dtype=audio.dtype)])
+        f += frames(line.get("pause_before", 0)) if line.get("pause_before") else 0
+        if line.get("speaker"):
+            v = voices.get(line["speaker"], voices.get("Narrator"))
+            audio = engine.say(episode.spoken(line["text"]), v)
+            if line.get("interrupt") and placed:
+                f = max(prev_start + frames(0.4), prev_speech_end - frames(line.get("overlap", 0.3)))
+            n = frames(len(audio) / SR)
         else:
-            audio = audio[: len(audio) + pad]
-        chunks.append(audio)
-        shots.append({"start": t, "end": t + frames / FPS, "speaker": line["speaker"], "text": line["text"]})
-        t += frames / FPS
-    sf.write(os.path.join(out_dir, "voice.wav"), np.concatenate(chunks), sr)
-    json.dump({"fps": FPS, "duration": t, "shots": shots}, open(os.path.join(out_dir, "timing.json"), "w"), indent=1)
-    print(f"voice: {t:.1f}s, {len(shots)} shots")
+            audio = np.zeros(0, dtype=np.float32)
+            n = frames(line.get("duration", 1.0))
+        placed.append((f, n, audio))
+        prev_start, prev_speech_end = f, f + n
+        f = f + n + frames(line.get("gap", GAP))
+    total = placed[-1][0] + placed[-1][1] + frames(ep.get("tail", 0.6))
+
+    # 2) mix the audio and work out line windows (a line lasts until the next one starts)
+    mix = np.zeros(int(total / FPS * SR) + SR, dtype=np.float32)
+    lines, shots = [], []
+    for li, (line, (f0, n, audio)) in enumerate(zip(ep["lines"], placed)):
+        a = int(f0 / FPS * SR)
+        mix[a:a + len(audio)] += audio
+        f1 = placed[li + 1][0] if li + 1 < len(placed) else total
+        lines.append({"start": f0 / FPS, "end": f1 / FPS, "speech_end": (f0 + n) / FPS,
+                      "speaker": line.get("speaker"), "text": line.get("text", "")})
+        weights = [s["weight"] for s in line["shots"]]
+        span = f1 - f0
+        bounds = [f0 + round(span * sum(weights[:i]) / sum(weights)) for i in range(len(weights) + 1)]
+        for si in range(len(weights)):
+            shots.append({"start": bounds[si] / FPS, "end": bounds[si + 1] / FPS, "line": li, "shot": si})
+    mix = mix[: int(total / FPS * SR)]
+    peak = float(np.max(np.abs(mix))) or 1.0
+    sf.write(os.path.join(out_dir, "voice.wav"), mix * min(1.0, 0.95 / peak), SR)
+    json.dump({"fps": FPS, "duration": total / FPS, "engine": name, "lines": lines, "shots": shots},
+              open(os.path.join(out_dir, "timing.json"), "w"), indent=1)
+    print(f"voice ({name}): {total / FPS:.1f}s, {len(lines)} lines, {len(shots)} shots")
 
 
 if __name__ == "__main__":

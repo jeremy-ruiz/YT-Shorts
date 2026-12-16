@@ -1,8 +1,11 @@
 """Render one episode to JPEG frames with Blender (bpy module, Cycles on CPU).
 
-Usage: python render.py episodes/ep01.json build/ep01/timing.json build/ep01/frames [--preview] [--stills=40,120]\nFrames are written as <frames>/0001.jpg ...
+Usage: python render.py episodes/ep01.json build/ep01/timing.json build/ep01/frames [--stills=40,120] [--range=1-300]
+Frames are written as <frames>/0001.jpg ...  Env BH_SAMPLES / BH_RES set quality (samples, % of 720x1280).
+
+Shot fields (see README): set, camera, actors{name: {x, y, to, face, action, shadow}}, props{name: {x, y, z, face}}.
+The character whose line is playing moves their mouth automatically.
 """
-import json
 import math
 import os
 import sys
@@ -12,97 +15,130 @@ import addon_utils
 
 sys.path.insert(0, os.path.dirname(__file__))
 import characters  # noqa: E402
+import episode  # noqa: E402
 import sets  # noqa: E402
 
-FACING = {"front": 0, "left": -40, "right": 40, "full_left": -90, "full_right": 90, "away": 180}
+FACING = {"front": 0, "left": -40, "right": 40, "full_left": -90, "full_right": 90, "away": 180,
+          "back_left": -140, "back_right": 140}
+PHONE_ACTIONS = {"phone", "text", "phone_shock", "show_phone"}
 
 
-def reset():
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-    addon_utils.enable("cycles", default_set=True)
-
-
-def key(obj, path, value, frame, index=-1):
-    setattr_path(obj, path, value)
-    obj.keyframe_insert(data_path=path, frame=frame, index=index)
-
-
-def setattr_path(obj, path, value):
+def key(obj, path, value, frame):
     if isinstance(value, (tuple, list)):
         getattr(obj, path)[:] = value
     else:
         setattr(obj, path, value)
+    obj.keyframe_insert(data_path=path, frame=frame)
 
 
-def pose(parts, f, t, action, rng_phase):
-    """Set the body pose for frame f, t = seconds since shot start."""
+def pose(parts, f, t, action, phase, speaking):
+    """Key the body pose for frame f; t = seconds since the shot started."""
     w = t * 2 * math.pi
-    bob = 0.03 * math.sin(w * 0.8 + rng_phase)
-    armL = armR = (0, 0, 0)
+    bob = 0.03 * math.sin(w * 0.8 + phase)
+    lift = 0.0
+    lean = (0, 0, 0)
+    armL = (0, 0.05 + 0.03 * math.sin(w * 0.8 + phase), 0)
+    armR = (0, -0.05 - 0.03 * math.sin(w * 0.8 + phase), 0)
     legL = legR = (0, 0, 0)
-    head = (0, 0, 0.05 * math.sin(w * 0.3 + rng_phase))
+    head = (0, 0, 0.06 * math.sin(w * 0.3 + phase))
     mouth = 1.0
-    if action in ("idle", "talk"):
-        armL = (0, 0.05 + 0.03 * math.sin(w * 0.8), 0)
-        armR = (0, -0.05 - 0.03 * math.sin(w * 0.8), 0)
-    if action == "talk":
-        mouth = 1.0 + 2.2 * abs(math.sin(w * 2.3 + rng_phase)) * (0.6 + 0.4 * math.sin(w * 0.7))
-        armR = (-0.5 - 0.25 * math.sin(w * 0.9), -0.15, 0)
-        head = (0.05 * math.sin(w * 1.1), 0, 0.1 * math.sin(w * 0.5))
-    elif action == "walk":
-        s = 0.55 * math.sin(w * 1.6)
+    acts = set(action.split("+"))
+    if "sit" in acts or "type" in acts:
+        legL = legR = (-1.57, 0, 0)
+        lift = -0.35
+        bob = 0.01 * math.sin(w * 0.8 + phase)
+    if "walk" in acts:
+        s = 0.55 * math.sin(w * 1.6 + phase)
         legL, legR, armL, armR = (s, 0, 0), (-s, 0, 0), (-s, 0, 0), (s, 0, 0)
-        bob = 0.08 * abs(math.sin(w * 1.6))
-    elif action == "run":
+        bob = 0.08 * abs(math.sin(w * 1.6 + phase))
+    if "run" in acts:
         s = 0.9 * math.sin(w * 2.6)
         legL, legR, armL, armR = (s, 0, 0), (-s, 0, 0), (-s, 0, 0), (s, 0, 0)
         bob = 0.2 * abs(math.sin(w * 2.6))
-    elif action == "shock":
+    if acts & {"phone", "text", "phone_shock"}:
+        armR = (-1.35, 0, -0.35)
+        head = (0.3, 0, 0)
+        if "text" in acts:
+            armR = (-1.35 + 0.04 * math.sin(w * 4), 0, -0.35)
+            armL = (-1.25, 0, 0.35)
+    if "show_phone" in acts:
+        armR = (-1.57, 0, 0)
+    if "phone_shock" in acts:
+        head = (-0.15, 0, 0)
+        bob += 0.12 * math.sin(min(t / 0.35, 1) * math.pi)
+        mouth = 3.0
+    if "type" in acts:
+        armL, armR = (-1.3 + 0.05 * math.sin(w * 5), 0, 0.15), (-1.3 + 0.05 * math.sin(w * 5 + 1), 0, -0.15)
+        head = (0.25, 0, 0)
+    if "point" in acts:
+        armR = (-1.57, 0, 0)
+    if "angry" in acts:
+        armR = (-1.45 + 0.15 * math.sin(w * 1.5), 0, 0)
+        lean = (-0.08, 0, 0)
+        head = (-0.05, 0, 0.05 * math.sin(w * 2))
+    if "cross" in acts:
+        armL, armR = (-1.2, 0, -0.9), (-1.2, 0, 0.9)
+    if "shrug" in acts:
+        k = abs(math.sin(min(t / 0.6, 1) * math.pi))
+        armL, armR = (-0.6 * k, 0.6 * k, 0), (-0.6 * k, -0.6 * k, 0)
+        head = (0, 0.25 * k, 0)
+    if "whisper" in acts:
+        lean = (0, -0.18, 0)
+        head = (0.1, -0.2, 0)
+        armR = (-2.3, 0, -0.6)
+    if "lean" in acts:
+        lean = (-0.12, 0, 0)
+    if "nervous" in acts:
+        head = (0.05, 0, 0.35 * math.sin(w * 0.9 + phase))
+        armL, armR = (-0.4, 0, -0.5), (-0.4, 0, 0.5)
+    if "shock" in acts:
         k = min(1.0, t / 0.25)
-        armL = (0, 2.2 * k, 0)  # +Y rotation swings the left arm outwards/up
-        armR = (0, -2.2 * k, 0)
+        armL, armR = (0, 2.2 * k, 0), (0, -2.2 * k, 0)
         bob = 0.35 * math.sin(min(t / 0.4, 1) * math.pi)
         head = (-0.25 * k, 0, 0)
         mouth = 3.0
-    elif action == "wave":
-        armR = (0, -2.6, 0.4 * math.sin(w * 2.0))
-        mouth = 1.8
-    elif action == "point":
-        armR = (-1.57, 0, 0)
-    elif action == "sad":
+    if "sad" in acts:
         head = (0.35, 0, 0)
         armL, armR = (0, 0.02, 0), (0, -0.02, 0)
         bob = -0.05
         mouth = 0.6
-    elif action == "laugh":
+    if "laugh" in acts:
         bob = 0.08 * abs(math.sin(w * 3))
         head = (-0.3 + 0.08 * math.sin(w * 3), 0, 0)
         mouth = 3.0
-    elif action == "think":
+    if "smirk" in acts:
+        head = (-0.08, 0.12, 0.1)
+        mouth = 0.7
+    if "think" in acts:
         armR = (-2.2, 0, -0.4)
         head = (0, 0.15, 0.2)
-    key(parts["body"], "location", (0, 0, bob), f)
+    if "wave" in acts:
+        armR = (0, -2.6, 0.4 * math.sin(w * 2.0))
+    if "look_down" in acts:
+        head = (0.45, 0, 0)
+    if "look_up" in acts:
+        head = (-0.25, 0, 0)
+    if speaking:
+        mouth = max(mouth, 1.0 + 2.4 * abs(math.sin(w * 2.4 + phase)) * (0.55 + 0.45 * math.sin(w * 0.7)))
+        if acts <= {"idle", "talk"}:
+            armR = (-0.5 - 0.25 * math.sin(w * 0.9), -0.15, 0)
+            head = (0.05 * math.sin(w * 1.1), 0, 0.1 * math.sin(w * 0.5))
+    key(parts["body"], "location", (0, 0, bob + lift), f)
+    key(parts["body"], "rotation_euler", lean, f)
     key(parts["armL"], "rotation_euler", armL, f)
     key(parts["armR"], "rotation_euler", armR, f)
     key(parts["legL"], "rotation_euler", legL, f)
     key(parts["legR"], "rotation_euler", legR, f)
     key(parts["head"], "rotation_euler", head, f)
     key(parts["mouth"], "scale", (1, 1, mouth), f)
-
-
-def set_interp(obj, mode):
-    ad = obj.animation_data
-    if ad and ad.action:
-        for fc in getattr(ad.action, "fcurves", []):
-            for kp in fc.keyframe_points:
-                kp.interpolation = mode
+    on = 1.0 if acts & PHONE_ACTIONS else 0.0
+    for p in parts["phone"]:
+        key(p, "scale", (on, on, on), f)
 
 
 def all_fcurves(action):
     """Blender 4.4+ layered actions keep fcurves in channelbags."""
-    if hasattr(action, "fcurves") and len(action.fcurves):
-        return list(action.fcurves)
-    out = []
+    out = list(getattr(action, "fcurves", []) or [])
     for layer in getattr(action, "layers", []):
         for strip in layer.strips:
             for bag in getattr(strip, "channelbags", []):
@@ -110,7 +146,7 @@ def all_fcurves(action):
     return out
 
 
-def set_interp_all(obj, mode):
+def set_interp(obj, mode):
     ad = obj.animation_data
     if ad and ad.action:
         for fc in all_fcurves(ad.action):
@@ -118,11 +154,11 @@ def set_interp_all(obj, mode):
                 kp.interpolation = mode
 
 
-def setup_render(out, fps, preview):
+def setup_render(out, fps):
     s = bpy.context.scene
     s.render.engine = "CYCLES"
     s.cycles.device = "CPU"
-    s.cycles.samples = int(os.environ.get("BH_SAMPLES", 8 if preview else 16))
+    s.cycles.samples = int(os.environ.get("BH_SAMPLES", 16))
     s.cycles.use_denoising = True
     s.cycles.max_bounces = 3
     s.cycles.diffuse_bounces = 2
@@ -131,7 +167,7 @@ def setup_render(out, fps, preview):
     s.render.use_persistent_data = True
     s.render.resolution_x = 720
     s.render.resolution_y = 1280
-    s.render.resolution_percentage = int(os.environ.get("BH_RES", 50 if preview else 100))
+    s.render.resolution_percentage = int(os.environ.get("BH_RES", 100))
     s.render.fps = fps
     # The pip "bpy" build has no FFmpeg output: render JPEG frames, assemble.py encodes them.
     s.render.image_settings.file_format = "JPEG"
@@ -142,26 +178,90 @@ def setup_render(out, fps, preview):
     s.view_settings.look = "None"
 
 
+def head_pos(actors, who, ox, end=False):
+    a = actors.get(who, {})
+    x = a.get("to", a.get("x", 0)) if end else a.get("x", 0)
+    return (x + ox, a.get("y", 0.0), 4.6 - (0.35 if "sit" in a.get("action", "") else 0))
+
+
+def camera_path(spec, actors, ox):
+    """Return [(t_fraction, cam_location, aim_point, lens)] for one shot."""
+    xs = [a.get("x", 0) for a in actors.values()] or [0]
+    cx = sum(xs) / len(xs) + ox
+    dramatic = spec.endswith("!")
+    spec = spec.rstrip("!")
+    kind, _, arg = spec.partition(":")
+    if kind in ("close", "medium", "low"):
+        hx, hy, hz = head_pos(actors, arg, ox, end=True)
+        if kind == "close":
+            dist, h, lens = 7.5, hz + 0.3, 50
+        elif kind == "medium":
+            dist, h, lens = 10.5, hz - 0.2, 40
+        else:
+            dist, h, lens = 7.0, 1.4, 32
+        aim = (hx, hy, hz - (0.2 if kind == "close" else 0.6))
+        start, end = (hx, hy - dist - 0.8, h), (hx, hy - dist, h)
+        if dramatic:
+            return [(0, start, aim, lens), (0.6, end, aim, lens * 1.35), (1, end, aim, lens * 1.4)]
+        return [(0, start, aim, lens), (1, end, aim, lens)]
+    if kind == "ots":  # camera behind A's shoulder, looking at B
+        a, b = arg.split(">")
+        ax, ay, az = head_pos(actors, a, ox)
+        bx, by, bz = head_pos(actors, b, ox)
+        dx, dy = ax - bx, ay - by
+        d = math.hypot(dx, dy) or 1.0
+        ux, uy = dx / d, dy / d
+        px, py = uy, -ux  # perpendicular; pick the side that is towards the camera (-Y)
+        if py > 0:
+            px, py = -px, -py
+        cam0 = (ax + ux * 2.6 + px * 1.9, ay + uy * 2.6 + py * 1.9, az + 0.6)
+        cam1 = (ax + ux * 2.2 + px * 1.8, ay + uy * 2.2 + py * 1.8, az + 0.6)
+        aim = (bx, by, bz - 0.35)
+        return [(0, cam0, aim, 35), (1, cam1, aim, 37)]
+    if kind == "whip":
+        a, b = arg.split(">")
+        pa, pb = head_pos(actors, a, ox), head_pos(actors, b, ox)
+        cam = ((pa[0] + pb[0]) / 2, min(pa[1], pb[1]) - 9.5, 4.9)
+        return [(0, cam, pa, 45), (0.15, cam, pb, 45), (1, (cam[0], cam[1] + 0.6, cam[2]), pb, 45)]
+    if kind == "ground":
+        return [(0, (cx, -3.0, 10.5), (cx, 0.8, 0), 32), (1, (cx, -2.6, 9.6), (cx, 0.8, 0), 32)]
+    if kind == "high":
+        return [(0, (cx, -14, 13), (cx, 0, 2.5), 30), (1, (cx, -13, 12.5), (cx, 0, 2.5), 30)]
+    if kind == "crane":
+        return [(0, (cx, -14, 11), (cx, 16, 9), 28), (1, (cx, -17, 4.8), (cx, 0, 3.6), 30)]
+    if kind == "tower":
+        return [(0, (ox, -14, 6), (ox, 16, 11), 28), (1, (ox, -13, 7), (ox, 16, 11), 28)]
+    if kind == "hall":  # long corridor view
+        return [(0, (cx, -15, 5.4), (cx, 10, 3.8), 30), (1, (cx, -13.5, 5.2), (cx, 10, 3.8), 30)]
+    if kind == "two":
+        return [(0, (cx, -12.5, 4.6), (cx, 0, 3.6), 35), (1, (cx, -11.6, 4.6), (cx, 0, 3.6), 35)]
+    return [(0, (cx, -19, 5.2), (cx, 0, 3.6), 30), (1, (cx, -17.5, 5.0), (cx, 0, 3.6), 30)]  # wide
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    preview = "--preview" in sys.argv
-    stills = None
+    stills, frange = None, None
     for a in sys.argv:
+        if a.startswith("--range="):
+            frange = [int(x) for x in a.split("=", 1)[1].split("-")]
         if a.startswith("--stills="):
             stills = [int(x) for x in a.split("=", 1)[1].split(",")]
     ep_path, timing_path, out = args
-    ep = json.load(open(ep_path))
+    ep = episode.load(ep_path)
+    import json
     timing = json.load(open(timing_path))
     fps = timing["fps"]
 
-    reset()
-    sets.build(ep.get("set", "town"), ep.get("time", "day"))
-    cast = sorted({n for line in ep["lines"] for n in line.get("actors", {})})
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    addon_utils.enable("cycles", default_set=True)
+
+    all_shots = [ep["lines"][s["line"]]["shots"][s["shot"]] for s in timing["shots"]]
+    default_set = ep.get("set", "town")
+    sets.build(sorted({s.get("set", default_set) for s in all_shots}), ep.get("time", "day"))
+    cast = sorted({n for s in all_shots for n in s["actors"]})
     parts = {n: characters.build(n) for n in cast}
-    for n in cast:
-        if n in ep.get("no_shadow", []):
-            for m in parts[n]["meshes"]:
-                m.visible_shadow = False
+    prop_names = sorted({n for s in all_shots for n in s["props"]})
+    props = {n: sets.build_prop(n.split("#")[0]) for n in prop_names}
 
     cam_data = bpy.data.cameras.new("cam")
     cam = bpy.data.objects.new("cam", cam_data)
@@ -175,68 +275,74 @@ def main():
     tc.up_axis = "UP_Y"
 
     total = 0
-    for i, (line, shot) in enumerate(zip(ep["lines"], timing["shots"])):
-        f0 = int(round(shot["start"] * fps)) + 1
-        f1 = int(round(shot["end"] * fps)) + 1
+    for s, shot in zip(timing["shots"], all_shots):
+        f0 = int(round(s["start"] * fps)) + 1
+        f1 = int(round(s["end"] * fps)) + 1
         total = f1 - 1
-        actors = line.get("actors", {})
+        line = timing["lines"][s["line"]]
+        ox = sets.SET_OFFSET[shot.get("set", default_set)]
+        actors = shot["actors"]
         for n in cast:
             p = parts[n]
             a = actors.get(n)
             if a is None:
                 key(p["root"], "location", (0, 0, -200), f0)
-                pose(p, f0, 0, "idle", 0)
                 continue
-            x0 = a.get("x", 0.0)
-            x1 = a.get("to", x0)
-            y = a.get("y", 0.0)
-            face = math.radians(FACING.get(a.get("face", "front"), 0) if isinstance(a.get("face", "front"), str)
-                                else a["face"])
-            if a.get("action") in ("walk", "run") and x1 != x0:
+            x0, x1, y = a.get("x", 0.0) + ox, a.get("to", a.get("x", 0.0)) + ox, a.get("y", 0.0)
+            fc = a.get("face", "front")
+            face = math.radians(FACING.get(fc, 0) if isinstance(fc, str) else fc)
+            if set(a.get("action", "idle").split("+")) & {"walk", "run"} and x1 != x0:
                 face = math.radians(90 if x1 > x0 else -90)
-            phase = (hash(n) % 100) / 10
+            shadow = a.get("shadow", n not in ep.get("no_shadow", []))
+            for m in p["meshes"]:
+                key(m, "visible_shadow", shadow, f0)
+            phase = (sum(map(ord, n)) % 100) / 10
+            speech_end = int(round(line["speech_end"] * fps)) + 1
             for f in range(f0, f1):
-                t = (f - f0) / fps
                 k = min(1.0, (f - f0) / max(1, (f1 - f0) * 0.85))
                 key(p["root"], "location", (x0 + (x1 - x0) * k, y, 0), f)
                 key(p["root"], "rotation_euler", (0, 0, face), f)
-                pose(p, f, t, a.get("action", "idle"), phase)
+                pose(p, f, (f - f0) / fps, a.get("action", "idle"), phase,
+                     speaking=(line["speaker"] == n and f < speech_end))
+        for n, root in props.items():
+            pr = shot["props"].get(n)
+            if pr is None:
+                key(root, "location", (0, 0, -200), f0)
+                continue
+            key(root, "location", (pr.get("x", 0) + ox, pr.get("y", 0), pr.get("z", 0)), f0)
+            key(root, "rotation_euler", (0, 0, math.radians(pr.get("face", 0))), f0)
 
-        xs = [a.get("x", 0) for a in actors.values()] or [0]
-        cx = sum(xs) / len(xs)
-        camspec = line.get("camera", "wide")
-        if camspec.startswith("close:"):
-            who = camspec.split(":", 1)[1]
-            cx = actors.get(who, {}).get("to", actors.get(who, {}).get("x", cx))
-            start, end, aim, lens = (cx, -8.5, 4.9), (cx, -7.6, 4.9), (cx, 0, 4.45), 50
-        elif camspec.startswith("two"):
-            start, end, aim, lens = (cx, -12.5, 4.6), (cx, -11.8, 4.6), (cx, 0, 3.4), 35
-        elif camspec == "high":
-            start, end, aim, lens = (cx, -14, 13), (cx, -13, 12.5), (cx, 0, 2.5), 30
-        elif camspec == "tower":
-            start, end, aim, lens = (0, -14, 6), (0, -13, 7), (0, 16, 11), 28
-        else:  # wide
-            start, end, aim, lens = (cx, -19, 5.2), (cx, -17.5, 5.0), (cx, 0, 3.6), 30
-        for f, loc in ((f0, start), (f1 - 1, end)):
+        path = camera_path(shot.get("camera", "wide"), actors, ox)
+        half = sets.ROOM_HALF_WIDTH.get(shot.get("set", default_set))
+        if half:
+            path = [(fr, (min(max(loc[0], ox - half), ox + half),) + tuple(loc[1:]), aim, lens)
+                    for fr, loc, aim, lens in path]
+        for frac, loc, aim, lens in path:
+            f = f0 + int(round(frac * (f1 - 1 - f0)))
             key(cam, "location", loc, f)
             key(target, "location", aim, f)
             cam_data.lens = lens
             cam_data.keyframe_insert("lens", frame=f)
 
     for n in cast:
-        set_interp_all(parts[n]["root"], "CONSTANT")
-    for o in (cam, target):
-        set_interp_all(o, "LINEAR")
-    set_interp_all(cam_data, "CONSTANT")
+        set_interp(parts[n]["root"], "CONSTANT")
+        for m in parts[n]["meshes"]:
+            set_interp(m, "CONSTANT")
+    for root in props.values():
+        set_interp(root, "CONSTANT")
+    for o in (cam, target, cam_data):
+        set_interp(o, "LINEAR")
 
-    s = bpy.context.scene
-    s.frame_start, s.frame_end = 1, total
-    setup_render(out, fps, preview)
+    sc = bpy.context.scene
+    sc.frame_start, sc.frame_end = 1, total
+    if frange:  # render only part of the episode (parallel jobs)
+        sc.frame_start, sc.frame_end = max(1, frange[0]), min(total, frange[1])
+    setup_render(out, fps)
     if stills:
         os.makedirs(out, exist_ok=True)
         for f in stills:
-            s.frame_set(f)
-            s.render.filepath = os.path.join(out, f"still_{f:04d}.jpg")
+            sc.frame_set(f)
+            sc.render.filepath = os.path.join(out, f"still_{f:04d}.jpg")
             bpy.ops.render.render(write_still=True)
         return
     bpy.ops.render.render(animation=True)

@@ -1,77 +1,244 @@
-"""Combine rendered frames, voice track, optional music and burned-in captions into the final Short.
+"""Turn rendered frames + voice into the final Short: captions, phone overlays, sound effects, music.
 
-Usage: python assemble.py build/ep01 [music.mp3]
-Reads build/ep01/{frames/,voice.wav,timing.json}; writes build/ep01/final.mp4 (1080x1920, H.264).
+Usage: python assemble.py build/ep01 episodes/ep01.json [--frames DIR]
+Reads  build/ep01/{frames/%04d.jpg, voice.wav, timing.json}
+Writes build/ep01/{captions.ass, overlays/*.png, mix.wav, final.mp4} (1080x1920, H.264 + AAC)
 """
 import json
 import os
+import re
 import subprocess
 import sys
 
-GAP = 0.25  # must match tts.GAP
-WORDS_PER_CAPTION = 3
-CHARACTER_COLOUR = "&H0035D7FF"  # ASS is BGR: warm yellow for characters, white for the narrator
+import numpy as np
+import soundfile as sf
+
+sys.path.insert(0, os.path.dirname(__file__))
+import episode  # noqa: E402
+import overlays  # noqa: E402
+import sfx  # noqa: E402
+
+SR = sfx.SR
+W, H = 1080, 1920
+SPEAKER_COLOURS = {  # ASS colours are &HBBGGRR
+    "Milo": "&H0035A0FF", "Juno": "&H00FFB4C8", "Rook": "&H0050D060", "Theo": "&H00D0D020",
+    "Ava": "&H0040C8FF",
+}
+YELLOW = "&H0000E5FF"
+END_BLACK = 0.25  # seconds of black at the very end
 
 
+# ---------------------------------------------------------------- captions
 def ts(t):
-    h, rem = divmod(max(t, 0), 3600)
+    t = max(t, 0)
+    h, rem = divmod(t, 3600)
     m, s = divmod(rem, 60)
     return f"{int(h)}:{int(m):02d}:{s:05.2f}"
 
 
+def chunk_words(words):
+    """2–3 words per caption; break after punctuation so phrases stay together."""
+    out, cur = [], []
+    for w in words:
+        cur.append(w)
+        if len(cur) == 3 or (len(cur) >= 2 and re.search(r"[.,!?…]$", w)) or (len(cur) == 1 and re.search(r"[.!?…]$", w) and len(w) > 6):
+            out.append(cur)
+            cur = []
+    if cur:
+        if out and len(cur) == 1 and len(out[-1]) < 3:
+            out[-1].extend(cur)
+        else:
+            out.append(cur)
+    return out
+
+
 def captions(timing):
-    head = """[Script Info]
+    head = f"""[Script Info]
 ScriptType: v4.00+
-PlayResX: 720
-PlayResY: 1280
+PlayResX: {W}
+PlayResY: {H}
 WrapStyle: 0
+ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,DejaVu Sans,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,5,2,2,40,40,430,1
+Style: Cap,DejaVu Sans,86,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,1,0,1,7,3,5,120,160,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     out = [head]
-    for shot in timing["shots"]:
-        words = shot["text"].split()
-        groups = [words[i:i + WORDS_PER_CAPTION] for i in range(0, len(words), WORDS_PER_CAPTION)]
-        speech = max(0.3, shot["end"] - shot["start"] - GAP)
-        total_chars = sum(len(" ".join(g)) + 2 for g in groups)
-        t = shot["start"]
-        colour = "" if shot["speaker"] == "Narrator" else "{\\c" + CHARACTER_COLOUR + "}"
-        for g in groups:
-            d = speech * (len(" ".join(g)) + 2) / total_chars
-            text = " ".join(g).upper()
-            # small pop-in animation for each caption
-            anim = "{\\fscx80\\fscy80\\t(0,80,\\fscx100\\fscy100)}"
-            out.append(f"Dialogue: 0,{ts(t)},{ts(t + d)},Cap,,0,0,0,,{anim}{colour}{text}\n")
+    pos = "{\\an5\\pos(" + f"{W // 2 - 20},{int(H * 0.57)}" + ")}"
+    for line in timing["lines"]:
+        if not line.get("speaker") or not line.get("text"):
+            continue
+        start = line["start"]
+        end = min(line["speech_end"], line["end"])
+        words = line["text"].split()
+        groups = chunk_words(words)
+        weights = [sum(len(w) + 1 for w in g) for g in groups]
+        t = start
+        for gi, (g, wt) in enumerate(zip(groups, weights)):
+            d = (end - start) * wt / sum(weights)
+            parts = []
+            for wi, w in enumerate(g):
+                txt = w.replace("{", "(").replace("}", ")")
+                if episode.emphasised(w):
+                    parts.append("{\\c" + YELLOW + "\\fscx115\\fscy115}" + txt + "{\\r}")
+                elif gi == 0 and wi == 0 and line["speaker"] in SPEAKER_COLOURS:
+                    parts.append("{\\c" + SPEAKER_COLOURS[line["speaker"]] + "}" + txt + "{\\r}")
+                else:
+                    parts.append(txt)
+            pop = "{\\fscx85\\fscy85\\t(0,90,\\fscx100\\fscy100)}"
+            out.append(f"Dialogue: 0,{ts(t)},{ts(t + d - 0.02)},Cap,,0,0,0,,{pos}{pop}{' '.join(parts)}\n")
             t += d
     return "".join(out)
 
 
+# ---------------------------------------------------------------- audio
+def load_mono(path):
+    a, sr = sf.read(path, dtype="float32", always_2d=True)
+    a = a.mean(axis=1)
+    if sr != SR:
+        x = np.linspace(0, len(a), int(len(a) * SR / sr), endpoint=False)
+        a = np.interp(x, np.arange(len(a)), a).astype(np.float32)
+    return a
+
+
+def place(buf, clip, t, gain=1.0):
+    i = int(t * SR)
+    if i >= len(buf) or i < 0:
+        return
+    n = min(len(clip), len(buf) - i)
+    buf[i:i + n] += clip[:n] * gain
+
+
+def moving_avg(x, win):
+    c = np.cumsum(np.concatenate([np.zeros(win // 2 + 1), x.astype(np.float64), np.zeros(win)]))
+    return ((c[win:win + len(x)] - c[:len(x)]) / win).astype(np.float32)
+
+
+def envelope(x, win):
+    return np.sqrt(moving_avg(x * x, win))
+
+
+def mix_audio(ep, timing, build):
+    dur = timing["duration"]
+    n = int(dur * SR)
+    voice = np.zeros(n, dtype=np.float32)
+    v = load_mono(os.path.join(build, "voice.wav"))
+    voice[: min(n, len(v))] = v[:n]
+
+    fx = np.zeros(n, dtype=np.float32)
+    music_stop = None
+    for s in timing["shots"]:
+        shot = ep["lines"][s["line"]]["shots"][s["shot"]]
+        for name, off in shot.get("sfx", []):
+            if name == "tick":
+                clip = sfx.make("tick")
+                t = s["start"] + off
+                while t < s["end"] - 0.05:
+                    place(fx, clip, t, 0.8)
+                    t += 0.5
+            else:
+                place(fx, sfx.make(name), s["start"] + off)
+        if shot.get("music") == "stop" and music_stop is None:
+            music_stop = s["start"]
+
+    music = np.zeros(n, dtype=np.float32)
+    if ep.get("music"):
+        m = sfx.music(ep["music"], dur)
+        music[: min(n, len(m))] = m[:n]
+        # music bed ~20 dB under the voice peak level
+        vref = np.percentile(np.abs(voice[voice != 0]), 99) if np.any(voice) else 0.5
+        mref = np.percentile(np.abs(music), 99) or 1.0
+        music *= (vref * 10 ** (-20 / 20) * 4) / mref
+        # ducking: -6 dB while someone talks (smoothed)
+        env = envelope(voice, int(0.05 * SR))
+        talking = (env > 0.02).astype(np.float32)
+        talking = moving_avg(talking, int(0.25 * SR))
+        music *= 1.0 - 0.5 * np.clip(talking, 0, 1)
+        if music_stop is not None:
+            i = int(music_stop * SR)
+            fade = int(0.08 * SR)
+            music[i:i + fade] *= np.linspace(1, 0, len(music[i:i + fade]))
+            music[i + fade:] = 0
+
+    mix = voice + fx * 0.7 + music
+    end_i = int(max(0, dur - END_BLACK) * SR)
+    # loudness: aim around -14 LUFS (approximated by RMS of the active parts), peak <= -1 dBFS
+    active = mix[np.abs(mix) > 1e-3]
+    rms = float(np.sqrt(np.mean(active ** 2))) if len(active) else 0.1
+    mix *= 10 ** (-12.5 / 20) / max(rms, 1e-6)
+    peak = float(np.max(np.abs(mix))) or 1.0
+    lim = 10 ** (-1.6 / 20)  # leaves room for inter-sample peaks after AAC
+    if peak > lim:  # soft limit instead of hard clipping
+        mix = np.tanh(mix / lim) * lim
+    mix[end_i + int(0.3 * SR):] *= 0  # silence after the reverb tail of the last hit
+    out = os.path.join(build, "mix.wav")
+    sf.write(out, mix.astype(np.float32), SR)
+    return out
+
+
+# ---------------------------------------------------------------- video
 def main():
-    build = sys.argv[1]
-    music = sys.argv[2] if len(sys.argv) > 2 else None
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    build, ep_path = args[0], args[1]
+    frames = os.path.join(build, "frames")
+    for a in sys.argv:
+        if a.startswith("--frames="):
+            frames = a.split("=", 1)[1]
+    if "--frames" in sys.argv:
+        frames = sys.argv[sys.argv.index("--frames") + 1]
+    ep = episode.load(ep_path)
     timing = json.load(open(os.path.join(build, "timing.json")))
+    dur, fps = timing["duration"], timing["fps"]
+
     ass = os.path.join(build, "captions.ass")
     open(ass, "w").write(captions(timing))
-    cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-           "-framerate", str(timing["fps"]), "-i", os.path.join(build, "frames", "%04d.jpg"),
-           "-i", os.path.join(build, "voice.wav")]
-    if music:
-        cmd += ["-stream_loop", "-1", "-i", music,
-                "-filter_complex", "[2:a]volume=0.12[m];[1:a][m]amix=inputs=2:duration=first:normalize=0[a]",
-                "-map", "0:v", "-map", "[a]"]
+    audio = mix_audio(ep, timing, build)
+
+    ov_dir = os.path.join(build, "overlays")
+    os.makedirs(ov_dir, exist_ok=True)
+    inputs, chain, last = [], [], "[base]"
+    chain.append(f"[0:v]scale={W}:{H}:flags=lanczos,setsar=1[base]")
+    k = 0
+    for s in timing["shots"]:
+        shot = ep["lines"][s["line"]]["shots"][s["shot"]]
+        spec = shot.get("overlay")
+        if not spec:
+            continue
+        k += 1
+        png = overlays.render(spec, os.path.join(ov_dir, f"ov{k:02d}.png"))
+        t0, t1 = s["start"] + spec.get("at", 0.0), s["end"]
+        inputs += ["-loop", "1", "-framerate", str(fps), "-t", f"{t1 - t0 + 0.1:.3f}", "-i", png]
+        idx = k  # input 0 is the frames, overlay k is input k
+        notif = spec["type"] == "notification"
+        # fade in 0.15 s; notification slides down from above, chat pops in place
+        chain.append(f"[{idx}:v]format=rgba,fade=in:st=0:d=0.15:alpha=1,setpts=PTS+{t0:.3f}/TB[o{k}]")
+        y = f"'if(lt(t,{t0 + 0.15:.3f}),-120+120*(t-{t0:.3f})/0.15,0)'" if notif else "0"
+        chain.append(f"{last}[o{k}]overlay=x=0:y={y}:eof_action=pass:enable='between(t,{t0:.3f},{t1:.3f})'[v{k}]")
+        last = f"[v{k}]"
+    ass_esc = ass.replace(":", "\\:").replace("'", "\\'")
+    chain.append(f"{last}subtitles='{ass_esc}'[cap]")
+    end_t = max(0, dur - END_BLACK)
+    last_shot = ep["lines"][timing["shots"][-1]["line"]]["shots"][timing["shots"][-1]["shot"]]
+    if last_shot.get("end") == "black":
+        chain.append(f"[cap]drawbox=x=0:y=0:w=iw:h=ih:color=black:t=fill:enable='gte(t,{end_t:.3f})'[outv]")
     else:
-        cmd += ["-map", "0:v", "-map", "1:a"]
-    cmd += ["-vf", f"scale=1080:1920:flags=lanczos,subtitles={ass}",
-            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
-            "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart",
-            os.path.join(build, "final.mp4")]
+        chain.append("[cap]null[outv]")
+
+    out = os.path.join(build, "final.mp4")
+    cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+           "-framerate", str(fps), "-i", os.path.join(frames, "%04d.jpg")] + inputs + [
+        "-i", audio,
+        "-filter_complex", ";".join(chain),
+        "-map", "[outv]", "-map", f"{k + 1}:a",
+        "-t", f"{dur:.3f}",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(fps),
+        "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out]
     subprocess.run(cmd, check=True)
-    print("wrote", os.path.join(build, "final.mp4"))
+    print("wrote", out)
 
 
 if __name__ == "__main__":

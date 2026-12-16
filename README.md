@@ -11,7 +11,9 @@ Everything runs on free tools.
 | 3D scene + render | Blender (`bpy`), Cycles on CPU | `pipeline/characters.py`, `pipeline/sets.py`, `pipeline/render.py` |
 | Captions, music, encode | FFmpeg + libass | `pipeline/assemble.py` |
 | Upload | YouTube Data API v3 | `pipeline/upload.py` |
-| Automation | GitHub Actions, daily | `.github/workflows/episode.yml` |
+| Sound effects + music | synthesized with numpy (license-free) | `pipeline/sfx.py` |
+| Phone overlays | Pillow | `pipeline/overlays.py` |
+| Automation | GitHub Actions, daily, 6 parallel render jobs | `.github/workflows/episode.yml` |
 
 ## Run locally
 
@@ -23,7 +25,7 @@ curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-fil
 cd ..
 python pipeline/tts.py episodes/ep01.json build/ep01
 BH_SAMPLES=12 BH_RES=75 python pipeline/render.py episodes/ep01.json build/ep01/timing.json build/ep01/frames
-python pipeline/assemble.py build/ep01            # optional 2nd arg: background music mp3
+python pipeline/assemble.py build/ep01 episodes/ep01.json
 ```
 
 Quick look at a few frames instead of the whole render:
@@ -31,7 +33,7 @@ Quick look at a few frames instead of the whole render:
 
 ## Episode format
 
-Each line of an episode is one shot. Its length comes from the spoken line.
+Each line is one spoken line (or a silent beat with `"speaker": null, "duration"`). Its `shots` split the line's time by `weight`. `"interrupt": true` lets a line cut into the previous one. CAPS words are emphasised in the captions. Shots can carry `set`, `overlay` (notification/chat), `sfx` ([[name, offset]]), `props`, `"music": "stop"` and `"end": "black"`. Writing rules: `prompts/director.md` and `prompts/dialogue.md`.
 
 ```json
 {"speaker": "Milo", "text": "Rook! Did you take my bike?",
