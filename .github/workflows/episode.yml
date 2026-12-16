@@ -1,6 +1,6 @@
 name: Render and upload episode
 
-# Renders one episode on free GitHub runners: voice -> 12 parallel render jobs -> assemble -> (YouTube upload).
+# Renders one episode on free GitHub runners: voice (4 parallel jobs) -> 12 parallel render jobs -> assemble -> (YouTube upload).
 on:
   workflow_dispatch:
     inputs:
@@ -26,11 +26,10 @@ env:
   CHUNKS: 12
 
 jobs:
-  prepare:
+  pick:
     runs-on: ubuntu-latest
     outputs:
       ep: ${{ steps.pick.outputs.ep }}
-      ranges: ${{ steps.ranges.outputs.ranges }}
     steps:
       - uses: actions/checkout@v4
       - name: Pick episode
@@ -46,39 +45,68 @@ jobs:
           fi
           echo "ep=$EP" >> "$GITHUB_OUTPUT"
           echo "Episode: ${EP:-none}"
+
+  voice:
+    # the voice is the slow part (Chatterbox on CPU), so 4 jobs each speak every 4th line
+    needs: pick
+    if: needs.pick.outputs.ep != ''
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        if: steps.pick.outputs.ep != ''
         with:
           python-version: "3.11"
           cache: pip
-      - name: Install voice tools (Chatterbox)
-        if: steps.pick.outputs.ep != ''
-        run: pip install chatterbox-tts soundfile numpy
+      - run: pip install chatterbox-tts soundfile numpy
       - uses: actions/cache@v4
-        if: steps.pick.outputs.ep != ''
         with:
           path: ~/.cache/huggingface
           key: chatterbox-hf-v1
-      - name: Voice
-        if: steps.pick.outputs.ep != ''
-        run: python pipeline/tts.py episodes/${{ steps.pick.outputs.ep }}.json build/${{ steps.pick.outputs.ep }}
+      - run: python pipeline/tts.py episodes/${{ needs.pick.outputs.ep }}.json build/ep --shard=${{ matrix.shard }}/4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-lines-${{ matrix.shard }}
+          path: build/ep/lines
+
+  prepare:
+    needs: [pick, voice]
+    runs-on: ubuntu-latest
+    outputs:
+      ep: ${{ needs.pick.outputs.ep }}
+      ranges: ${{ steps.ranges.outputs.ranges }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install soundfile numpy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: voice-lines-*
+          merge-multiple: true
+          path: build/${{ needs.pick.outputs.ep }}/lines
+      - name: Voice timeline
+        run: python pipeline/tts.py episodes/${{ needs.pick.outputs.ep }}.json build/${{ needs.pick.outputs.ep }}
       - name: Split frames into chunks
         id: ranges
-        if: steps.pick.outputs.ep != ''
+        if: needs.pick.outputs.ep != ''
         run: |
           python - <<'EOF' >> "$GITHUB_OUTPUT"
           import json, math
-          t = json.load(open("build/${{ steps.pick.outputs.ep }}/timing.json"))
+          t = json.load(open("build/${{ needs.pick.outputs.ep }}/timing.json"))
           n = round(t["duration"] * t["fps"])
           k = ${{ env.CHUNKS }}
           size = math.ceil(n / k)
           print("ranges=" + json.dumps([f"{i * size + 1}-{min(n, (i + 1) * size)}" for i in range(k)]))
           EOF
       - uses: actions/upload-artifact@v4
-        if: steps.pick.outputs.ep != ''
+        if: needs.pick.outputs.ep != ''
         with:
           name: voice
-          path: build/${{ steps.pick.outputs.ep }}
+          path: build/${{ needs.pick.outputs.ep }}
 
   render:
     needs: prepare

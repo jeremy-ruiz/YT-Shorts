@@ -1,6 +1,8 @@
 """Generate the voice track for an episode.
 
-Usage: python tts.py episodes/ep01.json build/ep01
+Usage: python tts.py episodes/ep01.json build/ep01 [--shard=k/n]
+With --shard only every n-th spoken line is synthesized into build/ep01/lines/ (for parallel jobs);
+without it, existing line files are reused and the rest is synthesized, then the timeline is built.
 Writes build/ep01/voice.wav and build/ep01/timing.json (line and shot times).
 
 Engine: env TTS_ENGINE, else "engine" in voices.json (chatterbox): chatterbox, kokoro or pocket.
@@ -78,28 +80,54 @@ def frames(seconds):
     return max(1, int(round(seconds * FPS)))
 
 
+def line_wav(out_dir, i):
+    return os.path.join(out_dir, "lines", f"{i:03d}.wav")
+
+
+def synth(engine, voices, line):
+    v = voices.get(line["speaker"], voices.get("Narrator"))
+    audio = engine.say(episode.spoken(line["text"]), v, line)
+    # even out loudness between lines and characters (whispers stay a bit quieter)
+    rms = float(np.sqrt(np.mean(audio ** 2))) if len(audio) else 0.0
+    if rms > 1e-4:
+        target = 0.07 if episode.emotion(line) == "whisper" else 0.1
+        audio = np.clip(audio * (target / rms), -1.0, 1.0)
+    return audio.astype(np.float32)
+
+
 def main():
-    ep_path, out_dir = sys.argv[1:3]
-    os.makedirs(out_dir, exist_ok=True)
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    opts = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
+    ep_path, out_dir = args[:2]
+    os.makedirs(os.path.join(out_dir, "lines"), exist_ok=True)
     ep = episode.load(ep_path)
     name = os.environ.get("TTS_ENGINE", VOICES.get("engine", "kokoro"))
-    engine = ENGINES[name]()
     voices = VOICES[name]
+    engine = None
+
+    # --shard=k/n: only synthesize every n-th spoken line (k, k+n, ...) and stop; lets jobs run in parallel
+    if "shard" in opts:
+        k, n = map(int, opts["shard"].split("/"))
+        spoken_ids = [i for i, l in enumerate(ep["lines"]) if l.get("speaker")]
+        engine = ENGINES[name]()
+        for i in spoken_ids[k::n]:
+            sf.write(line_wav(out_dir, i), synth(engine, voices, ep["lines"][i]), SR)
+        print(f"shard {k}/{n}: {len(spoken_ids[k::n])} lines")
+        return
 
     # 1) place every line on a timeline (frames). Lines may overlap when "interrupt" is set.
     placed, f, prev_speech_end, prev_start = [], 0, 0, 0
-    for line in ep["lines"]:
+    for i, line in enumerate(ep["lines"]):
         f += frames(line.get("pause_before", 0)) if line.get("pause_before") else 0
         if line.get("speaker"):
-            v = voices.get(line["speaker"], voices.get("Narrator"))
-            audio = engine.say(episode.spoken(line["text"]), v, line)
+            if os.path.exists(line_wav(out_dir, i)):  # made by a shard job
+                audio, _ = sf.read(line_wav(out_dir, i), dtype="float32")
+            else:
+                engine = engine or ENGINES[name]()
+                audio = synth(engine, voices, line)
+                sf.write(line_wav(out_dir, i), audio, SR)
             if line.get("interrupt") and placed:
                 f = max(prev_start + frames(0.4), prev_speech_end - frames(line.get("overlap", 0.3)))
-            # even out loudness between lines and characters (whispers stay a bit quieter)
-            rms = float(np.sqrt(np.mean(audio ** 2))) if len(audio) else 0.0
-            if rms > 1e-4:
-                target = 0.07 if episode.emotion(line) == "whisper" else 0.1
-                audio = np.clip(audio * (target / rms), -1.0, 1.0)
             n = frames(len(audio) / SR)
         else:
             audio = np.zeros(0, dtype=np.float32)
