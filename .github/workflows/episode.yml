@@ -205,3 +205,16 @@ jobs:
           git pull -q origin main
           echo "${{ needs.prepare.outputs.ep }}" >> done.txt
           git add done.txt && git commit -m "Rendered ${{ needs.prepare.outputs.ep }}" && git push origin main
+
+  notify:
+    # post the video into the choice issue and start the next render of the batch (render-done.yml)
+    needs: [pick, assemble]
+    if: always() && needs.pick.outputs.ep != ''
+    permissions:
+      contents: write
+      issues: write
+      actions: write
+    uses: ./.github/workflows/render-done.yml
+    with:
+      episode: ${{ needs.pick.outputs.ep }}
+      conclusion: ${{ needs.assemble.result }}

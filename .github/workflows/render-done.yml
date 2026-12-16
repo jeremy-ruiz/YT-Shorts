@@ -1,9 +1,25 @@
 name: "Render finished -> show video, render the next one"
 
+# Called as the last job of episode.yml. It used to listen for workflow_run, but GitHub creates no
+# workflow_run event for runs started with GITHUB_TOKEN, so the overnight queue (batch.sh starts each render
+# with GITHUB_TOKEN) stopped after the first video. Run it by hand to repair the queue: episode=ep03.
 on:
-  workflow_run:
-    workflows: ["Render and upload episode"]
-    types: [completed]
+  workflow_call:
+    inputs:
+      episode:
+        type: string
+        required: true
+      conclusion:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Rendered episode id (e.g. ep03)"
+        required: true
+      conclusion:
+        description: "success or failure"
+        default: success
 
 permissions:
   contents: write
@@ -15,22 +31,25 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
-      RUN_ID: ${{ github.event.workflow_run.id }}
-      RUN_URL: ${{ github.event.workflow_run.html_url }}
-      CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+      EP: ${{ inputs.episode }}
+      CONCLUSION: ${{ inputs.conclusion }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Post the video and continue the queue
         run: |
-          ep=$(gh api "repos/${{ github.repository }}/actions/runs/$RUN_ID/artifacts" \
-                 --jq '.artifacts[].name | select(endswith("-final")) | sub("-final$"; "")' | head -n1)
+          ep="$EP"
+          issue=""
           if [ -n "$ep" ]; then
             issue=$(gh issue list --label freigabe --state open --json number,body \
                       --jq ".[] | select(.body | test(\"batch:[^ ]*\\\\b$ep\\\\b\")) | .number" | head -n1)
-          else  # a failed run has no video; take the choice that is rendering
+          fi
+          if [ -z "$issue" ]; then  # a failed run may have no episode; take the choice that is rendering
             issue=$(gh issue list --label rendern --state open --json number --jq '.[0].number // empty')
           fi
           if [ -z "$issue" ]; then echo "No open choice issue (manual run?)"; exit 0; fi

@@ -79,7 +79,9 @@ case "$cmd" in
   next)
     issue="$1"
     git pull -q origin main
-    running=$(gh run list --workflow episode.yml --json status --jq '[.[] | select(.status != "completed")] | length')
+    # other unfinished renders (this may run inside the render that just finished, see render-done.yml)
+    running=$(gh run list --workflow episode.yml --json databaseId,status \
+                --jq "[.[] | select(.status != \"completed\" and .databaseId != ${GITHUB_RUN_ID:-0})] | length")
     if [ "$running" != "0" ]; then echo "a render is running; render-done.yml continues the queue"; exit 0; fi
     n=0
     for ep in $(batch_of "$issue"); do
