@@ -38,32 +38,48 @@
   },
   {
    "line": 24,
-   "event": "the globe is empty",
-   "how": "tiny Juno show 0-23"
+   "event": "a price tag under the globe",
+   "how": "tag box show from 24"
   },
   {
    "line": 25,
-   "event": "a tiny handprint on the inside of the glass",
-   "how": "handprint box show from 24"
+   "event": "the tag says BRICKHOLLOW",
+   "how": "price tag overlay + red text on card"
   },
   {
-   "line": 27,
-   "event": "the whole sky shakes",
-   "how": "shake 1.5"
+   "line": 26,
+   "event": "shelves full of globes",
+   "how": "dolly in gift shop"
   },
   {
    "line": 28,
-   "event": "a huge eye looks in at the town",
-   "how": "eye group back from line 28, drone"
+   "event": "the sky shakes hard",
+   "how": "shake 1.8"
   },
   {
-   "line": 29,
-   "event": "the eye wears Juno's glasses",
-   "how": "rectangular frame around the eye"
+   "line": 30,
+   "event": "a giant SOLD tag hangs over the sky",
+   "how": "tag group show from 29, wide"
+  },
+  {
+   "line": 31,
+   "event": "'sorry, Milo - Juno' written on the tag",
+   "how": "text show from 31, wide last shot"
   }
  ],
+ "twist": {
+  "believed": "something outside took Juno and trapped her in a globe",
+  "truth": "Brickhollow is merchandise on a shelf; Juno broke OUT on purpose and SOLD the town with Milo in it",
+  "reveal_line": 31,
+  "clue_lines": [
+   5,
+   6,
+   8
+  ],
+  "image": "a giant SOLD price tag over the sky with 'sorry, Milo - Juno' written on it"
+ },
  "title": "In this town, we live inside a snow globe... never touch the glass",
- "thumbnail_text": "SHE TOUCHED IT",
+ "thumbnail_text": "WE GOT SOLD?!",
  "description": "In Brickhollow it snows every day, because the whole town is inside a snow globe.\n\nNew Brickhollow story every day. Would YOU touch the glass?",
  "tags": [
   "brickhollow",
@@ -1182,15 +1198,6 @@
         -80
        ],
        "dur": 0
-      },
-      {
-       "line": 28,
-       "at": [
-        0,
-        46,
-        11
-       ],
-       "dur": 0
       }
      ]
     },
@@ -1240,6 +1247,138 @@
        ],
        "dur": 0
       }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      0,
+      44,
+      9
+     ],
+     "show": [
+      29,
+      null
+     ],
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        30,
+        0.6,
+        17
+       ],
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "color": [
+        0.96,
+        0.9,
+        0.72
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        26,
+        0.2,
+        0.5
+       ],
+       "at": [
+        0,
+        -0.4,
+        6.5
+       ],
+       "color": [
+        0.8,
+        0.7,
+        0.5
+       ]
+      },
+      {
+       "type": "sphere",
+       "r": 1.2,
+       "at": [
+        -12,
+        -0.4,
+        6
+       ],
+       "color": [
+        0.15,
+        0.15,
+        0.2
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        0.4,
+        0.4,
+        40
+       ],
+       "at": [
+        -12,
+        0,
+        26
+       ],
+       "color": [
+        0.85,
+        0.15,
+        0.15
+       ]
+      },
+      {
+       "type": "text",
+       "text": "SOLD",
+       "at": [
+        1,
+        -0.5,
+        -1.5
+       ],
+       "size": 9,
+       "color": [
+        0.85,
+        0.08,
+        0.08
+       ],
+       "strength": 1.5
+      },
+      {
+       "type": "point_light",
+       "at": [
+        0,
+        -14,
+        4
+       ],
+       "power": 4000,
+       "color": [
+        1.0,
+        0.9,
+        0.8
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "sorry, Milo  - Juno",
+     "at": [
+      1,
+      43.3,
+      13.2
+     ],
+     "size": 2.6,
+     "color": [
+      0.2,
+      0.15,
+      0.4
+     ],
+     "strength": 0.4,
+     "show": [
+      31,
+      null
      ]
     },
     {
@@ -2322,6 +2461,70 @@
      ]
     },
     {
+     "type": "box",
+     "size": [
+      1.9,
+      0.06,
+      1.0
+     ],
+     "at": [
+      1.9,
+      7.25,
+      2.95
+     ],
+     "color": [
+      0.98,
+      0.95,
+      0.85
+     ],
+     "show": [
+      24,
+      null
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.05,
+      0.05,
+      0.6
+     ],
+     "at": [
+      1.05,
+      7.25,
+      3.3
+     ],
+     "color": [
+      0.85,
+      0.15,
+      0.15
+     ],
+     "show": [
+      24,
+      null
+     ]
+    },
+    {
+     "type": "text",
+     "text": "BRICKHOLLOW",
+     "at": [
+      1.9,
+      7.18,
+      2.9
+     ],
+     "size": 0.3,
+     "color": [
+      0.75,
+      0.08,
+      0.08
+     ],
+     "strength": 0.6,
+     "show": [
+      25,
+      null
+     ]
+    },
+    {
      "type": "cobweb",
      "at": [
       -9.5,
@@ -2932,23 +3135,23 @@
   },
   {
    "speaker": "Milo",
-   "text": "I reached for it... and the globe was EMPTY.",
-   "emotion": "shocked",
+   "text": "I grabbed the globe. And under it, there was a little price tag.",
+   "emotion": "whisper",
    "shots": [
     {
      "set": "gift_shop",
      "camera": "medium:Milo",
      "actors": {
       "Milo": {
-       "x": -1.8,
-       "action": "point",
+       "x": -2.6,
+       "action": "look_down",
        "face": "right",
        "y": 5.8
       }
      },
      "sfx": [
       [
-       "impact",
+       "ping",
        0.6
       ]
      ]
@@ -2957,38 +3160,52 @@
   },
   {
    "speaker": "Milo",
-   "text": "Just a tiny handprint. On the INSIDE of the glass.",
-   "emotion": "whisper",
+   "text": "It didn't say Juno. It said BRICKHOLLOW. My town.",
+   "emotion": "shocked",
    "shots": [
     {
      "set": "gift_shop",
      "camera": "medium:Milo",
      "actors": {
       "Milo": {
-       "x": -1.8,
-       "action": "look_down",
+       "x": -2.6,
+       "action": "shock",
        "face": "right",
        "y": 5.8
       }
      },
-     "grade": "cold"
+     "grade": "cold",
+     "sfx": [
+      [
+       "impact",
+       0.5
+      ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "price tag",
+      "text": "BRICKHOLLOW",
+      "at": 0.0,
+      "flow": false,
+      "sub": "1 town, 2,000 people, snow included"
+     }
     }
    ]
   },
   {
    "speaker": "Milo",
-   "text": "If she got OUT of the globe... then where did she go?",
-   "emotion": "nervous",
+   "text": "Every globe in that shop is a town. And ours is just one of them... on somebody's shelf.",
+   "emotion": "creepy",
    "shots": [
     {
-     "set": "snow_town",
-     "camera": "low:Milo",
+     "set": "gift_shop",
+     "camera": "dolly",
      "actors": {
       "Milo": {
-       "x": -3,
-       "action": "walk",
-       "face": "right",
-       "to": 1
+       "x": -1.8,
+       "action": "look_up",
+       "face": "away",
+       "y": 5.8
       }
      }
     }
@@ -2996,7 +3213,31 @@
   },
   {
    "speaker": "Milo",
-   "text": "Then the whole sky started shaking.",
+   "text": "That's why the sky shakes. Somebody picks us up to LOOK at us.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "look_up",
+       "face": "front"
+      },
+      "Student2": {
+       "x": 3,
+       "action": "look_up",
+       "face": "left"
+      }
+     },
+     "shake": 0.8
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Tonight it shook harder than ever. Like someone was carrying us AWAY.",
    "emotion": "shocked",
    "shots": [
     {
@@ -3015,7 +3256,7 @@
       }
      },
      "grade": "dream",
-     "shake": 1.5,
+     "shake": 1.8,
      "sfx": [
       [
        "riser",
@@ -3031,7 +3272,7 @@
   },
   {
    "speaker": "Milo",
-   "text": "Something HUGE was looking in at our town.",
+   "text": "Then something came down over the whole sky.",
    "emotion": "creepy",
    "shots": [
     {
@@ -3039,34 +3280,74 @@
      "camera": "drone",
      "actors": {
       "Milo": {
-       "x": -2,
+       "x": -7,
        "action": "look_up",
        "face": "away"
       }
-     }
+     },
+     "grade": "cold"
     }
    ]
   },
   {
    "speaker": "Milo",
-   "text": "And it was wearing... Juno's GLASSES.",
+   "text": "A giant price tag. SOLD.",
    "emotion": "shocked",
+   "shots": [
+    {
+     "set": "globe_edge",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -7,
+       "action": "shock",
+       "face": "away"
+      }
+     },
+     "sfx": [
+      [
+       "impact",
+       0.3
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And under it, in handwriting I'd know anywhere... 'Sorry, Milo.' Signed... JUNO.",
+   "emotion": "whisper",
    "shots": [
     {
      "set": "globe_edge",
      "camera": "close:Milo!",
      "actors": {
       "Milo": {
-       "x": -2,
+       "x": -7,
        "action": "shock",
        "face": "front"
+      }
+     }
+    },
+    {
+     "set": "globe_edge",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -7,
+       "action": "look_up",
+       "face": "away"
       }
      },
      "grade": "noir",
      "sfx": [
       [
+       "riser",
+       0
+      ],
+      [
        "impact",
-       0.9
+       1.4
       ]
      ]
     }
