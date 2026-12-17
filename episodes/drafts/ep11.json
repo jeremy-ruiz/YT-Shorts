@@ -1,0 +1,2040 @@
+{
+ "id": "ep11",
+ "beats": [
+  {
+   "line": 1,
+   "event": "Milo holds his own phone in the lost-and-found",
+   "how": "phone_shock action, close"
+  },
+  {
+   "line": 4,
+   "event": "every hook has an item with a paper tag",
+   "how": "items + tags on hooks, dolly"
+  },
+  {
+   "line": 13,
+   "event": "Juno's yellow scarf hangs on a hook with a tag MILO",
+   "how": "scarf group show [0,14], orbit"
+  },
+  {
+   "line": 15,
+   "event": "Milo takes the scarf off the hook",
+   "how": "scarf prop in Milo's hands, rail behind is empty"
+  },
+  {
+   "line": 21,
+   "event": "Rook holds up the scarf from Milo's backpack",
+   "how": "scarf prop at Rook, close"
+  },
+  {
+   "line": 25,
+   "event": "Juno walks away without looking back",
+   "how": "Juno walk to x8, wide"
+  },
+  {
+   "line": 26,
+   "event": "Juno blocked Milo",
+   "how": "chat overlay"
+  },
+  {
+   "line": 31,
+   "event": "a new tag hangs on an empty hook",
+   "how": "tag group show [31,None] on empty hook x=2"
+  },
+  {
+   "line": 32,
+   "event": "the tag just says MILO",
+   "how": "tag text MILO red, close + overlay"
+  }
+ ],
+ "title": "In this town, the lost-and-found has things you haven't lost yet",
+ "thumbnail_text": "LOST: ME?!",
+ "description": "Brickhollow's lost-and-found tags everything with the day you WILL lose it. Then Milo found his own name.\n\nNew Brickhollow story every day. Would YOU check the tags?",
+ "tags": [
+  "brickhollow",
+  "story",
+  "animation",
+  "in this town",
+  "lost and found",
+  "creepy",
+  "school",
+  "plot twist"
+ ],
+ "set": "lost_found",
+ "time": "day",
+ "music": "eerie",
+ "tail": 1.6,
+ "custom_sets": {
+  "lost_found": {
+   "kind": "room",
+   "size": [
+    24,
+    12,
+    10
+   ],
+   "wall": [
+    0.55,
+    0.62,
+    0.55
+   ],
+   "floor": [
+    0.75,
+    0.72,
+    0.65
+   ],
+   "floor_pattern": "tiles",
+   "light": "dim",
+   "pieces": [
+    {
+     "type": "shelf",
+     "at": [
+      -9.5,
+      10.6
+     ],
+     "color": [
+      0.5,
+      0.55,
+      0.6
+     ]
+    },
+    {
+     "type": "shelf",
+     "at": [
+      -6,
+      10.6
+     ],
+     "color": [
+      0.5,
+      0.55,
+      0.6
+     ]
+    },
+    {
+     "type": "shelf",
+     "at": [
+      6,
+      10.6
+     ],
+     "color": [
+      0.5,
+      0.55,
+      0.6
+     ]
+    },
+    {
+     "type": "shelf",
+     "at": [
+      9.5,
+      10.6
+     ],
+     "color": [
+      0.5,
+      0.55,
+      0.6
+     ]
+    },
+    {
+     "type": "text",
+     "text": "LOST & FOUND",
+     "at": [
+      0,
+      11.7,
+      8.3
+     ],
+     "size": 1.1,
+     "color": [
+      0.95,
+      0.95,
+      0.85
+     ],
+     "strength": 1.2
+    },
+    {
+     "type": "text",
+     "text": "items are tagged with the day you WILL lose them",
+     "at": [
+      0,
+      11.7,
+      7.2
+     ],
+     "size": 0.35,
+     "color": [
+      0.9,
+      0.9,
+      0.8
+     ],
+     "strength": 0.8
+    },
+    {
+     "type": "box",
+     "size": [
+      9,
+      0.3,
+      0.2
+     ],
+     "at": [
+      0,
+      11.5,
+      5.6
+     ],
+     "color": [
+      0.6,
+      0.6,
+      0.65
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.1,
+      0.4,
+      0.1
+     ],
+     "at": [
+      -4,
+      11.3,
+      5.4
+     ],
+     "color": [
+      0.7,
+      0.7,
+      0.75
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.8,
+      0.25,
+      1.0
+     ],
+     "at": [
+      -4,
+      11.15,
+      4.6
+     ],
+     "color": [
+      0.25,
+      0.45,
+      0.85
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.45,
+      0.05,
+      0.55
+     ],
+     "at": [
+      -3.75,
+      10.95,
+      3.9
+     ],
+     "color": [
+      0.98,
+      0.95,
+      0.8
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.1,
+      0.4,
+      0.1
+     ],
+     "at": [
+      -3,
+      11.3,
+      5.4
+     ],
+     "color": [
+      0.7,
+      0.7,
+      0.75
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.7,
+      0.4,
+      0.8
+     ],
+     "at": [
+      -3,
+      11.1,
+      4.7
+     ],
+     "color": [
+      0.85,
+      0.3,
+      0.2
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.5,
+      0.1,
+      0.3
+     ],
+     "at": [
+      -3,
+      10.88,
+      4.5
+     ],
+     "color": [
+      0.15,
+      0.15,
+      0.2
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.45,
+      0.05,
+      0.55
+     ],
+     "at": [
+      -2.75,
+      10.95,
+      3.9
+     ],
+     "color": [
+      0.98,
+      0.95,
+      0.8
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.1,
+      0.4,
+      0.1
+     ],
+     "at": [
+      -2,
+      11.3,
+      5.4
+     ],
+     "color": [
+      0.7,
+      0.7,
+      0.75
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.18,
+      0.06,
+      0.45
+     ],
+     "at": [
+      -2,
+      11.2,
+      5.0
+     ],
+     "color": [
+      0.95,
+      0.8,
+      0.2
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.45,
+      0.05,
+      0.55
+     ],
+     "at": [
+      -1.75,
+      10.95,
+      3.9
+     ],
+     "color": [
+      0.98,
+      0.95,
+      0.8
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.1,
+      0.4,
+      0.1
+     ],
+     "at": [
+      -1,
+      11.3,
+      5.4
+     ],
+     "color": [
+      0.7,
+      0.7,
+      0.75
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.1,
+      0.4,
+      0.1
+     ],
+     "at": [
+      0,
+      11.3,
+      5.4
+     ],
+     "color": [
+      0.7,
+      0.7,
+      0.75
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.7,
+      0.4,
+      0.8
+     ],
+     "at": [
+      0,
+      11.1,
+      4.7
+     ],
+     "color": [
+      0.3,
+      0.7,
+      0.4
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.5,
+      0.1,
+      0.3
+     ],
+     "at": [
+      0,
+      10.88,
+      4.5
+     ],
+     "color": [
+      0.15,
+      0.15,
+      0.2
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.45,
+      0.05,
+      0.55
+     ],
+     "at": [
+      0.25,
+      10.95,
+      3.9
+     ],
+     "color": [
+      0.98,
+      0.95,
+      0.8
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.1,
+      0.4,
+      0.1
+     ],
+     "at": [
+      1,
+      11.3,
+      5.4
+     ],
+     "color": [
+      0.7,
+      0.7,
+      0.75
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.8,
+      0.25,
+      1.0
+     ],
+     "at": [
+      1,
+      11.15,
+      4.6
+     ],
+     "color": [
+      0.6,
+      0.3,
+      0.75
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.45,
+      0.05,
+      0.55
+     ],
+     "at": [
+      1.25,
+      10.95,
+      3.9
+     ],
+     "color": [
+      0.98,
+      0.95,
+      0.8
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.1,
+      0.4,
+      0.1
+     ],
+     "at": [
+      2,
+      11.3,
+      5.4
+     ],
+     "color": [
+      0.7,
+      0.7,
+      0.75
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.1,
+      0.4,
+      0.1
+     ],
+     "at": [
+      3,
+      11.3,
+      5.4
+     ],
+     "color": [
+      0.7,
+      0.7,
+      0.75
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.18,
+      0.06,
+      0.45
+     ],
+     "at": [
+      3,
+      11.2,
+      5.0
+     ],
+     "color": [
+      0.8,
+      0.8,
+      0.85
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.45,
+      0.05,
+      0.55
+     ],
+     "at": [
+      3.25,
+      10.95,
+      3.9
+     ],
+     "color": [
+      0.98,
+      0.95,
+      0.8
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.1,
+      0.4,
+      0.1
+     ],
+     "at": [
+      4,
+      11.3,
+      5.4
+     ],
+     "color": [
+      0.7,
+      0.7,
+      0.75
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.8,
+      0.25,
+      1.0
+     ],
+     "at": [
+      4,
+      11.15,
+      4.6
+     ],
+     "color": [
+      0.9,
+      0.6,
+      0.2
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.45,
+      0.05,
+      0.55
+     ],
+     "at": [
+      4.25,
+      10.95,
+      3.9
+     ],
+     "color": [
+      0.98,
+      0.95,
+      0.8
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -1,
+      11.1,
+      0
+     ],
+     "show": [
+      0,
+      14
+     ],
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        0.5,
+        0.15,
+        2.2
+       ],
+       "at": [
+        -0.25,
+        0,
+        4.2
+       ],
+       "color": [
+        1.0,
+        0.82,
+        0.12
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        0.5,
+        0.15,
+        1.8
+       ],
+       "at": [
+        0.3,
+        -0.05,
+        4.4
+       ],
+       "color": [
+        1.0,
+        0.82,
+        0.12
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        0.52,
+        0.17,
+        0.2
+       ],
+       "at": [
+        -0.25,
+        0,
+        3.6
+       ],
+       "color": [
+        0.85,
+        0.2,
+        0.15
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        0.52,
+        0.17,
+        0.2
+       ],
+       "at": [
+        0.3,
+        -0.05,
+        3.9
+       ],
+       "color": [
+        0.85,
+        0.2,
+        0.15
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        0.55,
+        0.05,
+        0.6
+       ],
+       "at": [
+        0.05,
+        -0.2,
+        3.0
+       ],
+       "color": [
+        0.98,
+        0.95,
+        0.8
+       ]
+      },
+      {
+       "type": "text",
+       "text": "MILO",
+       "at": [
+        0.05,
+        -0.25,
+        3.0
+       ],
+       "size": 0.18,
+       "color": [
+        0.1,
+        0.1,
+        0.1
+       ],
+       "strength": 0
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      2,
+      10.95,
+      0
+     ],
+     "show": [
+      31,
+      null
+     ],
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        0.9,
+        0.05,
+        1.1
+       ],
+       "at": [
+        0,
+        0,
+        4.4
+       ],
+       "color": [
+        0.98,
+        0.93,
+        0.75
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        0.04,
+        0.04,
+        0.5
+       ],
+       "at": [
+        0,
+        0.05,
+        5.15
+       ],
+       "color": [
+        0.4,
+        0.3,
+        0.2
+       ]
+      },
+      {
+       "type": "text",
+       "text": "MILO",
+       "at": [
+        0,
+        -0.06,
+        4.6
+       ],
+       "size": 0.3,
+       "color": [
+        0.75,
+        0.05,
+        0.05
+       ],
+       "strength": 0.6
+      },
+      {
+       "type": "text",
+       "text": "SAT",
+       "at": [
+        0,
+        -0.06,
+        4.15
+       ],
+       "size": 0.22,
+       "color": [
+        0.1,
+        0.1,
+        0.1
+       ],
+       "strength": 0
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "at": [
+      -6,
+      4.5
+     ],
+     "color": [
+      0.55,
+      0.4,
+      0.25
+     ]
+    },
+    {
+     "type": "table",
+     "at": [
+      6,
+      4.5
+     ],
+     "color": [
+      0.55,
+      0.4,
+      0.25
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.9141178038308497,
+      0.6906090276898819,
+      0.3533245442698044
+     ],
+     "at": [
+      7.170375312799749,
+      5.068073017446814,
+      2.6
+     ],
+     "color": [
+      0.2,
+      0.5,
+      0.9
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.6854579417253257,
+      0.6069794170296821,
+      0.23377815851834083
+     ],
+     "at": [
+      -5.027518999292644,
+      4.414549044411197,
+      2.6
+     ],
+     "color": [
+      0.2,
+      0.5,
+      0.9
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.9342282952074936,
+      0.6172263914416742,
+      0.41794642762830136
+     ],
+     "at": [
+      -5.876180772551429,
+      4.333855962333176,
+      2.6
+     ],
+     "color": [
+      0.95,
+      0.7,
+      0.1
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.8990209752099868,
+      0.3315824600292411,
+      0.16604375120694723
+     ],
+     "at": [
+      -5.605988955140097,
+      5.107303956054961,
+      2.6
+     ],
+     "color": [
+      0.6,
+      0.3,
+      0.8
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.5957760115289589,
+      0.5954797217340287,
+      0.2378946198791701
+     ],
+     "at": [
+      -5.110053099061622,
+      4.073833020213743,
+      2.6
+     ],
+     "color": [
+      0.2,
+      0.75,
+      0.35
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.4509932568251932,
+      0.6274008195033778,
+      0.33305043204833035
+     ],
+     "at": [
+      4.414700070916403,
+      4.582028377004762,
+      2.6
+     ],
+     "color": [
+      0.9,
+      0.2,
+      0.2
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.5377995409647434,
+      0.44451997365710105,
+      0.18160057480196665
+     ],
+     "at": [
+      5.40888709444976,
+      4.926060618256651,
+      2.6
+     ],
+     "color": [
+      0.95,
+      0.7,
+      0.1
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.6319081190235607,
+      0.7790211916599068,
+      0.531289397986262
+     ],
+     "at": [
+      -4.890932409980229,
+      3.700871899288913,
+      2.6
+     ],
+     "color": [
+      0.2,
+      0.5,
+      0.9
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.9882153647045753,
+      0.49871219403964057,
+      0.18286725472516405
+     ],
+     "at": [
+      -6.096040716756267,
+      4.707127859574438,
+      2.6
+     ],
+     "color": [
+      0.1,
+      0.1,
+      0.12
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.5867257773842764,
+      0.3075747555646159,
+      0.33452291370271314
+     ],
+     "at": [
+      5.478057076624493,
+      5.176556326365372,
+      2.6
+     ],
+     "color": [
+      0.2,
+      0.5,
+      0.9
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.5,
+     "at": [
+      5,
+      4.2,
+      3.0
+     ],
+     "color": [
+      1.0,
+      0.5,
+      0.1
+     ]
+    },
+    {
+     "type": "crate",
+     "at": [
+      -9.5,
+      6
+     ]
+    },
+    {
+     "type": "crate",
+     "at": [
+      -9.5,
+      7.5
+     ]
+    },
+    {
+     "type": "crate",
+     "at": [
+      9.3,
+      6.5
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 0.12,
+     "h": 2.4,
+     "at": [
+      8.2,
+      8,
+      1.2
+     ],
+     "color": [
+      0.15,
+      0.15,
+      0.2
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 0.12,
+     "h": 2.4,
+     "at": [
+      8.6,
+      8.3,
+      1.2
+     ],
+     "color": [
+      0.8,
+      0.2,
+      0.3
+     ]
+    },
+    {
+     "type": "clock",
+     "at": [
+      -6,
+      11.7,
+      7.6
+     ]
+    },
+    {
+     "type": "window",
+     "at": [
+      6.5,
+      11.7,
+      7.4
+     ],
+     "w": 2.4,
+     "h": 1.6
+    },
+    {
+     "type": "glow",
+     "size": [
+      3,
+      0.1,
+      0.4
+     ],
+     "at": [
+      0,
+      6,
+      9.6
+     ],
+     "color": [
+      1.0,
+      0.95,
+      0.85
+     ],
+     "strength": 6
+    },
+    {
+     "type": "door",
+     "at": [
+      -11,
+      2
+     ],
+     "rot": 90,
+     "color": [
+      0.35,
+      0.45,
+      0.6
+     ]
+    },
+    {
+     "type": "cobweb",
+     "at": [
+      10.5,
+      11,
+      9.4
+     ]
+    }
+   ]
+  }
+ },
+ "lines": [
+  {
+   "speaker": null,
+   "duration": 0.5,
+   "shots": [
+    {
+     "set": "lost_found",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "phone_shock",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "impact",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I found my phone in the lost-and-found...",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "lost_found",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "phone_shock",
+       "face": "front"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "an hour BEFORE I lost it.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "lost_found",
+     "camera": "medium:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "show_phone",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "whoosh",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "In this town, the school lost-and-found has things you haven't lost YET.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "set": "lost_found",
+     "camera": "crane",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "look_up",
+       "face": "away"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Every item gets a tag. Your name... and the day you're GOING to lose it.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "lost_found",
+     "camera": "dolly",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "idle",
+       "face": "front"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Most kids think it's a cheat code. Grab your stuff early, problem solved.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "hallway",
+     "camera": "hall",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "walk",
+       "face": "right",
+       "to": 1
+      },
+      "Student1": {
+       "x": 3,
+       "action": "walk",
+       "face": "left",
+       "to": 0
+      },
+      "Student2": {
+       "x": -5,
+       "action": "idle",
+       "face": "front",
+       "y": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Theo got his hoodie back before he'd even bought it. Everybody thought it was hilarious.",
+   "emotion": "laugh",
+   "shots": [
+    {
+     "set": "hallway",
+     "camera": "two",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "laugh",
+       "face": "right"
+      },
+      "Theo": {
+       "x": 2,
+       "action": "laugh",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Monday, my phone.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "lost_found",
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "look_down",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "ping",
+       0
+      ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "lost+found",
+      "text": "Milo: phone",
+      "at": 0.0,
+      "flow": false,
+      "sub": "will be lost: today 2:15 PM"
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "At 2:15, I checked my pocket. Empty. But I already had it.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "set": "classroom",
+     "camera": "medium:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1,
+       "action": "sit+phone",
+       "face": "front"
+      },
+      "Student3": {
+       "x": 4,
+       "action": "sit",
+       "face": "front",
+       "y": 4
+      }
+     },
+     "sfx": [
+      [
+       "tick",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Tuesday, my backpack. Wednesday, my house key.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "hallway",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -1,
+       "action": "walk",
+       "face": "right",
+       "to": 2
+      },
+      "Student3": {
+       "x": -5,
+       "action": "idle",
+       "face": "front",
+       "y": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I started checking it every morning. Like a weather report for my life.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "lost_found",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "walk",
+       "face": "right",
+       "to": 0
+      }
+     },
+     "sfx": [
+      [
+       "door",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Easy. Then Thursday, there was a tag with my name on it...",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "lost_found",
+     "camera": "low:Milo",
+     "actors": {
+      "Milo": {
+       "x": -0.5,
+       "action": "look_up",
+       "face": "front",
+       "y": 7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "on something that wasn't even MINE.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "lost_found",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -0.5,
+       "action": "shock",
+       "face": "front",
+       "y": 7
+      }
+     },
+     "grade": "cold"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Juno's yellow scarf. The one her grandma knitted.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "lost_found",
+     "camera": "medium:Milo",
+     "actors": {
+      "Milo": {
+       "x": 1.3,
+       "action": "shock",
+       "face": "front",
+       "y": 8
+      }
+     },
+     "sfx": [
+      [
+       "ping",
+       0
+      ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "lost+found",
+      "text": "Juno's scarf",
+      "at": 0.0,
+      "flow": false,
+      "sub": "lost by: MILO - Friday"
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Lost by me? How do I lose something that belongs to HER?",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "drone",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "sit+think",
+       "face": "front"
+      },
+      "Student1": {
+       "x": 4,
+       "action": "sit",
+       "face": "front",
+       "y": 5
+      },
+      "Student2": {
+       "x": -6,
+       "action": "sit",
+       "face": "front",
+       "y": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I took it. If it's in my backpack, I can't lose it. Right?",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "lost_found",
+     "camera": "medium:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1,
+       "action": "look_down",
+       "face": "front",
+       "y": 8
+      }
+     },
+     "props": {
+      "scarf": {
+       "x": -1,
+       "y": 7.3,
+       "z": 2.4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "Has anyone seen my scarf? My grandma made it...",
+   "emotion": "sad",
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "medium:Juno",
+     "actors": {
+      "Milo": {
+       "x": -3,
+       "action": "sit",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 2,
+       "action": "sad",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Her voice cracked. She'd been looking for it all day.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "close:Juno",
+     "actors": {
+      "Milo": {
+       "x": -3,
+       "action": "sit",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 2,
+       "action": "sad",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I should've just given it back.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -3,
+       "action": "sit+nervous",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 2,
+       "action": "sad",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "But Friday wasn't over yet.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "top",
+     "actors": {
+      "Milo": {
+       "x": -3,
+       "action": "sit",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 2,
+       "action": "idle",
+       "face": "left"
+      }
+     },
+     "sfx": [
+      [
+       "tick",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "At lunch, Rook went through my backpack looking for gum.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "two",
+     "actors": {
+      "Milo": {
+       "x": -3,
+       "action": "sit",
+       "face": "right"
+      },
+      "Rook": {
+       "x": 2.5,
+       "action": "look_down",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Rook",
+   "text": "Yo, Juno... isn't this YOUR scarf?",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "close:Rook!",
+     "actors": {
+      "Milo": {
+       "x": -3,
+       "action": "sit+shock",
+       "face": "right"
+      },
+      "Rook": {
+       "x": 2.5,
+       "action": "shock",
+       "face": "left"
+      }
+     },
+     "sfx": [
+      [
+       "impact",
+       0.5
+      ]
+     ],
+     "props": {
+      "scarf": {
+       "x": 1.8,
+       "y": -0.6,
+       "z": 2.4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The whole cafeteria went quiet.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -3,
+       "action": "sit+shock",
+       "face": "front"
+      },
+      "Rook": {
+       "x": 2.5,
+       "action": "point",
+       "face": "left"
+      },
+      "Juno": {
+       "x": 6.5,
+       "action": "shock",
+       "face": "left"
+      },
+      "Student1": {
+       "x": -7,
+       "action": "shock",
+       "face": "right",
+       "y": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "You STOLE it? Milo... seriously?",
+   "emotion": "angry",
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "ots:Milo>Juno",
+     "actors": {
+      "Milo": {
+       "x": -3,
+       "action": "nervous",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 2,
+       "action": "angry",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I tried to explain. A magic lost-and-found. Tags from the FUTURE.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": -3,
+       "action": "talk",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 2,
+       "action": "cross",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "She didn't even look back.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "set": "cafeteria",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -3,
+       "action": "sad",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 2,
+       "action": "walk",
+       "face": "right",
+       "to": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "By tonight, she'd blocked me. Everywhere.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "set": "bedroom",
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "sit+phone",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "buzz",
+       0
+      ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "chat",
+      "text": "Juno blocked you",
+      "at": 0.0,
+      "flow": true
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "That's when I got it. The scarf was never the thing I was going to lose.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "town",
+     "camera": "drone",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "sad",
+       "face": "front"
+      }
+     },
+     "time": "sunset"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "It was HER.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "town",
+     "camera": "orbit:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "shock",
+       "face": "front"
+      }
+     },
+     "time": "sunset",
+     "sfx": [
+      [
+       "impact",
+       0.2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "My best friend. And there's no tag that gets her back.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "town",
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "sad",
+       "face": "front"
+      }
+     },
+     "time": "dusk"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I ran back to the lost-and-found to fix it.",
+   "emotion": "excited",
+   "shots": [
+    {
+     "set": "hallway",
+     "camera": "low:Milo",
+     "actors": {
+      "Milo": {
+       "x": -3,
+       "action": "run",
+       "face": "right",
+       "to": 3
+      }
+     }
+    },
+    {
+     "set": "lost_found",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -3,
+       "action": "walk",
+       "face": "right",
+       "to": 0
+      }
+     },
+     "sfx": [
+      [
+       "door",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "One new tag. Hanging on an empty hook.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "lost_found",
+     "camera": "medium:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1,
+       "action": "look_up",
+       "face": "away",
+       "y": 8
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "No item. Just my name.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "lost_found",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": 0.6,
+       "action": "shock",
+       "face": "front",
+       "y": 8.5
+      }
+     },
+     "sfx": [
+      [
+       "ping",
+       0
+      ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "lost+found",
+      "text": "Lost: MILO",
+      "at": 0.0,
+      "flow": false,
+      "sub": "found by: no one - Saturday"
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And tomorrow... is Saturday.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "lost_found",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": 0.6,
+       "action": "shock",
+       "face": "front",
+       "y": 8.5
+      }
+     },
+     "grade": "noir",
+     "sfx": [
+      [
+       "riser",
+       0
+      ],
+      [
+       "impact",
+       1.2
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "review_warnings": []
+}

@@ -158,6 +158,13 @@ def build_prop(name):
     elif name == "chair":
         box("pchair", (1.6, 1.4, 0.2), (0, 0, 1.6), (0.25, 0.35, 0.6, 1)).parent = root
         box("pchairback", (1.6, 0.2, 1.6), (0, 0.7, 2.5), (0.25, 0.35, 0.6, 1)).parent = root
+    elif name == "scarf":  # knitted scarf held up by both ends, stripes, fringe
+        yel, red = (1.0, 0.82, 0.12, 1), (0.85, 0.2, 0.15, 1)
+        for k in range(7):
+            z = 0.2 + k * 0.28
+            box(f"scarf{k}", (0.55, 0.14, 0.26), (0, 0, z), red if k % 3 == 2 else yel, bevel=0.08).parent = root
+        for k in range(4):
+            box(f"fringe{k}", (0.06, 0.06, 0.2), (-0.21 + k * 0.14, 0, 0.0), yel, bevel=0).parent = root
     elif name == "money":
         box("bills", (0.5, 0.25, 0.08), (0, 0, 0), (0.35, 0.7, 0.3, 1), bevel=0).parent = root
     return root
@@ -1190,7 +1197,13 @@ def _piece(i, p, ox, rng):
     elif t == "cylinder":
         made.append(_cylinder(n, p.get("r", 0.5), p.get("h", 1), (X, y, z), (0, 0, 0), _c(p), None))
     elif t == "sphere":
-        made.append(_sphere(n, p.get("r", 0.5), (X, y, z), _c(p), emit=p.get("strength", 0)))
+        made.append(_sphere(n, p.get("r", 0.5), (X, y, z), _c(p), emit=p.get("strength", 0), segs=p.get("segs", 12)))
+        if p.get("glass"):  # see-through (snow globes, bubbles, windows)
+            made[-1].data.materials[0] = _glossy(_c(p, (0.85, 0.95, 1.0)), 0.02, 0.1)
+            made[-1].visible_shadow = False
+        if p.get("smooth"):
+            for poly in made[-1].data.polygons:
+                poly.use_smooth = True
     elif t == "text":
         made.append(_text(n, str(p.get("text", "")), (X, y, z), p.get("size", 1.0), _c(p, (0.95, 0.95, 0.92)),
                           emit=p.get("strength", 0.8)))
