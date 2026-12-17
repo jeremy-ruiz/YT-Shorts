@@ -62,6 +62,10 @@ jobs:
         if: steps.gate.outputs.collect == 'true' && env.YT_API_KEY != ''
         run: |
           python -m agents.trend_scout --collect
+          # YouTube API policy: keep raw public statistics at most 30 days
+          cutoff=$(date -u -d '30 days ago' +%F)
+          for f in data/trends/raw/*.json; do [ -e "$f" ] || continue
+            if [ "$(basename "$f" .json)" \< "$cutoff" ]; then git rm -q "$f"; fi; done
           git config user.name "brickhollow-bot"
           git config user.email "brickhollow-bot@users.noreply.github.com"
           git add data/trends/raw
