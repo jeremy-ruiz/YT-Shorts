@@ -147,10 +147,10 @@ def main():
     ep_path, out_dir = args[:2]
     os.makedirs(os.path.join(out_dir, "lines"), exist_ok=True)
     ep = episode.load(ep_path)
-    # the hook must hit hardest (Jeremy 17.12.2026): extra acting on the first two spoken lines
-    spoken_lines = [l for l in ep["lines"] if l.get("speaker")]
-    for boost, l in zip((0.45, 0.2), spoken_lines):
-        l.setdefault("_boost", boost)
+    # Jeremy 17.12.2026: the whole video acted like the hook sample, just a little less emphasis
+    for l in ep["lines"]:
+        if l.get("speaker"):
+            l.setdefault("_boost", 0.35)
     name = os.environ.get("TTS_ENGINE", VOICES.get("engine", "kokoro"))
     voices = VOICES[name]
     engine = None

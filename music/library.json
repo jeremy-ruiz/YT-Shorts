@@ -44,10 +44,10 @@
   ]
  },
  "local": {
-  "_paused_default": {
+  "default": {
    "file": "music/local/story_bg.mp3",
    "credit": null,
-   "_note": "'Numbers' by TEMPOREX (commercial song, Content ID likely). Paused 17.12.2026 until Jeremy decides; rename key to 'default' to use it."
+   "_note": "'Numbers' by TEMPOREX (commercial song, Content ID claims likely). Jeremy chose it on 17.12.2026 knowing the risk."
   }
  }
 }

@@ -83,7 +83,7 @@ Then make it creepy: the rule has a price, something in that world is wrong, the
 Give EVERY line an `emotion` and vary it from line to line, so Milo sounds like a gripping storyteller, not a
 reader: `story` for normal narration, `creepy`/`mysterious` for the eerie rule and the build-up, `whisper`
 before a reveal, `shocked`/`excited`/`angry` on the big beats. Never more than two lines in a row with the
-same emotion. The hook (first line) gets the strongest delivery: give it `creepy`, `shocked` or
+same emotion. The whole video is acted at hook level; the hook (first line) still: give it `creepy`, `shocked` or
 `excited` (never `calm`/`story`), with the key word in CAPS. Write for the ear: short punchy sentences, a dash or "…" for a dramatic pause, and put the
 1–2 key words of a line in CAPS (they get stressed and highlighted). Questions and "!" also lift the voice.
 
