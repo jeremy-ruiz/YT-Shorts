@@ -87,6 +87,11 @@ def validate(ep, cat=None):
                         err.append(f"{w}: unknown action '{act}' for {name}")
                 if a.get("face", "front") not in cat["faces"]:
                     err.append(f"{w}: unknown face '{a.get('face')}' for {name}")
+            front = sorted(float(a.get("x", 0)) for a in actors.values()
+                           if a.get("face", "front") in ("front", "back") and "walk" not in str(a.get("action")))
+            if any(b - a < 4.0 for a, b in zip(front, front[1:])):
+                err.append(f"{w}: actors facing the camera stand closer than 4 apart; their arms overlap "
+                           "(use x gaps of 4+, or face them towards each other)")
             camera = str(shot.get("camera", "wide")).rstrip("!")
             kind, _, arg = camera.partition(":")
             if kind not in cat["cameras"]:

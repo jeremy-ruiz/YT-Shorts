@@ -96,4 +96,4 @@ and `shots` (each with `camera`, `actors`, optional `set`, `props`, `overlay`, `
 Only use the characters, cameras, actions, faces, sets, props, sound effects, music styles and emotions listed
 in the catalog. Every camera that names a character (`close:Milo`, `ots:Milo>Juno`) needs that character in
 `actors` of the same shot. Add `!` to a close/medium camera for a dramatic push-in (`close:Milo!`).
-Vary cameras every 1–3 s. Use actor x between -4 and 4; give `face` so characters look at each other.
+Vary cameras every 1–3 s. Use actor x between -4 and 4 (side by side facing the camera: at least 4 apart); give `face` so characters look at each other.
