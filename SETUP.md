@@ -100,10 +100,12 @@ und das TikTok-Konto muss solange auf *Privat* stehen. Du kannst sie dann in der
 3. App zur Prüfung einreichen (*Submit for review*). Das Demo-Video kann ein Bildschirm-Video sein, wie
    die Pipeline ein Video hochlädt.
 4. Schon vor der Prüfung: unter *Sandbox* dein TikTok-Konto als Testkonto eintragen.
-   Auf deinem Laptop `python tools/tiktok_token.py` → Client Key und Secret eingeben, im Browser anmelden,
-   den angezeigten Code zurück ins Terminal kopieren.
+   Auf deinem Laptop oder im Browser in einem Codespace (Repo → *Code* → *Codespaces* → *Create*):
+   `pip install requests && python tools/tiktok_token.py` → Client Key und Secret eingeben, den Link
+   öffnen, anmelden, den angezeigten Code zurück ins Terminal kopieren. Codespace danach löschen.
 5. Secrets: **`TIKTOK_CLIENT_KEY`**, **`TIKTOK_CLIENT_SECRET`**, **`TIKTOK_REFRESH_TOKEN`** (365 Tage gültig).
-6. Nach bestandener Prüfung: Repository-Variable **`TIKTOK_PRIVACY`** = `PUBLIC_TO_EVERYONE`.
+6. Test: *Actions* → **TikTok test upload** → *Run workflow*. Das Video erscheint nur für dich sichtbar.
+7. Nach bestandener Prüfung: Repository-Variable **`TIKTOK_PRIVACY`** = `PUBLIC_TO_EVERYONE`.
 
 Optional: TikTok gibt manchmal einen neuen Refresh-Token aus. Damit die Pipeline ihn selbst speichert,
 einen *Fine-grained personal access token* mit Recht „Secrets: Read and write“ für dieses Repo als

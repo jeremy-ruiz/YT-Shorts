@@ -13,6 +13,7 @@ import requests
 from agents.publish.common import caption, load, need
 
 API = "https://open.tiktokapis.com/v2"
+MB = 1024 * 1024
 
 
 def access_token():
@@ -44,21 +45,28 @@ def publish(ep_path, video):
     if options and privacy not in options:
         privacy = "SELF_ONLY" if "SELF_ONLY" in options else options[0]
     size = os.path.getsize(video)
+    # TikTok: one chunk up to 64 MB, else chunks of 5-64 MB; the last chunk takes the remainder
+    chunk = size if size <= 64 * MB else 10 * MB
+    count = size // chunk
     ep = load(ep_path)
     r = requests.post(f"{API}/post/publish/video/init/", headers=h, json={
         "post_info": {"title": caption(ep, 2200), "privacy_level": privacy, "disable_duet": False,
                       "disable_comment": False, "disable_stitch": False, "is_aigc": True},
-        "source_info": {"source": "FILE_UPLOAD", "video_size": size, "chunk_size": size, "total_chunk_count": 1},
+        "source_info": {"source": "FILE_UPLOAD", "video_size": size, "chunk_size": chunk, "total_chunk_count": count},
     }, timeout=30)
     body = r.json()
     if body.get("error", {}).get("code", "ok") != "ok":
         raise RuntimeError(f"TikTok init failed: {body['error']}")
     publish_id, upload_url = body["data"]["publish_id"], body["data"]["upload_url"]
     with open(video, "rb") as f:
-        r = requests.put(upload_url, data=f, headers={
-            "Content-Type": "video/mp4", "Content-Length": str(size),
-            "Content-Range": f"bytes 0-{size - 1}/{size}"}, timeout=600)
-    r.raise_for_status()
+        for i in range(count):
+            start = i * chunk
+            end = size - 1 if i == count - 1 else start + chunk - 1
+            data = f.read(end - start + 1)
+            r = requests.put(upload_url, data=data, headers={
+                "Content-Type": "video/mp4", "Content-Length": str(len(data)),
+                "Content-Range": f"bytes {start}-{end}/{size}"}, timeout=600)
+            r.raise_for_status()
     for _ in range(30):
         st = requests.post(f"{API}/post/publish/status/fetch/", headers=h, json={"publish_id": publish_id},
                            timeout=30).json().get("data", {})

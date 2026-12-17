@@ -1,4 +1,4 @@
-"""Run ONCE on your computer: get the TikTok refresh token (valid 365 days) for GitHub Secrets.
+"""Run ONCE on your computer or in a GitHub Codespace (Code -> Codespaces): get the TikTok refresh token (valid 365 days) for GitHub Secrets.
 
 Needs the TikTok app's Client Key + Secret, and the redirect URI
 https://jeremy-ruiz.github.io/YT-Shorts/tiktok-callback.html registered in the app (Login Kit, Web).

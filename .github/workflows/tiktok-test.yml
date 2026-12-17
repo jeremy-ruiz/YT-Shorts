@@ -1,0 +1,40 @@
+name: TikTok test upload
+
+# Posts an already rendered episode from the renders branch to TikTok as SELF_ONLY (only you can see it).
+# Use it to check that the TIKTOK_* secrets work. Nothing is re-rendered or published publicly.
+on:
+  workflow_dispatch:
+    inputs:
+      episode: {description: "Episode id (must exist on the renders branch)", default: "ep09"}
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: pip install requests
+      - name: Get video
+        run: |
+          ep=${{ inputs.episode }}
+          git fetch -q --depth=1 origin renders
+          git show "FETCH_HEAD:renders/$ep.mp4" > /tmp/final.mp4
+          ls -la /tmp/final.mp4
+      - name: Post (only visible to you)
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_PRIVACY: SELF_ONLY
+        run: |
+          status=0
+          out=$(python -m agents.publish.run episodes/${{ inputs.episode }}.json /tmp/final.mp4 tiktok) || status=$?
+          echo "$out"
+          echo "$out" >> "$GITHUB_STEP_SUMMARY"
+          exit $status
