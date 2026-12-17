@@ -1,5 +1,57 @@
 {
  "id": "ep09",
+ "beats": [
+  {
+   "line": 1,
+   "event": "a snowman with a hat stands in the yard facing Milo's house/window",
+   "how": "watcher rot 180, wide shot"
+  },
+  {
+   "line": 8,
+   "event": "the snowman faces the street, then turns toward the mailbox",
+   "how": "watcher keys line 7 rot 0, line 8 rot 60"
+  },
+  {
+   "line": 9,
+   "event": "the snowman turns to face the bedroom window",
+   "how": "watcher key line 9 rot 180, dolly"
+  },
+  {
+   "line": 11,
+   "event": "Milo knocks the head off, it rolls into the snow",
+   "how": "watcher_head key line 11 moves to the ground"
+  },
+  {
+   "line": 12,
+   "event": "all other snowmen turn around toward Milo",
+   "how": "4 snowmen keys line 12 rot 180->0, wide"
+  },
+  {
+   "line": 15,
+   "event": "snowmen all over town move toward the old house",
+   "how": "12 snowmen keys line 15, old_road wide"
+  },
+  {
+   "line": 18,
+   "event": "twelve snowmen form a wall in front of Bix's house",
+   "how": "keys line 17 into a row, drone line 18"
+  },
+  {
+   "line": 23,
+   "event": "a new bigger snowman stands at the old spot",
+   "how": "big snowman show from 23"
+  },
+  {
+   "line": 27,
+   "event": "a faceless, scarfless snowman stands by the back door",
+   "how": "faceless snowman show from 24, wide"
+  },
+  {
+   "line": 28,
+   "event": "the faceless snowman moves",
+   "how": "key line 28 t .25, wide first shot"
+  }
+ ],
  "title": "In this town, snowmen move at midnight... one was at MY window",
  "thumbnail_text": "IT MOVED?!",
  "description": "In Brickhollow, you never turn a snowman toward your house. Milo found out why.\n\nNew Brickhollow story every day. Would YOU knock it down?",
@@ -18,6 +70,821 @@
  "music": "eerie",
  "tail": 1.6,
  "custom_sets": {
+  "old_road": {
+   "kind": "outdoor",
+   "time": "night",
+   "floor": [
+    0.92,
+    0.94,
+    1.0
+   ],
+   "pieces": [
+    {
+     "type": "house",
+     "at": [
+      0,
+      22,
+      0
+     ]
+    },
+    {
+     "type": "glow",
+     "size": [
+      1.4,
+      0.1,
+      1.2
+     ],
+     "at": [
+      -3.2,
+      17.6,
+      3.2
+     ],
+     "color": [
+      0.25,
+      0.3,
+      0.6
+     ],
+     "strength": 1.5
+    },
+    {
+     "type": "box",
+     "size": [
+      6,
+      60,
+      0.05
+     ],
+     "at": [
+      0,
+      0,
+      0.03
+     ],
+     "color": [
+      0.55,
+      0.58,
+      0.65
+     ]
+    },
+    {
+     "type": "fence",
+     "at": [
+      -9,
+      12,
+      0
+     ],
+     "length": 10,
+     "color": [
+      0.35,
+      0.3,
+      0.28
+     ]
+    },
+    {
+     "type": "fence",
+     "at": [
+      9,
+      12,
+      0
+     ],
+     "length": 10,
+     "color": [
+      0.35,
+      0.3,
+      0.28
+     ]
+    },
+    {
+     "type": "sign",
+     "at": [
+      7,
+      3,
+      0
+     ],
+     "text": "BIX"
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      -6,
+      2,
+      0
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      0,
+      10,
+      7
+     ],
+     "power": 600,
+     "color": [
+      0.55,
+      0.65,
+      1.0
+     ]
+    },
+    {
+     "type": "pine",
+     "at": [
+      -18,
+      10
+     ],
+     "scale": 1.681335550063583,
+     "color": [
+      0.08,
+      0.28,
+      0.2
+     ]
+    },
+    {
+     "type": "pine",
+     "at": [
+      -24,
+      20
+     ],
+     "scale": 1.8329424631891258,
+     "color": [
+      0.08,
+      0.28,
+      0.2
+     ]
+    },
+    {
+     "type": "pine",
+     "at": [
+      -15,
+      30
+     ],
+     "scale": 2.139388801004297,
+     "color": [
+      0.08,
+      0.28,
+      0.2
+     ]
+    },
+    {
+     "type": "pine",
+     "at": [
+      18,
+      12
+     ],
+     "scale": 2.180565081793044,
+     "color": [
+      0.08,
+      0.28,
+      0.2
+     ]
+    },
+    {
+     "type": "pine",
+     "at": [
+      25,
+      22
+     ],
+     "scale": 1.937404316005564,
+     "color": [
+      0.08,
+      0.28,
+      0.2
+     ]
+    },
+    {
+     "type": "pine",
+     "at": [
+      14,
+      32
+     ],
+     "scale": 1.6701699064527764,
+     "color": [
+      0.08,
+      0.28,
+      0.2
+     ]
+    },
+    {
+     "type": "pine",
+     "at": [
+      -30,
+      8
+     ],
+     "scale": 1.8133868569813925,
+     "color": [
+      0.08,
+      0.28,
+      0.2
+     ]
+    },
+    {
+     "type": "pine",
+     "at": [
+      30,
+      6
+     ],
+     "scale": 1.7679121041091854,
+     "color": [
+      0.08,
+      0.28,
+      0.2
+     ]
+    },
+    {
+     "type": "grave",
+     "at": [
+      -12,
+      26
+     ]
+    },
+    {
+     "type": "grave",
+     "at": [
+      12,
+      26
+     ]
+    },
+    {
+     "type": "cobweb",
+     "at": [
+      0,
+      18.5,
+      6
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      -8.752623396617247,
+      25.047278218888213
+     ],
+     "size": 0.6396382547628917,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      15.455989243171096,
+      26.863702898404597
+     ],
+     "size": 0.5383525492777593,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      -4.847343908009986,
+      16.784505155814536
+     ],
+     "size": 0.516438211245189,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      -3.010985929896357,
+      27.566676274828776
+     ],
+     "size": 0.5784323899061142,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      3.8738256704433596,
+      7.152043460856689
+     ],
+     "size": 0.9050902086374852,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      15.812137976943369,
+      9.279383037877336
+     ],
+     "size": 0.5057767922038783,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      -16.659856100921814,
+      18.03400544717233
+     ],
+     "size": 0.5122253898573098,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      -16.60653752893861,
+      16.915282875130163
+     ],
+     "size": 1.144648423334381,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      -3.195703009122557,
+      14.351505361469659
+     ],
+     "size": 0.947102276499781,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      -16.26328805063735,
+      19.074803961659125
+     ],
+     "size": 0.6207886349991025,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      4.355533933530822,
+      3.666607263159756,
+      0
+     ],
+     "scale": 0.85,
+     "rot": 0,
+     "scarf": [
+      0.85,
+      0.15,
+      0.15
+     ],
+     "keys": [
+      {
+       "line": 15,
+       "at": [
+        2.613320360118493,
+        6.809983526655898,
+        0
+       ],
+       "rot": 0,
+       "dur": 2.0
+      },
+      {
+       "line": 17,
+       "at": [
+        -11.0,
+        14,
+        0
+       ],
+       "rot": 0,
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      7.32899922322655,
+      2.815901645976571,
+      0
+     ],
+     "scale": 0.85,
+     "rot": -30,
+     "scarf": [
+      0.2,
+      0.5,
+      0.9
+     ],
+     "keys": [
+      {
+       "line": 15,
+       "at": [
+        4.397399533935929,
+        6.804931657095605,
+        0
+       ],
+       "rot": 0,
+       "dur": 2.0
+      },
+      {
+       "line": 17,
+       "at": [
+        -9.0,
+        14,
+        0
+       ],
+       "rot": 0,
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      19.795356266284486,
+      3.9837141653441286,
+      0
+     ],
+     "scale": 0.85,
+     "rot": 0,
+     "scarf": [
+      0.2,
+      0.7,
+      0.3
+     ],
+     "keys": [
+      {
+       "line": 15,
+       "at": [
+        11.877213759770692,
+        8.605980181071198,
+        0
+       ],
+       "rot": 0,
+       "dur": 2.0
+      },
+      {
+       "line": 17,
+       "at": [
+        -7.0,
+        14,
+        0
+       ],
+       "rot": 0,
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      -3.9052960422865226,
+      3.2491362236014663,
+      0
+     ],
+     "scale": 0.85,
+     "rot": 0,
+     "scarf": [
+      0.95,
+      0.75,
+      0.1
+     ],
+     "keys": [
+      {
+       "line": 15,
+       "at": [
+        -2.3431776253719137,
+        7.8333823421205135,
+        0
+       ],
+       "rot": 0,
+       "dur": 2.0
+      },
+      {
+       "line": 17,
+       "at": [
+        -5.0,
+        14,
+        0
+       ],
+       "rot": 0,
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      -18.27877022743353,
+      -1.0724251362284534,
+      0
+     ],
+     "scale": 0.85,
+     "rot": -30,
+     "scarf": [
+      0.85,
+      0.15,
+      0.15
+     ],
+     "keys": [
+      {
+       "line": 15,
+       "at": [
+        -10.967262136460118,
+        7.566176792761513,
+        0
+       ],
+       "rot": 0,
+       "dur": 2.0
+      },
+      {
+       "line": 17,
+       "at": [
+        -3.0,
+        14,
+        0
+       ],
+       "rot": 0,
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      2.6092576308920954,
+      1.501709168358988,
+      0
+     ],
+     "scale": 0.85,
+     "rot": 30,
+     "scarf": [
+      0.2,
+      0.5,
+      0.9
+     ],
+     "keys": [
+      {
+       "line": 15,
+       "at": [
+        1.5655545785352571,
+        6.329897735954137,
+        0
+       ],
+       "rot": 0,
+       "dur": 2.0
+      },
+      {
+       "line": 17,
+       "at": [
+        -1.0,
+        14,
+        0
+       ],
+       "rot": 0,
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      15.268341178935714,
+      -1.0754528372704986,
+      0
+     ],
+     "scale": 0.85,
+     "rot": 0,
+     "scarf": [
+      0.2,
+      0.7,
+      0.3
+     ],
+     "keys": [
+      {
+       "line": 15,
+       "at": [
+        9.161004707361428,
+        7.206510905894015,
+        0
+       ],
+       "rot": 0,
+       "dur": 2.0
+      },
+      {
+       "line": 17,
+       "at": [
+        1.0,
+        14,
+        0
+       ],
+       "rot": 0,
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      19.442866428763637,
+      0.595487400633055,
+      0
+     ],
+     "scale": 0.85,
+     "rot": 0,
+     "scarf": [
+      0.95,
+      0.75,
+      0.1
+     ],
+     "keys": [
+      {
+       "line": 15,
+       "at": [
+        11.665719857258182,
+        7.136832717046958,
+        0
+       ],
+       "rot": 0,
+       "dur": 2.0
+      },
+      {
+       "line": 17,
+       "at": [
+        3.0,
+        14,
+        0
+       ],
+       "rot": 0,
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      4.309870996687458,
+      -3.995080504800529,
+      0
+     ],
+     "scale": 0.85,
+     "rot": 0,
+     "scarf": [
+      0.85,
+      0.15,
+      0.15
+     ],
+     "keys": [
+      {
+       "line": 15,
+       "at": [
+        2.5859225980124747,
+        6.640281607695801,
+        0
+       ],
+       "rot": 0,
+       "dur": 2.0
+      },
+      {
+       "line": 17,
+       "at": [
+        5.0,
+        14,
+        0
+       ],
+       "rot": 0,
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      -2.239421227682435,
+      -1.4023234954655814,
+      0
+     ],
+     "scale": 0.85,
+     "rot": 0,
+     "scarf": [
+      0.2,
+      0.5,
+      0.9
+     ],
+     "keys": [
+      {
+       "line": 15,
+       "at": [
+        -1.3436527366094608,
+        6.921460582975525,
+        0
+       ],
+       "rot": 0,
+       "dur": 2.0
+      },
+      {
+       "line": 17,
+       "at": [
+        7.0,
+        14,
+        0
+       ],
+       "rot": 0,
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      -8.604522614756398,
+      0.14003370905511225,
+      0
+     ],
+     "scale": 0.85,
+     "rot": 0,
+     "scarf": [
+      0.2,
+      0.7,
+      0.3
+     ],
+     "keys": [
+      {
+       "line": 15,
+       "at": [
+        -5.162713568853839,
+        6.076173269332539,
+        0
+       ],
+       "rot": 0,
+       "dur": 2.0
+      },
+      {
+       "line": 17,
+       "at": [
+        9.0,
+        14,
+        0
+       ],
+       "rot": 0,
+       "dur": 1.6
+      }
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      11.228853333125898,
+      2.4603985803507697,
+      0
+     ],
+     "scale": 0.85,
+     "rot": 30,
+     "scarf": [
+      0.95,
+      0.75,
+      0.1
+     ],
+     "keys": [
+      {
+       "line": 15,
+       "at": [
+        6.737311999875538,
+        7.0382359856988765,
+        0
+       ],
+       "rot": 0,
+       "dur": 2.0
+      },
+      {
+       "line": 17,
+       "at": [
+        11.0,
+        14,
+        0
+       ],
+       "rot": 0,
+       "dur": 1.6
+      }
+     ]
+    }
+   ]
+  },
   "snow_yard": {
    "kind": "outdoor",
    "time": "night",
@@ -109,7 +976,7 @@
      "type": "fence",
      "at": [
       0,
-      7,
+      5.2,
       0
      ],
      "length": 28,
@@ -387,393 +1254,462 @@
      ]
     },
     {
-     "type": "sphere",
-     "r": 1.1,
+     "type": "bush",
      "at": [
-      6.5,
-      4.5,
-      1.0
+      -9,
+      10.5
      ],
-     "color": [
-      0.96,
-      0.97,
-      1.0
-     ]
-    },
-    {
-     "type": "sphere",
-     "r": 0.8,
-     "at": [
-      6.5,
-      4.5,
-      2.55
-     ],
-     "color": [
-      0.96,
-      0.97,
-      1.0
-     ]
-    },
-    {
-     "type": "sphere",
-     "r": 0.58,
-     "at": [
-      6.5,
-      4.5,
-      3.65
-     ],
-     "color": [
-      0.96,
-      0.97,
-      1.0
-     ]
-    },
-    {
-     "type": "sphere",
-     "r": 0.09,
-     "at": [
-      6.3,
-      3.98,
-      3.8
-     ],
-     "color": [
-      0.03,
-      0.03,
-      0.03
-     ]
-    },
-    {
-     "type": "sphere",
-     "r": 0.09,
-     "at": [
-      6.7,
-      3.98,
-      3.8
-     ],
-     "color": [
-      0.03,
-      0.03,
-      0.03
-     ]
-    },
-    {
-     "type": "box",
-     "size": [
-      0.14,
-      0.6,
-      0.14
-     ],
-     "at": [
-      6.5,
-      3.75,
-      3.62
-     ],
-     "color": [
-      1.0,
-      0.5,
-      0.05
-     ]
-    },
-    {
-     "type": "box",
-     "size": [
-      1.4,
-      1.3,
-      0.25
-     ],
-     "at": [
-      6.5,
-      4.5,
-      3.1
-     ],
+     "size": 1.2,
      "color": [
       0.85,
-      0.15,
-      0.15
-     ]
-    },
-    {
-     "type": "cylinder",
-     "r": 0.45,
-     "h": 0.7,
-     "at": [
-      6.5,
-      4.5,
-      4.45
-     ],
-     "color": [
-      0.05,
-      0.05,
-      0.06
-     ]
-    },
-    {
-     "type": "cylinder",
-     "r": 0.7,
-     "h": 0.08,
-     "at": [
-      6.5,
-      4.5,
-      4.12
-     ],
-     "color": [
-      0.05,
-      0.05,
-      0.06
-     ]
-    },
-    {
-     "type": "sphere",
-     "r": 0.9900000000000001,
-     "at": [
-      -13,
-      9,
-      0.9
-     ],
-     "color": [
-      0.96,
-      0.97,
-      1.0
-     ]
-    },
-    {
-     "type": "sphere",
-     "r": 0.7200000000000001,
-     "at": [
-      -13,
-      9,
-      2.295
-     ],
-     "color": [
-      0.96,
-      0.97,
-      1.0
-     ]
-    },
-    {
-     "type": "sphere",
-     "r": 0.522,
-     "at": [
-      -13,
-      9,
-      3.285
-     ],
-     "color": [
-      0.96,
-      0.97,
-      1.0
-     ]
-    },
-    {
-     "type": "sphere",
-     "r": 0.081,
-     "at": [
-      -13.18,
-      8.532,
-      3.42
-     ],
-     "color": [
-      0.03,
-      0.03,
-      0.03
-     ]
-    },
-    {
-     "type": "sphere",
-     "r": 0.081,
-     "at": [
-      -12.82,
-      8.532,
-      3.42
-     ],
-     "color": [
-      0.03,
-      0.03,
-      0.03
-     ]
-    },
-    {
-     "type": "box",
-     "size": [
-      0.12600000000000003,
-      0.54,
-      0.12600000000000003
-     ],
-     "at": [
-      -13,
-      8.325,
-      3.258
-     ],
-     "color": [
-      1.0,
-      0.5,
-      0.05
-     ]
-    },
-    {
-     "type": "box",
-     "size": [
-      1.26,
-      1.1700000000000002,
-      0.225
-     ],
-     "at": [
-      -13,
-      9,
-      2.79
-     ],
-     "color": [
-      0.2,
-      0.5,
-      0.9
-     ]
-    },
-    {
-     "type": "sphere",
-     "r": 0.935,
-     "at": [
-      14,
-      10,
-      0.85
-     ],
-     "color": [
-      0.96,
-      0.97,
-      1.0
-     ]
-    },
-    {
-     "type": "sphere",
-     "r": 0.68,
-     "at": [
-      14,
-      10,
-      2.1675
-     ],
-     "color": [
-      0.96,
-      0.97,
-      1.0
-     ]
-    },
-    {
-     "type": "sphere",
-     "r": 0.49299999999999994,
-     "at": [
-      14,
-      10,
-      3.1025
-     ],
-     "color": [
-      0.96,
-      0.97,
-      1.0
-     ]
-    },
-    {
-     "type": "sphere",
-     "r": 0.0765,
-     "at": [
-      13.83,
-      9.558,
-      3.23
-     ],
-     "color": [
-      0.03,
-      0.03,
-      0.03
-     ]
-    },
-    {
-     "type": "sphere",
-     "r": 0.0765,
-     "at": [
-      14.17,
-      9.558,
-      3.23
-     ],
-     "color": [
-      0.03,
-      0.03,
-      0.03
-     ]
-    },
-    {
-     "type": "box",
-     "size": [
-      0.11900000000000001,
-      0.51,
-      0.11900000000000001
-     ],
-     "at": [
-      14,
-      9.3625,
-      3.077
-     ],
-     "color": [
-      1.0,
-      0.5,
-      0.05
-     ]
-    },
-    {
-     "type": "box",
-     "size": [
-      1.19,
-      1.105,
-      0.2125
-     ],
-     "at": [
-      14,
-      10,
-      2.635
-     ],
-     "color": [
-      0.2,
-      0.7,
-      0.3
-     ]
-    },
-    {
-     "type": "sphere",
-     "r": 1.2,
-     "at": [
-      -6,
-      12.5,
-      1.1
-     ],
-     "color": [
       0.9,
-      0.92,
-      0.98
+      0.95
      ]
     },
     {
-     "type": "sphere",
-     "r": 0.85,
+     "type": "bush",
      "at": [
-      -6,
-      12.5,
-      2.8
+      -5,
+      10.5
      ],
+     "size": 1.2,
      "color": [
+      0.85,
       0.9,
-      0.92,
-      0.98
+      0.95
      ]
     },
     {
-     "type": "sphere",
-     "r": 0.6,
+     "type": "bush",
      "at": [
-      -6,
-      12.5,
-      3.95
+      5,
+      10.5
      ],
+     "size": 1.2,
      "color": [
+      0.85,
       0.9,
-      0.92,
-      0.98
+      0.95
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      9,
+      10.5
+     ],
+     "size": 1.2,
+     "color": [
+      0.85,
+      0.9,
+      0.95
+     ]
+    },
+    {
+     "type": "bench",
+     "at": [
+      -16,
+      4,
+      0
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      0,
+      9,
+      0
+     ]
+    },
+    {
+     "type": "candle",
+     "at": [
+      2.5,
+      11.4,
+      2.2
+     ]
+    },
+    {
+     "type": "candle",
+     "at": [
+      -2.5,
+      11.4,
+      2.2
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      3.5,
+      9,
+      0
+     ],
+     "rot": 180,
+     "show": [
+      0,
+      22
+     ],
+     "parts": [
+      {
+       "type": "sphere",
+       "r": 1.1,
+       "at": [
+        0,
+        0,
+        1.0
+       ],
+       "color": [
+        0.96,
+        0.97,
+        1.0
+       ]
+      },
+      {
+       "type": "sphere",
+       "r": 0.8,
+       "at": [
+        0,
+        0,
+        2.55
+       ],
+       "color": [
+        0.96,
+        0.97,
+        1.0
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        1.4,
+        1.3,
+        0.25
+       ],
+       "at": [
+        0,
+        0,
+        3.1
+       ],
+       "color": [
+        0.85,
+        0.15,
+        0.15
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        1.3,
+        0.1,
+        0.1
+       ],
+       "at": [
+        -1.3,
+        0,
+        2.8
+       ],
+       "color": [
+        0.4,
+        0.25,
+        0.12
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        1.3,
+        0.1,
+        0.1
+       ],
+       "at": [
+        1.3,
+        0,
+        2.8
+       ],
+       "color": [
+        0.4,
+        0.25,
+        0.12
+       ]
+      }
+     ],
+     "keys": [
+      {
+       "line": 7,
+       "rot": 0,
+       "dur": 0
+      },
+      {
+       "line": 8,
+       "rot": 60,
+       "dur": 1.5
+      },
+      {
+       "line": 9,
+       "rot": 180,
+       "dur": 1.2
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      3.5,
+      9,
+      3.65
+     ],
+     "rot": 180,
+     "show": [
+      0,
+      22
+     ],
+     "parts": [
+      {
+       "type": "sphere",
+       "r": 0.58,
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "color": [
+        0.96,
+        0.97,
+        1.0
+       ]
+      },
+      {
+       "type": "sphere",
+       "r": 0.09,
+       "at": [
+        -0.2,
+        -0.52,
+        0.15
+       ],
+       "color": [
+        0.03,
+        0.03,
+        0.03
+       ]
+      },
+      {
+       "type": "sphere",
+       "r": 0.09,
+       "at": [
+        0.2,
+        -0.52,
+        0.15
+       ],
+       "color": [
+        0.03,
+        0.03,
+        0.03
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        0.14,
+        0.6,
+        0.14
+       ],
+       "at": [
+        0,
+        -0.75,
+        -0.03
+       ],
+       "color": [
+        1.0,
+        0.5,
+        0.05
+       ]
+      },
+      {
+       "type": "cylinder",
+       "r": 0.45,
+       "h": 0.7,
+       "at": [
+        0,
+        0,
+        0.8
+       ],
+       "color": [
+        0.05,
+        0.05,
+        0.06
+       ]
+      },
+      {
+       "type": "cylinder",
+       "r": 0.7,
+       "h": 0.08,
+       "at": [
+        0,
+        0,
+        0.47
+       ],
+       "color": [
+        0.05,
+        0.05,
+        0.06
+       ]
+      }
+     ],
+     "keys": [
+      {
+       "line": 7,
+       "rot": 0,
+       "dur": 0
+      },
+      {
+       "line": 8,
+       "rot": 60,
+       "dur": 1.5
+      },
+      {
+       "line": 9,
+       "rot": 180,
+       "dur": 1.2
+      },
+      {
+       "line": 11,
+       "t": 0.45,
+       "at": [
+        6.5,
+        7.5,
+        0.55
+       ],
+       "rot": 250,
+       "dur": 0.5
+      }
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      -12,
+      9,
+      0
+     ],
+     "scale": 0.9,
+     "rot": 180,
+     "show": [
+      0,
+      22
+     ],
+     "keys": [
+      {
+       "line": 12,
+       "rot": 0,
+       "dur": 1.0
+      }
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      13,
+      10,
+      0
+     ],
+     "scale": 0.85,
+     "rot": 180,
+     "show": [
+      0,
+      22
+     ],
+     "keys": [
+      {
+       "line": 12,
+       "rot": 0,
+       "dur": 1.0
+      }
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      -6.5,
+      8,
+      0
+     ],
+     "scale": 0.8,
+     "rot": 180,
+     "show": [
+      0,
+      22
+     ],
+     "keys": [
+      {
+       "line": 12,
+       "rot": 0,
+       "dur": 1.0
+      }
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      10,
+      7.5,
+      0
+     ],
+     "scale": 0.8,
+     "rot": 180,
+     "show": [
+      0,
+      22
+     ],
+     "keys": [
+      {
+       "line": 12,
+       "rot": 0,
+       "dur": 1.0
+      }
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      3.5,
+      9,
+      0
+     ],
+     "scale": 1.25,
+     "rot": 180,
+     "hat": true,
+     "show": [
+      23,
+      null
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      -1,
+      11,
+      0
+     ],
+     "scale": 1.05,
+     "face": false,
+     "scarf": false,
+     "rot": 180,
+     "show": [
+      24,
+      null
+     ],
+     "keys": [
+      {
+       "line": 28,
+       "t": 0.25,
+       "at": [
+        -0.5,
+        7.5,
+        0
+       ],
+       "rot": 180,
+       "dur": 0.35
+      }
      ]
     }
    ]
@@ -973,15 +1909,17 @@
    "shots": [
     {
      "set": "snow_yard",
-     "camera": "top",
+     "camera": "wide",
      "actors": {
       "Milo": {
-       "x": -1.5,
+       "x": -0.5,
        "action": "idle",
-       "face": "right"
+       "face": "right",
+       "y": 2
       }
      },
-     "time": "night"
+     "time": "night",
+     "grade": "flashback"
     }
    ]
   },
@@ -992,12 +1930,13 @@
    "shots": [
     {
      "set": "snow_yard",
-     "camera": "wide",
+     "camera": "dolly",
      "actors": {
       "Milo": {
-       "x": -3,
+       "x": -0.5,
        "action": "look_up",
-       "face": "right"
+       "face": "right",
+       "y": 2
       }
      },
      "sfx": [
@@ -1015,12 +1954,24 @@
    "emotion": "whisper",
    "shots": [
     {
+     "set": "snow_yard",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -0.5,
+       "action": "shock",
+       "face": "right",
+       "y": 2
+      }
+     }
+    },
+    {
      "set": "bedroom",
      "camera": "close:Milo!",
      "actors": {
       "Milo": {
        "x": 0,
-       "action": "sit+nervous",
+       "action": "nervous",
        "face": "left"
       }
      },
@@ -1054,29 +2005,31 @@
    "shots": [
     {
      "set": "snow_yard",
-     "camera": "medium:Milo",
+     "camera": "wide",
      "actors": {
       "Milo": {
-       "x": -1.5,
+       "x": 1.2,
        "action": "angry",
-       "face": "right"
+       "face": "right",
+       "y": 7.6
       }
      },
      "sfx": [
       [
        "impact",
-       0.6
+       0.5
       ]
      ]
     },
     {
      "set": "snow_yard",
-     "camera": "ground",
+     "camera": "low:Milo",
      "actors": {
       "Milo": {
-       "x": -1.5,
+       "x": 1.2,
        "action": "angry",
-       "face": "right"
+       "face": "right",
+       "y": 7.6
       }
      }
     }
@@ -1089,12 +2042,13 @@
    "shots": [
     {
      "set": "snow_yard",
-     "camera": "orbit:Milo",
+     "camera": "drone",
      "actors": {
       "Milo": {
-       "x": -1.5,
+       "x": 1.2,
        "action": "shock",
-       "face": "front"
+       "face": "front",
+       "y": 7.6
       }
      },
      "sfx": [
@@ -1127,24 +2081,24 @@
   },
   {
    "speaker": "Milo",
-   "text": "The next night, every snowman on my street had moved again.",
+   "text": "The next night, every snowman in town started MOVING.",
    "emotion": "mysterious",
    "shots": [
     {
-     "set": "snow_town",
+     "set": "old_road",
      "camera": "drone",
      "actors": {
       "Milo": {
-       "x": -2,
+       "x": -4,
        "action": "walk",
        "face": "right",
        "to": 1
       },
       "Theo": {
-       "x": 3,
+       "x": 1,
        "action": "walk",
        "face": "right",
-       "to": 5
+       "to": 4
       }
      },
      "sfx": [
@@ -1162,16 +2116,16 @@
    "emotion": "creepy",
    "shots": [
     {
-     "set": "snow_town",
+     "set": "old_road",
      "camera": "wide",
      "actors": {
       "Milo": {
-       "x": -2,
+       "x": -4,
        "action": "point",
        "face": "right"
       },
       "Theo": {
-       "x": 2.5,
+       "x": 1.5,
        "action": "look_up",
        "face": "left"
       }
@@ -1185,16 +2139,16 @@
    "emotion": "story",
    "shots": [
     {
-     "set": "snow_town",
+     "set": "old_road",
      "camera": "dolly",
      "actors": {
       "Milo": {
-       "x": -2,
+       "x": -4,
        "action": "idle",
        "face": "right"
       },
       "Theo": {
-       "x": 2.5,
+       "x": 1.5,
        "action": "idle",
        "face": "left"
       }
@@ -1208,18 +2162,34 @@
    "emotion": "shocked",
    "shots": [
     {
-     "set": "snow_town",
+     "set": "old_road",
      "camera": "close:Theo!",
      "actors": {
       "Milo": {
-       "x": -2,
+       "x": -4,
        "action": "idle",
        "face": "right"
       },
       "Theo": {
-       "x": 2.5,
+       "x": 1.5,
        "action": "shock",
        "face": "left"
+      }
+     }
+    },
+    {
+     "set": "old_road",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -4,
+       "action": "shock",
+       "face": "away"
+      },
+      "Theo": {
+       "x": 1.5,
+       "action": "point",
+       "face": "away"
       }
      }
     }
@@ -1227,15 +2197,20 @@
   },
   {
    "speaker": "Milo",
-   "text": "He was right. Twelve snowmen, shoulder to shoulder... all facing the dark.",
+   "text": "He was right. Twelve snowmen, shoulder to shoulder... all facing OUT, toward the dark.",
    "emotion": "whisper",
    "shots": [
     {
-     "set": "snow_yard",
+     "set": "old_road",
      "camera": "drone",
      "actors": {
       "Milo": {
-       "x": -1.5,
+       "x": -4,
+       "action": "look_up",
+       "face": "away"
+      },
+      "Theo": {
+       "x": 1.5,
        "action": "look_up",
        "face": "away"
       }
@@ -1490,6 +2465,22 @@
    "text": "It's 11:59. And I swear... it just MOVED.",
    "emotion": "shocked",
    "shots": [
+    {
+     "set": "snow_yard",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": 4,
+       "action": "shock",
+       "face": "away"
+      },
+      "Juno": {
+       "x": -3,
+       "action": "shock",
+       "face": "away"
+      }
+     }
+    },
     {
      "set": "snow_yard",
      "camera": "close:Milo!",
