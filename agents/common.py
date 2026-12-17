@@ -111,6 +111,7 @@ def catalog():
     effects = re.findall(r'"(\w+)"\s*:\s*_\w+', re.search(r"EFFECTS = \{([^}]*)\}", sfx_src, re.S).group(1))
     music = re.findall(r'style == "(\w+)"', sfx_src)
     chars = re.findall(r'^    "(\w+)": \{', chars_src[chars_src.index("CHARACTERS"):], re.M)
+    chars += re.findall(r'^CHARACTERS\["(\w+)"\] =', chars_src, re.M)
     props = re.findall(r'name == "(\w+)"', sets_src[sets_src.index("def build_prop("):])
 
     sys.path.insert(0, PIPE)

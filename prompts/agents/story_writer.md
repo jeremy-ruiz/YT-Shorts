@@ -15,6 +15,14 @@ The director brief and dialogue rules below are part of this prompt. Where they 
 4. One simple premise anyone gets on first watch. No lore, no long setup, no politics of the town.
 5. The twist must follow from the premise (fair, surprising, logical) – the viewer should be able to rewatch
    and spot the clue.
+5b. **The twist must be KRASS** (Jeremy, 17.12.2026: "Der Plottwist am Ende muss krass sein"). It flips the
+   meaning of the whole story: what Milo (and the viewer) believed was the danger is the opposite, Milo himself
+   is the problem, the "rule" protects something else, the place is not what it seems. Brainstorm at least 5
+   twists, then pick the one that makes a viewer say "WAIT WHAT" and rewatch. Plant a clue in the first third.
+   The reveal comes in the last 20 % of lines and is SHOWN on screen (a big final image, not only words).
+   Weak endings are not allowed: "there's another one", "it moved", "it's still out there", "it's behind me",
+   a monster that simply appears. Fill the episode's `twist` field (believed / truth / reveal_line /
+   clue_lines / image); the validator checks it.
 6. End on a cliffhanger line (a question, a new notification, a reveal cut to black).
 7. Every on-screen text (notification, chat) stays at least 2.5 s + 0.3 s per word. Use `"flow": true` for a
    notification that may stay over the next lines; otherwise the line is stretched to fit the reading time.

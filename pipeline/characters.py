@@ -45,6 +45,8 @@ CHARACTERS = {  # each one has a signature look so viewers recognise them instan
     "Mayor": {"shirt": (0.10, 0.10, 0.14, 1), "pants": (0.10, 0.10, 0.14, 1),
               "hair": (0.30, 0.30, 0.30, 1), "extras": ["top_hat", "tie", "sash", "mustache", "monocle"]},
 }
+# Milo's double for "it looks exactly like me" stories: same look, never speaks
+CHARACTERS["MiloCopy"] = dict(CHARACTERS["Milo"])
 
 _materials = {}
 

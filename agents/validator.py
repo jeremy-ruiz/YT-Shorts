@@ -148,6 +148,26 @@ def validate(ep, cat=None):
         if not isinstance(b.get("line"), int) or not 0 <= b["line"] < len(lines):
             err.append(f"beat {b}: 'line' must be a line index")
     n_lines = len(lines)
+    # Jeremy 17.12.: the twist at the end must be shocking, not "there's another one"
+    tw = ep.get("twist") or {}
+    if not tw:
+        err.append("add a 'twist': {'believed': what the viewer thought, 'truth': what is really going on, "
+                   "'reveal_line': index, 'clue_lines': [indexes in the first third], 'image': what we SEE at the reveal}")
+    else:
+        for k in ("believed", "truth", "image"):
+            if not str(tw.get(k, "")).strip():
+                err.append(f"twist: '{k}' is missing")
+        rl = tw.get("reveal_line")
+        if not isinstance(rl, int) or not 0 <= rl < n_lines:
+            err.append("twist: 'reveal_line' must be a line index")
+        elif rl < n_lines * 0.8:
+            err.append(f"twist: reveal_line {rl} comes too early (must be in the last 20 % of {n_lines} lines)")
+        cl = [c for c in tw.get("clue_lines") or [] if isinstance(c, int)]
+        if not any(0 < c <= n_lines / 3 for c in cl):
+            err.append("twist: needs at least one clue line in the first third, so a rewatch reveals it")
+        weak = re.compile(r"another one|one more|it moved|it's still|still out there|behind me\W*$", re.I)
+        if weak.search(str(tw.get("truth", ""))):
+            err.append("twist: 'truth' reads like a weak 'there's another one / it moved' ending; flip the story instead")
     for sname, sspec in (ep.get("custom_sets") or {}).items():
         for p in sspec.get("pieces", []):
             for k in p.get("keys", []) or []:
