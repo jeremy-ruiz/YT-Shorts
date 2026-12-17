@@ -110,6 +110,16 @@ def draw(expr, open_, path):
     img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     eyes, brows, mouth = SPEC[expr]
+    if expr in ("smile", "laugh", "nervous", "shock", "neutral"):  # soft rosy cheeks
+        blush = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+        bd = ImageDraw.Draw(blush)
+        a = 120 if expr in ("laugh", "nervous") else 70
+        for sx in (-1, 1):
+            cx = S / 2 + sx * 150
+            bd.ellipse((cx - 50, 268, cx + 50, 312), fill=(255, 120, 130, a))
+        from PIL import ImageFilter
+        img = Image.alpha_composite(img, blush.filter(ImageFilter.GaussianBlur(9)))
+        d = ImageDraw.Draw(img)
     _brows(d, brows)
     _eyes(d, eyes)
     _mouth(d, mouth, open_)

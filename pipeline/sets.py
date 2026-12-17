@@ -775,6 +775,7 @@ LOOKS = {
     "sunset": ((1.0, 0.55, 0.28), (0.30, 0.22, 0.55), 1.0, 2.6, (1.0, 0.62, 0.35), (76, 0, -55)),
     "dusk": ((0.60, 0.38, 0.60), (0.06, 0.08, 0.28), 0.9, 0.9, (0.85, 0.6, 0.9), (70, 0, 30)),
     "night": ((0.05, 0.07, 0.18), (0.005, 0.01, 0.04), 0.8, 0.35, (0.55, 0.65, 1.0), (55, 0, 20)),
+    "underwater": ((0.10, 0.55, 0.85), (0.0, 0.12, 0.45), 1.0, 2.4, (0.65, 0.9, 1.0), (28, 0, 12)),
 }
 
 
@@ -1044,7 +1045,8 @@ def build_suburb(ox, rng, night=False):
 #     "kind": "room" | "outdoor",
 #     "size": [width, back_y, height]          # room only, default [20, 12, 10]
 #     "wall": [r,g,b], "floor": [r,g,b],        # room colours / outdoor ground colour ("floor")
-#     "time": "day" | "sunset" | "dusk" | "night"   # outdoor sky (default night)
+#     "time": "day" | "sunset" | "dusk" | "night" | "underwater"   # outdoor sky (default night)
+#     "floor_pattern": "tiles" | "planks" | "checker" | "stone"   # optional pattern on floor/ground
 #     "light": "bright" | "dim" | "dark"            # room light level (default bright)
 #     "pieces": [ {"type": "box", "size": [w,d,h], "at": [x,y,z], "color": [r,g,b]}, ... ] }}
 #
@@ -1054,9 +1056,96 @@ def build_suburb(ox, rng, night=False):
 #   house · tree · pine · palm · car · school_desk · desk · bed · shelf · lamp_post · clock · window (w, h)
 #   door (color) · fence (length) · bush (size) · rock (size) · crate · table · sofa · tv · fireplace · grave
 #   candle · pumpkin · cobweb
+#   surreal: fish_school (count, size) · coral (scale) · seaweed · bubbles (count) · bucket (scale, full)
+#   faucet (scale; z = spout height) · puddle (r, stretch, color) · drip (w, h, color; z = top) · pancake_stack
+#   (scale, count) · mini_town (r, count; z = surface height) · plate (scale) · giant_cup (scale) · flower (h)
+#   balloon (z = height) · mushroom (scale) · well · bench · sign (text)
 PIECE_TYPES = ["box", "glow", "cylinder", "sphere", "text", "point_light", "house", "tree", "pine", "palm",
                "car", "school_desk", "desk", "bed", "shelf", "lamp_post", "clock", "window", "door", "fence",
-               "bush", "rock", "crate", "table", "sofa", "tv", "fireplace", "grave", "candle", "pumpkin", "cobweb"]
+               "bush", "rock", "crate", "table", "sofa", "tv", "fireplace", "grave", "candle", "pumpkin", "cobweb",
+               # surreal "In this town" worlds (giant everyday objects, underwater, liquids)
+               "fish_school", "coral", "seaweed", "bubbles", "bucket", "faucet", "puddle", "drip", "pancake_stack",
+               "mini_town", "plate", "giant_cup", "flower", "balloon", "mushroom", "well", "bench", "sign"]
+
+HOUSE_COLS = [(0.95, 0.85, 0.6, 1), (0.6, 0.8, 0.95, 1), (0.95, 0.6, 0.6, 1), (0.7, 0.9, 0.6, 1), (1, 1, 1, 1),
+              (0.95, 0.7, 0.9, 1)]
+ROOF_COLS = [(0.8, 0.2, 0.15, 1), (0.2, 0.35, 0.7, 1), (0.25, 0.25, 0.3, 1), (0.9, 0.5, 0.15, 1)]
+
+PATTERNS = ("tiles", "planks", "checker", "stone")
+
+
+def pattern_material(rgba, kind, scale=1.0):
+    """Floor/ground material with a procedural pattern (tiles, planks, checker, stone)."""
+    key = f"pat_{kind}_{tuple(round(c, 2) for c in rgba)}_{scale}"
+    m = bpy.data.materials.get(key)
+    if m:
+        return m
+    m = bpy.data.materials.new(key)
+    m.use_nodes = True
+    nt = m.node_tree
+    bsdf = nt.nodes["Principled BSDF"]
+    bsdf.inputs["Roughness"].default_value = 0.35 if kind in ("tiles", "checker") else 0.6
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    dark = tuple(c * 0.72 for c in rgba[:3]) + (1,)
+    if kind == "checker":
+        t = nt.nodes.new("ShaderNodeTexChecker")
+        t.inputs["Scale"].default_value = 0.25 / scale
+        t.inputs["Color1"].default_value = rgba
+        t.inputs["Color2"].default_value = (0.95, 0.95, 0.95, 1)
+    elif kind == "stone":
+        t = nt.nodes.new("ShaderNodeTexVoronoi")
+        t.inputs["Scale"].default_value = 0.35 / scale
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].color = dark
+        ramp.color_ramp.elements[1].position = 0.08
+        ramp.color_ramp.elements[1].color = rgba
+        nt.links.new(mp.outputs["Vector"], t.inputs["Vector"])
+        nt.links.new(t.outputs["Distance"], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+        return m
+    else:
+        t = nt.nodes.new("ShaderNodeTexBrick")
+        t.inputs["Color1"].default_value = rgba
+        t.inputs["Color2"].default_value = tuple(min(1, c * 1.08) for c in rgba[:3]) + (1,)
+        t.inputs["Mortar"].default_value = dark
+        if kind == "tiles":
+            t.offset = 0.0
+            t.inputs["Scale"].default_value = 0.22 / scale
+            t.inputs["Brick Width"].default_value = 1.0
+            t.inputs["Row Height"].default_value = 1.0
+            t.inputs["Mortar Size"].default_value = 0.03
+        else:  # planks
+            t.inputs["Scale"].default_value = 0.2 / scale
+            t.inputs["Brick Width"].default_value = 6.0
+            t.inputs["Row Height"].default_value = 0.9
+            t.inputs["Mortar Size"].default_value = 0.012
+    nt.links.new(mp.outputs["Vector"], t.inputs["Vector"])
+    nt.links.new(t.outputs["Color"], bsdf.inputs["Base Color"])
+    return m
+
+
+def _set_pattern(o, rgba, kind):
+    if kind in PATTERNS:
+        o.data.materials[0] = pattern_material(rgba, kind)
+
+
+def _glossy(rgba, rough=0.08, alpha=1.0):
+    key = f"gloss_{tuple(round(c, 2) for c in rgba)}_{rough}_{alpha}"
+    m = bpy.data.materials.get(key)
+    if m:
+        return m
+    m = bpy.data.materials.new(key)
+    m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = rgba[:3] + (1,)
+    b.inputs["Roughness"].default_value = rough
+    if alpha < 1:
+        b.inputs["Transmission Weight"].default_value = 1 - alpha
+    if "Coat Weight" in b.inputs:
+        b.inputs["Coat Weight"].default_value = 0.6
+    return m
 
 _LIGHT = {"bright": 1.0, "dim": 0.3, "dark": 0.12}
 
@@ -1177,26 +1266,197 @@ def _piece(i, p, ox, rng):
         for k in range(5):
             o = b(f"{n}{k}", (2.4, 0.02, 0.02), (X, y, z or 8), (0.9, 0.9, 0.92, 1), bevel=0)
             o.rotation_euler = (0, math.radians(k * 36), 0)
-    if rot and t not in ("grave",):
+    elif t == "fish_school":  # a swarm of small fish, all facing one way
+        col = _c(p, (0.75, 0.85, 0.95))
+        cnt, rad = int(p.get("count", 40)), p.get("size", 4.0)
+        for k in range(cnt):
+            fx, fy, fz = X + rng.gauss(0, rad), y + rng.gauss(0, rad * 0.5), (z or 8) + rng.gauss(0, rad * 0.4)
+            o = b(f"{n}_{k}", (0.6, 0.12, 0.28), (fx, fy, fz), col, bevel=0.05)
+            o.rotation_euler = (0, 0, rot + rng.uniform(-0.15, 0.15))
+            o = b(f"{n}_t{k}", (0.2, 0.06, 0.3), (fx - 0.38, fy, fz), col, bevel=0)
+            o.rotation_euler = (0, 0, rot)
+    elif t == "coral":
+        col = _c(p, rng.choice([(0.6, 0.2, 0.75), (1.0, 0.45, 0.35), (0.95, 0.3, 0.55), (1.0, 0.65, 0.2)]))
+        sc = p.get("scale", 1.0)
+        for k in range(rng.randint(4, 7)):
+            h = rng.uniform(1.2, 3.2) * sc
+            o = made.append(_cylinder(f"{n}_{k}", 0.22 * sc, h, (X + rng.uniform(-0.8, 0.8) * sc,
+                                      y + rng.uniform(-0.5, 0.5) * sc, h / 2), (rng.uniform(-0.3, 0.3),
+                                      rng.uniform(-0.3, 0.3), 0), col, None))
+            made.append(_sphere(f"{n}_b{k}", 0.3 * sc, (made[-1].location.x, made[-1].location.y, h), col, segs=8))
+    elif t == "seaweed":
+        col = _c(p, (0.15, 0.6, 0.3))
+        for k in range(rng.randint(3, 5)):
+            h = rng.uniform(2.5, 6.0) * p.get("scale", 1.0)
+            o = b(f"{n}_{k}", (0.35, 0.12, h), (X + rng.uniform(-1, 1), y + rng.uniform(-0.6, 0.6), h / 2), col,
+                  bevel=0.1)
+            o.rotation_euler = (0, rng.uniform(-0.2, 0.2), rng.uniform(0, 3))
+    elif t == "bubbles":
+        for k in range(int(p.get("count", 14))):
+            made.append(_sphere(f"{n}_{k}", rng.uniform(0.08, 0.3), (X + rng.uniform(-1.5, 1.5),
+                        y + rng.uniform(-1, 1), (z or 1) + rng.uniform(0, 9)), (0.85, 0.95, 1.0, 1), emit=0.4, segs=8))
+    elif t == "bucket":
+        col = _c(p, rng.choice([(0.15, 0.4, 0.85), (0.85, 0.15, 0.15), (0.7, 0.72, 0.75)]))
+        sc = p.get("scale", 1.0)
+        o = _new_mesh_object(n, lambda bm: bmesh.ops.create_cone(bm, cap_ends=True, segments=24,
+                             radius1=0.7 * sc, radius2=0.9 * sc, depth=1.4 * sc))
+        o.location = (X, y, z + 0.7 * sc)
+        o.data.materials.append(_glossy(col, 0.2))
+        made.append(o)
+        if p.get("full", True):
+            made.append(_cylinder(n + "w", 0.82 * sc, 0.05, (X, y, z + 1.3 * sc), (0, 0, 0), (0.6, 0.85, 1.0, 1), None))
+    elif t == "faucet":  # big brass tap with a red wheel and a stream of water
+        sc = p.get("scale", 1.0)
+        brass = (0.85, 0.62, 0.22, 1)
+        h = (z or 6) * 1.0
+        made.append(_cylinder(n + "p", 0.5 * sc, h, (X, y, h / 2), (0, 0, 0), brass, None))
+        o = made.append(_cylinder(n + "s", 0.42 * sc, 2.4 * sc, (X, y - 1.1 * sc, h), (1.5708, 0, 0), brass, None))
+        made.append(_cylinder(n + "m", 0.38 * sc, 0.8 * sc, (X, y - 2.3 * sc, h - 0.4 * sc), (0, 0, 0), brass, None))
+        made.append(_cylinder(n + "w", 0.9 * sc, 0.18 * sc, (X, y, h + 0.9 * sc), (0, 0, 0), (0.85, 0.1, 0.1, 1), None))
+        made.append(_cylinder(n + "ws", 0.12 * sc, 0.9 * sc, (X, y, h + 0.45 * sc), (0, 0, 0), brass, None))
+        if p.get("running", True):
+            o = _cylinder(n + "water", 0.3 * sc, h - 0.8 * sc, (X, y - 2.3 * sc, (h - 0.8 * sc) / 2),
+                          (0, 0, 0), (0.7, 0.9, 1.0, 1), None)
+            o.data.materials[0] = _glossy((0.75, 0.92, 1.0), 0.02, 0.4)
+            made.append(o)
+        for o in made:
+            if o.data and o.data.materials and o.data.materials[0].name.startswith("mat_") and o.name[-1] in "psm":
+                o.data.materials[0] = _glossy(brass, 0.15)
+    elif t == "puddle":  # glossy liquid on the ground (syrup, slime, water...)
+        col = _c(p, (1.0, 0.55, 0.05))
+        r = p.get("r", 2.5)
+        o = _cylinder(n, r, 0.08, (X, y, z + 0.04), (0, 0, 0), col, None)
+        o.scale = (1.0, p.get("stretch", 0.7), 1)
+        o.data.materials[0] = _glossy(col, 0.05)
+        made.append(o)
+    elif t == "drip":  # liquid running down a surface
+        col = _c(p, (1.0, 0.55, 0.05))
+        h = p.get("h", 4.0)
+        o = b(n, (p.get("w", 0.5), 0.2, h), (X, y, z - h / 2), col, bevel=0.09)
+        o.data.materials[0] = _glossy(col, 0.05)
+        o2 = made.append(_sphere(n + "d", p.get("w", 0.5) * 0.6, (X, y, z - h), col, segs=10))
+        made[-1].data.materials[0] = _glossy(col, 0.05)
+    elif t == "pancake_stack":  # giant stack of pancakes with syrup
+        sc = p.get("scale", 1.0)
+        n_cakes = int(p.get("count", 8))
+        cake, edge = (1.0, 0.62, 0.18, 1), (0.88, 0.42, 0.1, 1)
+        for k in range(n_cakes):
+            rr = (4.0 + rng.uniform(-0.15, 0.15)) * sc
+            made.append(_cylinder(f"{n}_{k}", rr, 0.7 * sc, (X, y, (k * 0.72 + 0.35) * sc), (0, 0, 0),
+                                  cake if k % 2 else edge, None))
+        top = n_cakes * 0.72 * sc
+        syr = (1.0, 0.55, 0.05)
+        o = _cylinder(n + "syr", 3.2 * sc, 0.12, (X, y, top + 0.05), (0, 0, 0), syr + (1,), None)
+        o.data.materials[0] = _glossy(syr, 0.04)
+        made.append(o)
+        for k in range(6):
+            a = rng.uniform(0, 6.28)
+            hh = rng.uniform(1.5, top * 0.8)
+            o = b(f"{n}_dr{k}", (0.45 * sc, 0.25, hh), (X + math.cos(a) * 4.05 * sc, y + math.sin(a) * 4.05 * sc,
+                  top - hh / 2), syr + (1,), bevel=0.1)
+            o.rotation_euler = (0, 0, a + 1.5708)
+            o.data.materials[0] = _glossy(syr, 0.04)
+        made.append(b(n + "butter", (1.4 * sc, 1.4 * sc, 0.5 * sc), (X, y, top + 0.3 * sc), (1.0, 0.92, 0.55, 1),
+                      bevel=0.08))
+    elif t == "mini_town":  # tiny colourful houses scattered on a surface (giant-world scale)
+        cnt, rad = int(p.get("count", 24)), p.get("r", 3.5)
+        for k in range(cnt):
+            a, rr = rng.uniform(0, 6.28), rad * math.sqrt(rng.random())
+            hx, hy = X + math.cos(a) * rr, y + math.sin(a) * rr
+            s_ = rng.uniform(0.25, 0.4)
+            b(f"{n}_h{k}", (s_, s_, s_), (hx, hy, z + s_ / 2), rng.choice(HOUSE_COLS), bevel=0.02)
+            r_ = b(f"{n}_r{k}", (s_ * 1.1, s_ * 0.8, s_ * 0.3), (hx, hy, z + s_ + 0.08), rng.choice(ROOF_COLS), bevel=0.02)
+            if rng.random() < 0.4:
+                made.append(_sphere(f"{n}_t{k}", s_ * 0.6, (hx + s_, hy, z + s_ * 0.6), (0.25, 0.65, 0.25, 1), segs=8))
+    elif t == "plate":
+        sc = p.get("scale", 1.0)
+        made.append(_cylinder(n, 6.0 * sc, 0.3, (X, y, z + 0.15), (0, 0, 0), _c(p, (0.97, 0.97, 1.0)), None))
+        made[-1].data.materials[0] = _glossy(_c(p, (0.97, 0.97, 1.0)), 0.1)
+        made.append(_cylinder(n + "r", 6.2 * sc, 0.12, (X, y, z + 0.32), (0, 0, 0), (0.2, 0.35, 0.8, 1), None))
+    elif t == "giant_cup":
+        sc = p.get("scale", 1.0)
+        col = _c(p, (0.3, 0.75, 0.75))
+        o = made.append(_cylinder(n, 2.5 * sc, 5 * sc, (X, y, z + 2.5 * sc), (0, 0, 0), col, None))
+        made[-1].data.materials[0] = _glossy(col, 0.12)
+        made.append(_cylinder(n + "c", 2.3 * sc, 0.1, (X, y, z + 4.9 * sc), (0, 0, 0), (0.35, 0.2, 0.1, 1), None))
+        h_ = b(n + "h", (0.4 * sc, 1.6 * sc, 2.6 * sc), (X + 2.8 * sc, y, z + 2.6 * sc), col, bevel=0.35 * sc)
+    elif t == "flower":
+        col = _c(p, rng.choice([(1.0, 0.35, 0.5), (1.0, 0.85, 0.2), (0.6, 0.4, 1.0), (1.0, 0.55, 0.2)]))
+        h = p.get("h", rng.uniform(1.0, 2.2))
+        b(n + "s", (0.1, 0.1, h), (X, y, h / 2), (0.2, 0.55, 0.2, 1), bevel=0)
+        for k in range(5):
+            a = k * 1.2566
+            made.append(_sphere(f"{n}_p{k}", 0.22, (X + math.cos(a) * 0.25, y, h + math.sin(a) * 0.25), col, segs=8))
+        made.append(_sphere(n + "c", 0.17, (X, y - 0.08, h), (1.0, 0.9, 0.3, 1), segs=8))
+    elif t == "balloon":
+        col = _c(p, rng.choice([(1.0, 0.2, 0.25), (0.2, 0.5, 1.0), (1.0, 0.8, 0.1), (0.5, 0.9, 0.3)]))
+        h = z or 6
+        o = _sphere(n, 0.7, (X, y, h), col, segs=14)
+        o.scale = (1, 1, 1.2)
+        o.data.materials[0] = _glossy(col, 0.15)
+        made.append(o)
+        b(n + "s", (0.03, 0.03, h - 0.8), (X, y, (h - 0.8) / 2), (0.9, 0.9, 0.9, 1), bevel=0)
+    elif t == "mushroom":
+        sc = p.get("scale", 1.0)
+        made.append(_cylinder(n + "s", 0.35 * sc, 1.4 * sc, (X, y, 0.7 * sc), (0, 0, 0), (0.95, 0.92, 0.85, 1), None))
+        o = _sphere(n, 1.1 * sc, (X, y, 1.5 * sc), _c(p, (0.9, 0.15, 0.15)), segs=14)
+        o.scale = (1, 1, 0.55)
+        made.append(o)
+        for k in range(5):
+            a = rng.uniform(0, 6.28)
+            made.append(_sphere(f"{n}_d{k}", 0.15 * sc, (X + math.cos(a) * 0.7 * sc, y + math.sin(a) * 0.7 * sc,
+                                1.95 * sc), (1, 1, 1, 1), segs=6))
+    elif t == "well":
+        made.append(_cylinder(n, 1.8, 1.6, (X, y, 0.8), (0, 0, 0), _c(p, (0.92, 0.88, 0.78)), None))
+        _set_pattern(made[-1], _c(p, (0.92, 0.88, 0.78)), "stone")
+        made.append(_cylinder(n + "w", 1.5, 0.05, (X, y, 1.45), (0, 0, 0), (0.2, 0.5, 0.8, 1), None))
+        made[-1].data.materials[0] = _glossy((0.2, 0.5, 0.8), 0.03)
+    elif t == "bench":
+        col = _c(p, (0.6, 0.4, 0.22))
+        b(n, (4, 1.2, 0.2), (X, y, 1.2), col, bevel=0.04)
+        b(n + "b", (4, 0.2, 1.0), (X, y + 0.55, 1.9), col, bevel=0.04)
+        for dx in (-1.7, 1.7):
+            b(f"{n}l{dx}", (0.2, 1.1, 1.2), (X + dx, y, 0.6), (0.2, 0.2, 0.22, 1), bevel=0)
+    elif t == "sign":
+        b(n + "p", (0.2, 0.2, 3.2), (X, y, 1.6), (0.45, 0.3, 0.2, 1), bevel=0)
+        b(n, (3.2, 0.2, 1.4), (X, y - 0.05, 3.2), _c(p, (0.95, 0.9, 0.75)), bevel=0.06)
+        if p.get("text"):
+            made.append(_text(n + "t", str(p["text"])[:18], (X, y - 0.2, 3.2), 0.45, (0.15, 0.1, 0.08, 1), emit=0))
+    if rot and t not in ("grave", "fish_school"):
         for o in made:
             o.rotation_euler.z += rot
+
+
+def _pattern_last_floor(fcol, spec):
+    """_room names its floor "floor" (Blender adds .001 etc.); pattern the newest one."""
+    floors = [o for o in bpy.data.objects if o.name.split(".")[0] == "floor"]
+    if floors:
+        _set_pattern(floors[-1], fcol, spec.get("floor_pattern", "planks"))
 
 
 def build_custom(name, spec, ox, rng):
     if spec.get("kind", "room") == "room":
         w, back, h = (list(spec.get("size", [20, 12, 10])) + [20, 12, 10])[:3]
-        _room(ox, w, back, h, tuple(spec.get("wall", [0.9, 0.88, 0.82]))[:3] + (1,),
-              tuple(spec.get("floor", [0.6, 0.45, 0.3]))[:3] + (1,))
+        fcol = tuple(spec.get("floor", [0.6, 0.45, 0.3]))[:3] + (1,)
+        _room(ox, w, back, h, tuple(spec.get("wall", [0.9, 0.88, 0.82]))[:3] + (1,), fcol)
+        _pattern_last_floor(fcol, spec)
         k = _LIGHT.get(spec.get("light", "bright"), 1.0)
         _area(f"{name}_l1", (ox - w * 0.2, 0, h - 0.4), 7, 650 * k)
         _area(f"{name}_l2", (ox + w * 0.2, 4, h - 0.4), 7, 500 * k)
         _area(f"{name}_fill", (ox, -14, h * 0.6), 9, 380 * k, (1.0, 0.97, 0.92)).rotation_euler = (math.radians(80), 0, 0)
     else:
-        box(f"{name}_ground", (130, 220, 1), (ox, 60, -0.5), tuple(spec.get("floor", [0.33, 0.6, 0.25]))[:3] + (1,),
-            bevel=0)
+        gcol = tuple(spec.get("floor", [0.33, 0.6, 0.25]))[:3] + (1,)
+        if spec.get("time") == "underwater":  # everything under water reads blue-green
+            gcol = tuple(c * 0.55 + w for c, w in zip(gcol[:3], (0.0, 0.18, 0.3))) + (1,)
+        g = box(f"{name}_ground", (130, 220, 1), (ox, 60, -0.5), gcol, bevel=0)
+        _set_pattern(g, gcol, spec.get("floor_pattern", ""))
         if spec.get("time", "night") == "night":
             _moon(ox)
             _stars(ox, rng, 80)
+        elif spec.get("time") == "underwater":
+            for k in range(8):
+                _piece(f"{name}_auto_fish{k}", {"type": "fish_school", "at": [rng.uniform(-40, 40), rng.uniform(20, 70),
+                       rng.uniform(8, 25)], "count": 25, "size": 3, "rot": rng.uniform(-30, 30)}, ox, rng)
         elif spec.get("time") == "day":
             for k in range(6):
                 _cloud(f"{name}{k}", ox + rng.uniform(-100, 100), rng.uniform(140, 190), rng.uniform(35, 65), 1.6, rng)

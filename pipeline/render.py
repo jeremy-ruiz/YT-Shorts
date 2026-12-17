@@ -184,9 +184,15 @@ def setup_render(out, fps):
     s.render.image_settings.file_format = "JPEG"
     s.render.image_settings.quality = 92
     s.render.filepath = os.path.join(out, "")
-    s.view_settings.view_transform = "Standard"
-    s.view_settings.exposure = float(os.environ.get("BH_EXPOSURE", -0.1))
-    s.view_settings.look = "None"
+    view = os.environ.get("BH_VIEW", "standard")
+    if view == "punchy":  # saturated, contrasty toy look (AgX Punchy) like the reference channels
+        s.view_settings.view_transform = "AgX"
+        s.view_settings.look = "AgX - Punchy"
+        s.view_settings.exposure = float(os.environ.get("BH_EXPOSURE", 0.35))
+    else:
+        s.view_settings.view_transform = "Standard"
+        s.view_settings.look = "None"
+        s.view_settings.exposure = float(os.environ.get("BH_EXPOSURE", -0.1))
 
 
 def head_pos(actors, who, ox, end=False):

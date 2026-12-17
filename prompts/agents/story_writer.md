@@ -67,6 +67,18 @@ The format and every piece type are documented at the end of `pipeline/sets.py` 
 - Pick colours and `light` that sell the mood (horror: `dim`/`dark` + candles, cold colours, cobwebs).
 - At most 2 custom sets per episode; mix them with catalog sets.
 
+## Surreal worlds (Jeremy's reference channels, 17.12.2026)
+The best "In this town" Shorts build the WHOLE town around the rule, often at a crazy scale: a town living on
+a giant stack of pancakes, a town where one half is underwater, a town inside a fridge, a town on a giant's
+desk. Make the rule visible in the set itself, in the first 2 seconds (drone or wide establishing shot).
+Then make it creepy: the rule has a price, something in that world is wrong, the twist reveals why.
+- Giant-object pieces: `pancake_stack` (+ `mini_town` on top, `plate` under it), `giant_cup`, `puddle`/`drip`
+  (glossy syrup, slime, water; set `color`), `mushroom`, `balloon`, `flower`, `bench`, `sign` (`text`), `well`.
+- Underwater: outdoor set with `"time": "underwater"` (blue light, fish swim by automatically) plus
+  `fish_school`, `coral`, `seaweed`, `bubbles`, `faucet` (giant brass tap with running water), `bucket`.
+- Ground/floor: `"floor_pattern": "tiles" | "planks" | "checker" | "stone"` (checker + red `floor` = picnic
+  tablecloth). Use strong, saturated colours; the look is bright and toy-like even when the story is creepy.
+
 ## Output
 Reply with one JSON object only (no prose), in the same structure as the example episode you are given:
 `id`, `title` (≤ 70 chars, curiosity, no clickbait lies), `thumbnail_text`, `description` (2 short lines + a

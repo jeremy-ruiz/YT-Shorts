@@ -26,6 +26,7 @@ SPEAKER_COLOURS = {  # ASS colours are &HBBGGRR
     "Ava": "&H0040C8FF",
 }
 YELLOW = "&H0000E5FF"
+EMPH = "&H003050FF"  # red-orange: emphasis on the yellow word captions
 END_BLACK = 0.25  # seconds of black at the very end
 
 
@@ -67,7 +68,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{{FONT}},118,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,1,0,1,9,4,5,120,160,0,1
+Style: Cap,{{FONT}},112,&H0040F2E8,&H0040F2E8,&H00000000,&H64000000,-1,0,0,0,100,100,1,0,1,9,3,5,120,160,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -88,8 +89,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             parts = []
             for wi, w in enumerate(g):
                 txt = w.replace("{", "(").replace("}", ")")
+                if mode == "word" and txt not in ("I", "I'm", "I'll", "I've", "I'd"):
+                    txt = txt.lower()
                 if episode.emphasised(w):
-                    parts.append("{\\c" + YELLOW + "\\fscx115\\fscy115}" + txt + "{\\r}")
+                    parts.append("{\\c" + (EMPH if mode == "word" else YELLOW) + "\\fscx115\\fscy115}" + txt + "{\\r}")
                 elif mode != "word" and gi == 0 and wi == 0 and line["speaker"] in SPEAKER_COLOURS:
                     parts.append("{\\c" + SPEAKER_COLOURS[line["speaker"]] + "}" + txt + "{\\r}")
                 else:
@@ -232,7 +235,9 @@ def main():
     ov_dir = os.path.join(build, "overlays")
     os.makedirs(ov_dir, exist_ok=True)
     inputs, chain, last = [], [], "[base]"
-    chain.append(f"[0:v]scale={W}:{H}:flags=lanczos,setsar=1[base]")
+    # base toy-look grade: punchier colours than the raw Cycles output (reference channels are very saturated)
+    sat = ep.get("saturation", 1.3)
+    chain.append(f"[0:v]scale={W}:{H}:flags=lanczos,setsar=1,eq=saturation={sat}:contrast=1.06[base]")
     # camera-footage look ("grade": "camcorder"): grey-green, grainy, blinking REC + timestamp
     font = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
     for gi, s in enumerate(timing["shots"]):
