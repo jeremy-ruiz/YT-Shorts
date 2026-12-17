@@ -44,10 +44,10 @@
   ]
  },
  "local": {
-  "default": {
+  "_paused_default": {
    "file": "music/local/story_bg.mp3",
    "credit": null,
-   "_note": "Jeremy 17.12.2026: use this sound in the background of every episode (from a TikTok 'free to use, no need to credit'; origin unverified)"
+   "_note": "'Numbers' by TEMPOREX (commercial song, Content ID likely). Paused 17.12.2026 until Jeremy decides; rename key to 'default' to use it."
   }
  }
 }
