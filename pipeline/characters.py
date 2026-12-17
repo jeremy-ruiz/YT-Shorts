@@ -47,6 +47,7 @@ CHARACTERS = {  # each one has a signature look so viewers recognise them instan
 }
 # Milo's double for "it looks exactly like me" stories: same look, never speaks
 CHARACTERS["MiloCopy"] = dict(CHARACTERS["Milo"])
+CHARACTERS["JunoCopy"] = dict(CHARACTERS["Juno"])  # reflections, doubles
 
 _materials = {}
 

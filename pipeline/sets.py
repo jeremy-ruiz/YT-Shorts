@@ -1256,6 +1256,9 @@ def _piece(i, p, ox, rng):
         made.append(_glow_box(n, p.get("size", [2, 0.1, 1.5]), (X, y, z), _c(p, (1, 0.95, 0.8)), p.get("strength", 4)))
     elif t == "cylinder":
         made.append(_cylinder(n, p.get("r", 0.5), p.get("h", 1), (X, y, z), (0, 0, 0), _c(p), None))
+        if p.get("strength"):  # glowing disc / tube (light pools, neon rings)
+            made[-1].data.materials[0] = _emissive(_c(p), p["strength"])
+            made[-1].visible_shadow = False
     elif t == "sphere":
         made.append(_sphere(n, p.get("r", 0.5), (X, y, z), _c(p), emit=p.get("strength", 0), segs=p.get("segs", 12)))
         if p.get("glass"):  # see-through (snow globes, bubbles, windows)
@@ -1270,7 +1273,8 @@ def _piece(i, p, ox, rng):
     elif t == "point_light":
         _point(n, (X, y, z), p.get("power", 500), _c(p, (1, 0.8, 0.55))[:3])
     elif t == "house":
-        _suburb_house(f"c{i}", X, y, rng)
+        _suburb_house(f"c{i}", X, y, rng, detail=p.get("detail", True), lit=p.get("lit", False),
+                      wall=tuple(p["color"])[:3] + (1,) if p.get("color") else None)
     elif t == "tree":
         _round_tree(f"c{i}", X, y, p.get("scale", 1.0), rng)
     elif t == "pine":

@@ -76,6 +76,11 @@ The format and every piece type are documented at the end of `pipeline/sets.py` 
 - At most 2 custom sets per episode; mix them with catalog sets.
 
 ## Cinematic craft (Jeremy, 17.12.2026 evening: "Streng dich viel mehr an!!!!!")
+- Camera tools for story moves: `"overlook"` (looking down over the whole town from a tower/roof/hill),
+  `"through:<wall y>"` (flies through a frame/mirror/portal in a wall and turns to look back), `"pullout:<Name>"`,
+  `"far"`; `"dolly"` follows walkers (actors with "to"). Actors may have `"z"` (standing on a roof, tower, stage).
+  An actor at `"y": -300` is out of frame but still centres the camera on its x (for empty, haunted views).
+  Cylinders with `"strength"` glow (light pools on the road that read from above).
 - **Open on the town from far away.** The very first shot of every episode is `"camera": "establish"` on the
   main outdoor set: the whole town from high up, flying in toward the scene, under the hook line. Outdoor sets
   automatically get rows of houses, back streets, a landmark and hills behind them (`"backdrop": "snow"` for

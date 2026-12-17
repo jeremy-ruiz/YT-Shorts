@@ -199,7 +199,7 @@ def setup_render(out, fps):
 def head_pos(actors, who, ox, end=False):
     a = actors.get(who, {})
     x = a.get("to", a.get("x", 0)) if end else a.get("x", 0)
-    return (x + ox, a.get("y", 0.0), 4.6 - (0.35 if "sit" in a.get("action", "") else 0))
+    return (x + ox, a.get("y", 0.0), a.get("z", 0.0) + 4.6 - (0.35 if "sit" in a.get("action", "") else 0))
 
 
 def camera_path(spec, actors, ox):
@@ -240,8 +240,20 @@ def camera_path(spec, actors, ox):
                 (1, (cx, -36, 18), (cx, 6, 3), 27)]
     if kind == "drone":  # establishing shot: flies in from high above the set
         return [(0, (cx, -34, 24), (cx, 6, 3), 26), (1, (cx, -21, 9), (cx, 2, 3.6), 28)]
-    if kind == "dolly":  # sideways tracking shot along the scene
+    if kind == "dolly":  # sideways tracking shot along the scene; follows the walkers when someone walks ("to")
+        walkers = [a for a in actors.values() if "to" in a and a["to"] != a.get("x", 0)]
+        if walkers:
+            x0 = sum(a.get("x", 0) for a in walkers) / len(walkers) + ox
+            x1 = sum(a["to"] for a in walkers) / len(walkers) + ox
+            return [(0, (x0 - 1.5, -13, 4.8), (x0 + 0.5, 0, 3.6), 32), (1, (x1 - 1.5, -13, 4.8), (x1 + 0.5, 0, 3.6), 32)]
         return [(0, (cx - 6, -13, 4.8), (cx - 3, 0, 3.6), 32), (1, (cx + 6, -13, 4.8), (cx + 3, 0, 3.6), 32)]
+    if kind == "through":  # flies forward through a frame/mirror/portal in the wall at y=arg, then turns to look back
+        wy = float(arg or 3)
+        return [(0, (cx, wy - 9, 4.8), (cx, wy + 6, 4.2), 30), (0.35, (cx, wy - 0.2, 4.4), (cx, wy + 9, 4.2), 30),
+                (0.55, (cx + 0.6, wy + 4.5, 4.8), (cx + 7, wy + 6, 4.2), 30), (0.75, (cx + 1.2, wy + 7.5, 5.0), (cx, wy - 3, 4.0), 28),
+                (1, (cx + 1.0, wy + 8.5, 5.2), (cx, wy - 3, 4.2), 26)]
+    if kind == "overlook":  # looking down over the whole town from a high point (tower, roof, hill), slow drift
+        return [(0, (cx - 3, -22, 74), (cx, 40, 0), 22), (1, (cx + 3, -19, 70), (cx, 42, 0), 22)]
     if kind == "top":  # straight-down overhead view
         return [(0, (cx, -0.6, 22), (cx, 0, 0), 30), (1, (cx, -0.5, 19), (cx, 0, 0), 30)]
     if kind == "corner":  # fixed security-camera view from a high corner
@@ -361,7 +373,7 @@ def main():
             speech_end = int(round(line["speech_end"] * fps)) + 1
             for f in range(f0, f1):
                 k = min(1.0, (f - f0) / max(1, (f1 - f0) * 0.85))
-                key(p["root"], "location", (x0 + (x1 - x0) * k, y, 0), f)
+                key(p["root"], "location", (x0 + (x1 - x0) * k, y, a.get("z", 0.0)), f)  # z: on a roof, tower, stage
                 key(p["root"], "rotation_euler", (0, 0, face), f)
                 pose(p, f, (f - f0) / fps, a.get("action", "idle"), phase,
                      speaking=(line["speaker"] == n and f < speech_end),

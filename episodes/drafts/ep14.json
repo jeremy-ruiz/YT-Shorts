@@ -1,0 +1,4880 @@
+{
+ "id": "ep14",
+ "beats": [
+  {
+   "line": 0,
+   "event": "the whole town from far away",
+   "how": "establish over mirror_st + backdrop"
+  },
+  {
+   "line": 1,
+   "event": "Milo's reflection smiles, Milo doesn't",
+   "how": "MiloCopy smirk behind the mirror opening, ots"
+  },
+  {
+   "line": 5,
+   "event": "every sign written backwards",
+   "how": "sign groups with reversed text along the walk"
+  },
+  {
+   "line": 7,
+   "event": "the clock runs backwards 7:03 -> 7:01",
+   "how": "digit groups keyed during line 7"
+  },
+  {
+   "line": 10,
+   "event": "reflection scratches its head first, then Milo copies",
+   "how": "copy think, then both think"
+  },
+  {
+   "line": 14,
+   "event": "Juno sees it",
+   "how": "Juno + JunoCopy, ots"
+  },
+  {
+   "line": 16,
+   "event": "the reflection turned its head toward Juno",
+   "how": "MiloCopy face 140"
+  },
+  {
+   "line": 17,
+   "event": "Juno runs, her reflection runs three seconds later",
+   "how": "two shots"
+  },
+  {
+   "line": 18,
+   "event": "blanket over the mirror",
+   "how": "blanket box show from 18"
+  },
+  {
+   "line": 19,
+   "event": "the clock ticks forward at 3 AM",
+   "how": "digits 3:01 -> 3:02"
+  },
+  {
+   "line": 21,
+   "event": "the blanket is on the floor",
+   "how": "blanket key at line 21"
+  },
+  {
+   "line": 22,
+   "event": "reflection stands at the glass",
+   "how": "MiloCopy right behind the opening"
+  },
+  {
+   "line": 24,
+   "event": "camera flies through the mirror into the other room, everything reads right",
+   "how": "through camera, normal text"
+  },
+  {
+   "line": 27,
+   "event": "Milo realises he is the reflection",
+   "how": "ots from the mirror side"
+  },
+  {
+   "line": 28,
+   "event": "the reflection steps out into the room",
+   "how": "MiloCopy on our side"
+  },
+  {
+   "line": 30,
+   "event": "Milo is now inside the mirror",
+   "how": "Milo behind the opening"
+  }
+ ],
+ "twist": {
+  "believed": "Milo's reflection is broken: it moves early, it wants to get out",
+  "truth": "Milo was the reflection all along (his side has backwards signs and a backwards clock); the 'reflection' is the real Milo, who steps out and leaves him behind the glass",
+  "reveal_line": 27,
+  "clue_lines": [
+   5,
+   7
+  ],
+  "image": "from inside the mirror: everything reads the right way; looking back, Milo's side is the backwards one",
+  "camera_idea": "a single move that flies through the mirror frame into the other room and turns around: the posters and the clock read correctly there, and our side, seen through the frame, is the mirrored one. Fits because the whole story is about which side of the glass is real."
+ },
+ "title": "In this town, your reflection is 3 seconds late. Mine was EARLY.",
+ "thumbnail_text": "IT SMILED FIRST",
+ "description": "In Brickhollow, reflections are always three seconds late. This morning Milo's was three seconds early.\n\nNew Brickhollow story every day. Check your mirror.",
+ "tags": [
+  "brickhollow",
+  "story",
+  "animation",
+  "in this town",
+  "mirror",
+  "reflection",
+  "creepy",
+  "plot twist",
+  "horror"
+ ],
+ "set": "mirror_st",
+ "time": "day",
+ "music": "eerie",
+ "tail": 1.8,
+ "custom_sets": {
+  "mirror_room": {
+   "kind": "room",
+   "size": [
+    24,
+    14,
+    9
+   ],
+   "wall": [
+    0.62,
+    0.74,
+    0.86
+   ],
+   "floor": [
+    0.55,
+    0.4,
+    0.28
+   ],
+   "floor_pattern": "planks",
+   "light": "bright",
+   "pieces": [
+    {
+     "type": "box",
+     "size": [
+      10.2,
+      0.3,
+      9
+     ],
+     "at": [
+      -6.9,
+      3.0,
+      4.5
+     ],
+     "color": [
+      0.62,
+      0.74,
+      0.86
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      10.2,
+      0.3,
+      9
+     ],
+     "at": [
+      6.9,
+      3.0,
+      4.5
+     ],
+     "color": [
+      0.62,
+      0.74,
+      0.86
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      3.6,
+      0.3,
+      2.4
+     ],
+     "at": [
+      0,
+      3.0,
+      7.8
+     ],
+     "color": [
+      0.62,
+      0.74,
+      0.86
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      3.6,
+      0.3,
+      0.4
+     ],
+     "at": [
+      0,
+      3.0,
+      0.2
+     ],
+     "color": [
+      0.62,
+      0.74,
+      0.86
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      4.2,
+      0.18,
+      0.3
+     ],
+     "at": [
+      0,
+      2.78,
+      6.6
+     ],
+     "color": [
+      0.85,
+      0.68,
+      0.25
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      4.2,
+      0.18,
+      0.3
+     ],
+     "at": [
+      0,
+      2.78,
+      0.4
+     ],
+     "color": [
+      0.85,
+      0.68,
+      0.25
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.18,
+      6.5
+     ],
+     "at": [
+      -1.95,
+      2.78,
+      3.5
+     ],
+     "color": [
+      0.85,
+      0.68,
+      0.25
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.18,
+      6.5
+     ],
+     "at": [
+      1.95,
+      2.78,
+      3.5
+     ],
+     "color": [
+      0.85,
+      0.68,
+      0.25
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.3,
+     "at": [
+      0,
+      2.78,
+      6.95
+     ],
+     "color": [
+      0.85,
+      0.68,
+      0.25
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      4.2,
+      0.18,
+      0.3
+     ],
+     "at": [
+      0,
+      3.22,
+      6.6
+     ],
+     "color": [
+      0.85,
+      0.68,
+      0.25
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      4.2,
+      0.18,
+      0.3
+     ],
+     "at": [
+      0,
+      3.22,
+      0.4
+     ],
+     "color": [
+      0.85,
+      0.68,
+      0.25
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.18,
+      6.5
+     ],
+     "at": [
+      -1.95,
+      3.22,
+      3.5
+     ],
+     "color": [
+      0.85,
+      0.68,
+      0.25
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.18,
+      6.5
+     ],
+     "at": [
+      1.95,
+      3.22,
+      3.5
+     ],
+     "color": [
+      0.85,
+      0.68,
+      0.25
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.3,
+     "at": [
+      0,
+      3.22,
+      6.95
+     ],
+     "color": [
+      0.85,
+      0.68,
+      0.25
+     ]
+    },
+    {
+     "type": "glow",
+     "size": [
+      0.06,
+      0.05,
+      6.0
+     ],
+     "at": [
+      -1.75,
+      3.0,
+      3.5
+     ],
+     "color": [
+      0.85,
+      0.9,
+      1.0
+     ],
+     "strength": 0.8
+    },
+    {
+     "type": "glow",
+     "size": [
+      0.06,
+      0.05,
+      6.0
+     ],
+     "at": [
+      1.75,
+      3.0,
+      3.5
+     ],
+     "color": [
+      0.85,
+      0.9,
+      1.0
+     ],
+     "strength": 0.8
+    },
+    {
+     "type": "box",
+     "size": [
+      4.6,
+      0.25,
+      6.8
+     ],
+     "at": [
+      0,
+      2.6,
+      3.5
+     ],
+     "color": [
+      0.35,
+      0.3,
+      0.6
+     ],
+     "show": [
+      18,
+      null
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "at": [
+        0.5,
+        1.4,
+        0.15
+       ],
+       "dur": 0
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      4.4,
+      3.0,
+      0.2
+     ],
+     "at": [
+      0.5,
+      1.4,
+      -60
+     ],
+     "color": [
+      0.35,
+      0.3,
+      0.6
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "at": [
+        0.5,
+        1.4,
+        0.12
+       ],
+       "dur": 0
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -7,
+      -0.20000000000000018,
+      0
+     ],
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        3.6,
+        6,
+        1.2
+       ],
+       "at": [
+        0,
+        0,
+        0.6
+       ],
+       "color": [
+        0.45,
+        0.32,
+        0.22
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        3.7,
+        4.6,
+        0.45
+       ],
+       "at": [
+        0,
+        -0.6,
+        1.4
+       ],
+       "color": [
+        0.85,
+        0.35,
+        0.2
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        2.4,
+        1.3,
+        0.5
+       ],
+       "at": [
+        0,
+        2.2,
+        1.5
+       ],
+       "color": [
+        0.97,
+        0.97,
+        0.97
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        3.6,
+        0.3,
+        2.6
+       ],
+       "at": [
+        0,
+        3,
+        1.3
+       ],
+       "color": [
+        0.45,
+        0.32,
+        0.22
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      5,
+      3.2,
+      0.06
+     ],
+     "at": [
+      0.5,
+      0.3999999999999999,
+      0.03
+     ],
+     "color": [
+      0.25,
+      0.4,
+      0.6
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      4.4,
+      2.6,
+      0.07
+     ],
+     "at": [
+      0.5,
+      0.3999999999999999,
+      0.05
+     ],
+     "color": [
+      0.9,
+      0.8,
+      0.4
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      4,
+      2,
+      0.25
+     ],
+     "at": [
+      7,
+      1.6,
+      2.6
+     ],
+     "color": [
+      0.75,
+      0.6,
+      0.4
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.25,
+      0.25,
+      2.6
+     ],
+     "at": [
+      5.2,
+      1.6,
+      1.3
+     ],
+     "color": [
+      0.55,
+      0.4,
+      0.25
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.25,
+      0.25,
+      2.6
+     ],
+     "at": [
+      8.8,
+      1.6,
+      1.3
+     ],
+     "color": [
+      0.55,
+      0.4,
+      0.25
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      1.8,
+      0.15,
+      1.2
+     ],
+     "at": [
+      7,
+      2.3,
+      3.4
+     ],
+     "color": [
+      0.12,
+      0.12,
+      0.14
+     ]
+    },
+    {
+     "type": "glow",
+     "size": [
+      1.6,
+      0.05,
+      1.0
+     ],
+     "at": [
+      7,
+      2.2199999999999998,
+      3.4
+     ],
+     "color": [
+      0.4,
+      0.7,
+      1.0
+     ],
+     "strength": 1.2
+    },
+    {
+     "type": "box",
+     "size": [
+      1.6,
+      1.6,
+      0.4
+     ],
+     "at": [
+      5.2,
+      0.20000000000000018,
+      1.6
+     ],
+     "color": [
+      0.2,
+      0.25,
+      0.6
+     ]
+    },
+    {
+     "type": "shelf",
+     "at": [
+      10.8,
+      2.2
+     ],
+     "color": [
+      0.45,
+      0.32,
+      0.22
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      1.4,
+      0.8,
+      0.9
+     ],
+     "at": [
+      -3.3,
+      2.4,
+      0.45
+     ],
+     "color": [
+      0.55,
+      0.4,
+      0.25
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 0.3,
+     "h": 0.8,
+     "at": [
+      -2.75,
+      2.1,
+      1.3
+     ],
+     "color": [
+      0.9,
+      0.85,
+      0.7
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.4,
+     "at": [
+      -2.75,
+      2.1,
+      2.0
+     ],
+     "color": [
+      1.0,
+      0.85,
+      0.6
+     ],
+     "strength": 1.5
+    },
+    {
+     "type": "box",
+     "size": [
+      0.6,
+      0.5,
+      0.9
+     ],
+     "at": [
+      6.0,
+      2.5,
+      3.2
+     ],
+     "color": [
+      0.8,
+      0.2,
+      0.2
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.6,
+      0.5,
+      0.9
+     ],
+     "at": [
+      6.7,
+      2.5,
+      3.2
+     ],
+     "color": [
+      0.2,
+      0.5,
+      0.8
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.6,
+      0.5,
+      0.9
+     ],
+     "at": [
+      7.4,
+      2.5,
+      3.2
+     ],
+     "color": [
+      0.9,
+      0.75,
+      0.2
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.5,
+      0.9,
+      0.3
+     ],
+     "at": [
+      -1.0,
+      -1.5999999999999996,
+      0.15
+     ],
+     "color": [
+      0.95,
+      0.45,
+      0.1
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.5,
+      0.9,
+      0.3
+     ],
+     "at": [
+      -0.30000000000000004,
+      -1.5999999999999996,
+      0.15
+     ],
+     "color": [
+      0.95,
+      0.45,
+      0.1
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -6.5,
+      3.17,
+      5.6
+     ],
+     "rot": 0,
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        2.6,
+        0.06,
+        1.9
+       ],
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "color": [
+        0.95,
+        0.35,
+        0.3
+       ]
+      },
+      {
+       "type": "text",
+       "text": "EID RO ETAKS",
+       "at": [
+        0,
+        -0.06,
+        -0.2
+       ],
+       "size": 0.32,
+       "color": [
+        0.98,
+        0.96,
+        0.9
+       ],
+       "strength": 0.7
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -9.5,
+      3.17,
+      5.0
+     ],
+     "rot": 0,
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        2.6,
+        0.06,
+        1.9
+       ],
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "color": [
+        0.25,
+        0.3,
+        0.6
+       ]
+      },
+      {
+       "type": "text",
+       "text": "PMAC ECAPS",
+       "at": [
+        0,
+        -0.06,
+        -0.2
+       ],
+       "size": 0.32,
+       "color": [
+        0.98,
+        0.96,
+        0.9
+       ],
+       "strength": 0.7
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      6.0,
+      3.17,
+      5.8
+     ],
+     "rot": 0,
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        2.6,
+        0.06,
+        1.9
+       ],
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "color": [
+        0.2,
+        0.55,
+        0.3
+       ]
+      },
+      {
+       "type": "text",
+       "text": "CF WOLLOHKCIRB",
+       "at": [
+        0,
+        -0.06,
+        -0.2
+       ],
+       "size": 0.32,
+       "color": [
+        0.98,
+        0.96,
+        0.9
+       ],
+       "strength": 0.7
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      9.6,
+      3.17,
+      5.2
+     ],
+     "rot": 0,
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        2.6,
+        0.06,
+        1.9
+       ],
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "color": [
+        0.6,
+        0.3,
+        0.7
+       ]
+      },
+      {
+       "type": "text",
+       "text": "99 LEVEL",
+       "at": [
+        0,
+        -0.06,
+        -0.2
+       ],
+       "size": 0.32,
+       "color": [
+        0.98,
+        0.96,
+        0.9
+       ],
+       "strength": 0.7
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -3.7,
+      2.1,
+      0.9
+     ],
+     "rot": 0,
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        1.4,
+        0.5,
+        0.7
+       ],
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "color": [
+        0.1,
+        0.1,
+        0.12
+       ]
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -7,
+      6.2,
+      0
+     ],
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        3.6,
+        6,
+        1.2
+       ],
+       "at": [
+        0,
+        0,
+        0.6
+       ],
+       "color": [
+        0.45,
+        0.32,
+        0.22
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        3.7,
+        4.6,
+        0.45
+       ],
+       "at": [
+        0,
+        0.6,
+        1.4
+       ],
+       "color": [
+        0.85,
+        0.35,
+        0.2
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        2.4,
+        1.3,
+        0.5
+       ],
+       "at": [
+        0,
+        -2.2,
+        1.5
+       ],
+       "color": [
+        0.97,
+        0.97,
+        0.97
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        3.6,
+        0.3,
+        2.6
+       ],
+       "at": [
+        0,
+        -3,
+        1.3
+       ],
+       "color": [
+        0.45,
+        0.32,
+        0.22
+       ]
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      5,
+      3.2,
+      0.06
+     ],
+     "at": [
+      0.5,
+      5.6,
+      0.03
+     ],
+     "color": [
+      0.25,
+      0.4,
+      0.6
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      4.4,
+      2.6,
+      0.07
+     ],
+     "at": [
+      0.5,
+      5.6,
+      0.05
+     ],
+     "color": [
+      0.9,
+      0.8,
+      0.4
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      4,
+      2,
+      0.25
+     ],
+     "at": [
+      7,
+      4.4,
+      2.6
+     ],
+     "color": [
+      0.75,
+      0.6,
+      0.4
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.25,
+      0.25,
+      2.6
+     ],
+     "at": [
+      5.2,
+      4.4,
+      1.3
+     ],
+     "color": [
+      0.55,
+      0.4,
+      0.25
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.25,
+      0.25,
+      2.6
+     ],
+     "at": [
+      8.8,
+      4.4,
+      1.3
+     ],
+     "color": [
+      0.55,
+      0.4,
+      0.25
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      1.8,
+      0.15,
+      1.2
+     ],
+     "at": [
+      7,
+      3.7,
+      3.4
+     ],
+     "color": [
+      0.12,
+      0.12,
+      0.14
+     ]
+    },
+    {
+     "type": "glow",
+     "size": [
+      1.6,
+      0.05,
+      1.0
+     ],
+     "at": [
+      7,
+      3.7800000000000002,
+      3.4
+     ],
+     "color": [
+      0.4,
+      0.7,
+      1.0
+     ],
+     "strength": 1.2
+    },
+    {
+     "type": "box",
+     "size": [
+      1.6,
+      1.6,
+      0.4
+     ],
+     "at": [
+      5.2,
+      5.8,
+      1.6
+     ],
+     "color": [
+      0.2,
+      0.25,
+      0.6
+     ]
+    },
+    {
+     "type": "shelf",
+     "at": [
+      10.8,
+      3.8
+     ],
+     "color": [
+      0.45,
+      0.32,
+      0.22
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      1.4,
+      0.8,
+      0.9
+     ],
+     "at": [
+      -3.3,
+      3.6,
+      0.45
+     ],
+     "color": [
+      0.55,
+      0.4,
+      0.25
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 0.3,
+     "h": 0.8,
+     "at": [
+      -2.75,
+      3.9,
+      1.3
+     ],
+     "color": [
+      0.9,
+      0.85,
+      0.7
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.4,
+     "at": [
+      -2.75,
+      3.9,
+      2.0
+     ],
+     "color": [
+      1.0,
+      0.85,
+      0.6
+     ],
+     "strength": 1.5
+    },
+    {
+     "type": "box",
+     "size": [
+      0.6,
+      0.5,
+      0.9
+     ],
+     "at": [
+      6.0,
+      3.5,
+      3.2
+     ],
+     "color": [
+      0.8,
+      0.2,
+      0.2
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.6,
+      0.5,
+      0.9
+     ],
+     "at": [
+      6.7,
+      3.5,
+      3.2
+     ],
+     "color": [
+      0.2,
+      0.5,
+      0.8
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.6,
+      0.5,
+      0.9
+     ],
+     "at": [
+      7.4,
+      3.5,
+      3.2
+     ],
+     "color": [
+      0.9,
+      0.75,
+      0.2
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.5,
+      0.9,
+      0.3
+     ],
+     "at": [
+      -1.0,
+      7.6,
+      0.15
+     ],
+     "color": [
+      0.95,
+      0.45,
+      0.1
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.5,
+      0.9,
+      0.3
+     ],
+     "at": [
+      -0.30000000000000004,
+      7.6,
+      0.15
+     ],
+     "color": [
+      0.95,
+      0.45,
+      0.1
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -6.5,
+      2.83,
+      5.6
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        2.6,
+        0.06,
+        1.9
+       ],
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "color": [
+        0.95,
+        0.35,
+        0.3
+       ]
+      },
+      {
+       "type": "text",
+       "text": "SKATE OR DIE",
+       "at": [
+        0,
+        -0.06,
+        -0.2
+       ],
+       "size": 0.32,
+       "color": [
+        0.98,
+        0.96,
+        0.9
+       ],
+       "strength": 0.7
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -9.5,
+      2.83,
+      5.0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        2.6,
+        0.06,
+        1.9
+       ],
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "color": [
+        0.25,
+        0.3,
+        0.6
+       ]
+      },
+      {
+       "type": "text",
+       "text": "SPACE CAMP",
+       "at": [
+        0,
+        -0.06,
+        -0.2
+       ],
+       "size": 0.32,
+       "color": [
+        0.98,
+        0.96,
+        0.9
+       ],
+       "strength": 0.7
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      6.0,
+      2.83,
+      5.8
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        2.6,
+        0.06,
+        1.9
+       ],
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "color": [
+        0.2,
+        0.55,
+        0.3
+       ]
+      },
+      {
+       "type": "text",
+       "text": "BRICKHOLLOW FC",
+       "at": [
+        0,
+        -0.06,
+        -0.2
+       ],
+       "size": 0.32,
+       "color": [
+        0.98,
+        0.96,
+        0.9
+       ],
+       "strength": 0.7
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      9.6,
+      2.83,
+      5.2
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        2.6,
+        0.06,
+        1.9
+       ],
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "color": [
+        0.6,
+        0.3,
+        0.7
+       ]
+      },
+      {
+       "type": "text",
+       "text": "LEVEL 99",
+       "at": [
+        0,
+        -0.06,
+        -0.2
+       ],
+       "size": 0.32,
+       "color": [
+        0.98,
+        0.96,
+        0.9
+       ],
+       "strength": 0.7
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -3.7,
+      3.9,
+      0.9
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        1.4,
+        0.5,
+        0.7
+       ],
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "color": [
+        0.1,
+        0.1,
+        0.12
+       ]
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -3.7,
+      1.8,
+      -60
+     ],
+     "rot": 0,
+     "keys": [
+      {
+       "line": 0,
+       "t": 0.0,
+       "at": [
+        -3.7,
+        1.8,
+        1.55
+       ],
+       "dur": 0
+      },
+      {
+       "line": 7,
+       "t": 0.35,
+       "at": [
+        -3.7,
+        1.8,
+        -60
+       ],
+       "dur": 0
+      }
+     ],
+     "parts": [
+      {
+       "type": "text",
+       "text": "7:03",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": 0.6,
+       "color": [
+        1.0,
+        0.25,
+        0.2
+       ],
+       "strength": 3
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -3.7,
+      1.8,
+      -60
+     ],
+     "rot": 0,
+     "keys": [
+      {
+       "line": 7,
+       "t": 0.35,
+       "at": [
+        -3.7,
+        1.8,
+        1.55
+       ],
+       "dur": 0
+      },
+      {
+       "line": 7,
+       "t": 0.75,
+       "at": [
+        -3.7,
+        1.8,
+        -60
+       ],
+       "dur": 0
+      }
+     ],
+     "parts": [
+      {
+       "type": "text",
+       "text": "7:02",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": 0.6,
+       "color": [
+        1.0,
+        0.25,
+        0.2
+       ],
+       "strength": 3
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -3.7,
+      1.8,
+      -60
+     ],
+     "rot": 0,
+     "keys": [
+      {
+       "line": 7,
+       "t": 0.75,
+       "at": [
+        -3.7,
+        1.8,
+        1.55
+       ],
+       "dur": 0
+      },
+      {
+       "line": 18,
+       "t": 0.0,
+       "at": [
+        -3.7,
+        1.8,
+        -60
+       ],
+       "dur": 0
+      }
+     ],
+     "parts": [
+      {
+       "type": "text",
+       "text": "7:01",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": 0.6,
+       "color": [
+        1.0,
+        0.25,
+        0.2
+       ],
+       "strength": 3
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -3.7,
+      1.8,
+      -60
+     ],
+     "rot": 0,
+     "keys": [
+      {
+       "line": 18,
+       "t": 0.0,
+       "at": [
+        -3.7,
+        1.8,
+        1.55
+       ],
+       "dur": 0
+      },
+      {
+       "line": 19,
+       "t": 0.45,
+       "at": [
+        -3.7,
+        1.8,
+        -60
+       ],
+       "dur": 0
+      }
+     ],
+     "parts": [
+      {
+       "type": "text",
+       "text": "3:01",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": 0.6,
+       "color": [
+        1.0,
+        0.25,
+        0.2
+       ],
+       "strength": 3
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -3.7,
+      1.8,
+      -60
+     ],
+     "rot": 0,
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.45,
+       "at": [
+        -3.7,
+        1.8,
+        1.55
+       ],
+       "dur": 0
+      },
+      {
+       "line": 20,
+       "t": 0.5,
+       "at": [
+        -3.7,
+        1.8,
+        -60
+       ],
+       "dur": 0
+      }
+     ],
+     "parts": [
+      {
+       "type": "text",
+       "text": "3:02",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": 0.6,
+       "color": [
+        1.0,
+        0.25,
+        0.2
+       ],
+       "strength": 3
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -3.7,
+      1.8,
+      -60
+     ],
+     "rot": 0,
+     "keys": [
+      {
+       "line": 20,
+       "t": 0.5,
+       "at": [
+        -3.7,
+        1.8,
+        1.55
+       ],
+       "dur": 0
+      }
+     ],
+     "parts": [
+      {
+       "type": "text",
+       "text": "3:03",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": 0.6,
+       "color": [
+        1.0,
+        0.25,
+        0.2
+       ],
+       "strength": 3
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -3.7,
+      4.2,
+      -60
+     ],
+     "rot": 180,
+     "keys": [
+      {
+       "line": 0,
+       "t": 0.0,
+       "at": [
+        -3.7,
+        4.2,
+        1.55
+       ],
+       "dur": 0
+      },
+      {
+       "line": 7,
+       "t": 0.35,
+       "at": [
+        -3.7,
+        4.2,
+        -60
+       ],
+       "dur": 0
+      }
+     ],
+     "parts": [
+      {
+       "type": "text",
+       "text": "7:01",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": 0.6,
+       "color": [
+        1.0,
+        0.25,
+        0.2
+       ],
+       "strength": 3
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -3.7,
+      4.2,
+      -60
+     ],
+     "rot": 180,
+     "keys": [
+      {
+       "line": 7,
+       "t": 0.35,
+       "at": [
+        -3.7,
+        4.2,
+        1.55
+       ],
+       "dur": 0
+      },
+      {
+       "line": 7,
+       "t": 0.75,
+       "at": [
+        -3.7,
+        4.2,
+        -60
+       ],
+       "dur": 0
+      }
+     ],
+     "parts": [
+      {
+       "type": "text",
+       "text": "7:02",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": 0.6,
+       "color": [
+        1.0,
+        0.25,
+        0.2
+       ],
+       "strength": 3
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -3.7,
+      4.2,
+      -60
+     ],
+     "rot": 180,
+     "keys": [
+      {
+       "line": 7,
+       "t": 0.75,
+       "at": [
+        -3.7,
+        4.2,
+        1.55
+       ],
+       "dur": 0
+      },
+      {
+       "line": 18,
+       "t": 0.0,
+       "at": [
+        -3.7,
+        4.2,
+        -60
+       ],
+       "dur": 0
+      }
+     ],
+     "parts": [
+      {
+       "type": "text",
+       "text": "7:03",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": 0.6,
+       "color": [
+        1.0,
+        0.25,
+        0.2
+       ],
+       "strength": 3
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -3.7,
+      4.2,
+      -60
+     ],
+     "rot": 180,
+     "keys": [
+      {
+       "line": 18,
+       "t": 0.0,
+       "at": [
+        -3.7,
+        4.2,
+        1.55
+       ],
+       "dur": 0
+      },
+      {
+       "line": 19,
+       "t": 0.45,
+       "at": [
+        -3.7,
+        4.2,
+        -60
+       ],
+       "dur": 0
+      }
+     ],
+     "parts": [
+      {
+       "type": "text",
+       "text": "2:59",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": 0.6,
+       "color": [
+        1.0,
+        0.25,
+        0.2
+       ],
+       "strength": 3
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -3.7,
+      4.2,
+      -60
+     ],
+     "rot": 180,
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.45,
+       "at": [
+        -3.7,
+        4.2,
+        1.55
+       ],
+       "dur": 0
+      },
+      {
+       "line": 24,
+       "t": 0.3,
+       "at": [
+        -3.7,
+        4.2,
+        -60
+       ],
+       "dur": 0
+      }
+     ],
+     "parts": [
+      {
+       "type": "text",
+       "text": "3:00",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": 0.6,
+       "color": [
+        1.0,
+        0.25,
+        0.2
+       ],
+       "strength": 3
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -3.7,
+      4.2,
+      -60
+     ],
+     "rot": 180,
+     "keys": [
+      {
+       "line": 24,
+       "t": 0.3,
+       "at": [
+        -3.7,
+        4.2,
+        1.55
+       ],
+       "dur": 0
+      },
+      {
+       "line": 25,
+       "t": 0.4,
+       "at": [
+        -3.7,
+        4.2,
+        -60
+       ],
+       "dur": 0
+      }
+     ],
+     "parts": [
+      {
+       "type": "text",
+       "text": "3:01",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": 0.6,
+       "color": [
+        1.0,
+        0.25,
+        0.2
+       ],
+       "strength": 3
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -3.7,
+      4.2,
+      -60
+     ],
+     "rot": 180,
+     "keys": [
+      {
+       "line": 25,
+       "t": 0.4,
+       "at": [
+        -3.7,
+        4.2,
+        1.55
+       ],
+       "dur": 0
+      }
+     ],
+     "parts": [
+      {
+       "type": "text",
+       "text": "3:02",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": 0.6,
+       "color": [
+        1.0,
+        0.25,
+        0.2
+       ],
+       "strength": 3
+      }
+     ]
+    },
+    {
+     "type": "window",
+     "at": [
+      6,
+      13.9,
+      4.8
+     ],
+     "w": 3.2,
+     "h": 2.6
+    },
+    {
+     "type": "door",
+     "at": [
+      -9,
+      13.9
+     ],
+     "color": [
+      0.45,
+      0.3,
+      0.2
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      3.0,
+      0.05,
+      1.1
+     ],
+     "at": [
+      6,
+      13.85,
+      7.0
+     ],
+     "color": [
+      0.15,
+      0.4,
+      0.2
+     ]
+    },
+    {
+     "type": "text",
+     "text": "OAK ST",
+     "at": [
+      6,
+      13.8,
+      6.9
+     ],
+     "size": 0.55,
+     "color": [
+      0.98,
+      0.98,
+      0.95
+     ],
+     "strength": 1.0
+    },
+    {
+     "type": "box",
+     "size": [
+      3.2,
+      0.06,
+      2.2
+     ],
+     "at": [
+      -2,
+      13.9,
+      5.2
+     ],
+     "color": [
+      0.9,
+      0.85,
+      0.75
+     ]
+    },
+    {
+     "type": "text",
+     "text": "SCHOOL STARTS 8:00",
+     "at": [
+      -2,
+      13.82,
+      5.3
+     ],
+     "size": 0.28,
+     "color": [
+      0.15,
+      0.15,
+      0.2
+     ],
+     "strength": 0
+    }
+   ]
+  },
+  "mirror_st": {
+   "kind": "outdoor",
+   "time": "day",
+   "floor": [
+    0.36,
+    0.62,
+    0.3
+   ],
+   "pieces": [
+    {
+     "type": "group",
+     "at": [
+      -8,
+      0.6,
+      0
+     ],
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        3.2,
+        0.12,
+        1.0
+       ],
+       "at": [
+        0,
+        0,
+        5.2
+       ],
+       "color": [
+        0.15,
+        0.4,
+        0.2
+       ]
+      },
+      {
+       "type": "text",
+       "text": "TS ELPAM",
+       "at": [
+        0,
+        -0.1,
+        5.0
+       ],
+       "size": 0.5,
+       "color": [
+        0.98,
+        0.98,
+        0.95
+       ],
+       "strength": 0.9
+      },
+      {
+       "type": "cylinder",
+       "r": 0.1,
+       "h": 5.2,
+       "at": [
+        0,
+        0.1,
+        2.6
+       ],
+       "color": [
+        0.55,
+        0.55,
+        0.58
+       ]
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      9,
+      0.6,
+      0
+     ],
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        3.2,
+        0.12,
+        1.0
+       ],
+       "at": [
+        0,
+        0,
+        5.2
+       ],
+       "color": [
+        0.9,
+        0.75,
+        0.1
+       ]
+      },
+      {
+       "type": "text",
+       "text": "ENOZ LOOHCS",
+       "at": [
+        0,
+        -0.1,
+        5.0
+       ],
+       "size": 0.5,
+       "color": [
+        0.98,
+        0.98,
+        0.95
+       ],
+       "strength": 0.9
+      },
+      {
+       "type": "cylinder",
+       "r": 0.1,
+       "h": 5.2,
+       "at": [
+        0,
+        0.1,
+        2.6
+       ],
+       "color": [
+        0.55,
+        0.55,
+        0.58
+       ]
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      16,
+      0.6,
+      0
+     ],
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        1.6,
+        0.12,
+        1.0
+       ],
+       "at": [
+        0,
+        0,
+        3.6
+       ],
+       "color": [
+        0.85,
+        0.12,
+        0.1
+       ]
+      },
+      {
+       "type": "text",
+       "text": "POTS",
+       "at": [
+        0,
+        -0.1,
+        3.4
+       ],
+       "size": 0.5,
+       "color": [
+        0.98,
+        0.98,
+        0.95
+       ],
+       "strength": 0.9
+      },
+      {
+       "type": "cylinder",
+       "r": 0.1,
+       "h": 3.6,
+       "at": [
+        0,
+        0.1,
+        1.8
+       ],
+       "color": [
+        0.55,
+        0.55,
+        0.58
+       ]
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -16,
+      0.6,
+      0
+     ],
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        3.2,
+        0.12,
+        1.0
+       ],
+       "at": [
+        0,
+        0,
+        5.2
+       ],
+       "color": [
+        0.2,
+        0.35,
+        0.75
+       ]
+      },
+      {
+       "type": "text",
+       "text": "POTS SUB",
+       "at": [
+        0,
+        -0.1,
+        5.0
+       ],
+       "size": 0.5,
+       "color": [
+        0.98,
+        0.98,
+        0.95
+       ],
+       "strength": 0.9
+      },
+      {
+       "type": "cylinder",
+       "r": 0.1,
+       "h": 5.2,
+       "at": [
+        0,
+        0.1,
+        2.6
+       ],
+       "color": [
+        0.55,
+        0.55,
+        0.58
+       ]
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -22,
+      6,
+      0
+     ],
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        11,
+        7,
+        8
+       ],
+       "at": [
+        0,
+        3.5,
+        4
+       ],
+       "color": [
+        0.95,
+        0.85,
+        0.7
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        11.4,
+        7.4,
+        0.5
+       ],
+       "at": [
+        0,
+        3.5,
+        8.2
+       ],
+       "color": [
+        0.35,
+        0.3,
+        0.3
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        8,
+        0.2,
+        1.3
+       ],
+       "at": [
+        0,
+        -0.15,
+        6.6
+       ],
+       "color": [
+        0.2,
+        0.2,
+        0.25
+       ]
+      },
+      {
+       "type": "text",
+       "text": "YREKAB",
+       "at": [
+        0,
+        -0.3,
+        6.35
+       ],
+       "size": 0.8,
+       "color": [
+        1.0,
+        0.9,
+        0.5
+       ],
+       "strength": 1.6
+      },
+      {
+       "type": "glow",
+       "size": [
+        6.5,
+        0.1,
+        3.0
+       ],
+       "at": [
+        -1,
+        -0.08,
+        2.6
+       ],
+       "color": [
+        0.95,
+        0.9,
+        0.75
+       ],
+       "strength": 0.8
+      },
+      {
+       "type": "box",
+       "size": [
+        1.6,
+        0.2,
+        3.6
+       ],
+       "at": [
+        4,
+        -0.1,
+        1.8
+       ],
+       "color": [
+        0.35,
+        0.22,
+        0.14
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        11,
+        1.6,
+        0.15
+       ],
+       "at": [
+        0,
+        -0.8,
+        5.2
+       ],
+       "color": [
+        0.85,
+        0.2,
+        0.2
+       ]
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -4,
+      6,
+      0
+     ],
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        11,
+        7,
+        8
+       ],
+       "at": [
+        0,
+        3.5,
+        4
+       ],
+       "color": [
+        0.7,
+        0.8,
+        0.9
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        11.4,
+        7.4,
+        0.5
+       ],
+       "at": [
+        0,
+        3.5,
+        8.2
+       ],
+       "color": [
+        0.35,
+        0.3,
+        0.3
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        8,
+        0.2,
+        1.3
+       ],
+       "at": [
+        0,
+        -0.15,
+        6.6
+       ],
+       "color": [
+        0.2,
+        0.2,
+        0.25
+       ]
+      },
+      {
+       "type": "text",
+       "text": "SKOOB",
+       "at": [
+        0,
+        -0.3,
+        6.35
+       ],
+       "size": 0.8,
+       "color": [
+        1.0,
+        0.9,
+        0.5
+       ],
+       "strength": 1.6
+      },
+      {
+       "type": "glow",
+       "size": [
+        6.5,
+        0.1,
+        3.0
+       ],
+       "at": [
+        -1,
+        -0.08,
+        2.6
+       ],
+       "color": [
+        0.95,
+        0.9,
+        0.75
+       ],
+       "strength": 0.8
+      },
+      {
+       "type": "box",
+       "size": [
+        1.6,
+        0.2,
+        3.6
+       ],
+       "at": [
+        4,
+        -0.1,
+        1.8
+       ],
+       "color": [
+        0.35,
+        0.22,
+        0.14
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        11,
+        1.6,
+        0.15
+       ],
+       "at": [
+        0,
+        -0.8,
+        5.2
+       ],
+       "color": [
+        0.85,
+        0.2,
+        0.2
+       ]
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      24,
+      6,
+      0
+     ],
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        11,
+        7,
+        8
+       ],
+       "at": [
+        0,
+        3.5,
+        4
+       ],
+       "color": [
+        0.95,
+        0.75,
+        0.6
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        11.4,
+        7.4,
+        0.5
+       ],
+       "at": [
+        0,
+        3.5,
+        8.2
+       ],
+       "color": [
+        0.35,
+        0.3,
+        0.3
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        8,
+        0.2,
+        1.3
+       ],
+       "at": [
+        0,
+        -0.15,
+        6.6
+       ],
+       "color": [
+        0.2,
+        0.2,
+        0.25
+       ]
+      },
+      {
+       "type": "text",
+       "text": "AZZIP",
+       "at": [
+        0,
+        -0.3,
+        6.35
+       ],
+       "size": 0.8,
+       "color": [
+        1.0,
+        0.9,
+        0.5
+       ],
+       "strength": 1.6
+      },
+      {
+       "type": "glow",
+       "size": [
+        6.5,
+        0.1,
+        3.0
+       ],
+       "at": [
+        -1,
+        -0.08,
+        2.6
+       ],
+       "color": [
+        0.95,
+        0.9,
+        0.75
+       ],
+       "strength": 0.8
+      },
+      {
+       "type": "box",
+       "size": [
+        1.6,
+        0.2,
+        3.6
+       ],
+       "at": [
+        4,
+        -0.1,
+        1.8
+       ],
+       "color": [
+        0.35,
+        0.22,
+        0.14
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        11,
+        1.6,
+        0.15
+       ],
+       "at": [
+        0,
+        -0.8,
+        5.2
+       ],
+       "color": [
+        0.85,
+        0.2,
+        0.2
+       ]
+      }
+     ]
+    },
+    {
+     "type": "house",
+     "at": [
+      -34,
+      7,
+      0
+     ],
+     "lit": true
+    },
+    {
+     "type": "house",
+     "at": [
+      6,
+      7,
+      0
+     ],
+     "lit": false
+    },
+    {
+     "type": "house",
+     "at": [
+      14,
+      7,
+      0
+     ],
+     "lit": false
+    },
+    {
+     "type": "house",
+     "at": [
+      36,
+      7,
+      0
+     ],
+     "lit": false
+    },
+    {
+     "type": "box",
+     "size": [
+      130,
+      7,
+      0.06
+     ],
+     "at": [
+      0,
+      -5.5,
+      0.03
+     ],
+     "color": [
+      0.28,
+      0.28,
+      0.31
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      130,
+      2.6,
+      0.2
+     ],
+     "at": [
+      0,
+      -0.8,
+      0.1
+     ],
+     "color": [
+      0.78,
+      0.78,
+      0.76
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      -60,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      -54,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      -48,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      -42,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      -36,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      -30,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      -24,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      -18,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      -12,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      -6,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      0,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      6,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      12,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      18,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      24,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      30,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      36,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      42,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      48,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      54,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      60,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      -28,
+      2,
+      0
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      -12,
+      2,
+      0
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      3,
+      2,
+      0
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      20,
+      2,
+      0
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      31,
+      2,
+      0
+     ]
+    },
+    {
+     "type": "car",
+     "at": [
+      -26,
+      -4.2,
+      0
+     ]
+    },
+    {
+     "type": "car",
+     "at": [
+      40,
+      -4.2,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      -30,
+      4.5
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      -13,
+      4.5
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      2,
+      4.5
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      19,
+      4.5
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      30,
+      4.5
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      -37,
+      5.5
+     ],
+     "size": 1.0
+    },
+    {
+     "type": "bush",
+     "at": [
+      -31,
+      5.5
+     ],
+     "size": 1.0
+    },
+    {
+     "type": "bush",
+     "at": [
+      10,
+      5.5
+     ],
+     "size": 1.0
+    },
+    {
+     "type": "bush",
+     "at": [
+      17,
+      5.5
+     ],
+     "size": 1.0
+    },
+    {
+     "type": "bush",
+     "at": [
+      33,
+      5.5
+     ],
+     "size": 1.0
+    },
+    {
+     "type": "bush",
+     "at": [
+      39,
+      5.5
+     ],
+     "size": 1.0
+    },
+    {
+     "type": "bench",
+     "at": [
+      -16,
+      2.2,
+      0
+     ]
+    },
+    {
+     "type": "fence",
+     "at": [
+      10,
+      5,
+      0
+     ],
+     "length": 8
+    },
+    {
+     "type": "box",
+     "size": [
+      0.5,
+      0.6,
+      0.5
+     ],
+     "at": [
+      -34,
+      0.4,
+      1.3
+     ],
+     "color": [
+      0.15,
+      0.2,
+      0.45
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.5,
+      0.6,
+      0.5
+     ],
+     "at": [
+      6,
+      0.4,
+      1.3
+     ],
+     "color": [
+      0.15,
+      0.2,
+      0.45
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.5,
+      0.6,
+      0.5
+     ],
+     "at": [
+      14,
+      0.4,
+      1.3
+     ],
+     "color": [
+      0.15,
+      0.2,
+      0.45
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.5,
+      0.6,
+      0.5
+     ],
+     "at": [
+      36,
+      0.4,
+      1.3
+     ],
+     "color": [
+      0.15,
+      0.2,
+      0.45
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.12,
+      0.12,
+      1.1
+     ],
+     "at": [
+      -34,
+      0.4,
+      0.55
+     ],
+     "color": [
+      0.3,
+      0.3,
+      0.3
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.12,
+      0.12,
+      1.1
+     ],
+     "at": [
+      6,
+      0.4,
+      0.55
+     ],
+     "color": [
+      0.3,
+      0.3,
+      0.3
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.12,
+      0.12,
+      1.1
+     ],
+     "at": [
+      14,
+      0.4,
+      0.55
+     ],
+     "color": [
+      0.3,
+      0.3,
+      0.3
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.12,
+      0.12,
+      1.1
+     ],
+     "at": [
+      36,
+      0.4,
+      0.55
+     ],
+     "color": [
+      0.3,
+      0.3,
+      0.3
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 0.3,
+     "h": 0.9,
+     "at": [
+      -20,
+      0.1,
+      0.45
+     ],
+     "color": [
+      0.85,
+      0.15,
+      0.12
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 0.3,
+     "h": 0.9,
+     "at": [
+      25,
+      0.1,
+      0.45
+     ],
+     "color": [
+      0.85,
+      0.15,
+      0.12
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      -36,
+      4.8,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      -32,
+      4.8,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      8,
+      4.8,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      12,
+      4.8,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      16,
+      4.8,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      34,
+      4.8,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      38,
+      4.8,
+      0
+     ]
+    }
+   ]
+  }
+ },
+ "lines": [
+  {
+   "speaker": null,
+   "duration": 2.4,
+   "shots": [
+    {
+     "set": "mirror_st",
+     "camera": "establish",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "walk",
+       "face": "right",
+       "y": -1,
+       "to": 0
+      }
+     },
+     "amb": "amb_city",
+     "sfx": [
+      [
+       "riser_real",
+       0.4,
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "This morning, my reflection smiled at me. Three seconds BEFORE I did.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "mirror_room",
+     "camera": "ots:Milo>MiloCopy",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "idle",
+       "face": "away",
+       "y": -0.5
+      },
+      "MiloCopy": {
+       "x": 0,
+       "action": "smirk",
+       "face": "front",
+       "y": 6.5
+      }
+     },
+     "amb": "amb_room",
+     "sfx": [
+      [
+       "hit_creepy",
+       0.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "In this town, reflections are always three seconds late. Everybody knows it.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "mirror_room",
+     "camera": "ots:Milo>MiloCopy",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "wave",
+       "face": "away",
+       "y": -0.5
+      },
+      "MiloCopy": {
+       "x": 0,
+       "action": "idle",
+       "face": "front",
+       "y": 6.5
+      }
+     },
+     "amb": "amb_room"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "You wave at a shop window, and your reflection waves back... eventually.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "set": "mirror_st",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -3,
+       "action": "wave",
+       "face": "away",
+       "y": -1
+      },
+      "Juno": {
+       "x": 3,
+       "action": "laugh",
+       "face": "away",
+       "y": -1
+      }
+     },
+     "amb": "amb_city"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "You fix your hair, then wait for your face to catch up.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "mirror_st",
+     "camera": "dolly",
+     "actors": {
+      "Milo": {
+       "x": -6,
+       "action": "walk",
+       "face": "right",
+       "y": -1,
+       "to": 4
+      },
+      "Juno": {
+       "x": -2,
+       "action": "walk",
+       "face": "right",
+       "y": -1,
+       "to": 8
+      }
+     },
+     "amb": "amb_city",
+     "sfx": [
+      [
+       "steps_street",
+       0.1,
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Also, every sign in Brickhollow is written backwards. Grandpa says the sign guy messed up.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "mirror_st",
+     "camera": "dolly",
+     "actors": {
+      "Milo": {
+       "x": 4,
+       "action": "walk",
+       "face": "right",
+       "y": -1,
+       "to": 14
+      }
+     },
+     "amb": "amb_city",
+     "sfx": [
+      [
+       "steps_street",
+       0.1,
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Nobody ever fixed them. You just learn to read them.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "set": "mirror_st",
+     "camera": "low:Milo",
+     "actors": {
+      "Milo": {
+       "x": 14,
+       "action": "look_up",
+       "face": "away",
+       "y": -1
+      }
+     },
+     "amb": "amb_city"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And the clock in my room has always run backwards. Mom says it's an antique.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "set": "mirror_room",
+     "camera": "two",
+     "actors": {
+      "Milo": {
+       "x": -6.5,
+       "action": "look_down",
+       "face": "right",
+       "y": -4
+      },
+      "Student1": {
+       "x": 0,
+       "action": "idle",
+       "face": "front",
+       "y": -300
+      }
+     },
+     "amb": "amb_room",
+     "sfx": [
+      [
+       "clock",
+       0.0,
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So this morning, I walked up to the mirror like always.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "mirror_room",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "walk",
+       "face": "away",
+       "y": -0.5
+      },
+      "MiloCopy": {
+       "x": 0,
+       "action": "idle",
+       "face": "front",
+       "y": 6.5
+      }
+     },
+     "amb": "amb_room",
+     "sfx": [
+      [
+       "steps_wood",
+       0.1,
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "But it was already there. Already smiling. I wasn't smiling.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "mirror_room",
+     "camera": "ots:Milo>MiloCopy",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "shock",
+       "face": "away",
+       "y": -0.5
+      },
+      "MiloCopy": {
+       "x": 0,
+       "action": "smirk",
+       "face": "front",
+       "y": 6.5
+      }
+     },
+     "amb": "amb_room",
+     "grade": "cold",
+     "sfx": [
+      [
+       "drone_creepy",
+       0.0,
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then it scratched its head. Three seconds later... my hand did the same. I didn't want it to.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "mirror_room",
+     "camera": "ots:Milo>MiloCopy",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "idle",
+       "face": "away",
+       "y": -0.5
+      },
+      "MiloCopy": {
+       "x": 0,
+       "action": "think",
+       "face": "front",
+       "y": 6.5
+      }
+     },
+     "amb": "amb_room"
+    },
+    {
+     "set": "mirror_room",
+     "camera": "ots:Milo>MiloCopy",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "think",
+       "face": "away",
+       "y": -0.5
+      },
+      "MiloCopy": {
+       "x": 0,
+       "action": "think",
+       "face": "front",
+       "y": 6.5
+      }
+     },
+     "amb": "amb_room",
+     "sfx": [
+      [
+       "sub_drop",
+       0.2,
+       0.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "At school, I told Juno. She didn't believe a word.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "hallway",
+     "camera": "two",
+     "actors": {
+      "Milo": {
+       "x": -2.5,
+       "action": "talk",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 2.5,
+       "action": "idle",
+       "face": "left"
+      }
+     },
+     "amb": "amb_room"
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "Milo, it's just lag. Reflections are slow. That's literally normal.",
+   "emotion": "laugh",
+   "shots": [
+    {
+     "set": "classroom",
+     "camera": "close:Juno!",
+     "actors": {
+      "Milo": {
+       "x": -2.5,
+       "action": "sit",
+       "face": "right",
+       "y": 2
+      },
+      "Juno": {
+       "x": 2.5,
+       "action": "sit+laugh",
+       "face": "left",
+       "y": 2
+      }
+     },
+     "amb": "amb_room"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So after school, she came over to see it herself.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "mirror_st",
+     "camera": "dolly",
+     "actors": {
+      "Milo": {
+       "x": 10,
+       "action": "walk",
+       "face": "right",
+       "y": -1,
+       "to": 18
+      },
+      "Juno": {
+       "x": 13,
+       "action": "walk",
+       "face": "right",
+       "y": -1,
+       "to": 21
+      }
+     },
+     "amb": "amb_city",
+     "time": "sunset",
+     "sfx": [
+      [
+       "steps_street",
+       0.1,
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "She stood next to me in front of the mirror... and went completely white.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "mirror_room",
+     "camera": "ots:Juno>JunoCopy",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "idle",
+       "face": "away",
+       "y": -0.5
+      },
+      "Juno": {
+       "x": 2,
+       "action": "shock",
+       "face": "away",
+       "y": -0.5
+      },
+      "MiloCopy": {
+       "x": -2,
+       "action": "idle",
+       "face": "front",
+       "y": 6.5
+      },
+      "JunoCopy": {
+       "x": 2,
+       "action": "idle",
+       "face": "front",
+       "y": 6.5
+      }
+     },
+     "amb": "amb_room",
+     "grade": "cold"
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "Milo... your reflection isn't looking at you. It's looking at ME.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "mirror_room",
+     "camera": "close:Juno!",
+     "actors": {
+      "Juno": {
+       "x": 2,
+       "action": "nervous",
+       "face": "front",
+       "y": -0.5
+      },
+      "Milo": {
+       "x": -2.5,
+       "action": "idle",
+       "face": "right",
+       "y": -0.5
+      }
+     },
+     "amb": "amb_room"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "In the mirror, my reflection had turned its head. Straight at her. I hadn't moved at all.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "mirror_room",
+     "camera": "two",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "idle",
+       "face": "away",
+       "y": -0.5
+      },
+      "Juno": {
+       "x": 2,
+       "action": "shock",
+       "face": "away",
+       "y": -0.5
+      },
+      "MiloCopy": {
+       "x": -2,
+       "action": "smirk",
+       "face": "right",
+       "y": 6.5
+      },
+      "JunoCopy": {
+       "x": 2,
+       "action": "idle",
+       "face": "front",
+       "y": 6.5
+      }
+     },
+     "amb": "amb_room",
+     "grade": "cold",
+     "sfx": [
+      [
+       "whispers",
+       0.3,
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Juno grabbed her bag and ran. Her reflection stayed. Three seconds. Then it ran too.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "mirror_room",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "shock",
+       "face": "away",
+       "y": -0.5
+      },
+      "Juno": {
+       "x": 2,
+       "action": "run",
+       "face": "right",
+       "y": -0.5,
+       "to": 11
+      },
+      "MiloCopy": {
+       "x": -2,
+       "action": "smirk",
+       "face": "right",
+       "y": 6.5
+      },
+      "JunoCopy": {
+       "x": 2,
+       "action": "idle",
+       "face": "front",
+       "y": 6.5
+      }
+     },
+     "amb": "amb_room",
+     "sfx": [
+      [
+       "run_wood",
+       0.1,
+       0.7
+      ],
+      [
+       "door_close",
+       2.0
+      ]
+     ]
+    },
+    {
+     "set": "mirror_room",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "shock",
+       "face": "away",
+       "y": -0.5
+      },
+      "MiloCopy": {
+       "x": -2,
+       "action": "smirk",
+       "face": "right",
+       "y": 6.5
+      },
+      "JunoCopy": {
+       "x": 2,
+       "action": "run",
+       "face": "right",
+       "y": 6.5,
+       "to": 11
+      }
+     },
+     "amb": "amb_room"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "That night, I threw a blanket over the mirror.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "mirror_room",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -1,
+       "action": "idle",
+       "face": "away",
+       "y": -0.5
+      }
+     },
+     "amb": "amb_room",
+     "time": "night",
+     "grade": "cold",
+     "sfx": [
+      [
+       "cloth",
+       0.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "At 3 AM, I woke up because my clock was ticking. Forward.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "mirror_room",
+     "camera": "medium:Milo",
+     "actors": {
+      "Milo": {
+       "x": -7,
+       "action": "sit",
+       "face": "front",
+       "y": -2
+      }
+     },
+     "amb": "amb_night",
+     "grade": "cold",
+     "sfx": [
+      [
+       "clock",
+       0.0,
+       0.7
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "It had never gone forward. Not once in my whole life.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "mirror_room",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -7,
+       "action": "sit+shock",
+       "face": "front",
+       "y": -2
+      }
+     },
+     "amb": "amb_night",
+     "grade": "cold"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The blanket was on the floor.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "mirror_room",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -7,
+       "action": "sit+shock",
+       "face": "right",
+       "y": -2
+      }
+     },
+     "amb": "amb_night",
+     "grade": "cold",
+     "sfx": [
+      [
+       "hit_creepy",
+       0.2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And in the mirror, my reflection wasn't in bed. It was standing right at the glass.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "mirror_room",
+     "camera": "ots:Milo>MiloCopy",
+     "actors": {
+      "Milo": {
+       "x": -7,
+       "action": "sit",
+       "face": "right",
+       "y": -2
+      },
+      "MiloCopy": {
+       "x": 0,
+       "action": "idle",
+       "face": "front",
+       "y": 3.6
+      }
+     },
+     "amb": "amb_night",
+     "grade": "cold",
+     "sfx": [
+      [
+       "breathing",
+       0.0,
+       0.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "It lifted its hand... and pressed it flat against the glass. From the inside.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "mirror_room",
+     "camera": "close:MiloCopy",
+     "actors": {
+      "Milo": {
+       "x": -7,
+       "action": "sit",
+       "face": "right",
+       "y": -2
+      },
+      "MiloCopy": {
+       "x": 0,
+       "action": "wave",
+       "face": "front",
+       "y": 3.6
+      }
+     },
+     "amb": "amb_night",
+     "grade": "cold",
+     "sfx": [
+      [
+       "glass_touch",
+       1.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Behind it, I could finally see its room. The posters. The street sign. The clock.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "set": "mirror_room",
+     "camera": "through:3",
+     "actors": {
+      "MiloCopy": {
+       "x": 0,
+       "action": "idle",
+       "face": "front",
+       "y": 3.6
+      },
+      "Milo": {
+       "x": -7,
+       "action": "sit",
+       "face": "front",
+       "y": -2
+      },
+      "Student1": {
+       "x": 7,
+       "action": "idle",
+       "face": "front",
+       "y": -300
+      }
+     },
+     "amb": "amb_night",
+     "grade": "cold",
+     "sfx": [
+      [
+       "reverse_whoosh",
+       0.3,
+       0.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Everything over there read the RIGHT way. And its clock was ticking forward.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "mirror_room",
+     "camera": "ots:MiloCopy>Milo",
+     "actors": {
+      "MiloCopy": {
+       "x": -1,
+       "action": "idle",
+       "face": "front",
+       "y": 3.6
+      },
+      "Milo": {
+       "x": -7,
+       "action": "sit",
+       "face": "front",
+       "y": -2
+      }
+     },
+     "amb": "amb_night",
+     "grade": "cold"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then I looked back at my side. The backwards signs. The backwards clock. Me.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "mirror_room",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -7,
+       "action": "sit+shock",
+       "face": "front",
+       "y": -2
+      }
+     },
+     "amb": "amb_night",
+     "grade": "cold"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "It was never MY reflection that was late. I'm the reflection. I'm the one who copies.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "mirror_room",
+     "camera": "ots:MiloCopy>Milo",
+     "actors": {
+      "MiloCopy": {
+       "x": -1,
+       "action": "idle",
+       "face": "front",
+       "y": 3.6
+      },
+      "Milo": {
+       "x": -7,
+       "action": "sit+shock",
+       "face": "front",
+       "y": -2
+      }
+     },
+     "amb": "amb_night",
+     "grade": "cold",
+     "sfx": [
+      [
+       "sub_drop",
+       0.3,
+       0.8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The glass rippled like water. And it stepped through. Into my room.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "mirror_room",
+     "camera": "wide",
+     "actors": {
+      "MiloCopy": {
+       "x": 0,
+       "action": "walk",
+       "face": "front",
+       "y": 3.6
+      }
+     },
+     "amb": "amb_night",
+     "grade": "cold",
+     "sfx": [
+      [
+       "magic",
+       0.2,
+       0.7
+      ]
+     ]
+    },
+    {
+     "set": "mirror_room",
+     "camera": "wide",
+     "actors": {
+      "MiloCopy": {
+       "x": 0,
+       "action": "smirk",
+       "face": "front",
+       "y": 1.5
+      }
+     },
+     "amb": "amb_night",
+     "grade": "cold",
+     "sfx": [
+      [
+       "steps_wood",
+       0.0,
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Three seconds later, my feet started walking. Toward the mirror.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "mirror_room",
+     "camera": "wide",
+     "actors": {
+      "MiloCopy": {
+       "x": 2.5,
+       "action": "smirk",
+       "face": "left",
+       "y": 1.5
+      },
+      "Milo": {
+       "x": -3,
+       "action": "walk",
+       "face": "away",
+       "to": 0
+      }
+     },
+     "amb": "amb_night",
+     "grade": "cold",
+     "sfx": [
+      [
+       "steps_wood",
+       0.2,
+       0.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Now I'm in here. And tomorrow, when YOU look in your mirror... watch who smiles first.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "mirror_room",
+     "camera": "close:Milo!",
+     "actors": {
+      "MiloCopy": {
+       "x": 3,
+       "action": "smirk",
+       "face": "left",
+       "y": 0.5
+      },
+      "Milo": {
+       "x": 0,
+       "action": "smirk",
+       "face": "front",
+       "y": 3.6
+      }
+     },
+     "amb": "amb_night",
+     "grade": "noir",
+     "sfx": [
+      [
+       "boom",
+       3.2
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "review_warnings": []
+}

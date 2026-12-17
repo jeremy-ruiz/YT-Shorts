@@ -1,0 +1,3600 @@
+{
+ "id": "ep12",
+ "beats": [
+  {
+   "line": 0,
+   "event": "the whole town from far away",
+   "how": "establish"
+  },
+  {
+   "line": 2,
+   "event": "Grandpa's detailed model town in the basement",
+   "how": "model table + mini towns, crane"
+  },
+  {
+   "line": 9,
+   "event": "Milo puts the tiny bike on the tiny school",
+   "how": "tiny bike group key line 9"
+  },
+  {
+   "line": 11,
+   "event": "Rook's real bike on the school roof",
+   "how": "bike group show from 10, low shot"
+  },
+  {
+   "line": 15,
+   "event": "the real tree moved, drag marks in the grass",
+   "how": "tree key line 15, marks show"
+  },
+  {
+   "line": 17,
+   "event": "Milo turns tiny Juno's house",
+   "how": "tiny house key rot 180"
+  },
+  {
+   "line": 18,
+   "event": "Juno's real house faces the wrong way",
+   "how": "house key rot 180 at line 18, drone"
+  },
+  {
+   "line": 25,
+   "event": "a tiny basement with a tiny model and a tiny orange boy",
+   "how": "tiny basement group, top shot"
+  },
+  {
+   "line": 29,
+   "event": "camera pulls out: the sun is a lamp",
+   "how": "pullout + lamp sphere show from 29"
+  },
+  {
+   "line": 30,
+   "event": "the town is a model on a giant table with a giant mug",
+   "how": "table/mug/ruler show from 29, establish"
+  },
+  {
+   "line": 31,
+   "event": "a giant hand comes down out of the sky",
+   "how": "hand group key line 31"
+  },
+  {
+   "line": 32,
+   "event": "the hand reaches for Milo's house",
+   "how": "hand key line 32 to z 34, wide"
+  }
+ ],
+ "twist": {
+  "believed": "Grandpa's model controls the real town, and Milo is the one in control when he touches it",
+  "truth": "the real town is itself a model on someone's table: the 'sun' is a desk lamp, and whoever builds THEM just reached in for Milo's house",
+  "reveal_line": 27,
+  "clue_lines": [
+   4,
+   5
+  ],
+  "image": "pull out from Milo until the town is a model on a giant table with a mug and a desk lamp, a giant hand reaching down",
+  "camera_idea": "Milo looks up at the sun, the camera pulls back and up (pullout) past the street until the edges of the town, the table, the mug and the lamp appear: the same view Milo had of Grandpa's model. Fits because the story is about looking down on a model."
+ },
+ "title": "In this town, my grandpa's model moves the REAL town",
+ "thumbnail_text": "WE'RE THE MODEL?!",
+ "description": "Whatever Milo moves in his grandpa's model town moves in the real Brickhollow. Then he found the tiny basement.\n\nNew Brickhollow story every day. Would YOU touch the model?",
+ "tags": [
+  "brickhollow",
+  "story",
+  "animation",
+  "in this town",
+  "model town",
+  "creepy",
+  "plot twist",
+  "giant"
+ ],
+ "set": "maple_st",
+ "time": "day",
+ "music": "eerie",
+ "tail": 1.8,
+ "custom_sets": {
+  "maple_st": {
+   "kind": "outdoor",
+   "time": "day",
+   "floor": [
+    0.36,
+    0.62,
+    0.3
+   ],
+   "pieces": [
+    {
+     "type": "house",
+     "at": [
+      -20,
+      8,
+      0
+     ]
+    },
+    {
+     "type": "house",
+     "at": [
+      -34,
+      9,
+      0
+     ]
+    },
+    {
+     "type": "house",
+     "at": [
+      30,
+      9,
+      0
+     ]
+    },
+    {
+     "type": "house",
+     "at": [
+      44,
+      8,
+      0
+     ]
+    },
+    {
+     "type": "house",
+     "at": [
+      16,
+      8,
+      0
+     ],
+     "keys": [
+      {
+       "line": 18,
+       "at": [
+        16,
+        16,
+        0
+       ],
+       "rot": 180,
+       "dur": 0
+      }
+     ]
+    },
+    {
+     "type": "sign",
+     "at": [
+      12,
+      3,
+      0
+     ],
+     "text": "JUNO"
+    },
+    {
+     "type": "group",
+     "at": [
+      0,
+      12,
+      0
+     ],
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        16,
+        8,
+        11
+       ],
+       "at": [
+        0,
+        4,
+        5.5
+       ],
+       "color": [
+        0.72,
+        0.32,
+        0.22
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        16.6,
+        8.6,
+        0.6
+       ],
+       "at": [
+        0,
+        4,
+        11.2
+       ],
+       "color": [
+        0.85,
+        0.85,
+        0.82
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        3,
+        0.3,
+        3.4
+       ],
+       "at": [
+        0,
+        -0.1,
+        1.7
+       ],
+       "color": [
+        0.25,
+        0.3,
+        0.4
+       ]
+      },
+      {
+       "type": "text",
+       "text": "BRICKHOLLOW HIGH",
+       "at": [
+        0,
+        -0.2,
+        8.6
+       ],
+       "size": 1.0,
+       "color": [
+        0.98,
+        0.95,
+        0.8
+       ],
+       "strength": 0.6
+      },
+      {
+       "type": "cylinder",
+       "r": 0.12,
+       "h": 14,
+       "at": [
+        9.5,
+        -1,
+        7
+       ],
+       "color": [
+        0.8,
+        0.8,
+        0.82
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        2.2,
+        0.05,
+        1.4
+       ],
+       "at": [
+        10.6,
+        -1,
+        13
+       ],
+       "color": [
+        0.2,
+        0.4,
+        0.85
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        1.6,
+        0.1,
+        1.5
+       ],
+       "at": [
+        -6.5,
+        -0.06,
+        3.2
+       ],
+       "color": [
+        0.75,
+        0.88,
+        1.0
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        1.6,
+        0.1,
+        1.5
+       ],
+       "at": [
+        -3.9,
+        -0.06,
+        3.2
+       ],
+       "color": [
+        0.75,
+        0.88,
+        1.0
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        1.6,
+        0.1,
+        1.5
+       ],
+       "at": [
+        3.9000000000000004,
+        -0.06,
+        3.2
+       ],
+       "color": [
+        0.75,
+        0.88,
+        1.0
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        1.6,
+        0.1,
+        1.5
+       ],
+       "at": [
+        6.5,
+        -0.06,
+        3.2
+       ],
+       "color": [
+        0.75,
+        0.88,
+        1.0
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        1.6,
+        0.1,
+        1.5
+       ],
+       "at": [
+        -6.5,
+        -0.06,
+        6.4
+       ],
+       "color": [
+        0.75,
+        0.88,
+        1.0
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        1.6,
+        0.1,
+        1.5
+       ],
+       "at": [
+        -3.9,
+        -0.06,
+        6.4
+       ],
+       "color": [
+        0.75,
+        0.88,
+        1.0
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        1.6,
+        0.1,
+        1.5
+       ],
+       "at": [
+        -1.2999999999999998,
+        -0.06,
+        6.4
+       ],
+       "color": [
+        0.75,
+        0.88,
+        1.0
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        1.6,
+        0.1,
+        1.5
+       ],
+       "at": [
+        1.3000000000000007,
+        -0.06,
+        6.4
+       ],
+       "color": [
+        0.75,
+        0.88,
+        1.0
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        1.6,
+        0.1,
+        1.5
+       ],
+       "at": [
+        3.9000000000000004,
+        -0.06,
+        6.4
+       ],
+       "color": [
+        0.75,
+        0.88,
+        1.0
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        1.6,
+        0.1,
+        1.5
+       ],
+       "at": [
+        6.5,
+        -0.06,
+        6.4
+       ],
+       "color": [
+        0.75,
+        0.88,
+        1.0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      1.5,
+      13,
+      11.5
+     ],
+     "show": [
+      10,
+      null
+     ],
+     "rot": 25,
+     "parts": [
+      {
+       "type": "cylinder",
+       "r": 0.7,
+       "h": 0.15,
+       "at": [
+        -1,
+        0,
+        0.7
+       ],
+       "color": [
+        0.05,
+        0.05,
+        0.05
+       ]
+      },
+      {
+       "type": "cylinder",
+       "r": 0.7,
+       "h": 0.15,
+       "at": [
+        1,
+        0,
+        0.7
+       ],
+       "color": [
+        0.05,
+        0.05,
+        0.05
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        2.0,
+        0.15,
+        0.15
+       ],
+       "at": [
+        0,
+        0,
+        1.3
+       ],
+       "color": [
+        0.85,
+        0.12,
+        0.1
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        0.15,
+        0.15,
+        1.0
+       ],
+       "at": [
+        0.9,
+        0,
+        1.6
+       ],
+       "color": [
+        0.85,
+        0.12,
+        0.1
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        0.15,
+        0.9,
+        0.12
+       ],
+       "at": [
+        0.9,
+        0,
+        2.1
+       ],
+       "color": [
+        0.1,
+        0.1,
+        0.1
+       ]
+      }
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      4,
+      3.5
+     ],
+     "keys": [
+      {
+       "line": 15,
+       "at": [
+        9,
+        3.5,
+        0
+       ],
+       "dur": 0
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      5,
+      0.25,
+      0.05
+     ],
+     "at": [
+      6.3,
+      3.1,
+      0.03
+     ],
+     "color": [
+      0.35,
+      0.25,
+      0.15
+     ],
+     "show": [
+      15,
+      null
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      5,
+      0.25,
+      0.05
+     ],
+     "at": [
+      6.3,
+      3.5,
+      0.03
+     ],
+     "color": [
+      0.35,
+      0.25,
+      0.15
+     ],
+     "show": [
+      15,
+      null
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      5,
+      0.25,
+      0.05
+     ],
+     "at": [
+      6.3,
+      3.9,
+      0.03
+     ],
+     "color": [
+      0.35,
+      0.25,
+      0.15
+     ],
+     "show": [
+      15,
+      null
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      130,
+      7,
+      0.06
+     ],
+     "at": [
+      0,
+      -5.5,
+      0.03
+     ],
+     "color": [
+      0.3,
+      0.3,
+      0.33
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      130,
+      2.4,
+      0.2
+     ],
+     "at": [
+      0,
+      -0.8,
+      0.1
+     ],
+     "color": [
+      0.82,
+      0.82,
+      0.8
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      -60,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      -54,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      -48,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      -42,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      -36,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      -30,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      -24,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      -18,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      -12,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      -6,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      0,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      6,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      12,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      18,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      24,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      30,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      36,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      42,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      48,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      54,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      2.4,
+      0.22,
+      0.08
+     ],
+     "at": [
+      60,
+      -5.5,
+      0.07
+     ],
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      -26,
+      2,
+      0
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      -9,
+      2,
+      0
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      22,
+      2,
+      0
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      38,
+      2,
+      0
+     ]
+    },
+    {
+     "type": "car",
+     "at": [
+      -30,
+      -4.2,
+      0
+     ]
+    },
+    {
+     "type": "car",
+     "at": [
+      34,
+      -4.2,
+      0
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      -24,
+      5.5
+     ],
+     "size": 1.1
+    },
+    {
+     "type": "bush",
+     "at": [
+      -16,
+      5.5
+     ],
+     "size": 1.1
+    },
+    {
+     "type": "bush",
+     "at": [
+      26,
+      5.5
+     ],
+     "size": 1.1
+    },
+    {
+     "type": "bush",
+     "at": [
+      34,
+      5.5
+     ],
+     "size": 1.1
+    },
+    {
+     "type": "flower",
+     "at": [
+      -22,
+      4.6,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      -18,
+      4.6,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      14,
+      4.6,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      18,
+      4.6,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      28,
+      4.6,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      32,
+      4.6,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      -40,
+      5
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      24,
+      5
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      48,
+      5
+     ]
+    },
+    {
+     "type": "bench",
+     "at": [
+      7,
+      1.5,
+      0
+     ]
+    },
+    {
+     "type": "fence",
+     "at": [
+      -27,
+      5,
+      0
+     ],
+     "length": 10
+    },
+    {
+     "type": "box",
+     "size": [
+      900,
+      900,
+      2
+     ],
+     "at": [
+      0,
+      60,
+      -2.0
+     ],
+     "color": [
+      0.55,
+      0.36,
+      0.2
+     ],
+     "show": [
+      29,
+      null
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      134,
+      3,
+      3
+     ],
+     "at": [
+      0,
+      -51.5,
+      -0.5
+     ],
+     "color": [
+      0.25,
+      0.16,
+      0.1
+     ],
+     "show": [
+      29,
+      null
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      3,
+      224,
+      3
+     ],
+     "at": [
+      -66.5,
+      60,
+      -0.5
+     ],
+     "color": [
+      0.25,
+      0.16,
+      0.1
+     ],
+     "show": [
+      29,
+      null
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      3,
+      224,
+      3
+     ],
+     "at": [
+      66.5,
+      60,
+      -0.5
+     ],
+     "color": [
+      0.25,
+      0.16,
+      0.1
+     ],
+     "show": [
+      29,
+      null
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      134,
+      3,
+      3
+     ],
+     "at": [
+      0,
+      171.5,
+      -0.5
+     ],
+     "color": [
+      0.25,
+      0.16,
+      0.1
+     ],
+     "show": [
+      29,
+      null
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 22,
+     "h": 55,
+     "at": [
+      100,
+      40,
+      26
+     ],
+     "color": [
+      0.85,
+      0.2,
+      0.2
+     ],
+     "show": [
+      29,
+      null
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 20,
+     "h": 1,
+     "at": [
+      100,
+      40,
+      53
+     ],
+     "color": [
+      0.3,
+      0.17,
+      0.08
+     ],
+     "show": [
+      29,
+      null
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      6,
+      30,
+      30
+     ],
+     "at": [
+      125,
+      40,
+      28
+     ],
+     "color": [
+      0.85,
+      0.2,
+      0.2
+     ],
+     "show": [
+      29,
+      null
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      14,
+      200,
+      1.2
+     ],
+     "at": [
+      -88,
+      40,
+      -0.4
+     ],
+     "color": [
+      0.95,
+      0.8,
+      0.2
+     ],
+     "show": [
+      29,
+      null
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      8,
+      140,
+      8
+     ],
+     "at": [
+      -112,
+      70,
+      3
+     ],
+     "color": [
+      1.0,
+      0.6,
+      0.1
+     ],
+     "show": [
+      29,
+      null
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      5,
+      5,
+      46
+     ],
+     "at": [
+      38,
+      122,
+      22
+     ],
+     "color": [
+      0.2,
+      0.2,
+      0.22
+     ],
+     "show": [
+      29,
+      null
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      16,
+      16,
+      2
+     ],
+     "at": [
+      38,
+      122,
+      0.5
+     ],
+     "color": [
+      0.2,
+      0.2,
+      0.22
+     ],
+     "show": [
+      29,
+      null
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 11,
+     "h": 9,
+     "at": [
+      32,
+      112,
+      46
+     ],
+     "color": [
+      0.2,
+      0.2,
+      0.22
+     ],
+     "show": [
+      29,
+      null
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 8,
+     "at": [
+      32,
+      112,
+      41
+     ],
+     "color": [
+      1.0,
+      0.94,
+      0.75
+     ],
+     "strength": 12,
+     "show": [
+      29,
+      null
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      32,
+      108,
+      36
+     ],
+     "power": 40000,
+     "color": [
+      1.0,
+      0.9,
+      0.7
+     ],
+     "show": [
+      29,
+      null
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -20,
+      40,
+      320
+     ],
+     "show": [
+      31,
+      null
+     ],
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        34,
+        26,
+        9
+       ],
+       "at": [
+        0,
+        0,
+        22
+       ],
+       "color": [
+        0.96,
+        0.76,
+        0.6
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        7,
+        7,
+        26
+       ],
+       "at": [
+        -12,
+        -6,
+        4
+       ],
+       "color": [
+        0.96,
+        0.76,
+        0.6
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        7,
+        7,
+        26
+       ],
+       "at": [
+        -4,
+        -6,
+        4
+       ],
+       "color": [
+        0.96,
+        0.76,
+        0.6
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        7,
+        7,
+        26
+       ],
+       "at": [
+        4,
+        -6,
+        4
+       ],
+       "color": [
+        0.96,
+        0.76,
+        0.6
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        7,
+        7,
+        26
+       ],
+       "at": [
+        12,
+        -6,
+        4
+       ],
+       "color": [
+        0.96,
+        0.76,
+        0.6
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        7,
+        22,
+        7
+       ],
+       "at": [
+        -20,
+        -6,
+        22
+       ],
+       "color": [
+        0.96,
+        0.76,
+        0.6
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        26,
+        22,
+        60
+       ],
+       "at": [
+        0,
+        4,
+        56
+       ],
+       "color": [
+        0.3,
+        0.45,
+        0.75
+       ]
+      }
+     ],
+     "keys": [
+      {
+       "line": 31,
+       "t": 0.2,
+       "at": [
+        -10,
+        40,
+        52
+       ],
+       "dur": 2.5
+      },
+      {
+       "line": 32,
+       "t": 0.15,
+       "at": [
+        -8,
+        24,
+        27
+       ],
+       "dur": 2.2
+      }
+     ]
+    }
+   ]
+  },
+  "bix_basement": {
+   "kind": "room",
+   "size": [
+    24,
+    6,
+    9
+   ],
+   "wall": [
+    0.5,
+    0.48,
+    0.45
+   ],
+   "floor": [
+    0.45,
+    0.42,
+    0.4
+   ],
+   "floor_pattern": "stone",
+   "light": "dim",
+   "pieces": [
+    {
+     "type": "box",
+     "size": [
+      12,
+      4,
+      0.3
+     ],
+     "at": [
+      0,
+      0,
+      2.6
+     ],
+     "color": [
+      0.5,
+      0.33,
+      0.2
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      11.6,
+      3.6,
+      0.12
+     ],
+     "at": [
+      0,
+      0,
+      2.8
+     ],
+     "color": [
+      0.35,
+      0.62,
+      0.3
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      2.5
+     ],
+     "at": [
+      -5.6,
+      -1.7,
+      1.25
+     ],
+     "color": [
+      0.35,
+      0.22,
+      0.12
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      2.5
+     ],
+     "at": [
+      -5.6,
+      1.7,
+      1.25
+     ],
+     "color": [
+      0.35,
+      0.22,
+      0.12
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      2.5
+     ],
+     "at": [
+      5.6,
+      -1.7,
+      1.25
+     ],
+     "color": [
+      0.35,
+      0.22,
+      0.12
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      2.5
+     ],
+     "at": [
+      5.6,
+      1.7,
+      1.25
+     ],
+     "color": [
+      0.35,
+      0.22,
+      0.12
+     ]
+    },
+    {
+     "type": "mini_town",
+     "at": [
+      -3.6,
+      0,
+      2.86
+     ],
+     "r": 1.6,
+     "count": 18
+    },
+    {
+     "type": "mini_town",
+     "at": [
+      3.8,
+      0.2,
+      2.86
+     ],
+     "r": 1.5,
+     "count": 16
+    },
+    {
+     "type": "box",
+     "size": [
+      11.6,
+      0.5,
+      0.02
+     ],
+     "at": [
+      0,
+      -1.2,
+      2.87
+     ],
+     "color": [
+      0.4,
+      0.4,
+      0.43
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      1.4,
+      0.8,
+      0.9
+     ],
+     "at": [
+      -1.6,
+      0.6,
+      3.3
+     ],
+     "color": [
+      0.72,
+      0.32,
+      0.22
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      1.8,
+      -1.2,
+      2.95
+     ],
+     "keys": [
+      {
+       "line": 9,
+       "t": 0.55,
+       "at": [
+        -1.6,
+        0.6,
+        3.8
+       ],
+       "dur": 0.8
+      }
+     ],
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        0.35,
+        0.06,
+        0.18
+       ],
+       "at": [
+        0,
+        0,
+        0.09
+       ],
+       "color": [
+        0.85,
+        0.12,
+        0.1
+       ]
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      2.4,
+      1.2,
+      2.86
+     ],
+     "keys": [
+      {
+       "line": 14,
+       "t": 0.6,
+       "at": [
+        1.9,
+        1.2,
+        2.86
+       ],
+       "dur": 0.6
+      }
+     ],
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        0.08,
+        0.08,
+        0.3
+       ],
+       "at": [
+        0,
+        0,
+        0.15
+       ],
+       "color": [
+        0.4,
+        0.25,
+        0.12
+       ]
+      },
+      {
+       "type": "sphere",
+       "r": 0.22,
+       "at": [
+        0,
+        0,
+        0.42
+       ],
+       "color": [
+        0.25,
+        0.6,
+        0.25
+       ]
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      1.2,
+      -0.5,
+      2.86
+     ],
+     "keys": [
+      {
+       "line": 17,
+       "t": 0.5,
+       "rot": 180,
+       "dur": 1.2
+      }
+     ],
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        0.6,
+        0.5,
+        0.45
+       ],
+       "at": [
+        0,
+        0.1,
+        0.22
+       ],
+       "color": [
+        0.98,
+        0.85,
+        0.35
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        0.68,
+        0.56,
+        0.18
+       ],
+       "at": [
+        0,
+        0.1,
+        0.52
+       ],
+       "color": [
+        0.55,
+        0.25,
+        0.2
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        0.14,
+        0.04,
+        0.24
+       ],
+       "at": [
+        0,
+        -0.16,
+        0.12
+       ],
+       "color": [
+        0.4,
+        0.2,
+        0.1
+       ]
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      0,
+      -0.2,
+      2.86
+     ],
+     "parts": [
+      {
+       "type": "box",
+       "size": [
+        2.4,
+        1.8,
+        0.05
+       ],
+       "at": [
+        0,
+        0,
+        0.03
+       ],
+       "color": [
+        0.75,
+        0.72,
+        0.68
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        2.4,
+        0.1,
+        0.4
+       ],
+       "at": [
+        0,
+        0.9,
+        0.2
+       ],
+       "color": [
+        0.2,
+        0.18,
+        0.17
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        0.1,
+        1.8,
+        0.4
+       ],
+       "at": [
+        -1.2,
+        0,
+        0.2
+       ],
+       "color": [
+        0.2,
+        0.18,
+        0.17
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        0.1,
+        1.8,
+        0.4
+       ],
+       "at": [
+        1.2,
+        0,
+        0.2
+       ],
+       "color": [
+        0.2,
+        0.18,
+        0.17
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        1.2,
+        0.5,
+        0.06
+       ],
+       "at": [
+        0,
+        0.1,
+        0.25
+       ],
+       "color": [
+        0.5,
+        0.33,
+        0.2
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        1.1,
+        0.4,
+        0.02
+       ],
+       "at": [
+        0,
+        0.1,
+        0.29
+       ],
+       "color": [
+        0.35,
+        0.62,
+        0.3
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        0.12,
+        0.1,
+        0.1
+       ],
+       "at": [
+        -0.3,
+        0.1,
+        0.33
+       ],
+       "color": [
+        0.95,
+        0.5,
+        0.4
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        0.12,
+        0.1,
+        0.1
+       ],
+       "at": [
+        0.25,
+        0.15,
+        0.33
+       ],
+       "color": [
+        0.5,
+        0.7,
+        0.95
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        0.5,
+        0.3,
+        0.42
+       ],
+       "at": [
+        0,
+        -0.45,
+        0.25
+       ],
+       "color": [
+        1.0,
+        0.45,
+        0.1
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        0.9,
+        0.16,
+        0.14
+       ],
+       "at": [
+        0,
+        -0.42,
+        0.42
+       ],
+       "color": [
+        1.0,
+        0.45,
+        0.1
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        0.34,
+        0.12,
+        0.3
+       ],
+       "at": [
+        0,
+        -0.25,
+        0.3
+       ],
+       "color": [
+        0.25,
+        0.45,
+        0.85
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        0.26,
+        0.22,
+        0.24
+       ],
+       "at": [
+        0,
+        -0.5,
+        0.58
+       ],
+       "color": [
+        0.98,
+        0.78,
+        0.6
+       ]
+      },
+      {
+       "type": "box",
+       "size": [
+        0.3,
+        0.26,
+        0.1
+       ],
+       "at": [
+        0,
+        -0.45,
+        0.74
+       ],
+       "color": [
+        0.35,
+        0.2,
+        0.1
+       ]
+      },
+      {
+       "type": "point_light",
+       "at": [
+        0,
+        -0.3,
+        1.6
+       ],
+       "power": 15,
+       "color": [
+        1.0,
+        0.85,
+        0.6
+       ]
+      }
+     ]
+    },
+    {
+     "type": "shelf",
+     "at": [
+      -8,
+      5.6
+     ],
+     "color": [
+      0.42,
+      0.3,
+      0.2
+     ]
+    },
+    {
+     "type": "shelf",
+     "at": [
+      8,
+      5.6
+     ],
+     "color": [
+      0.42,
+      0.3,
+      0.2
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.5,
+      0.5,
+      0.7
+     ],
+     "at": [
+      -9,
+      5.4,
+      2.4
+     ],
+     "color": [
+      0.8,
+      0.3,
+      0.2
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.5,
+      0.5,
+      0.7
+     ],
+     "at": [
+      -8,
+      5.4,
+      2.4
+     ],
+     "color": [
+      0.2,
+      0.5,
+      0.8
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.5,
+      0.5,
+      0.7
+     ],
+     "at": [
+      -7,
+      5.4,
+      3.8
+     ],
+     "color": [
+      0.9,
+      0.8,
+      0.2
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.5,
+      0.5,
+      0.7
+     ],
+     "at": [
+      -8.6,
+      5.4,
+      5.2
+     ],
+     "color": [
+      0.4,
+      0.7,
+      0.4
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.5,
+      0.5,
+      0.7
+     ],
+     "at": [
+      -7.3,
+      5.4,
+      5.2
+     ],
+     "color": [
+      0.7,
+      0.4,
+      0.7
+     ]
+    },
+    {
+     "type": "crate",
+     "at": [
+      -10,
+      2
+     ]
+    },
+    {
+     "type": "crate",
+     "at": [
+      -10.5,
+      3.6
+     ]
+    },
+    {
+     "type": "crate",
+     "at": [
+      10,
+      2.5
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.5
+     ],
+     "at": [
+      6.5,
+      -0.9,
+      3.0
+     ],
+     "color": [
+      0.85,
+      0.85,
+      0.9
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.5
+     ],
+     "at": [
+      7.0,
+      -0.9,
+      3.0
+     ],
+     "color": [
+      0.85,
+      0.85,
+      0.9
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.3,
+      0.3,
+      0.5
+     ],
+     "at": [
+      7.5,
+      -0.9,
+      3.0
+     ],
+     "color": [
+      0.85,
+      0.85,
+      0.9
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 0.25,
+     "h": 0.4,
+     "at": [
+      -6.6,
+      -1.2,
+      2.95
+     ],
+     "color": [
+      0.9,
+      0.2,
+      0.2
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 0.25,
+     "h": 0.4,
+     "at": [
+      -6.0,
+      -1.2,
+      2.95
+     ],
+     "color": [
+      0.2,
+      0.6,
+      0.9
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 0.25,
+     "h": 0.4,
+     "at": [
+      -5.3999999999999995,
+      -1.2,
+      2.95
+     ],
+     "color": [
+      0.95,
+      0.85,
+      0.2
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.15,
+      0.15,
+      3
+     ],
+     "at": [
+      -4.5,
+      0,
+      7.6
+     ],
+     "color": [
+      0.1,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "type": "glow",
+     "size": [
+      1.6,
+      1.0,
+      0.2
+     ],
+     "at": [
+      -4.5,
+      0,
+      6.0
+     ],
+     "color": [
+      1.0,
+      0.85,
+      0.6
+     ],
+     "strength": 8
+    },
+    {
+     "type": "point_light",
+     "at": [
+      0,
+      -0.5,
+      5.6
+     ],
+     "power": 500,
+     "color": [
+      1.0,
+      0.8,
+      0.55
+     ]
+    },
+    {
+     "type": "cobweb",
+     "at": [
+      -11,
+      5.5,
+      8.4
+     ]
+    },
+    {
+     "type": "cobweb",
+     "at": [
+      11,
+      5.5,
+      8.4
+     ]
+    },
+    {
+     "type": "door",
+     "at": [
+      -11.6,
+      2
+     ],
+     "rot": 90,
+     "color": [
+      0.4,
+      0.3,
+      0.25
+     ]
+    },
+    {
+     "type": "window",
+     "at": [
+      6,
+      5.9,
+      7.2
+     ],
+     "w": 2.2,
+     "h": 0.8
+    },
+    {
+     "type": "clock",
+     "at": [
+      -4,
+      5.9,
+      6.4
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      3,
+      0.05,
+      2
+     ],
+     "at": [
+      3,
+      5.9,
+      5.2
+     ],
+     "color": [
+      0.92,
+      0.88,
+      0.75
+     ]
+    },
+    {
+     "type": "text",
+     "text": "BRICKHOLLOW 1:100",
+     "at": [
+      3,
+      5.85,
+      5.4
+     ],
+     "size": 0.25,
+     "color": [
+      0.15,
+      0.25,
+      0.6
+     ],
+     "strength": 0
+    }
+   ]
+  }
+ },
+ "lines": [
+  {
+   "speaker": null,
+   "duration": 2.2,
+   "shots": [
+    {
+     "set": "maple_st",
+     "camera": "establish",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "amb": "amb_wind",
+     "sfx": [
+      [
+       "riser_real",
+       0.2,
+       0.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I turned one TINY house... and the REAL one turned too.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "maple_st",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "shock",
+       "face": "front"
+      }
+     },
+     "amb": "amb_wind",
+     "sfx": [
+      [
+       "hit_creepy",
+       0.3
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "In this town, Grandpa Bix builds the model. Every street. Every house. Every mailbox.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "set": "bix_basement",
+     "camera": "crane",
+     "actors": {
+      "Milo": {
+       "x": -3,
+       "action": "look_down",
+       "face": "front",
+       "y": 2
+      },
+      "Bix": {
+       "x": 3,
+       "action": "idle",
+       "face": "left",
+       "y": 2
+      }
+     },
+     "amb": "amb_hum",
+     "sfx": []
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And one rule. You can look. But you NEVER touch it.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "bix_basement",
+     "camera": "close:Bix!",
+     "actors": {
+      "Milo": {
+       "x": -3,
+       "action": "idle",
+       "face": "right",
+       "y": 2
+      },
+      "Bix": {
+       "x": 3,
+       "action": "point",
+       "face": "left",
+       "y": 2
+      }
+     },
+     "amb": "amb_hum",
+     "sfx": []
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "He's been building it since before I was born. It even has tiny people in it.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "bix_basement",
+     "camera": "medium:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1.5,
+       "action": "look_down",
+       "face": "front",
+       "y": 3.6
+      }
+     },
+     "amb": "amb_hum",
+     "sfx": []
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Weird thing is, the model never gets dusty. And the sun in our town never really moves.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "set": "maple_st",
+     "camera": "drone",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "look_up",
+       "face": "away"
+      }
+     },
+     "amb": "amb_wind",
+     "sfx": []
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Last week Rook dared me to move something. Just a little.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "hallway",
+     "camera": "hall",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "walk",
+       "face": "right",
+       "to": 0
+      },
+      "Rook": {
+       "x": 2,
+       "action": "idle",
+       "face": "left"
+      }
+     },
+     "amb": "amb_room",
+     "sfx": []
+    }
+   ]
+  },
+  {
+   "speaker": "Rook",
+   "text": "Bro, it's a toy. What's it gonna do, move the real town?",
+   "emotion": "laugh",
+   "shots": [
+    {
+     "set": "hallway",
+     "camera": "two",
+     "actors": {
+      "Milo": {
+       "x": -1.5,
+       "action": "idle",
+       "face": "right"
+      },
+      "Rook": {
+       "x": 2,
+       "action": "laugh",
+       "face": "left"
+      }
+     },
+     "sfx": []
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So that night I snuck down to the basement.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "bix_basement",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -7,
+       "action": "walk",
+       "face": "right",
+       "y": 1,
+       "to": -2
+      }
+     },
+     "amb": "amb_hum",
+     "grade": "cold",
+     "sfx": [
+      [
+       "creak",
+       0.2,
+       0.7
+      ],
+      [
+       "steps_wood",
+       0.6,
+       0.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I picked up Rook's tiny red bike... and put it on top of the tiny school.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "bix_basement",
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1.5,
+       "action": "look_down",
+       "face": "front",
+       "y": 3.6
+      }
+     },
+     "sfx": [
+      [
+       "key_drop",
+       1.2
+      ]
+     ]
+    },
+    {
+     "set": "bix_basement",
+     "camera": "top",
+     "actors": {
+      "Milo": {
+       "x": -1.5,
+       "action": "look_down",
+       "face": "front",
+       "y": 3.6
+      }
+     },
+     "sfx": []
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Next morning, the whole school was outside. Staring up.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "set": "maple_st",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -4,
+       "action": "look_up",
+       "face": "away",
+       "y": -1
+      },
+      "Student1": {
+       "x": 4,
+       "action": "look_up",
+       "face": "away",
+       "y": -1
+      },
+      "Student2": {
+       "x": 0,
+       "action": "look_up",
+       "face": "away",
+       "y": -2
+      }
+     },
+     "amb": "amb_city",
+     "sfx": []
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Rook's bike. On the ROOF. Three floors up.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "maple_st",
+     "camera": "low:Milo",
+     "actors": {
+      "Milo": {
+       "x": -4,
+       "action": "look_up",
+       "face": "away",
+       "y": -1
+      },
+      "Rook": {
+       "x": 1,
+       "action": "shock",
+       "face": "away",
+       "y": -1
+      }
+     },
+     "sfx": [
+      [
+       "sub_drop",
+       0.3,
+       0.7
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Rook",
+   "text": "Okay... how did you DO that?",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "maple_st",
+     "camera": "close:Rook!",
+     "actors": {
+      "Milo": {
+       "x": -3,
+       "action": "idle",
+       "face": "right",
+       "y": -1
+      },
+      "Rook": {
+       "x": 1,
+       "action": "nervous",
+       "face": "left",
+       "y": -1
+      }
+     },
+     "sfx": []
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I didn't. The model did.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "maple_st",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -3,
+       "action": "whisper",
+       "face": "right",
+       "y": -1
+      },
+      "Rook": {
+       "x": 1,
+       "action": "shock",
+       "face": "left",
+       "y": -1
+      }
+     },
+     "sfx": []
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I tested it. One tiny tree in the model park, two inches to the left.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "bix_basement",
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1.5,
+       "action": "look_down",
+       "face": "front",
+       "y": 3.6
+      }
+     },
+     "amb": "amb_hum",
+     "sfx": []
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "In the real park, a whole tree had dragged itself across the grass. You could see the marks.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "maple_st",
+     "camera": "dolly",
+     "actors": {
+      "Milo": {
+       "x": 6,
+       "action": "look_down",
+       "face": "front",
+       "y": -1
+      }
+     },
+     "amb": "amb_wind",
+     "sfx": [
+      [
+       "drag",
+       0.3,
+       0.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then I got stupid. Juno's house always blocked the sunset from my window.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "bedroom",
+     "camera": "medium:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "look_up",
+       "face": "away"
+      }
+     },
+     "time": "sunset",
+     "amb": "amb_room",
+     "sfx": []
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I turned it. Just a little.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "bix_basement",
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1.5,
+       "action": "look_down",
+       "face": "front",
+       "y": 3.6
+      }
+     },
+     "grade": "cold",
+     "amb": "amb_hum",
+     "sfx": [
+      [
+       "drag",
+       0.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The next day, Juno's whole house was facing the wrong way. Her front door opened into the BACKYARD.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "maple_st",
+     "camera": "drone",
+     "actors": {
+      "Milo": {
+       "x": 11,
+       "action": "shock",
+       "face": "away",
+       "y": -1
+      },
+      "Juno": {
+       "x": 17,
+       "action": "shock",
+       "face": "away",
+       "y": -1
+      }
+     },
+     "amb": "amb_city",
+     "sfx": []
+    },
+    {
+     "set": "maple_st",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": 11,
+       "action": "shock",
+       "face": "away",
+       "y": -1
+      },
+      "Juno": {
+       "x": 17,
+       "action": "shock",
+       "face": "away",
+       "y": -1
+      }
+     },
+     "sfx": []
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "Milo... my mom is freaking out. Houses don't just TURN.",
+   "emotion": "angry",
+   "shots": [
+    {
+     "set": "maple_st",
+     "camera": "close:Juno!",
+     "actors": {
+      "Milo": {
+       "x": 11,
+       "action": "nervous",
+       "face": "right",
+       "y": -1
+      },
+      "Juno": {
+       "x": 15.5,
+       "action": "angry",
+       "face": "left",
+       "y": -1
+      }
+     },
+     "sfx": []
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I ran to the basement to turn it back.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "bix_basement",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -7,
+       "action": "run",
+       "face": "right",
+       "y": 1,
+       "to": -2
+      }
+     },
+     "amb": "amb_hum",
+     "sfx": [
+      [
+       "run_wood",
+       0.0,
+       0.7
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "But Grandpa was already there. Sitting in the dark. Looking at the model.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "bix_basement",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -5,
+       "action": "shock",
+       "face": "right",
+       "y": 1
+      },
+      "Bix": {
+       "x": 3,
+       "action": "sit",
+       "face": "left",
+       "y": 3.6
+      }
+     },
+     "grade": "cold",
+     "amb": "amb_hum",
+     "sfx": []
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "He didn't even look up. He just said: I told you never to touch it.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "bix_basement",
+     "camera": "close:Bix!",
+     "actors": {
+      "Milo": {
+       "x": -5,
+       "action": "nervous",
+       "face": "right",
+       "y": 1
+      },
+      "Bix": {
+       "x": 3,
+       "action": "sit",
+       "face": "left",
+       "y": 3.6
+      }
+     },
+     "grade": "cold",
+     "sfx": []
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then he pointed at something I'd never noticed.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "set": "bix_basement",
+     "camera": "medium:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1.5,
+       "action": "look_down",
+       "face": "front",
+       "y": 3.6
+      },
+      "Bix": {
+       "x": 3,
+       "action": "sit+point",
+       "face": "left",
+       "y": 3.6
+      }
+     },
+     "sfx": []
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "In the middle of the model, there's a tiny basement. With a tiny model in it.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "bix_basement",
+     "camera": "top",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "look_down",
+       "face": "front",
+       "y": 3.6
+      }
+     },
+     "sfx": [
+      [
+       "clock_creepy",
+       0.0,
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And bent over it... a tiny boy. In a tiny orange hoodie.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "bix_basement",
+     "camera": "top",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "look_down",
+       "face": "front",
+       "y": 3.6
+      }
+     },
+     "sfx": []
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Me.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "bix_basement",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -1.5,
+       "action": "shock",
+       "face": "front",
+       "y": 3.6
+      }
+     },
+     "sfx": [
+      [
+       "hit_creepy",
+       0.1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then Grandpa whispered: we don't BUILD the town, Milo. We live IN one.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "bix_basement",
+     "camera": "close:Bix!",
+     "actors": {
+      "Milo": {
+       "x": -1.5,
+       "action": "shock",
+       "face": "right",
+       "y": 3.6
+      },
+      "Bix": {
+       "x": 3,
+       "action": "sit",
+       "face": "left",
+       "y": 3.6
+      }
+     },
+     "grade": "cold",
+     "sfx": [
+      [
+       "sub_drop",
+       0.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I ran outside and looked up at the sky.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "maple_st",
+     "camera": "low:Milo",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "run",
+       "face": "front",
+       "y": -1,
+       "to": -1
+      }
+     },
+     "amb": "amb_wind",
+     "sfx": [
+      [
+       "door_open",
+       0.0,
+       0.8
+      ],
+      [
+       "run_street",
+       0.3,
+       0.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The sun wasn't a sun. It was a LAMP.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "maple_st",
+     "camera": "pullout:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1,
+       "action": "look_up",
+       "face": "front",
+       "y": -1
+      }
+     },
+     "sfx": [
+      [
+       "reverse_whoosh",
+       0.0
+      ],
+      [
+       "switch_on",
+       1.6,
+       0.8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And past the end of our street, there was a table. And a coffee mug the size of a mountain.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "maple_st",
+     "camera": "far",
+     "actors": {
+      "Milo": {
+       "x": -1,
+       "action": "look_up",
+       "face": "front",
+       "y": -1
+      }
+     },
+     "sfx": [
+      [
+       "rumble",
+       0.4,
+       0.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then the whole sky went dark...",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "maple_st",
+     "camera": "far",
+     "actors": {
+      "Milo": {
+       "x": -1,
+       "action": "look_up",
+       "face": "front",
+       "y": -1
+      }
+     },
+     "time": "dusk",
+     "sfx": [
+      [
+       "giant_laugh",
+       0.6,
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "because something HUGE was reaching down... for MY house.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "maple_st",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -1,
+       "action": "shock",
+       "face": "front",
+       "y": -1
+      }
+     },
+     "time": "dusk",
+     "grade": "cold",
+     "sfx": []
+    },
+    {
+     "set": "maple_st",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -1,
+       "action": "shock",
+       "face": "away",
+       "y": -1
+      }
+     },
+     "time": "dusk",
+     "grade": "noir",
+     "sfx": [
+      [
+       "boom",
+       1.2
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "review_warnings": []
+}
