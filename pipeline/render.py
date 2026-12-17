@@ -229,6 +229,13 @@ def camera_path(spec, actors, ox):
             ang = math.radians(-35 + 35 * i)
             pts.append((fr, (hx + 9.5 * math.sin(ang), hy - 9.5 * math.cos(ang), hz + 0.6), (hx, hy, hz - 0.5), 38))
         return pts
+    if kind == "pullout":  # reveal: starts tight on a face, pulls far back and up to show where we really are
+        hx, hy, hz = head_pos(actors, arg, ox)
+        return [(0, (hx, hy - 6.5, hz + 0.3), (hx, hy, hz), 45), (0.35, (hx, hy - 16, hz + 5), (hx, hy + 2, hz - 1), 35),
+                (1, (hx, hy - 70, hz + 48), (hx, hy + 20, 0), 24)]
+    if kind == "establish":  # opening shot: the whole town from far away, slowly flying in toward the scene
+        return [(0, (cx, -70, 58), (cx, 40, 0), 24), (0.55, (cx, -52, 36), (cx, 25, 1), 25),
+                (1, (cx, -36, 18), (cx, 6, 3), 27)]
     if kind == "drone":  # establishing shot: flies in from high above the set
         return [(0, (cx, -34, 24), (cx, 6, 3), 26), (1, (cx, -21, 9), (cx, 2, 3.6), 28)]
     if kind == "dolly":  # sideways tracking shot along the scene
@@ -322,6 +329,7 @@ def main():
     tc.up_axis = "UP_Y"
 
     total = 0
+    prev_set = None
     for s, shot in zip(timing["shots"], all_shots):
         f0 = int(round(s["start"] * fps)) + 1
         f1 = int(round(s["end"] * fps)) + 1
@@ -379,8 +387,17 @@ def main():
             for f in range(f0 + 1, f1 - 1, 2):
                 key(shaker, "location", tuple(shake_rng.uniform(-amp, amp) * 0.25 for _ in range(3)), f)
             key(shaker, "location", (0, 0, 0), f1 - 1)
+        # smooth transitions (Jeremy 17.12.2026): a new shot in the SAME set does not hard-cut, the camera
+        # glides from where the last shot ended to the new framing over ~0.45 s
+        kind = shot.get("camera", "wide").rstrip("!").split(":")[0]
+        glide = 0
+        if prev_set == set_name and kind not in ("whip", "establish", "corner") and not shot.get("cut"):
+            glide = min(int(0.45 * fps), max(0, (f1 - f0) // 3))
+        prev_set = set_name
         for frac, loc, aim, lens in path:
             f = f0 + int(round(frac * (f1 - 1 - f0)))
+            if frac == 0 and glide:
+                f = f0 + glide
             key(cam, "location", loc, f)
             key(target, "location", aim, f)
             cam_data.lens = lens
@@ -398,7 +415,7 @@ def main():
     for root in props.values():
         set_interp(root, "CONSTANT")
     for o in (cam, target, cam_data):
-        set_interp(o, "LINEAR")
+        set_interp(o, "BEZIER")  # eased camera moves instead of robotic linear ones
     for o in (sky[2], sky[2].data, bpy.context.scene.world.node_tree):
         set_interp(o, "CONSTANT")
 

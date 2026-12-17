@@ -32,14 +32,9 @@ def _sun(energy, color=(1, 0.96, 0.9), rot=(math.radians(50), 0, math.radians(-3
     o.rotation_euler = rot
 
 
-def _house(x, y, w, h, wall, roof, rng):
-    box(f"house_{x}", (w, 4, h), (x, y, h / 2), wall)
-    side = w / 1.414
-    r = box(f"roof_{x}", (side, 4.3, side), (x, y, h), roof)
-    r.rotation_euler = (0, math.radians(45), 0)
-    box(f"door_{x}", (1.2, 0.1, 2.2), (x + rng.uniform(-0.8, 0.8), y - 2.02, 1.1), (0.4, 0.25, 0.12, 1), bevel=0)
-    for dx in (-w / 4, w / 4):
-        box(f"win_{x}_{dx}", (0.9, 0.1, 0.9), (x + dx, y - 2.02, h * 0.68), (0.85, 0.93, 1.0, 1), bevel=0)
+def _house(x, y, w, h, wall, roof, rng, **kw):
+    """Old call sites: a house centred at (x, y). Now always the detailed house with a real gable roof."""
+    _suburb_house(f"h{int(x * 10)}_{int(y)}", x, y - 2, rng, wall=wall, roof=roof, **kw)
 
 
 def _tree(x, y, s):
@@ -60,6 +55,47 @@ def _clock_tower(x, y):
         hnd.rotation_euler = (0, math.radians(ang), 0)
 
 
+def _town_backdrop(ox, rng, y0=32, rows=2, snow=False, night=False, lights=None, tag="bk"):
+    """Rows of houses, back streets, trees and a landmark behind a set, so wide and drone shots show a
+    big, detailed town instead of a few houses on empty ground (Jeremy 17.12.2026)."""
+    snow_roof = (0.93, 0.95, 1.0, 1)
+    street = (0.78, 0.8, 0.86, 1) if snow else (0.32, 0.32, 0.35, 1)
+    for r in range(rows):
+        y = y0 + r * 24
+        box(f"{tag}road{r}", (150, 6, 0.06), (ox, y - 5.5, 0.03), street, bevel=0)
+        box(f"{tag}walk{r}", (150, 1.6, 0.18), (ox, y - 1.9, 0.09), (0.8, 0.8, 0.78, 1), bevel=0)
+        x, n = -72 + rng.uniform(0, 6), 0
+        while x < 66:
+            slot = rng.uniform(12.5, 15.5)
+            _suburb_house(f"{tag}{r}_{n}", ox + x + slot / 2, y, rng, roof=snow_roof if snow else None, detail=False,
+                          lights=lights if (lights and rng.random() < 0.7) else None,
+                          lit=night and rng.random() < 0.6)
+            tx = ox + x + slot - rng.uniform(0.2, 1.0)
+            if snow:
+                _pine(tx, y + rng.uniform(-1, 2), rng.uniform(1.0, 1.5), (0.1, 0.33, 0.2, 1))
+            elif rng.random() < 0.7:
+                _round_tree(f"{tag}t{r}_{n}", tx, y - 1 + rng.uniform(-0.5, 1.5), rng.uniform(0.9, 1.3), rng)
+            x += slot
+            n += 1
+        for k in range(4):  # lamps along the back street
+            lx = ox + rng.uniform(-60, 60)
+            box(f"{tag}lp{r}{k}", (0.25, 0.25, 6), (lx, y - 2.8, 3), (0.12, 0.12, 0.13, 1), bevel=0)
+            hd = box(f"{tag}lh{r}{k}", (0.7, 0.7, 0.3), (lx, y - 3.0, 6.1), (0.12, 0.12, 0.13, 1), bevel=0.05)
+            if night:
+                hd.data.materials[0] = _emissive((1.0, 0.85, 0.6, 1), 8)
+        for k in range(rng.randint(1, 3)):
+            _car(f"{tag}c{r}{k}", ox + rng.uniform(-55, 55), y - 4.2, rng)
+    # landmark (clock tower or church) and hills on the horizon
+    ly = y0 + rows * 24 + 6
+    _clock_tower(ox + rng.choice((-1, 1)) * rng.uniform(18, 32), ly)
+    for k in range(6):
+        hc = (0.9, 0.93, 1.0, 1) if snow else rng.choice([(0.3, 0.55, 0.25, 1), (0.35, 0.6, 0.3, 1)])
+        o = _sphere(f"{tag}hill{k}", rng.uniform(25, 40), (ox - 100 + k * 40 + rng.uniform(-8, 8), ly + 60, -12), hc, segs=20)
+        o.scale = (1.6, 1.0, 0.6)
+        for pl in o.data.polygons:
+            pl.use_smooth = True
+
+
 def build_town(name="town", time="day", seed=7, ox=0):
     """Outdoor street (town) or park. Light and sky come from the shot's look (see LOOKS)."""
     rng = random.Random(seed)
@@ -73,10 +109,13 @@ def build_town(name="town", time="day", seed=7, ox=0):
     roofs = [(0.75, 0.25, 0.2, 1), (0.3, 0.35, 0.55, 1), (0.4, 0.3, 0.25, 1), (0.2, 0.2, 0.22, 1)]
     if name == "town":
         _clock_tower(ox, 16)
-        for x in (-15, -8, 8, 15):
-            _house(ox + x, 10, rng.uniform(5, 6.5), rng.uniform(5, 7), rng.choice(walls), rng.choice(roofs), rng)
-        for x, y in ((-22, 12), (21, 13), (-4, 22), (5, 23)):
-            _tree(ox + x, y, rng.uniform(0.9, 1.3))
+        for x in (-40, -27, -14, 14, 27, 40):
+            _house(ox + x, 11, 0, 0, rng.choice(walls), rng.choice(roofs), rng, lit=night)
+        for k, (x, y) in enumerate(((-21, 8), (20, 8.5), (-6, 22), (6, 23), (-33, 8), (34, 8))):
+            _round_tree(f"tt{k}", ox + x, y, rng.uniform(0.9, 1.2), rng)
+        for k in range(3):
+            _car(f"tc{k}", ox + rng.choice((-1, 1)) * rng.uniform(24, 50), -3.2, rng)
+        _town_backdrop(ox, rng, y0=36, rows=2, night=night, tag="tb")
     elif name == "park":
         for i in range(12):
             _tree(ox + rng.choice((-1, 1)) * rng.uniform(5, 22), rng.uniform(8, 30), rng.uniform(0.9, 1.5))
@@ -702,13 +741,10 @@ def build_snow_town(ox, rng):
     box("snow_ground", (130, 200, 1), (ox, 40, -0.5), snow, bevel=0)
     box("snow_path", (130, 5, 0.06), (ox, 0.5, 0.02), (0.75, 0.78, 0.85, 1), bevel=0)
     walls = [(0.75, 0.25, 0.2, 1), (0.35, 0.5, 0.7, 1), (0.9, 0.8, 0.6, 1), (0.3, 0.55, 0.35, 1)]
-    for i, x in enumerate((-18, -9, 10, 19)):
-        w, h = rng.uniform(5.5, 6.5), rng.uniform(5, 6.5)
-        _house(ox + x, 11, w, h, rng.choice(walls), snow, rng)
-        cols = [NEON[0], NEON[4], NEON[3], NEON[1]]
-        for k in range(9):  # christmas lights along the eaves
-            _sphere(f"xl{i}_{k}", 0.16, (ox + x - w / 2 + k * w / 8, 8.9, h + 0.05), cols[k % 4], emit=12, segs=6)
-        _glow_box(f"xwin{i}", (1.0, 0.12, 1.0), (ox + x + 1.4, 8.95, h * 0.68), (1.0, 0.75, 0.4, 1), 5)
+    cols = [NEON[0], NEON[4], NEON[3], NEON[1]]
+    for i, x in enumerate((-40, -27, -14, 14, 27, 40)):
+        _house(ox + x, 12, 0, 0, rng.choice(walls), snow, rng, lights=cols, lit=True)
+    _town_backdrop(ox, rng, y0=36, rows=2, snow=True, night=True, lights=cols, tag="sb")
     # christmas tree on the square
     tx = ox + rng.choice((-3, 3))
     box("xtrunk", (0.8, 0.8, 1.2), (tx, 16, 0.6), (0.35, 0.22, 0.12, 1))
@@ -891,21 +927,23 @@ def _window(x, y, z, w, h, n):
     box(f"wsill{n}", (w + 0.6, 0.45, 0.14), (x, y - 0.2, z - h / 2 - 0.18), TRIM, bevel=0.02)
 
 
-def _suburb_house(n, x, y, rng):
+def _suburb_house(n, x, y, rng, wall=None, roof=None, detail=True, lights=None, lit=False):
+    """A detailed house whose front wall is at y (faces -Y). detail=False skips the small parts for far rows.
+    lights: list of colours for christmas lights along the eaves; lit: warm glowing windows (night)."""
     w = rng.uniform(9, 11.5)
     d = 8.0
     floors = rng.choice((1, 2, 2))
     h = 3.6 * floors + 0.6
     brick = rng.random() < 0.35
-    wall = rng.choice(BRICK if brick else SIDING)
-    roof = rng.choice(ROOFS)
+    wall = wall or rng.choice(BRICK if brick else SIDING)
+    roof = roof or rng.choice(ROOFS)
     cy = y + d / 2
     box(f"found{n}", (w + 0.2, d + 0.2, 0.6), (x, cy, 0.3), (0.62, 0.62, 0.64, 1), bevel=0.02)
     box(f"body{n}", (w, d, h), (x, cy, 0.6 + h / 2), wall, bevel=0.02)
     # siding boards (front only) or brick rows
     step = 0.42 if not brick else 0.32
     darker = tuple(c * 0.9 for c in wall[:3]) + (1,)
-    z = 0.9
+    z = 0.9 if detail else h + 9
     k = 0
     while z < h + 0.4:
         box(f"sid{n}_{k}", (w - 0.1, 0.06, 0.05), (x, y - 0.02, z), darker, bevel=0)
@@ -965,11 +1003,20 @@ def _suburb_house(n, x, y, rng):
             box(f"col{n}{k}", (0.28, 0.28, 3.2), (cxp, y - 2.55, 0.6 + 1.6), TRIM, bevel=0.04)
         for sx in (-1, 1):  # railings left/right of the steps
             box(f"rail{n}{sx}", (pw * 0.3, 0.12, 0.12), (px + sx * pw * 0.33, y - 2.55, 0.6 + 1.0), TRIM, bevel=0)
-            for k in range(5):
+            for k in range(5 if detail else 0):
                 box(f"bal{n}{sx}{k}", (0.08, 0.08, 0.9), (px + sx * (pw * 0.2 + k * pw * 0.05), y - 2.55, 0.6 + 0.5),
                     TRIM, bevel=0)
         box(f"step{n}", (1.8, 0.8, 0.25), (door_x, y - 2.9, 0.12), (0.7, 0.7, 0.7, 1), bevel=0.02)
+    if lights:  # christmas lights along the front eave
+        ez = top - 0.35 + (d / 2 - half) * math.tan(ang)
+        for k in range(int(w * 1.4)):
+            _sphere(f"xl{n}_{k}", 0.15, (x - w / 2 + 0.3 + k * (w - 0.6) / max(1, int(w * 1.4) - 1), cy - half - 0.1, ez),
+                    lights[k % len(lights)], emit=12, segs=6)
+    if lit:  # warm light behind the ground-floor window
+        _glow_box(f"litwin{n}", (1.4, 0.05, 1.3), (wx, y - 0.13, 0.6 + 1.8), (1.0, 0.78, 0.45, 1), 4)
     # garden: hedge, flowers, mailbox
+    if not detail:
+        return
     if rng.random() < 0.7:
         box(f"hedge{n}", (rng.uniform(2.5, 4), 1.1, 1.1), (wx, y - 1.2, 0.55), (0.30, 0.62, 0.28, 1), bevel=0.4)
     if rng.random() < 0.6:
@@ -1055,6 +1102,7 @@ def build_suburb(ox, rng, night=False):
         _car(k, ox + rng.choice((-1, 1)) * rng.uniform(14, 55), -4.6, rng)
     for k in range(9):
         _cloud(k, ox + rng.uniform(-110, 110), rng.uniform(140, 190), rng.uniform(35, 70), rng.uniform(1.2, 2.2), rng)
+    _town_backdrop(ox, rng, y0=34, rows=2, night=night, tag="subbd")
 
 
 # ---------------------------------------------------------------- custom sets (built from the episode JSON)
@@ -1490,6 +1538,14 @@ def build_custom(name, spec, ox, rng):
                 _cloud(f"{name}{k}", ox + rng.uniform(-100, 100), rng.uniform(140, 190), rng.uniform(35, 65), 1.6, rng)
     for i, p in enumerate(spec.get("pieces", [])):
         _build_piece(f"{name}_{i}", p, ox, rng)
+    # outdoor story sets sit in a big town: rows of houses behind them (Jeremy 17.12.2026: "grössere Stadt").
+    # "backdrop": false for places outside any town (open sea, space, the edge of a globe), "snow" for winter.
+    bd = spec.get("backdrop", True)
+    if spec.get("kind", "room") != "room" and bd:
+        far = max([float((p.get("at") or [0, 0])[1]) for p in spec.get("pieces", []) if p.get("type") != "group"] + [10])
+        _town_backdrop(ox, rng, y0=min(far, 40) + 14, rows=2, snow=(bd == "snow"),
+                       night=spec.get("time", "night") == "night", tag=f"{name}_bd",
+                       lights=[NEON[0], NEON[4], NEON[3], NEON[1]] if bd == "snow" else None)
 
 
 # ---------------------------------------------------------------- story-driven pieces

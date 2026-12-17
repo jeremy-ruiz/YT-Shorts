@@ -148,13 +148,17 @@ def validate(ep, cat=None):
         if not isinstance(b.get("line"), int) or not 0 <= b["line"] < len(lines):
             err.append(f"beat {b}: 'line' must be a line index")
     n_lines = len(lines)
+    # Jeremy 17.12. evening: every episode opens on the whole town from far away
+    first = next((ln for ln in lines if ln.get("shots")), None)
+    if first and first["shots"][0].get("camera", "").rstrip("!").split(":")[0] != "establish":
+        err.append("the first shot must be camera 'establish' (the town from far away)")
     # Jeremy 17.12.: the twist at the end must be shocking, not "there's another one"
     tw = ep.get("twist") or {}
     if not tw:
         err.append("add a 'twist': {'believed': what the viewer thought, 'truth': what is really going on, "
                    "'reveal_line': index, 'clue_lines': [indexes in the first third], 'image': what we SEE at the reveal}")
     else:
-        for k in ("believed", "truth", "image"):
+        for k in ("believed", "truth", "image", "camera_idea"):
             if not str(tw.get(k, "")).strip():
                 err.append(f"twist: '{k}' is missing")
         rl = tw.get("reveal_line")

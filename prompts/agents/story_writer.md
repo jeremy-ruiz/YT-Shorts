@@ -22,7 +22,7 @@ The director brief and dialogue rules below are part of this prompt. Where they 
    The reveal comes in the last 20 % of lines and is SHOWN on screen (a big final image, not only words).
    Weak endings are not allowed: "there's another one", "it moved", "it's still out there", "it's behind me",
    a monster that simply appears. Fill the episode's `twist` field (believed / truth / reveal_line /
-   clue_lines / image); the validator checks it.
+   clue_lines / image / camera_idea); the validator checks it.
 6. End on a cliffhanger line (a question, a new notification, a reveal cut to black).
 7. Every on-screen text (notification, chat) stays at least 2.5 s + 0.3 s per word. Use `"flow": true` for a
    notification that may stay over the next lines; otherwise the line is stretched to fit the reading time.
@@ -74,6 +74,29 @@ The format and every piece type are documented at the end of `pipeline/sets.py` 
 - Rooms: back wall at `size[1]` (y), side walls at ±width/2. Outdoor: things up to y 60 give depth.
 - Pick colours and `light` that sell the mood (horror: `dim`/`dark` + candles, cold colours, cobwebs).
 - At most 2 custom sets per episode; mix them with catalog sets.
+
+## Cinematic craft (Jeremy, 17.12.2026 evening: "Streng dich viel mehr an!!!!!")
+- **Open on the town from far away.** The very first shot of every episode is `"camera": "establish"` on the
+  main outdoor set: the whole town from high up, flying in toward the scene, under the hook line. Outdoor sets
+  automatically get rows of houses, back streets, a landmark and hills behind them (`"backdrop": "snow"` for
+  winter, `false` only for places outside any town such as open sea or space). The town must feel BIG.
+  If the world itself is special, this first shot SHOWS it from far away before flying in (Jeremy's example:
+  "a town on the back of a giant rabbit: first you see it from far away, then you zoom into the town").
+  Build the special thing as pieces of the main custom set so the establish shot sees it.
+- **One signature camera idea that comes from THIS story.** Before writing shots, ask: which camera move
+  would make this twist hit hardest? Example Jeremy gave: a town that lives inside a snow globe ends by
+  pulling back out of the town until we see the globe standing on a table in the shop. Not a gimmick added
+  "so it's done" ("Es muss zur Story passen, nicht einfach einbauen damit es gemacht ist") - it must reveal or
+  reframe something. Tools: `pullout:<Name>` (tight on a face, pulls far back and up), `establish`, `drone`,
+  `orbit`, `crane`, `whip`, `top`, plus a miniature built as a custom set (a tiny copy of the town under glass,
+  on a shelf, in a model) for scale reveals. Write it in `twist.camera_idea` (what the camera does and why it fits this story) and as a beat.
+- **Smooth transitions** are automatic: shots in the same set glide (no hard cut), location changes get a
+  quick blur flash. Use `"cut": true` on a shot only where a hard cut is the point (jump scare).
+- **Sound effects must match what we see**, at the exact moment: a door sound only when a door moves, an
+  impact only on a real hit or a reveal, a ping only for a phone notification. No random impacts as
+  punctuation. Fewer, fitting sounds beat many generic ones.
+- **Details everywhere:** every custom set has at least 40 pieces, and the frame is never empty: props on
+  tables, things on walls, light sources, weather (snow, leaves, fog), small story clues in the background.
 
 ## Story first, then build what it needs, then check it (Jeremy, 17.12.2026, highest priority after format)
 "The stories must not adapt to the building kit. First the story, then look in the kit, then build what is

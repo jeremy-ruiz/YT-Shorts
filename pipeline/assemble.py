@@ -246,7 +246,22 @@ def main():
     inputs, chain, last = [], [], "[base]"
     # base toy-look grade: punchier colours than the raw Cycles output (reference channels are very saturated)
     sat = ep.get("saturation", 1.3)
-    chain.append(f"[0:v]scale={W}:{H}:flags=lanczos,setsar=1,eq=saturation={sat}:contrast=1.06[base]")
+    chain.append(f"[0:v]scale={W}:{H}:flags=lanczos,setsar=1,eq=saturation={sat}:contrast=1.06[base0]")
+    # cuts to another location get a short blur + light flash instead of a hard cut (Jeremy 17.12.2026)
+    cuts = []
+    prev = None
+    for s in timing["shots"]:
+        sh = ep["lines"][s["line"]]["shots"][s["shot"]]
+        st = sh.get("set", ep.get("set", "town"))
+        if prev is not None and st != prev and s["start"] > 0.2:
+            cuts.append(s["start"])
+        prev = st
+    if cuts:
+        win = "+".join(f"between(t,{c - 0.09:.3f},{c + 0.09:.3f})" for c in cuts)
+        flash = "+".join(f"0.18*max(0,1-abs(t-{c:.3f})/0.12)" for c in cuts)
+        chain.append(f"[base0]gblur=sigma=14:enable='{win}',eq=brightness='{flash}':eval=frame[base]")
+    else:
+        chain.append("[base0]null[base]")
     # camera-footage look ("grade": "camcorder"): grey-green, grainy, blinking REC + timestamp
     font = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
     for gi, s in enumerate(timing["shots"]):

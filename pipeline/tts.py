@@ -77,6 +77,11 @@ class Chatterbox:
         cfg = max(0.18, cfg - boost * 0.3)  # slower, more drawn-out delivery on the hook
         if len(text.split()) <= 3 and not boost:  # very short lines + strong emotion make Chatterbox babble
             ex, cfg = min(ex, 0.9), max(cfg, 0.4)
+        # Jeremy 17.12.2026: "meistens bugt die Stimme am Anfang" - very high exaggeration makes Chatterbox
+        # stutter/garble, worst on the first lines (strongest emotion). Cap it, and the opening lines harder.
+        ex = min(ex, 1.05)
+        if (line or {}).get("_index", 99) <= 2:
+            ex, cfg = min(ex, 0.85), max(cfg, 0.35)
         ex = max(0.4, ex - 0.12 * attempt)  # each retry acts a little calmer (voice check still applies)
         wav = self.m.generate(text, audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg)
         return resample(wav.squeeze(0).numpy(), self.m.sr)
@@ -133,6 +138,18 @@ def synth(engine, voices, line):
         if not best[2]:
             FAILED.append(line["text"])
             print(f"ERROR: no clean take after {MAX_TRIES} tries: {line['text']!r}")
+    # trim the noisy lead-in some takes start with, and fade edges so no click/garble at the start
+    if len(audio) > SR // 2:
+        env = np.abs(audio)
+        thr = max(0.02, float(np.percentile(env, 90)) * 0.08)
+        idx = np.where(env > thr)[0]
+        if len(idx):
+            audio = audio[max(0, idx[0] - int(0.03 * SR)):]
+        n = min(len(audio) // 4, int(0.025 * SR))
+        if n > 1:
+            audio = audio.copy()
+            audio[:n] *= np.linspace(0, 1, n)
+            audio[-n:] *= np.linspace(1, 0, n)
     # even out loudness between lines and characters (whispers stay a bit quieter)
     rms = float(np.sqrt(np.mean(audio ** 2))) if len(audio) else 0.0
     if rms > 1e-4:
@@ -148,9 +165,12 @@ def main():
     os.makedirs(os.path.join(out_dir, "lines"), exist_ok=True)
     ep = episode.load(ep_path)
     # Jeremy 17.12.2026: whole video acted like the hook sample but less (10:08 "too exaggerated, a bit less")
+    spoken_k = 0
     for l in ep["lines"]:
         if l.get("speaker"):
             l.setdefault("_boost", 0.15)
+            spoken_k += 1
+            l["_index"] = spoken_k
     name = os.environ.get("TTS_ENGINE", VOICES.get("engine", "kokoro"))
     voices = VOICES[name]
     engine = None
