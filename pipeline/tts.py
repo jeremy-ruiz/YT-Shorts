@@ -72,10 +72,10 @@ class Chatterbox:
         if ref and not os.path.isabs(ref):
             ref = os.path.join(HERE, "..", ref)
         ex, cfg = episode.EMOTIONS[episode.emotion(line or {})]
-        ex = min(1.2, ex * voice.get("intensity", 1.0))
+        ex = min(1.4, ex * voice.get("intensity", 1.0))
         if len(text.split()) <= 3:  # very short lines + strong emotion make Chatterbox babble
-            ex, cfg = min(ex, 0.7), max(cfg, 0.45)
-        ex = max(0.3, ex - 0.1 * attempt)  # each retry acts a little calmer
+            ex, cfg = min(ex, 0.9), max(cfg, 0.4)
+        ex = max(0.4, ex - 0.12 * attempt)  # each retry acts a little calmer (voice check still applies)
         wav = self.m.generate(text, audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg)
         return resample(wav.squeeze(0).numpy(), self.m.sr)
 

@@ -79,6 +79,13 @@ Then make it creepy: the rule has a price, something in that world is wrong, the
 - Ground/floor: `"floor_pattern": "tiles" | "planks" | "checker" | "stone"` (checker + red `floor` = picnic
   tablecloth). Use strong, saturated colours; the look is bright and toy-like even when the story is creepy.
 
+## Voice acting (Jeremy, 17.12.2026: "the voice needs even more emphasis")
+Give EVERY line an `emotion` and vary it from line to line, so Milo sounds like a gripping storyteller, not a
+reader: `story` for normal narration, `creepy`/`mysterious` for the eerie rule and the build-up, `whisper`
+before a reveal, `shocked`/`excited`/`angry` on the big beats. Never more than two lines in a row with the
+same emotion. Write for the ear: short punchy sentences, a dash or "…" for a dramatic pause, and put the
+1–2 key words of a line in CAPS (they get stressed and highlighted). Questions and "!" also lift the voice.
+
 ## Output
 Reply with one JSON object only (no prose), in the same structure as the example episode you are given:
 `id`, `title` (≤ 70 chars, curiosity, no clickbait lies), `thumbnail_text`, `description` (2 short lines + a

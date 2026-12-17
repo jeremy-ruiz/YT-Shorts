@@ -72,9 +72,11 @@ def overlay_need(line):
 
 # How strongly a line is acted: (exaggeration, cfg_weight) for Chatterbox.
 # Higher exaggeration = more emotion; lower cfg_weight = slower, more dramatic delivery.
-EMOTIONS = {
-    "calm": (0.45, 0.5), "whisper": (0.3, 0.5), "sad": (0.35, 0.45), "nervous": (0.6, 0.4),
-    "excited": (0.85, 0.3), "angry": (0.95, 0.3), "shocked": (0.8, 0.35), "laugh": (0.9, 0.3),
+EMOTIONS = {  # 17.12.2026 Jeremy: "more emphasis" -> everything acted ~40% stronger, a bit slower
+    "calm": (0.65, 0.4), "whisper": (0.45, 0.4), "sad": (0.55, 0.35), "nervous": (0.8, 0.35),
+    "excited": (1.05, 0.28), "angry": (1.15, 0.28), "shocked": (1.0, 0.3), "laugh": (1.05, 0.28),
+    # storytelling narration: lively, rising/falling melody; creepy: slow, low, leaning in
+    "story": (0.8, 0.35), "creepy": (0.75, 0.25), "mysterious": (0.7, 0.3),
 }
 
 
@@ -90,4 +92,4 @@ def emotion(line):
         return "excited"
     if "?" in text:
         return "shocked" if len(text.split()) <= 4 else "nervous"
-    return "calm"
+    return "story"

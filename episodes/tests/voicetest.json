@@ -1,0 +1,118 @@
+{
+ "id": "voicetest",
+ "title": "The campfire grants your wish\u2026 to the person across from you \ud83d\udd25",
+ "thumbnail_text": "WRONG PERSON?!",
+ "description": "In Brickhollow, the Founders' campfire grants one wish a year. Catch: it goes to whoever sits across from you.\n\nNew Brickhollow story every day. Who would YOU want across from you?",
+ "tags": [
+  "brickhollow",
+  "story",
+  "animation",
+  "plot twist",
+  "campfire",
+  "wish",
+  "crush",
+  "in this town"
+ ],
+ "set": "forest",
+ "time": "night",
+ "music": "tense",
+ "tail": 1.6,
+ "lines": [
+  {
+   "speaker": "Milo",
+   "text": "In this town, if you hear your name at NIGHT... you NEVER answer.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "talk"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I always thought it was just a story grown-ups tell kids.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "talk"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Until last Tuesday. Three in the morning. Someone whispered... MILO.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "talk"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And the voice? It sounded EXACTLY like my mom.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "talk"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "But my mom was standing right NEXT to me!",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "talk"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So who was calling me from the basement?",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "talk"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
