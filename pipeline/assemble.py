@@ -100,8 +100,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             pop = "{\\fscx70\\fscy70\\t(0,70,\\fscx108\\fscy108)\\t(70,140,\\fscx100\\fscy100)}"
             out.append(f"Dialogue: 0,{ts(t)},{ts(t + d - 0.02)},Cap,,0,0,0,,{pos}{pop}{' '.join(parts)}\n")
             t += d
-    font = CAPTION_FONT if os.path.isdir(FONTS_DIR) and any(
-        f.lower().endswith(".ttf") for f in os.listdir(FONTS_DIR)) else "DejaVu Sans"
+    font = "DejaVu Sans"
+    ttfs = sorted(f for f in os.listdir(FONTS_DIR) if f.lower().endswith(".ttf")) if os.path.isdir(FONTS_DIR) else []
+    if ttfs:
+        font = os.environ.get("BH_CAPTION_FONT") or CAPTION_FONT
+        try:  # use the downloaded font's real family name
+            fam = subprocess.run(["fc-scan", "--format", "%{family[0]}", os.path.join(FONTS_DIR, ttfs[0])],
+                                 capture_output=True, text=True, timeout=20).stdout.strip()
+            font = fam or font
+        except Exception:
+            pass
     return "".join(out).replace("{FONT}", font)
 
 
@@ -167,8 +175,9 @@ def mix_audio(ep, timing, build):
             m = m[:n].copy()
             fade_in = int(0.3 * SR)
             m[:fade_in] *= np.linspace(0, 1, fade_in)
-            open(os.path.join(build, "credits.txt"), "w").write(credit + "\n")
-            print(credit)
+            if credit:
+                open(os.path.join(build, "credits.txt"), "w").write(credit + "\n")
+                print(credit)
         else:
             m = sfx.music(ep["music"], dur)
         music[: min(n, len(m))] = m[:n]
