@@ -1,46 +1,53 @@
 {
-  "_license": "Kevin MacLeod (incompetech.com), Creative Commons: By Attribution 4.0. Credit is added to each video description automatically.",
-  "_base": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/",
-  "aliases": {
-    "tense": "mystery",
-    "secret": "mystery",
-    "funny": "comedy",
-    "scary": "horror",
-    "emotional": "sad",
-    "hype": "action",
-    "eerie": "eerie",
-    "mysterious": "eerie",
-    "spooky": "eerie"
-  },
-  "moods": {
-    "mystery": [
-      "Investigations",
-      "Hidden Agenda"
-    ],
-    "comedy": [
-      "Sneaky Snitch",
-      "Monkeys Spinning Monkeys",
-      "Fluffing a Duck"
-    ],
-    "horror": [
-      "Darkest Child",
-      "Ossuary 6 - Air"
-    ],
-    "sad": [
-      "Heartbreaking",
-      "Lightless Dawn"
-    ],
-    "action": [
-      "Volatile Reaction",
-      "Hitman"
-    ],
-    "eerie": [
-      "Myst on the Moor",
-      "Dark Fog",
-      "Ghost Story",
-      "Unseen Horrors",
-      "Echoes of Time v2",
-      "Investigations"
-    ]
+ "_license": "Kevin MacLeod (incompetech.com), Creative Commons: By Attribution 4.0. Credit is added to each video description automatically.",
+ "_base": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/",
+ "aliases": {
+  "tense": "mystery",
+  "secret": "mystery",
+  "funny": "comedy",
+  "scary": "horror",
+  "emotional": "sad",
+  "hype": "action",
+  "eerie": "eerie",
+  "mysterious": "eerie",
+  "spooky": "eerie"
+ },
+ "moods": {
+  "mystery": [
+   "Investigations",
+   "Hidden Agenda"
+  ],
+  "comedy": [
+   "Sneaky Snitch",
+   "Monkeys Spinning Monkeys",
+   "Fluffing a Duck"
+  ],
+  "horror": [
+   "Darkest Child",
+   "Ossuary 6 - Air"
+  ],
+  "sad": [
+   "Heartbreaking",
+   "Lightless Dawn"
+  ],
+  "action": [
+   "Volatile Reaction",
+   "Hitman"
+  ],
+  "eerie": [
+   "Myst on the Moor",
+   "Dark Fog",
+   "Ghost Story",
+   "Unseen Horrors",
+   "Echoes of Time v2",
+   "Investigations"
+  ]
+ },
+ "local": {
+  "default": {
+   "file": "music/local/story_bg.mp3",
+   "credit": null,
+   "_note": "Jeremy 17.12.2026: use this sound in the background of every episode (from a TikTok 'free to use, no need to credit'; origin unverified)"
   }
+ }
 }
