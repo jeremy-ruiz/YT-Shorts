@@ -1,0 +1,87 @@
+{
+ "fps": 24,
+ "duration": 19.583333333333332,
+ "engine": "chatterbox",
+ "lines": [
+  {
+   "start": 0.0,
+   "end": 3.75,
+   "speech_end": 3.625,
+   "speaker": "Milo",
+   "text": "In this town, if you hear your name at NIGHT... you NEVER answer."
+  },
+  {
+   "start": 3.75,
+   "end": 6.333333333333333,
+   "speech_end": 6.208333333333333,
+   "speaker": "Milo",
+   "text": "I always thought it was just a story grown-ups tell kids."
+  },
+  {
+   "start": 6.333333333333333,
+   "end": 10.25,
+   "speech_end": 10.125,
+   "speaker": "Milo",
+   "text": "Until last Tuesday. Three in the morning. Someone whispered... MILO."
+  },
+  {
+   "start": 10.25,
+   "end": 13.25,
+   "speech_end": 13.125,
+   "speaker": "Milo",
+   "text": "And the voice? It sounded EXACTLY like my mom."
+  },
+  {
+   "start": 13.25,
+   "end": 16.083333333333332,
+   "speech_end": 15.958333333333334,
+   "speaker": "Milo",
+   "text": "But my mom was standing right NEXT to me!"
+  },
+  {
+   "start": 16.083333333333332,
+   "end": 19.583333333333332,
+   "speech_end": 18.0,
+   "speaker": "Milo",
+   "text": "So who was calling me from the basement?"
+  }
+ ],
+ "shots": [
+  {
+   "start": 0.0,
+   "end": 3.75,
+   "line": 0,
+   "shot": 0
+  },
+  {
+   "start": 3.75,
+   "end": 6.333333333333333,
+   "line": 1,
+   "shot": 0
+  },
+  {
+   "start": 6.333333333333333,
+   "end": 10.25,
+   "line": 2,
+   "shot": 0
+  },
+  {
+   "start": 10.25,
+   "end": 13.25,
+   "line": 3,
+   "shot": 0
+  },
+  {
+   "start": 13.25,
+   "end": 16.083333333333332,
+   "line": 4,
+   "shot": 0
+  },
+  {
+   "start": 16.083333333333332,
+   "end": 19.583333333333332,
+   "line": 5,
+   "shot": 0
+  }
+ ]
+}
