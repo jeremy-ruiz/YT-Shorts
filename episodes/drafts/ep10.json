@@ -1,0 +1,2240 @@
+{
+ "id": "ep10",
+ "title": "In this town, we live inside a snow globe... never touch the glass",
+ "thumbnail_text": "SHE TOUCHED IT",
+ "description": "In Brickhollow it snows every day, because the whole town is inside a snow globe.\n\nNew Brickhollow story every day. Would YOU touch the glass?",
+ "tags": [
+  "brickhollow",
+  "story",
+  "animation",
+  "in this town",
+  "snow globe",
+  "creepy",
+  "winter",
+  "plot twist"
+ ],
+ "set": "globe_edge",
+ "time": "night",
+ "music": "eerie",
+ "tail": 1.6,
+ "custom_sets": {
+  "globe_edge": {
+   "kind": "outdoor",
+   "time": "night",
+   "floor": [
+    0.93,
+    0.95,
+    1.0
+   ],
+   "pieces": [
+    {
+     "type": "glow",
+     "size": [
+      0.18,
+      0.15,
+      34
+     ],
+     "at": [
+      -48,
+      29.714570815285587,
+      17
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1.0
+     ],
+     "strength": 1.5
+    },
+    {
+     "type": "glow",
+     "size": [
+      0.18,
+      0.15,
+      34
+     ],
+     "at": [
+      -42,
+      26.499202568807362,
+      17
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1.0
+     ],
+     "strength": 1.5
+    },
+    {
+     "type": "glow",
+     "size": [
+      0.18,
+      0.15,
+      34
+     ],
+     "at": [
+      -36,
+      23.548561785700677,
+      17
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1.0
+     ],
+     "strength": 1.5
+    },
+    {
+     "type": "glow",
+     "size": [
+      0.18,
+      0.15,
+      34
+     ],
+     "at": [
+      -30,
+      20.8795834132113,
+      17
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1.0
+     ],
+     "strength": 1.5
+    },
+    {
+     "type": "glow",
+     "size": [
+      0.18,
+      0.15,
+      34
+     ],
+     "at": [
+      -24,
+      18.51375210398577,
+      17
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1.0
+     ],
+     "strength": 1.5
+    },
+    {
+     "type": "glow",
+     "size": [
+      0.18,
+      0.15,
+      34
+     ],
+     "at": [
+      -18,
+      16.479727680877172,
+      17
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1.0
+     ],
+     "strength": 1.5
+    },
+    {
+     "type": "glow",
+     "size": [
+      0.18,
+      0.15,
+      34
+     ],
+     "at": [
+      -12,
+      14.818859879812479,
+      17
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1.0
+     ],
+     "strength": 1.5
+    },
+    {
+     "type": "glow",
+     "size": [
+      0.18,
+      0.15,
+      34
+     ],
+     "at": [
+      -6,
+      13.6,
+      17
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1.0
+     ],
+     "strength": 1.5
+    },
+    {
+     "type": "glow",
+     "size": [
+      0.18,
+      0.15,
+      34
+     ],
+     "at": [
+      0,
+      13.0,
+      17
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1.0
+     ],
+     "strength": 1.5
+    },
+    {
+     "type": "glow",
+     "size": [
+      0.18,
+      0.15,
+      34
+     ],
+     "at": [
+      6,
+      13.6,
+      17
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1.0
+     ],
+     "strength": 1.5
+    },
+    {
+     "type": "glow",
+     "size": [
+      0.18,
+      0.15,
+      34
+     ],
+     "at": [
+      12,
+      14.818859879812479,
+      17
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1.0
+     ],
+     "strength": 1.5
+    },
+    {
+     "type": "glow",
+     "size": [
+      0.18,
+      0.15,
+      34
+     ],
+     "at": [
+      18,
+      16.479727680877172,
+      17
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1.0
+     ],
+     "strength": 1.5
+    },
+    {
+     "type": "glow",
+     "size": [
+      0.18,
+      0.15,
+      34
+     ],
+     "at": [
+      24,
+      18.51375210398577,
+      17
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1.0
+     ],
+     "strength": 1.5
+    },
+    {
+     "type": "glow",
+     "size": [
+      0.18,
+      0.15,
+      34
+     ],
+     "at": [
+      30,
+      20.8795834132113,
+      17
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1.0
+     ],
+     "strength": 1.5
+    },
+    {
+     "type": "glow",
+     "size": [
+      0.18,
+      0.15,
+      34
+     ],
+     "at": [
+      36,
+      23.548561785700677,
+      17
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1.0
+     ],
+     "strength": 1.5
+    },
+    {
+     "type": "glow",
+     "size": [
+      0.18,
+      0.15,
+      34
+     ],
+     "at": [
+      42,
+      26.499202568807362,
+      17
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1.0
+     ],
+     "strength": 1.5
+    },
+    {
+     "type": "glow",
+     "size": [
+      0.18,
+      0.15,
+      34
+     ],
+     "at": [
+      48,
+      29.714570815285587,
+      17
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1.0
+     ],
+     "strength": 1.5
+    },
+    {
+     "type": "glow",
+     "size": [
+      100,
+      0.12,
+      0.15
+     ],
+     "at": [
+      0,
+      13,
+      6
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1.0
+     ],
+     "strength": 1.2
+    },
+    {
+     "type": "glow",
+     "size": [
+      100,
+      0.12,
+      0.15
+     ],
+     "at": [
+      0,
+      13,
+      16
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1.0
+     ],
+     "strength": 1.2
+    },
+    {
+     "type": "glow",
+     "size": [
+      100,
+      0.12,
+      0.15
+     ],
+     "at": [
+      0,
+      13,
+      26
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1.0
+     ],
+     "strength": 1.2
+    },
+    {
+     "type": "sphere",
+     "r": 9,
+     "at": [
+      0,
+      46,
+      11
+     ],
+     "color": [
+      0.97,
+      0.97,
+      0.97
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 4.3,
+     "at": [
+      0,
+      38.5,
+      11
+     ],
+     "color": [
+      0.35,
+      0.55,
+      0.95
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 2.1,
+     "at": [
+      0,
+      35.0,
+      11
+     ],
+     "color": [
+      0.02,
+      0.02,
+      0.03
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      23,
+      1.2,
+      1.2
+     ],
+     "at": [
+      0,
+      34,
+      21.5
+     ],
+     "color": [
+      0.1,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      23,
+      1.2,
+      1.2
+     ],
+     "at": [
+      0,
+      34,
+      0.5
+     ],
+     "color": [
+      0.1,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      1.2,
+      1.2,
+      22
+     ],
+     "at": [
+      -11,
+      34,
+      11
+     ],
+     "color": [
+      0.1,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      1.2,
+      1.2,
+      22
+     ],
+     "at": [
+      11,
+      34,
+      11
+     ],
+     "color": [
+      0.1,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      0,
+      25,
+      16
+     ],
+     "power": 3000,
+     "color": [
+      0.8,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "pine",
+     "at": [
+      -14,
+      6
+     ],
+     "scale": 1.6,
+     "color": [
+      0.1,
+      0.35,
+      0.22
+     ]
+    },
+    {
+     "type": "pine",
+     "at": [
+      15,
+      7
+     ],
+     "scale": 1.8,
+     "color": [
+      0.1,
+      0.35,
+      0.22
+     ]
+    },
+    {
+     "type": "pine",
+     "at": [
+      -22,
+      4
+     ],
+     "scale": 2.0,
+     "color": [
+      0.1,
+      0.35,
+      0.22
+     ]
+    },
+    {
+     "type": "pine",
+     "at": [
+      23,
+      5
+     ],
+     "scale": 1.7,
+     "color": [
+      0.1,
+      0.35,
+      0.22
+     ]
+    },
+    {
+     "type": "pine",
+     "at": [
+      -7,
+      9
+     ],
+     "scale": 1.2,
+     "color": [
+      0.1,
+      0.35,
+      0.22
+     ]
+    },
+    {
+     "type": "pine",
+     "at": [
+      8,
+      9.5
+     ],
+     "scale": 1.3,
+     "color": [
+      0.1,
+      0.35,
+      0.22
+     ]
+    },
+    {
+     "type": "sign",
+     "at": [
+      -4.5,
+      5.5,
+      0
+     ],
+     "text": "TOWN LIMIT"
+    },
+    {
+     "type": "fence",
+     "at": [
+      0,
+      8,
+      0
+     ],
+     "length": 22
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      -10,
+      4,
+      0
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      10,
+      4,
+      0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      2.570493408836885,
+      5.431112437400917
+     ],
+     "size": 0.9046639107941292,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      -10.580463642977938,
+      8.50657001085856
+     ],
+     "size": 1.0765122107734117,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      5.525011220442327,
+      3.281836452150557
+     ],
+     "size": 0.8644685517479471,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      -6.200178781604647,
+      3.999973413491203
+     ],
+     "size": 1.166971836402138,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      17.87605173142039,
+      2.3564510596034642
+     ],
+     "size": 1.1021127261004038,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      3.7148619948546617,
+      5.052847887352943
+     ],
+     "size": 0.6985327525347006,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      6.298734496858415,
+      5.654649208466445
+     ],
+     "size": 0.9801030398322162,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      5.826467521884641,
+      3.0638251576977025
+     ],
+     "size": 1.0374864697607933,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "bubbles",
+     "at": [
+      11.57791797626858,
+      9.78571712283443,
+      2
+     ],
+     "count": 18
+    },
+    {
+     "type": "bubbles",
+     "at": [
+      2.719843693121014,
+      3.3098244300523465,
+      2
+     ],
+     "count": 18
+    },
+    {
+     "type": "bubbles",
+     "at": [
+      -11.902676540198222,
+      3.937807689343937,
+      2
+     ],
+     "count": 18
+    },
+    {
+     "type": "bubbles",
+     "at": [
+      10.584054513500018,
+      5.120023934203506,
+      2
+     ],
+     "count": 18
+    }
+   ]
+  },
+  "gift_shop": {
+   "kind": "room",
+   "size": [
+    24,
+    12,
+    10
+   ],
+   "wall": [
+    0.45,
+    0.3,
+    0.35
+   ],
+   "floor": [
+    0.5,
+    0.33,
+    0.2
+   ],
+   "floor_pattern": "planks",
+   "light": "dim",
+   "pieces": [
+    {
+     "type": "shelf",
+     "at": [
+      -8,
+      10.5
+     ],
+     "color": [
+      0.45,
+      0.3,
+      0.2
+     ]
+    },
+    {
+     "type": "shelf",
+     "at": [
+      -4.5,
+      10.5
+     ],
+     "color": [
+      0.45,
+      0.3,
+      0.2
+     ]
+    },
+    {
+     "type": "shelf",
+     "at": [
+      4.5,
+      10.5
+     ],
+     "color": [
+      0.45,
+      0.3,
+      0.2
+     ]
+    },
+    {
+     "type": "shelf",
+     "at": [
+      8,
+      10.5
+     ],
+     "color": [
+      0.45,
+      0.3,
+      0.2
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.35,
+     "at": [
+      -8.8,
+      9.6,
+      2.5
+     ],
+     "color": [
+      0.78,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.35,
+     "at": [
+      -7.2,
+      9.6,
+      2.5
+     ],
+     "color": [
+      0.78,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.35,
+     "at": [
+      -8.8,
+      9.6,
+      3.9
+     ],
+     "color": [
+      0.78,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.35,
+     "at": [
+      -7.2,
+      9.6,
+      3.9
+     ],
+     "color": [
+      0.78,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.35,
+     "at": [
+      -8.8,
+      9.6,
+      5.3
+     ],
+     "color": [
+      0.78,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.35,
+     "at": [
+      -7.2,
+      9.6,
+      5.3
+     ],
+     "color": [
+      0.78,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.35,
+     "at": [
+      -5.3,
+      9.6,
+      2.5
+     ],
+     "color": [
+      0.78,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.35,
+     "at": [
+      -3.7,
+      9.6,
+      2.5
+     ],
+     "color": [
+      0.78,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.35,
+     "at": [
+      -5.3,
+      9.6,
+      3.9
+     ],
+     "color": [
+      0.78,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.35,
+     "at": [
+      -3.7,
+      9.6,
+      3.9
+     ],
+     "color": [
+      0.78,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.35,
+     "at": [
+      -5.3,
+      9.6,
+      5.3
+     ],
+     "color": [
+      0.78,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.35,
+     "at": [
+      -3.7,
+      9.6,
+      5.3
+     ],
+     "color": [
+      0.78,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.35,
+     "at": [
+      3.7,
+      9.6,
+      2.5
+     ],
+     "color": [
+      0.78,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.35,
+     "at": [
+      5.3,
+      9.6,
+      2.5
+     ],
+     "color": [
+      0.78,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.35,
+     "at": [
+      3.7,
+      9.6,
+      3.9
+     ],
+     "color": [
+      0.78,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.35,
+     "at": [
+      5.3,
+      9.6,
+      3.9
+     ],
+     "color": [
+      0.78,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.35,
+     "at": [
+      3.7,
+      9.6,
+      5.3
+     ],
+     "color": [
+      0.78,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.35,
+     "at": [
+      5.3,
+      9.6,
+      5.3
+     ],
+     "color": [
+      0.78,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.35,
+     "at": [
+      7.2,
+      9.6,
+      2.5
+     ],
+     "color": [
+      0.78,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.35,
+     "at": [
+      8.8,
+      9.6,
+      2.5
+     ],
+     "color": [
+      0.78,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.35,
+     "at": [
+      7.2,
+      9.6,
+      3.9
+     ],
+     "color": [
+      0.78,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.35,
+     "at": [
+      8.8,
+      9.6,
+      3.9
+     ],
+     "color": [
+      0.78,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.35,
+     "at": [
+      7.2,
+      9.6,
+      5.3
+     ],
+     "color": [
+      0.78,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.35,
+     "at": [
+      8.8,
+      9.6,
+      5.3
+     ],
+     "color": [
+      0.78,
+      0.9,
+      1.0
+     ]
+    },
+    {
+     "type": "table",
+     "at": [
+      -6,
+      4
+     ],
+     "color": [
+      0.55,
+      0.35,
+      0.2
+     ]
+    },
+    {
+     "type": "table",
+     "at": [
+      6,
+      4
+     ],
+     "color": [
+      0.55,
+      0.35,
+      0.2
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 0.45,
+     "h": 0.4,
+     "at": [
+      -7,
+      4,
+      2.7
+     ],
+     "color": [
+      0.4,
+      0.25,
+      0.15
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.6,
+     "at": [
+      -7,
+      4,
+      3.4
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1.0
+     ]
+    },
+    {
+     "type": "candle",
+     "at": [
+      -6.4,
+      4.6,
+      2.5
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 0.45,
+     "h": 0.4,
+     "at": [
+      -5,
+      4,
+      2.7
+     ],
+     "color": [
+      0.4,
+      0.25,
+      0.15
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.6,
+     "at": [
+      -5,
+      4,
+      3.4
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1.0
+     ]
+    },
+    {
+     "type": "candle",
+     "at": [
+      -4.4,
+      4.6,
+      2.5
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 0.45,
+     "h": 0.4,
+     "at": [
+      5,
+      4,
+      2.7
+     ],
+     "color": [
+      0.4,
+      0.25,
+      0.15
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.6,
+     "at": [
+      5,
+      4,
+      3.4
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1.0
+     ]
+    },
+    {
+     "type": "candle",
+     "at": [
+      5.6,
+      4.6,
+      2.5
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 0.45,
+     "h": 0.4,
+     "at": [
+      7,
+      4,
+      2.7
+     ],
+     "color": [
+      0.4,
+      0.25,
+      0.15
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.6,
+     "at": [
+      7,
+      4,
+      3.4
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1.0
+     ]
+    },
+    {
+     "type": "candle",
+     "at": [
+      7.6,
+      4.6,
+      2.5
+     ]
+    },
+    {
+     "type": "text",
+     "text": "GIFTS & GLOBES",
+     "at": [
+      0,
+      11.7,
+      8.2
+     ],
+     "size": 1.0,
+     "color": [
+      1.0,
+      0.85,
+      0.5
+     ],
+     "strength": 1.5
+    },
+    {
+     "type": "clock",
+     "at": [
+      0,
+      11.7,
+      6.0
+     ]
+    },
+    {
+     "type": "window",
+     "at": [
+      -10.5,
+      11.7,
+      5
+     ],
+     "w": 2.5,
+     "h": 3
+    },
+    {
+     "type": "crate",
+     "at": [
+      9,
+      7
+     ]
+    },
+    {
+     "type": "crate",
+     "at": [
+      9.5,
+      8.6
+     ]
+    },
+    {
+     "type": "crate",
+     "at": [
+      -9.5,
+      7
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      6,
+      1.5,
+      2.4
+     ],
+     "at": [
+      0,
+      8,
+      1.2
+     ],
+     "color": [
+      0.45,
+      0.28,
+      0.18
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.75,
+     "at": [
+      0,
+      8,
+      3.2
+     ],
+     "color": [
+      0.85,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 0.55,
+     "h": 0.4,
+     "at": [
+      0,
+      8,
+      2.6
+     ],
+     "color": [
+      0.85,
+      0.7,
+      0.2
+     ]
+    },
+    {
+     "type": "cobweb",
+     "at": [
+      -9.5,
+      11,
+      9
+     ]
+    },
+    {
+     "type": "cobweb",
+     "at": [
+      9.5,
+      11,
+      9
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      0,
+      6,
+      7
+     ],
+     "power": 350,
+     "color": [
+      1.0,
+      0.75,
+      0.45
+     ]
+    }
+   ]
+  }
+ },
+ "lines": [
+  {
+   "speaker": null,
+   "duration": 0.6,
+   "shots": [
+    {
+     "set": "globe_edge",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "shock",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "impact",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "My best friend touched the glass.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "globe_edge",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "shock",
+       "face": "front"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The next morning, NOBODY remembered her.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "globe_edge",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "nervous",
+       "face": "away"
+      }
+     },
+     "sfx": [
+      [
+       "whoosh",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "In this town, it snows every single day. And there's a reason.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "drone",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "walk",
+       "face": "right",
+       "to": 1
+      },
+      "Juno": {
+       "x": 3,
+       "action": "walk",
+       "face": "right",
+       "to": 5
+      }
+     },
+     "sfx": [
+      [
+       "whoosh",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "We live INSIDE a snow globe.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "globe_edge",
+     "camera": "crane",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "look_up",
+       "face": "away"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Every few weeks the sky SHAKES. Everything flips upside down. Then it snows again.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "shock",
+       "face": "front"
+      },
+      "Juno": {
+       "x": 2.5,
+       "action": "shock",
+       "face": "left"
+      }
+     },
+     "grade": "dream",
+     "sfx": [
+      [
+       "impact",
+       0.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Nobody knows who shakes it. Grandpa Bix says it's better not to ask.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "dolly",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "idle",
+       "face": "right"
+      },
+      "Bix": {
+       "x": 2.5,
+       "action": "talk",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And there's one rule. Never, EVER touch the glass.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "globe_edge",
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "whisper",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 2.5,
+       "action": "idle",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "It's just a wall, Milo. Watch.",
+   "emotion": "excited",
+   "shots": [
+    {
+     "set": "globe_edge",
+     "camera": "two",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "nervous",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 2.5,
+       "action": "smirk",
+       "face": "front"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "She put her whole hand right on it.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "globe_edge",
+     "camera": "medium:Juno",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "shock",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 2.5,
+       "action": "point",
+       "face": "front"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And something on the other side... BLINKED.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "globe_edge",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "shock",
+       "face": "away"
+      },
+      "Juno": {
+       "x": 2.5,
+       "action": "shock",
+       "face": "away"
+      }
+     },
+     "sfx": [
+      [
+       "riser",
+       0
+      ],
+      [
+       "impact",
+       1.2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "We ran. I walked her home. I swear she was fine.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "dolly",
+     "actors": {
+      "Milo": {
+       "x": -3,
+       "action": "run",
+       "face": "right",
+       "to": 1
+      },
+      "Juno": {
+       "x": 1,
+       "action": "run",
+       "face": "right",
+       "to": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Next morning, her seat in class was empty.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "set": "classroom",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "sit",
+       "face": "front"
+      },
+      "Student1": {
+       "x": 4,
+       "action": "sit",
+       "face": "front",
+       "y": 4
+      },
+      "Student3": {
+       "x": -6,
+       "action": "sit",
+       "face": "front",
+       "y": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I asked Rook where Juno was.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "classroom",
+     "camera": "two",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "sit+talk",
+       "face": "right"
+      },
+      "Rook": {
+       "x": 2,
+       "action": "sit",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Rook",
+   "text": "Who's Juno? Bro, you good?",
+   "emotion": "laugh",
+   "shots": [
+    {
+     "set": "classroom",
+     "camera": "close:Rook",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "sit",
+       "face": "right"
+      },
+      "Rook": {
+       "x": 2,
+       "action": "sit+laugh",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Juno. My best friend since kindergarten. And he looked at me like I was CRAZY.",
+   "emotion": "angry",
+   "shots": [
+    {
+     "set": "classroom",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "sit+angry",
+       "face": "right"
+      },
+      "Rook": {
+       "x": 2,
+       "action": "sit",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "After school, I ran to her house.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "low:Milo",
+     "actors": {
+      "Milo": {
+       "x": -3,
+       "action": "run",
+       "face": "right",
+       "to": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Her house was gone. Not burned. Not empty. Just... SNOW.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "drone",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "idle",
+       "face": "away"
+      }
+     },
+     "grade": "cold"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Nobody remembered her. Not her mom. Not our teachers. Only me.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "sad",
+       "face": "front"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I walked around town for hours. Then I remembered the old gift shop on Main Street.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "gift_shop",
+     "camera": "crane",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "walk",
+       "face": "front",
+       "to": 1
+      }
+     },
+     "sfx": [
+      [
+       "door",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The lady there sells snow globes. Hundreds of them.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "set": "gift_shop",
+     "camera": "dolly",
+     "actors": {
+      "Milo": {
+       "x": 1,
+       "action": "look_up",
+       "face": "front"
+      },
+      "Stranger": {
+       "x": -6,
+       "action": "idle",
+       "face": "right",
+       "y": 6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And on the counter, there was a NEW one.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "gift_shop",
+     "camera": "medium:Milo",
+     "actors": {
+      "Milo": {
+       "x": 1,
+       "action": "look_down",
+       "face": "front"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Inside was a tiny girl. Purple cap. Yellow scarf. Hand pressed against the glass.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "gift_shop",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": 1,
+       "action": "shock",
+       "face": "front"
+      }
+     },
+     "grade": "cold"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "It was JUNO.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "gift_shop",
+     "camera": "orbit:Milo",
+     "actors": {
+      "Milo": {
+       "x": 1,
+       "action": "shock",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "impact",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I grabbed the globe and ran all the way home.",
+   "emotion": "excited",
+   "shots": [
+    {
+     "set": "gift_shop",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": 1,
+       "action": "run",
+       "face": "front",
+       "to": -5
+      },
+      "Stranger": {
+       "x": -6,
+       "action": "point",
+       "face": "right",
+       "y": 6
+      }
+     }
+    },
+    {
+     "set": "snow_town",
+     "camera": "low:Milo",
+     "actors": {
+      "Milo": {
+       "x": -3,
+       "action": "run",
+       "face": "right",
+       "to": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "If I break it, does she come back? Or is she gone forever?",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "bedroom",
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "sit+think",
+       "face": "front"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I lifted it to smash it... and the globe was EMPTY.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "bedroom",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "shock",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "impact",
+       0.8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Just a tiny handprint. On the INSIDE of the glass.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "bedroom",
+     "camera": "high",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "look_down",
+       "face": "front"
+      }
+     },
+     "grade": "flashback"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then the whole sky started shaking.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "shock",
+       "face": "front"
+      },
+      "Student2": {
+       "x": 3,
+       "action": "shock",
+       "face": "left"
+      }
+     },
+     "grade": "dream",
+     "sfx": [
+      [
+       "riser",
+       0
+      ],
+      [
+       "impact",
+       0.8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Something HUGE was looking in at our town.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "globe_edge",
+     "camera": "drone",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "look_up",
+       "face": "away"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And it was wearing... Juno's GLASSES.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "globe_edge",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "shock",
+       "face": "front"
+      }
+     },
+     "grade": "noir",
+     "sfx": [
+      [
+       "impact",
+       0.9
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "review_warnings": []
+}

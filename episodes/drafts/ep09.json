@@ -1,0 +1,1524 @@
+{
+ "id": "ep09",
+ "title": "In this town, snowmen move at midnight... one was at MY window",
+ "thumbnail_text": "IT MOVED?!",
+ "description": "In Brickhollow, you never turn a snowman toward your house. Milo found out why.\n\nNew Brickhollow story every day. Would YOU knock it down?",
+ "tags": [
+  "brickhollow",
+  "story",
+  "animation",
+  "in this town",
+  "snowman",
+  "creepy",
+  "winter",
+  "plot twist"
+ ],
+ "set": "snow_yard",
+ "time": "night",
+ "music": "eerie",
+ "tail": 1.6,
+ "custom_sets": {
+  "snow_yard": {
+   "kind": "outdoor",
+   "time": "night",
+   "floor": [
+    0.92,
+    0.94,
+    1.0
+   ],
+   "pieces": [
+    {
+     "type": "house",
+     "at": [
+      0,
+      16,
+      0
+     ]
+    },
+    {
+     "type": "house",
+     "at": [
+      -17,
+      14,
+      0
+     ]
+    },
+    {
+     "type": "house",
+     "at": [
+      17,
+      14,
+      0
+     ]
+    },
+    {
+     "type": "house",
+     "at": [
+      -34,
+      18,
+      0
+     ]
+    },
+    {
+     "type": "house",
+     "at": [
+      34,
+      18,
+      0
+     ]
+    },
+    {
+     "type": "glow",
+     "size": [
+      1.6,
+      0.1,
+      1.4
+     ],
+     "at": [
+      -3.5,
+      11.6,
+      3.2
+     ],
+     "color": [
+      1.0,
+      0.8,
+      0.45
+     ],
+     "strength": 5
+    },
+    {
+     "type": "glow",
+     "size": [
+      1.6,
+      0.1,
+      1.4
+     ],
+     "at": [
+      3.5,
+      11.6,
+      3.2
+     ],
+     "color": [
+      1.0,
+      0.8,
+      0.45
+     ],
+     "strength": 5
+    },
+    {
+     "type": "fence",
+     "at": [
+      0,
+      7,
+      0
+     ],
+     "length": 28,
+     "color": [
+      0.95,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      -11,
+      5,
+      0
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      11,
+      5,
+      0
+     ]
+    },
+    {
+     "type": "pine",
+     "at": [
+      -22,
+      8
+     ],
+     "scale": 1.8,
+     "color": [
+      0.1,
+      0.35,
+      0.22
+     ]
+    },
+    {
+     "type": "pine",
+     "at": [
+      22,
+      9
+     ],
+     "scale": 2.0,
+     "color": [
+      0.1,
+      0.35,
+      0.22
+     ]
+    },
+    {
+     "type": "pine",
+     "at": [
+      -27,
+      20
+     ],
+     "scale": 2.2,
+     "color": [
+      0.1,
+      0.35,
+      0.22
+     ]
+    },
+    {
+     "type": "pine",
+     "at": [
+      26,
+      22
+     ],
+     "scale": 2.4,
+     "color": [
+      0.1,
+      0.35,
+      0.22
+     ]
+    },
+    {
+     "type": "pine",
+     "at": [
+      -9,
+      24
+     ],
+     "scale": 2.0,
+     "color": [
+      0.1,
+      0.35,
+      0.22
+     ]
+    },
+    {
+     "type": "pine",
+     "at": [
+      12,
+      26
+     ],
+     "scale": 2.2,
+     "color": [
+      0.1,
+      0.35,
+      0.22
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      -1.479705687399143,
+      6.3598073825553785
+     ],
+     "size": 0.6969775887601186,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      14.662473999453653,
+      3.05791548673011
+     ],
+     "size": 0.9519474560365458,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      15.931918801277526,
+      3.7273318246470093
+     ],
+     "size": 0.9879893277248002,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      4.666001707344737,
+      3.368061889363304
+     ],
+     "size": 0.865313723076805,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      8.139215691749882,
+      7.0681882840502315
+     ],
+     "size": 1.1075457580075465,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      -13.713713536134966,
+      5.142109822198795
+     ],
+     "size": 0.6776632695846102,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      0.25076206675929313,
+      11.314468077710659
+     ],
+     "size": 1.0132999199951387,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      10.968378689420444,
+      6.452983603673834
+     ],
+     "size": 1.1222666518471,
+     "color": [
+      0.93,
+      0.95,
+      1.0
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      1.0,
+      0.8,
+      1.2
+     ],
+     "at": [
+      -7.5,
+      5.5,
+      1.6
+     ],
+     "color": [
+      0.2,
+      0.3,
+      0.7
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.15,
+      0.15,
+      1.6
+     ],
+     "at": [
+      -7.5,
+      5.5,
+      0.8
+     ],
+     "color": [
+      0.35,
+      0.25,
+      0.15
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      3.0,
+      1.2,
+      0.3
+     ],
+     "at": [
+      9,
+      3.5,
+      0.4
+     ],
+     "color": [
+      0.85,
+      0.15,
+      0.15
+     ],
+     "rot": 20
+    },
+    {
+     "type": "point_light",
+     "at": [
+      0,
+      8,
+      6
+     ],
+     "power": 400,
+     "color": [
+      0.6,
+      0.7,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 1.1,
+     "at": [
+      6.5,
+      4.5,
+      1.0
+     ],
+     "color": [
+      0.96,
+      0.97,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.8,
+     "at": [
+      6.5,
+      4.5,
+      2.55
+     ],
+     "color": [
+      0.96,
+      0.97,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.58,
+     "at": [
+      6.5,
+      4.5,
+      3.65
+     ],
+     "color": [
+      0.96,
+      0.97,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.09,
+     "at": [
+      6.3,
+      3.98,
+      3.8
+     ],
+     "color": [
+      0.03,
+      0.03,
+      0.03
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.09,
+     "at": [
+      6.7,
+      3.98,
+      3.8
+     ],
+     "color": [
+      0.03,
+      0.03,
+      0.03
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.14,
+      0.6,
+      0.14
+     ],
+     "at": [
+      6.5,
+      3.75,
+      3.62
+     ],
+     "color": [
+      1.0,
+      0.5,
+      0.05
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      1.4,
+      1.3,
+      0.25
+     ],
+     "at": [
+      6.5,
+      4.5,
+      3.1
+     ],
+     "color": [
+      0.85,
+      0.15,
+      0.15
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 0.45,
+     "h": 0.7,
+     "at": [
+      6.5,
+      4.5,
+      4.45
+     ],
+     "color": [
+      0.05,
+      0.05,
+      0.06
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 0.7,
+     "h": 0.08,
+     "at": [
+      6.5,
+      4.5,
+      4.12
+     ],
+     "color": [
+      0.05,
+      0.05,
+      0.06
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.9900000000000001,
+     "at": [
+      -13,
+      9,
+      0.9
+     ],
+     "color": [
+      0.96,
+      0.97,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.7200000000000001,
+     "at": [
+      -13,
+      9,
+      2.295
+     ],
+     "color": [
+      0.96,
+      0.97,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.522,
+     "at": [
+      -13,
+      9,
+      3.285
+     ],
+     "color": [
+      0.96,
+      0.97,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.081,
+     "at": [
+      -13.18,
+      8.532,
+      3.42
+     ],
+     "color": [
+      0.03,
+      0.03,
+      0.03
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.081,
+     "at": [
+      -12.82,
+      8.532,
+      3.42
+     ],
+     "color": [
+      0.03,
+      0.03,
+      0.03
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.12600000000000003,
+      0.54,
+      0.12600000000000003
+     ],
+     "at": [
+      -13,
+      8.325,
+      3.258
+     ],
+     "color": [
+      1.0,
+      0.5,
+      0.05
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      1.26,
+      1.1700000000000002,
+      0.225
+     ],
+     "at": [
+      -13,
+      9,
+      2.79
+     ],
+     "color": [
+      0.2,
+      0.5,
+      0.9
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.935,
+     "at": [
+      14,
+      10,
+      0.85
+     ],
+     "color": [
+      0.96,
+      0.97,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.68,
+     "at": [
+      14,
+      10,
+      2.1675
+     ],
+     "color": [
+      0.96,
+      0.97,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.49299999999999994,
+     "at": [
+      14,
+      10,
+      3.1025
+     ],
+     "color": [
+      0.96,
+      0.97,
+      1.0
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.0765,
+     "at": [
+      13.83,
+      9.558,
+      3.23
+     ],
+     "color": [
+      0.03,
+      0.03,
+      0.03
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.0765,
+     "at": [
+      14.17,
+      9.558,
+      3.23
+     ],
+     "color": [
+      0.03,
+      0.03,
+      0.03
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      0.11900000000000001,
+      0.51,
+      0.11900000000000001
+     ],
+     "at": [
+      14,
+      9.3625,
+      3.077
+     ],
+     "color": [
+      1.0,
+      0.5,
+      0.05
+     ]
+    },
+    {
+     "type": "box",
+     "size": [
+      1.19,
+      1.105,
+      0.2125
+     ],
+     "at": [
+      14,
+      10,
+      2.635
+     ],
+     "color": [
+      0.2,
+      0.7,
+      0.3
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 1.2,
+     "at": [
+      -6,
+      12.5,
+      1.1
+     ],
+     "color": [
+      0.9,
+      0.92,
+      0.98
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.85,
+     "at": [
+      -6,
+      12.5,
+      2.8
+     ],
+     "color": [
+      0.9,
+      0.92,
+      0.98
+     ]
+    },
+    {
+     "type": "sphere",
+     "r": 0.6,
+     "at": [
+      -6,
+      12.5,
+      3.95
+     ],
+     "color": [
+      0.9,
+      0.92,
+      0.98
+     ]
+    }
+   ]
+  }
+ },
+ "lines": [
+  {
+   "speaker": null,
+   "duration": 0.6,
+   "shots": [
+    {
+     "set": "snow_yard",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -1.5,
+       "action": "shock",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "impact",
+       0.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "In this town, snowmen MOVE at midnight. And last night, one was staring into MY window.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "snow_yard",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -1.5,
+       "action": "shock",
+       "face": "front"
+      }
+     }
+    },
+    {
+     "set": "snow_yard",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -1.5,
+       "action": "nervous",
+       "face": "right"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Everyone in Brickhollow knows the rule.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "snow_yard",
+     "camera": "drone",
+     "actors": {
+      "Milo": {
+       "x": -1.5,
+       "action": "idle",
+       "face": "right"
+      }
+     },
+     "sfx": [
+      [
+       "whoosh",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "You build a snowman? You turn its face AWAY from your house.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "set": "snow_yard",
+     "camera": "dolly",
+     "actors": {
+      "Milo": {
+       "x": -1.5,
+       "action": "point",
+       "face": "right"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Never toward a window. Never toward a door.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "snow_yard",
+     "camera": "low:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1.5,
+       "action": "whisper",
+       "face": "front"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "Bro, that's literally the ONLY rule. How do you mess that up?",
+   "emotion": "angry",
+   "shots": [
+    {
+     "set": "classroom",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "sit",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 2,
+       "action": "sit+talk",
+       "face": "left"
+      },
+      "Student1": {
+       "x": -6,
+       "action": "sit",
+       "face": "front",
+       "y": 4
+      },
+      "Student2": {
+       "x": 6,
+       "action": "sit",
+       "face": "front",
+       "y": 4
+      }
+     }
+    },
+    {
+     "set": "classroom",
+     "camera": "ots:Milo>Juno",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "sit",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 2,
+       "action": "sit+angry",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I didn't! I built it facing the street. I SWEAR.",
+   "emotion": "excited",
+   "shots": [
+    {
+     "set": "classroom",
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "sit+shrug",
+       "face": "right"
+      },
+      "Juno": {
+       "x": 2,
+       "action": "sit",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "But every single night, it turned. Just a little.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "snow_yard",
+     "camera": "top",
+     "actors": {
+      "Milo": {
+       "x": -1.5,
+       "action": "idle",
+       "face": "right"
+      }
+     },
+     "time": "night"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Monday, the street. Tuesday, the mailbox.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "snow_yard",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -3,
+       "action": "look_up",
+       "face": "right"
+      }
+     },
+     "sfx": [
+      [
+       "tick",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Wednesday... it was looking straight at my BEDROOM.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "bedroom",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "sit+nervous",
+       "face": "left"
+      }
+     },
+     "grade": "cold"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I did the only thing that made sense.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "bedroom",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "walk",
+       "face": "left",
+       "to": -3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I knocked its head off and kicked it into the snow.",
+   "emotion": "angry",
+   "shots": [
+    {
+     "set": "snow_yard",
+     "camera": "medium:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1.5,
+       "action": "angry",
+       "face": "right"
+      }
+     },
+     "sfx": [
+      [
+       "impact",
+       0.6
+      ]
+     ]
+    },
+    {
+     "set": "snow_yard",
+     "camera": "ground",
+     "actors": {
+      "Milo": {
+       "x": -1.5,
+       "action": "angry",
+       "face": "right"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "That's when ALL the other snowmen turned around.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "snow_yard",
+     "camera": "orbit:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1.5,
+       "action": "shock",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "riser",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I ran inside. I didn't sleep. Not for one second.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "bedroom",
+     "camera": "high",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "sit+phone",
+       "face": "front"
+      }
+     },
+     "time": "night"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The next night, every snowman on my street had moved again.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "drone",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "walk",
+       "face": "right",
+       "to": 1
+      },
+      "Theo": {
+       "x": 3,
+       "action": "walk",
+       "face": "right",
+       "to": 5
+      }
+     },
+     "sfx": [
+      [
+       "whoosh",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Not toward me. Toward the old house at the end of the road.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "point",
+       "face": "right"
+      },
+      "Theo": {
+       "x": 2.5,
+       "action": "look_up",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Grandpa Bix's house. Nobody's lived there in YEARS.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "dolly",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "idle",
+       "face": "right"
+      },
+      "Theo": {
+       "x": 2.5,
+       "action": "idle",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Theo",
+   "text": "Dude. They're not walking. They're making a WALL.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "snow_town",
+     "camera": "close:Theo!",
+     "actors": {
+      "Milo": {
+       "x": -2,
+       "action": "idle",
+       "face": "right"
+      },
+      "Theo": {
+       "x": 2.5,
+       "action": "shock",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "He was right. Twelve snowmen, shoulder to shoulder... all facing the dark.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "snow_yard",
+     "camera": "drone",
+     "actors": {
+      "Milo": {
+       "x": -1.5,
+       "action": "look_up",
+       "face": "away"
+      }
+     },
+     "grade": "cold"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I went down to Grandpa's basement and found his old notebook.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "basement",
+     "camera": "crane",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "walk",
+       "face": "right",
+       "to": 2
+      }
+     }
+    },
+    {
+     "set": "basement",
+     "camera": "medium:Milo",
+     "actors": {
+      "Milo": {
+       "x": 2,
+       "action": "look_down",
+       "face": "front"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The last page said one thing.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "set": "basement",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": 2,
+       "action": "look_down",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "ping",
+       0.1
+      ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "notes",
+      "text": "They don't watch YOU. They watch FOR you.",
+      "at": 0.0,
+      "flow": true,
+      "sub": "Bix, winter 1987"
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "They were never coming for me. They were GUARDING my house.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "basement",
+     "camera": "orbit:Milo",
+     "actors": {
+      "Milo": {
+       "x": 2,
+       "action": "shock",
+       "face": "front"
+      }
+     },
+     "grade": "flashback"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And I knocked one down. For three nights, one side of my house was OPEN.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "basement",
+     "camera": "low:Milo",
+     "actors": {
+      "Milo": {
+       "x": 2,
+       "action": "sad",
+       "face": "front"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So tonight I rebuilt it. Bigger. Facing my window, exactly like before.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "snow_yard",
+     "camera": "crane",
+     "actors": {
+      "Milo": {
+       "x": 4,
+       "action": "idle",
+       "face": "left"
+      },
+      "Juno": {
+       "x": -3,
+       "action": "idle",
+       "face": "right"
+      }
+     },
+     "time": "dusk"
+    },
+    {
+     "set": "snow_yard",
+     "camera": "two",
+     "actors": {
+      "Milo": {
+       "x": 4,
+       "action": "talk",
+       "face": "left"
+      },
+      "Juno": {
+       "x": -3,
+       "action": "idle",
+       "face": "right"
+      }
+     },
+     "time": "dusk"
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "Milo... then who built the one by your BACK door?",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "snow_yard",
+     "camera": "close:Juno!",
+     "actors": {
+      "Milo": {
+       "x": 4,
+       "action": "idle",
+       "face": "left"
+      },
+      "Juno": {
+       "x": -3,
+       "action": "point",
+       "face": "right"
+      }
+     },
+     "time": "night"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I didn't build one by my back door.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "snow_yard",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": 4,
+       "action": "shock",
+       "face": "left"
+      },
+      "Juno": {
+       "x": -3,
+       "action": "nervous",
+       "face": "right"
+      }
+     },
+     "time": "night"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Nobody did.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "snow_yard",
+     "camera": "whip:Juno>Milo",
+     "actors": {
+      "Milo": {
+       "x": 4,
+       "action": "shock",
+       "face": "left"
+      },
+      "Juno": {
+       "x": -3,
+       "action": "shock",
+       "face": "right"
+      }
+     },
+     "sfx": [
+      [
+       "impact",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "No scarf. No face. And it's turned toward my house.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "snow_yard",
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": 4,
+       "action": "look_up",
+       "face": "away"
+      },
+      "Juno": {
+       "x": -3,
+       "action": "look_up",
+       "face": "away"
+      }
+     },
+     "grade": "cold"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "It's 11:59. And I swear... it just MOVED.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "snow_yard",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": 4,
+       "action": "shock",
+       "face": "front"
+      },
+      "Juno": {
+       "x": -3,
+       "action": "nervous",
+       "face": "right"
+      }
+     },
+     "sfx": [
+      [
+       "riser",
+       0
+      ],
+      [
+       "impact",
+       1.6
+      ]
+     ],
+     "grade": "noir"
+    }
+   ]
+  }
+ ],
+ "review_warnings": []
+}
