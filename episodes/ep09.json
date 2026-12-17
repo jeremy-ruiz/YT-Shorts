@@ -37,23 +37,44 @@
    "how": "keys line 17 into a row, drone line 18"
   },
   {
-   "line": 23,
-   "event": "a new bigger snowman stands at the old spot",
-   "how": "big snowman show from 23"
+   "line": 24,
+   "event": "every snowman on the street stares at Milo's window",
+   "how": "7 snowmen key line 24 rot 180, drone"
   },
   {
-   "line": 27,
-   "event": "a faceless, scarfless snowman stands by the back door",
-   "how": "faceless snowman show from 24, wide"
+   "line": 25,
+   "event": "someone stands in Milo's lit bedroom",
+   "how": "MiloCopy in bedroom, wide"
+  },
+  {
+   "line": 26,
+   "event": "it has Milo's hoodie and face",
+   "how": "close MiloCopy"
   },
   {
    "line": 28,
-   "event": "the faceless snowman moves",
-   "how": "key line 28 t .25, wide first shot"
+   "event": "the snowmen turn away from the window toward Milo",
+   "how": "keys line 28 rot 0, wide"
+  },
+  {
+   "line": 30,
+   "event": "the copy waves from the window",
+   "how": "MiloCopy wave, close"
   }
  ],
+ "twist": {
+  "believed": "the snowmen were watching Milo, or guarding his house from something outside",
+  "truth": "snowmen always face the danger: a copy of Milo lives in his room, and now they face the Milo we followed the whole time, so HE is the copy",
+  "reveal_line": 29,
+  "clue_lines": [
+   7,
+   13,
+   3
+  ],
+  "image": "all snowmen turn away from the window toward Milo; the copy waves from the bedroom"
+ },
  "title": "In this town, snowmen move at midnight... one was at MY window",
- "thumbnail_text": "IT MOVED?!",
+ "thumbnail_text": "WHICH ONE IS ME?",
  "description": "In Brickhollow, you never turn a snowman toward your house. Milo found out why.\n\nNew Brickhollow story every day. Would YOU knock it down?",
  "tags": [
   "brickhollow",
@@ -1595,13 +1616,24 @@
      "rot": 180,
      "show": [
       0,
-      22
+      null
      ],
      "keys": [
       {
        "line": 12,
        "rot": 0,
        "dur": 1.0
+      },
+      {
+       "line": 24,
+       "rot": 180,
+       "dur": 0
+      },
+      {
+       "line": 28,
+       "t": 0.2,
+       "rot": 0,
+       "dur": 2.2
       }
      ]
     },
@@ -1616,13 +1648,24 @@
      "rot": 180,
      "show": [
       0,
-      22
+      null
      ],
      "keys": [
       {
        "line": 12,
        "rot": 0,
        "dur": 1.0
+      },
+      {
+       "line": 24,
+       "rot": 180,
+       "dur": 0
+      },
+      {
+       "line": 28,
+       "t": 0.2,
+       "rot": 0,
+       "dur": 2.2
       }
      ]
     },
@@ -1637,13 +1680,24 @@
      "rot": 180,
      "show": [
       0,
-      22
+      null
      ],
      "keys": [
       {
        "line": 12,
        "rot": 0,
        "dur": 1.0
+      },
+      {
+       "line": 24,
+       "rot": 180,
+       "dur": 0
+      },
+      {
+       "line": 28,
+       "t": 0.2,
+       "rot": 0,
+       "dur": 2.2
       }
      ]
     },
@@ -1658,41 +1712,35 @@
      "rot": 180,
      "show": [
       0,
-      22
+      null
      ],
      "keys": [
       {
        "line": 12,
        "rot": 0,
        "dur": 1.0
+      },
+      {
+       "line": 24,
+       "rot": 180,
+       "dur": 0
+      },
+      {
+       "line": 28,
+       "t": 0.2,
+       "rot": 0,
+       "dur": 2.2
       }
      ]
     },
     {
      "type": "snowman",
      "at": [
-      3.5,
-      9,
+      -17,
+      6,
       0
      ],
-     "scale": 1.25,
-     "rot": 180,
-     "hat": true,
-     "show": [
-      23,
-      null
-     ]
-    },
-    {
-     "type": "snowman",
-     "at": [
-      -1,
-      11,
-      0
-     ],
-     "scale": 1.05,
-     "face": false,
-     "scarf": false,
+     "scale": 0.85,
      "rot": 180,
      "show": [
       24,
@@ -1700,15 +1748,148 @@
      ],
      "keys": [
       {
-       "line": 28,
-       "t": 0.25,
-       "at": [
-        -0.5,
-        7.5,
-        0
-       ],
+       "line": 12,
+       "rot": 0,
+       "dur": 1.0
+      },
+      {
+       "line": 24,
        "rot": 180,
-       "dur": 0.35
+       "dur": 0
+      },
+      {
+       "line": 28,
+       "t": 0.2,
+       "rot": 0,
+       "dur": 2.2
+      }
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      17,
+      6.5,
+      0
+     ],
+     "scale": 0.85,
+     "rot": 180,
+     "show": [
+      24,
+      null
+     ],
+     "keys": [
+      {
+       "line": 12,
+       "rot": 0,
+       "dur": 1.0
+      },
+      {
+       "line": 24,
+       "rot": 180,
+       "dur": 0
+      },
+      {
+       "line": 28,
+       "t": 0.2,
+       "rot": 0,
+       "dur": 2.2
+      }
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      6.5,
+      6,
+      0
+     ],
+     "scale": 0.75,
+     "rot": 180,
+     "show": [
+      24,
+      null
+     ],
+     "keys": [
+      {
+       "line": 12,
+       "rot": 0,
+       "dur": 1.0
+      },
+      {
+       "line": 24,
+       "rot": 180,
+       "dur": 0
+      },
+      {
+       "line": 28,
+       "t": 0.2,
+       "rot": 0,
+       "dur": 2.2
+      }
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      -4.5,
+      4.2,
+      0
+     ],
+     "scale": 0.85,
+     "rot": 180,
+     "show": [
+      24,
+      null
+     ],
+     "keys": [
+      {
+       "line": 12,
+       "rot": 0,
+       "dur": 1.0
+      },
+      {
+       "line": 24,
+       "rot": 180,
+       "dur": 0
+      },
+      {
+       "line": 28,
+       "t": 0.2,
+       "rot": 0,
+       "dur": 2.2
+      }
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      2.8,
+      4.5,
+      0
+     ],
+     "scale": 0.85,
+     "rot": 180,
+     "show": [
+      24,
+      null
+     ],
+     "keys": [
+      {
+       "line": 12,
+       "rot": 0,
+       "dur": 1.0
+      },
+      {
+       "line": 24,
+       "rot": 180,
+       "dur": 0
+      },
+      {
+       "line": 28,
+       "t": 0.2,
+       "rot": 0,
+       "dur": 2.2
       }
      ]
     }
@@ -1904,7 +2085,7 @@
   },
   {
    "speaker": "Milo",
-   "text": "But every single night, it turned. Just a little.",
+   "text": "But every single night, it turned. Just a little. And every morning, my shoes were soaking wet.",
    "emotion": "creepy",
    "shots": [
     {
@@ -2273,7 +2454,7 @@
      "overlay": {
       "type": "notification",
       "app": "notes",
-      "text": "They don't watch YOU. They watch FOR you.",
+      "text": "Snowmen don't watch you. They watch what's DANGEROUS.",
       "at": 0.0,
       "flow": true,
       "sub": "Bix, winter 1987"
@@ -2283,8 +2464,8 @@
   },
   {
    "speaker": "Milo",
-   "text": "They were never coming for me. They were GUARDING my house.",
-   "emotion": "shocked",
+   "text": "Mine turned toward my bedroom. A little closer to my bed every night.",
+   "emotion": "mysterious",
    "shots": [
     {
      "set": "basement",
@@ -2292,7 +2473,7 @@
      "actors": {
       "Milo": {
        "x": 2,
-       "action": "shock",
+       "action": "look_down",
        "face": "front"
       }
      },
@@ -2302,8 +2483,8 @@
   },
   {
    "speaker": "Milo",
-   "text": "And I knocked one down. For three nights, one side of my house was OPEN.",
-   "emotion": "creepy",
+   "text": "But I sleep alone in there. Right?",
+   "emotion": "whisper",
    "shots": [
     {
      "set": "basement",
@@ -2311,7 +2492,7 @@
      "actors": {
       "Milo": {
        "x": 2,
-       "action": "sad",
+       "action": "nervous",
        "face": "front"
       }
      }
@@ -2320,113 +2501,184 @@
   },
   {
    "speaker": "Milo",
-   "text": "So tonight I rebuilt it. Bigger. Facing my window, exactly like before.",
-   "emotion": "story",
+   "text": "Then it hit me. Why were my shoes wet every morning... if I never went OUTSIDE?",
+   "emotion": "creepy",
    "shots": [
     {
-     "set": "snow_yard",
-     "camera": "crane",
+     "set": "bedroom",
+     "camera": "close:Milo!",
      "actors": {
       "Milo": {
-       "x": 4,
-       "action": "idle",
-       "face": "left"
-      },
-      "Juno": {
-       "x": -3,
-       "action": "idle",
-       "face": "right"
+       "x": 0,
+       "action": "look_down",
+       "face": "front"
       }
      },
-     "time": "dusk"
-    },
-    {
-     "set": "snow_yard",
-     "camera": "two",
-     "actors": {
-      "Milo": {
-       "x": 4,
-       "action": "talk",
-       "face": "left"
-      },
-      "Juno": {
-       "x": -3,
-       "action": "idle",
-       "face": "right"
-      }
-     },
-     "time": "dusk"
-    }
-   ]
-  },
-  {
-   "speaker": "Juno",
-   "text": "Milo... then who built the one by your BACK door?",
-   "emotion": "nervous",
-   "shots": [
-    {
-     "set": "snow_yard",
-     "camera": "close:Juno!",
-     "actors": {
-      "Milo": {
-       "x": 4,
-       "action": "idle",
-       "face": "left"
-      },
-      "Juno": {
-       "x": -3,
-       "action": "point",
-       "face": "right"
-      }
-     },
-     "time": "night"
+     "time": "night",
+     "grade": "cold",
+     "sfx": [
+      [
+       "impact",
+       0.3
+      ]
+     ]
     }
    ]
   },
   {
    "speaker": "Milo",
-   "text": "I didn't build one by my back door.",
+   "text": "I ran home. And every snowman on the street was staring at my window.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "snow_yard",
+     "camera": "low:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1.5,
+       "action": "run",
+       "face": "away",
+       "y": 1,
+       "to": -1
+      }
+     }
+    },
+    {
+     "set": "snow_yard",
+     "camera": "drone",
+     "actors": {
+      "Milo": {
+       "x": -1,
+       "action": "look_up",
+       "face": "away",
+       "y": 1
+      }
+     },
+     "sfx": [
+      [
+       "riser",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The light in my room was on. And someone was standing in it.",
    "emotion": "whisper",
+   "shots": [
+    {
+     "set": "bedroom",
+     "camera": "wide",
+     "actors": {
+      "MiloCopy": {
+       "x": 0,
+       "action": "idle",
+       "face": "away",
+       "y": 3
+      }
+     },
+     "grade": "cold"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Someone in MY hoodie. With MY face.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "bedroom",
+     "camera": "close:MiloCopy!",
+     "actors": {
+      "MiloCopy": {
+       "x": 0,
+       "action": "smirk",
+       "face": "front",
+       "y": 3
+      }
+     },
+     "grade": "cold",
+     "sfx": [
+      [
+       "impact",
+       0.2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then my phone buzzed. A text... from my OWN number.",
+   "emotion": "shocked",
    "shots": [
     {
      "set": "snow_yard",
      "camera": "close:Milo!",
      "actors": {
       "Milo": {
-       "x": 4,
-       "action": "shock",
-       "face": "left"
-      },
-      "Juno": {
-       "x": -3,
-       "action": "nervous",
-       "face": "right"
+       "x": -1,
+       "action": "phone_shock",
+       "face": "front",
+       "y": 1
       }
      },
-     "time": "night"
+     "sfx": [
+      [
+       "buzz",
+       0
+      ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "messages",
+      "text": "Don't come inside. It thinks it's YOU.",
+      "at": 0.0,
+      "flow": true,
+      "sub": "from: Milo"
+     }
     }
    ]
   },
   {
    "speaker": "Milo",
-   "text": "Nobody did.",
+   "text": "And every snowman on the street slowly turned away from my window...",
    "emotion": "creepy",
    "shots": [
     {
      "set": "snow_yard",
-     "camera": "whip:Juno>Milo",
+     "camera": "wide",
      "actors": {
       "Milo": {
-       "x": 4,
-       "action": "shock",
-       "face": "left"
-      },
-      "Juno": {
-       "x": -3,
-       "action": "shock",
-       "face": "right"
+       "x": -1,
+       "action": "look_up",
+       "face": "front",
+       "y": 1
       }
      },
+     "grade": "cold"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "and toward ME.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "snow_yard",
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -1,
+       "action": "shock",
+       "face": "front",
+       "y": 1
+      }
+     },
+     "grade": "noir",
      "sfx": [
       [
        "impact",
@@ -2438,64 +2690,21 @@
   },
   {
    "speaker": "Milo",
-   "text": "No scarf. No face. And it's turned toward my house.",
-   "emotion": "creepy",
+   "text": "So... which one of us is the real Milo?",
+   "emotion": "whisper",
    "shots": [
     {
-     "set": "snow_yard",
-     "camera": "wide",
+     "set": "bedroom",
+     "camera": "close:MiloCopy!",
      "actors": {
-      "Milo": {
-       "x": 4,
-       "action": "look_up",
-       "face": "away"
-      },
-      "Juno": {
-       "x": -3,
-       "action": "look_up",
-       "face": "away"
+      "MiloCopy": {
+       "x": 0,
+       "action": "wave",
+       "face": "front",
+       "y": 3
       }
      },
-     "grade": "cold"
-    }
-   ]
-  },
-  {
-   "speaker": "Milo",
-   "text": "It's 11:59. And I swear... it just MOVED.",
-   "emotion": "shocked",
-   "shots": [
-    {
-     "set": "snow_yard",
-     "camera": "wide",
-     "actors": {
-      "Milo": {
-       "x": 4,
-       "action": "shock",
-       "face": "away"
-      },
-      "Juno": {
-       "x": -3,
-       "action": "shock",
-       "face": "away"
-      }
-     }
-    },
-    {
-     "set": "snow_yard",
-     "camera": "close:Milo!",
-     "actors": {
-      "Milo": {
-       "x": 4,
-       "action": "shock",
-       "face": "front"
-      },
-      "Juno": {
-       "x": -3,
-       "action": "nervous",
-       "face": "right"
-      }
-     },
+     "grade": "noir",
      "sfx": [
       [
        "riser",
@@ -2503,10 +2712,9 @@
       ],
       [
        "impact",
-       1.6
+       1.8
       ]
-     ],
-     "grade": "noir"
+     ]
     }
    ]
   }
