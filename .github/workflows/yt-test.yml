@@ -1,11 +1,16 @@
 name: YouTube test upload
 
-# Uploads an already rendered episode from the renders branch to YouTube as PRIVATE.
+# Uploads an already rendered episode from the renders branch to YouTube (private by default).
 # Use it to check that the YT_* secrets work. Nothing is re-rendered or published.
 on:
   workflow_dispatch:
     inputs:
       episode: {description: "Episode id (must exist on the renders branch)", default: "ep09"}
+      privacy:
+        description: "Privacy of the test video"
+        type: choice
+        options: [private, unlisted, public]
+        default: private
 
 permissions:
   contents: read
@@ -28,13 +33,13 @@ jobs:
           git show "FETCH_HEAD:renders/$ep.mp4" > /tmp/yt/final.mp4
           git show "FETCH_HEAD:renders/$ep.credits.txt" > /tmp/yt/credits.txt 2>/dev/null || rm -f /tmp/yt/credits.txt
           ls -la /tmp/yt
-      - name: Upload (private)
+      - name: Upload
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          YT_PRIVACY: private
+          YT_PRIVACY: ${{ inputs.privacy }}
         run: |
           out=$(python pipeline/upload.py episodes/${{ inputs.episode }}.json /tmp/yt/final.mp4)
           echo "$out"
-          echo "### ✅ Privat hochgeladen: ${out#uploaded: }" >> "$GITHUB_STEP_SUMMARY"
+          echo "### ✅ Hochgeladen (${{ inputs.privacy }}): ${out#uploaded: }" >> "$GITHUB_STEP_SUMMARY"
