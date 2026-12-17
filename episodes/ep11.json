@@ -38,17 +38,37 @@
   },
   {
    "line": 31,
-   "event": "a new tag hangs on an empty hook",
-   "how": "tag group show [31,None] on empty hook x=2"
+   "event": "Milo checks all the tags on the hooks",
+   "how": "medium, Milo facing the rail"
   },
   {
    "line": 32,
-   "event": "the tag just says MILO",
-   "how": "tag text MILO red, close + overlay"
+   "event": "every tag says MILO",
+   "how": "red MILO text on every tag show from 32, close + overlay"
+  },
+  {
+   "line": 35,
+   "event": "a new tag hangs on the empty hook",
+   "how": "tag group show from 35 on hook x=2"
+  },
+  {
+   "line": 36,
+   "event": "the new tag says JUNO, by MILO",
+   "how": "tag text + overlay"
   }
  ],
+ "twist": {
+  "believed": "the lost-and-found shows what you are going to lose, and Milo will lose Juno's friendship",
+  "truth": "every tag names the person who TAKES the item: Milo is the thief behind all of it, and the next thing he takes is Juno herself",
+  "reveal_line": 34,
+  "clue_lines": [
+   6,
+   12
+  ],
+  "image": "red MILO on every tag, then a new tag on the empty hook: JUNO, by MILO"
+ },
  "title": "In this town, the lost-and-found has things you haven't lost yet",
- "thumbnail_text": "LOST: ME?!",
+ "thumbnail_text": "LOST BY... ME?!",
  "description": "Brickhollow's lost-and-found tags everything with the day you WILL lose it. Then Milo found his own name.\n\nNew Brickhollow story every day. Would YOU check the tags?",
  "tags": [
   "brickhollow",
@@ -238,6 +258,26 @@
      ]
     },
     {
+     "type": "text",
+     "text": "MILO",
+     "at": [
+      -3.75,
+      10.9,
+      3.85
+     ],
+     "size": 0.15,
+     "color": [
+      0.75,
+      0.05,
+      0.05
+     ],
+     "strength": 0.5,
+     "show": [
+      32,
+      null
+     ]
+    },
+    {
      "type": "box",
      "size": [
       0.1,
@@ -310,6 +350,26 @@
      ]
     },
     {
+     "type": "text",
+     "text": "MILO",
+     "at": [
+      -2.75,
+      10.9,
+      3.85
+     ],
+     "size": 0.15,
+     "color": [
+      0.75,
+      0.05,
+      0.05
+     ],
+     "strength": 0.5,
+     "show": [
+      32,
+      null
+     ]
+    },
+    {
      "type": "box",
      "size": [
       0.1,
@@ -361,6 +421,26 @@
       0.98,
       0.95,
       0.8
+     ]
+    },
+    {
+     "type": "text",
+     "text": "MILO",
+     "at": [
+      -1.75,
+      10.9,
+      3.85
+     ],
+     "size": 0.15,
+     "color": [
+      0.75,
+      0.05,
+      0.05
+     ],
+     "strength": 0.5,
+     "show": [
+      32,
+      null
      ]
     },
     {
@@ -454,6 +534,26 @@
      ]
     },
     {
+     "type": "text",
+     "text": "MILO",
+     "at": [
+      0.25,
+      10.9,
+      3.85
+     ],
+     "size": 0.15,
+     "color": [
+      0.75,
+      0.05,
+      0.05
+     ],
+     "strength": 0.5,
+     "show": [
+      32,
+      null
+     ]
+    },
+    {
      "type": "box",
      "size": [
       0.1,
@@ -505,6 +605,26 @@
       0.98,
       0.95,
       0.8
+     ]
+    },
+    {
+     "type": "text",
+     "text": "MILO",
+     "at": [
+      1.25,
+      10.9,
+      3.85
+     ],
+     "size": 0.15,
+     "color": [
+      0.75,
+      0.05,
+      0.05
+     ],
+     "strength": 0.5,
+     "show": [
+      32,
+      null
      ]
     },
     {
@@ -580,6 +700,26 @@
      ]
     },
     {
+     "type": "text",
+     "text": "MILO",
+     "at": [
+      3.25,
+      10.9,
+      3.85
+     ],
+     "size": 0.15,
+     "color": [
+      0.75,
+      0.05,
+      0.05
+     ],
+     "strength": 0.5,
+     "show": [
+      32,
+      null
+     ]
+    },
+    {
      "type": "box",
      "size": [
       0.1,
@@ -631,6 +771,26 @@
       0.98,
       0.95,
       0.8
+     ]
+    },
+    {
+     "type": "text",
+     "text": "MILO",
+     "at": [
+      4.25,
+      10.9,
+      3.85
+     ],
+     "size": 0.15,
+     "color": [
+      0.75,
+      0.05,
+      0.05
+     ],
+     "strength": 0.5,
+     "show": [
+      32,
+      null
      ]
     },
     {
@@ -761,7 +921,7 @@
       0
      ],
      "show": [
-      31,
+      35,
       null
      ],
      "parts": [
@@ -803,7 +963,7 @@
       },
       {
        "type": "text",
-       "text": "MILO",
+       "text": "JUNO",
        "at": [
         0,
         -0.06,
@@ -819,13 +979,13 @@
       },
       {
        "type": "text",
-       "text": "SAT",
+       "text": "by MILO",
        "at": [
         0,
         -0.06,
         4.15
        ],
-       "size": 0.22,
+       "size": 0.18,
        "color": [
         0.1,
         0.1,
@@ -1300,7 +1460,7 @@
   },
   {
    "speaker": "Milo",
-   "text": "Theo got his hoodie back before he'd even bought it. Everybody thought it was hilarious.",
+   "text": "Theo got his hoodie back before he even knew it was gone. He swore somebody TOOK it from his locker.",
    "emotion": "laugh",
    "shots": [
     {
@@ -1955,8 +2115,8 @@
   },
   {
    "speaker": "Milo",
-   "text": "One new tag. Hanging on an empty hook.",
-   "emotion": "creepy",
+   "text": "I checked every single tag. Theo's hoodie. Rook's phone. Juno's scarf.",
+   "emotion": "nervous",
    "shots": [
     {
      "set": "lost_found",
@@ -1974,8 +2134,61 @@
   },
   {
    "speaker": "Milo",
-   "text": "No item. Just my name.",
+   "text": "And every one of them said the same thing. Lost by... MILO.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "lost_found",
+     "camera": "medium:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1,
+       "action": "shock",
+       "face": "front",
+       "y": 8
+      }
+     },
+     "sfx": [
+      [
+       "ping",
+       0
+      ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "lost+found",
+      "text": "Theo's hoodie",
+      "at": 0.0,
+      "flow": false,
+      "sub": "lost by: MILO"
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "It doesn't show what you're GOING to lose.",
    "emotion": "whisper",
+   "shots": [
+    {
+     "set": "lost_found",
+     "camera": "low:Milo",
+     "actors": {
+      "Milo": {
+       "x": 0.6,
+       "action": "nervous",
+       "face": "front",
+       "y": 8.5
+      }
+     },
+     "grade": "cold"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "It shows what I'm going to TAKE.",
+   "emotion": "shocked",
    "shots": [
     {
      "set": "lost_found",
@@ -1988,27 +2201,45 @@
        "y": 8.5
       }
      },
+     "grade": "cold",
      "sfx": [
       [
-       "ping",
-       0
+       "impact",
+       0.2
       ]
-     ],
-     "overlay": {
-      "type": "notification",
-      "app": "lost+found",
-      "text": "Lost: MILO",
-      "at": 0.0,
-      "flow": false,
-      "sub": "found by: no one - Saturday"
-     }
+     ]
     }
    ]
   },
   {
    "speaker": "Milo",
-   "text": "And tomorrow... is Saturday.",
-   "emotion": "shocked",
+   "text": "And on the empty hook... one new tag.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "lost_found",
+     "camera": "medium:Milo",
+     "actors": {
+      "Milo": {
+       "x": -1,
+       "action": "look_up",
+       "face": "away",
+       "y": 8
+      }
+     },
+     "sfx": [
+      [
+       "riser",
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Lost: JUNO. By: Milo. Date... TOMORROW.",
+   "emotion": "whisper",
    "shots": [
     {
      "set": "lost_found",
@@ -2024,14 +2255,22 @@
      "grade": "noir",
      "sfx": [
       [
-       "riser",
+       "ping",
        0
       ],
       [
        "impact",
-       1.2
+       1.4
       ]
-     ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "lost+found",
+      "text": "Lost: JUNO",
+      "at": 0.0,
+      "flow": false,
+      "sub": "lost by: MILO - tomorrow"
+     }
     }
    ]
   }
