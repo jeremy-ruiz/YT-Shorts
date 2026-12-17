@@ -147,10 +147,10 @@ def main():
     ep_path, out_dir = args[:2]
     os.makedirs(os.path.join(out_dir, "lines"), exist_ok=True)
     ep = episode.load(ep_path)
-    # Jeremy 17.12.2026: the whole video acted like the hook sample, just a little less emphasis
+    # Jeremy 17.12.2026: whole video acted like the hook sample but less (10:08 "too exaggerated, a bit less")
     for l in ep["lines"]:
         if l.get("speaker"):
-            l.setdefault("_boost", 0.35)
+            l.setdefault("_boost", 0.15)
     name = os.environ.get("TTS_ENGINE", VOICES.get("engine", "kokoro"))
     voices = VOICES[name]
     engine = None

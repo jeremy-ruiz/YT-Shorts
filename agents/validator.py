@@ -140,6 +140,22 @@ def validate(ep, cat=None):
     prev = common.previous_main_sets(ep.get("id"))
     if prev and ep.get("set") in prev:
         warn.append(f"main set '{ep.get('set')}' was also the main set of a recent episode; vary the look")
+    beats = ep.get("beats") or []
+    if len(beats) < 6:
+        err.append("add a 'beats' list (at least 6): every visual event the narration claims, with the line where "
+                   "it is said and how the set/shot shows it")
+    for b in beats:
+        if not isinstance(b.get("line"), int) or not 0 <= b["line"] < len(lines):
+            err.append(f"beat {b}: 'line' must be a line index")
+    n_lines = len(lines)
+    for sname, sspec in (ep.get("custom_sets") or {}).items():
+        for p in sspec.get("pieces", []):
+            for k in p.get("keys", []) or []:
+                if not isinstance(k.get("line"), int) or not 0 <= k["line"] < n_lines:
+                    err.append(f"custom set '{sname}': key {k} needs a valid 'line'")
+            sh = p.get("show")
+            if sh and any(v is not None and not (isinstance(v, int) and 0 <= v < n_lines) for v in list(sh)[:2]):
+                err.append(f"custom set '{sname}': show {sh} needs line indexes")
     secs = estimate_seconds(ep)
     lo, hi = cfg["target_seconds"]
     if not lo <= secs <= hi:

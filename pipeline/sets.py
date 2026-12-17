@@ -906,16 +906,30 @@ def _suburb_house(n, x, y, rng):
         k += 1
     for sx in (-1, 1):  # corner boards
         box(f"corner{n}{sx}", (0.3, 0.3, h), (x + sx * (w / 2 - 0.1), y + 0.05, 0.6 + h / 2), TRIM, bevel=0)
-    # roof: prism along X with overhang, gable ends in wall colour, fascia
+    # roof: two shingled slabs with thickness and overhang, ridge cap, gable triangles in wall colour
     rise = rng.uniform(3.0, 4.2)
     top = 0.6 + h
-    _prism(f"roof{n}", w + 1.0, d + 1.6, rise + 0.35, (x, cy, top - 0.15), roof)
+    half = d / 2 + 0.8                      # horizontal run incl. overhang
+    ang = math.atan2(rise, d / 2)
+    slope = half / math.cos(ang)
+    shingle = pattern_material(roof, "planks", 0.6)
+    for sy in (-1, 1):
+        sl = box(f"roof{n}{sy}", (w + 1.0, slope, 0.32),
+                 (x, cy + sy * half / 2, top + rise - half / 2 * math.tan(ang) + 0.1), roof, bevel=0.03)
+        sl.rotation_euler = (-sy * ang, 0, 0)
+        sl.data.materials[0] = shingle
+    box(f"ridge{n}", (w + 1.1, 0.45, 0.3), (x, cy, top + rise + 0.05), tuple(c * 0.7 for c in roof[:3]) + (1,), bevel=0.05)
     _prism(f"gable{n}", w - 0.02, d, rise, (x, cy, top), wall)
-    for sx in (-1, 1):
-        f = box(f"fascia{n}{sx}", (w + 1.1, 0.2, 0.35), (x, cy + sx * (d / 2 + 0.75), top - 0.1), TRIM, bevel=0)
-        f.location.z = top - 0.15
-    if floors == 2 or rng.random() < 0.5:  # round attic window in the gable end is not visible; dormer window
-        _window(x, y + 0.6, top + 0.9, 1.2, 1.0, f"{n}d")
+    for sy in (-1, 1):  # gutters along the eaves
+        box(f"gutter{n}{sy}", (w + 1.1, 0.22, 0.22), (x, cy + sy * (half - 0.05), top - 0.15 + (d / 2 - half) * math.tan(ang)),
+            TRIM, bevel=0)
+    if floors == 2 or rng.random() < 0.5:  # dormer: a little box with its own roof and a window, sitting on the slope
+        dx = x + rng.uniform(-w * 0.2, w * 0.2)
+        dy = cy - d * 0.22
+        dz = top + (d / 2 - (cy - dy)) * math.tan(ang)
+        box(f"dormer{n}", (1.9, 1.6, 1.7), (dx, dy, dz + 0.55), wall, bevel=0.02)
+        _prism(f"dormroof{n}", 2.3, 2.0, 0.9, (dx, dy + 0.05, dz + 1.4), tuple(c * 0.9 for c in roof[:3]) + (1,))
+        _window(dx, dy - 0.82, dz + 0.6, 1.0, 0.9, f"{n}d")
     if rng.random() < 0.7:  # chimney
         cx = x + rng.choice((-1, 1)) * w * 0.3
         box(f"chim{n}", (0.9, 0.9, rise + 1.6), (cx, cy + d * 0.18, top + (rise + 1.6) / 2), rng.choice(BRICK),
@@ -1065,7 +1079,8 @@ PIECE_TYPES = ["box", "glow", "cylinder", "sphere", "text", "point_light", "hous
                "bush", "rock", "crate", "table", "sofa", "tv", "fireplace", "grave", "candle", "pumpkin", "cobweb",
                # surreal "In this town" worlds (giant everyday objects, underwater, liquids)
                "fish_school", "coral", "seaweed", "bubbles", "bucket", "faucet", "puddle", "drip", "pancake_stack",
-               "mini_town", "plate", "giant_cup", "flower", "balloon", "mushroom", "well", "bench", "sign"]
+               "mini_town", "plate", "giant_cup", "flower", "balloon", "mushroom", "well", "bench", "sign",
+               "group", "snowman"]
 
 HOUSE_COLS = [(0.95, 0.85, 0.6, 1), (0.6, 0.8, 0.95, 1), (0.95, 0.6, 0.6, 1), (0.7, 0.9, 0.6, 1), (1, 1, 1, 1),
               (0.95, 0.7, 0.9, 1)]
@@ -1461,8 +1476,123 @@ def build_custom(name, spec, ox, rng):
             for k in range(6):
                 _cloud(f"{name}{k}", ox + rng.uniform(-100, 100), rng.uniform(140, 190), rng.uniform(35, 65), 1.6, rng)
     for i, p in enumerate(spec.get("pieces", [])):
-        if p.get("type") in PIECE_TYPES:
-            _piece(f"{name}_{i}", p, ox, rng)
+        _build_piece(f"{name}_{i}", p, ox, rng)
+
+
+# ---------------------------------------------------------------- story-driven pieces
+# Any piece may carry
+#   "show": [from_line, to_line]       visible only during these lines (index into "lines"; null = open end)
+#   "keys": [{"line": n, "at": [x,y,z], "rot": deg, "dur": s, "t": 0..1}]
+#                                      at the start of line n (+ t of the line) it moves/turns to this pose
+#                                      over dur seconds (0 = jump). "at" is relative to the set like "at".
+# "group" pieces combine parts that move together: {"type": "group", "at": [x,y,z], "rot": deg,
+#   "parts": [pieces with "at" relative to the group]}; "snowman" (scale, hat, scarf, face: false) is built in.
+ANIM = []  # (pivot empty, objects, spec, set x offset)
+
+
+def _new_objects(fn):
+    before = set(bpy.data.objects)
+    fn()
+    return [o for o in bpy.data.objects if o not in before]
+
+
+def _snowman_parts(p):
+    s = p.get("scale", 1.0)
+    W = [0.96, 0.97, 1.0]
+    parts = [{"type": "sphere", "r": 1.1 * s, "at": [0, 0, 1.0 * s], "color": W},
+             {"type": "sphere", "r": 0.8 * s, "at": [0, 0, 2.55 * s], "color": W},
+             {"type": "sphere", "r": 0.58 * s, "at": [0, 0, 3.65 * s], "color": W}]
+    if p.get("face", True):
+        parts += [{"type": "sphere", "r": 0.09 * s, "at": [sx * 0.2 * s, -0.52 * s, 3.8 * s], "color": [0.03, 0.03, 0.03]}
+                  for sx in (-1, 1)]
+        parts += [{"type": "box", "size": [0.14 * s, 0.6 * s, 0.14 * s], "at": [0, -0.75 * s, 3.62 * s],
+                   "color": [1.0, 0.5, 0.05]}]
+        parts += [{"type": "sphere", "r": 0.07 * s, "at": [0, -0.78 * s, z * s], "color": [0.03, 0.03, 0.03]}
+                  for z in (2.3, 2.6, 2.9)]
+    if p.get("scarf", True):
+        parts += [{"type": "box", "size": [1.4 * s, 1.3 * s, 0.25 * s], "at": [0, 0, 3.1 * s],
+                   "color": p.get("scarf") if isinstance(p.get("scarf"), list) else [0.85, 0.15, 0.15]}]
+    if p.get("hat"):
+        parts += [{"type": "cylinder", "r": 0.45 * s, "h": 0.7 * s, "at": [0, 0, 4.45 * s], "color": [0.05, 0.05, 0.06]},
+                  {"type": "cylinder", "r": 0.7 * s, "h": 0.08 * s, "at": [0, 0, 4.12 * s], "color": [0.05, 0.05, 0.06]}]
+    for sx in (-1, 1):  # stick arms
+        parts += [{"type": "box", "size": [1.3 * s, 0.1 * s, 0.1 * s], "at": [sx * 1.3 * s, 0, 2.8 * s],
+                   "color": [0.4, 0.25, 0.12], "rot": 0}]
+    return parts
+
+
+def _build_piece(name, p, ox, rng):
+    t = p.get("type")
+    if t not in PIECE_TYPES:
+        return []
+    x, y, z = (list(p.get("at", [0, 0, 0])) + [0, 0, 0])[:3]
+    if t in ("group", "snowman"):
+        parts = p.get("parts", []) if t == "group" else _snowman_parts(p)
+        objs = _new_objects(lambda: [_piece(f"{name}_{k}", q, 0, rng) for k, q in enumerate(parts)
+                                     if q.get("type") in PIECE_TYPES and q.get("type") not in ("group", "snowman")])
+        pivot = bpy.data.objects.new(f"{name}_pivot", None)
+        bpy.context.collection.objects.link(pivot)
+        pivot.location = (ox + x, y, z)
+        pivot.rotation_euler = (0, 0, math.radians(p.get("rot", 0)))
+        for o in objs:
+            if o.parent is None:
+                o.parent = pivot
+    else:
+        objs = _new_objects(lambda: _piece(name, p, ox, rng))
+        pivot = None
+        if p.get("keys") or p.get("show"):
+            pivot = bpy.data.objects.new(f"{name}_pivot", None)
+            bpy.context.collection.objects.link(pivot)
+            pivot.location = (ox + x, y, z)
+            for o in objs:
+                if o.parent is None:
+                    o.parent = pivot
+                    o.location = (o.location.x - (ox + x), o.location.y - y, o.location.z - z)
+    if pivot is not None and (p.get("keys") or p.get("show")):
+        ANIM.append((pivot, objs, p, ox))
+    return objs
+
+
+def animate(line_start, line_end, fps, last_frame):
+    """Key visibility and moves of story-driven pieces. line_start/line_end(i) -> seconds."""
+    def fr(sec):
+        return int(round(sec * fps)) + 1
+    for pivot, objs, p, ox in ANIM:
+        if p.get("show"):
+            a, b = (list(p["show"]) + [None, None])[:2]
+            on_f = fr(line_start(a)) if a is not None else 1
+            off_f = fr(line_end(b)) if b is not None else None
+            keys = [(1, on_f > 1)]
+            if on_f > 1:
+                keys.append((on_f, False))
+            if off_f and off_f <= last_frame:
+                keys.append((off_f, True))
+            for o in objs:
+                for f, hidden in keys:
+                    o.hide_render = hidden
+                    o.keyframe_insert("hide_render", frame=f)
+        loc = tuple(pivot.location)
+        rz = pivot.rotation_euler.z
+        pivot.keyframe_insert("location", frame=1)
+        pivot.keyframe_insert("rotation_euler", frame=1)
+        for k in sorted(p.get("keys", []), key=lambda k: (k.get("line", 0), k.get("t", 0))):
+            ln = k.get("line", 0)
+            t0 = line_start(ln) + k.get("t", 0) * (line_end(ln) - line_start(ln))
+            f0 = fr(t0)
+            f1 = f0 + max(0, int(round(k.get("dur", 0) * fps)))
+            pivot.location = loc
+            pivot.rotation_euler = (0, 0, rz)
+            pivot.keyframe_insert("location", frame=max(1, f0 - (1 if f1 == f0 else 0)))
+            pivot.keyframe_insert("rotation_euler", frame=max(1, f0 - (1 if f1 == f0 else 0)))
+            if "at" in k:
+                kx, ky, kz = (list(k["at"]) + [0, 0, 0])[:3]
+                loc = (ox + kx, ky, kz)
+            if "rot" in k:
+                rz = math.radians(k["rot"])
+            pivot.location = loc
+            pivot.rotation_euler = (0, 0, rz)
+            pivot.keyframe_insert("location", frame=f1)
+            pivot.keyframe_insert("rotation_euler", frame=f1)
 
 
 def register_custom(custom):

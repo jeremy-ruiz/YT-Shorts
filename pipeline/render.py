@@ -7,6 +7,7 @@ Shot fields (see README): set, camera, actors{name: {x, y, to, face, action, sha
 The character whose line is playing moves their mouth automatically.
 """
 import math
+import random
 import os
 import sys
 
@@ -308,6 +309,10 @@ def main():
     cam_data = bpy.data.cameras.new("cam")
     cam = bpy.data.objects.new("cam", cam_data)
     bpy.context.collection.objects.link(cam)
+    shaker = bpy.data.objects.new("cam_shake", None)  # "shake": the sky/ground trembles (camera jitter)
+    bpy.context.collection.objects.link(shaker)
+    cam.parent = shaker
+    shake_rng = random.Random(7)
     bpy.context.scene.camera = cam
     target = bpy.data.objects.new("cam_target", None)
     bpy.context.collection.objects.link(target)
@@ -368,6 +373,12 @@ def main():
         if ceil:  # drone/top/crane shots would leave the room through the ceiling or the front wall
             path = [(fr, (loc[0], max(loc[1], sets.ROOM_FRONT + 1.5), min(loc[2], ceil - 0.6)), aim, lens)
                     for fr, loc, aim, lens in path]
+        amp = float(shot.get("shake", 0) or 0)
+        key(shaker, "location", (0, 0, 0), f0)
+        if amp:
+            for f in range(f0 + 1, f1 - 1, 2):
+                key(shaker, "location", tuple(shake_rng.uniform(-amp, amp) * 0.25 for _ in range(3)), f)
+            key(shaker, "location", (0, 0, 0), f1 - 1)
         for frac, loc, aim, lens in path:
             f = f0 + int(round(frac * (f1 - 1 - f0)))
             key(cam, "location", loc, f)
@@ -375,6 +386,11 @@ def main():
             cam_data.lens = lens
             cam_data.keyframe_insert("lens", frame=f)
 
+    tl = timing["lines"]
+    sets.animate(lambda i: tl[i]["start"], lambda i: tl[i].get("end", tl[i]["start"] + 2), fps, total)
+    for o in sets.ANIM:
+        for ob in o[1]:
+            set_interp(ob, "CONSTANT")
     for n in cast:
         set_interp(parts[n]["root"], "CONSTANT")
         for m in parts[n]["meshes"]:

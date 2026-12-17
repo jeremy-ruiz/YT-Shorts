@@ -49,6 +49,11 @@ gh api 'repos/jeremy-ruiz/YT-Shorts/issues?state=open&labels=freigabe&per_page=2
    `python3 -m agents.story_writer --brief --idea N` → write the episode JSON to `/tmp/draftN.json`
    → `python3 -m agents.story_writer --save /tmp/draftN.json --id <id from the brief>` until it saves.
    Run `--brief` again after each save: it then gives the next free id.
+   **Story first, then kit, then build, then verify** (Jeremy's rule, see the story-writer brief): write the
+   story, list its visual beats, build every missing thing (custom sets, groups, show/keys, or a new piece type
+   in `pipeline/sets.py`), then render the beat stills (`pip install bpy==5.3.1` once, Python 3.13;
+   `python tools/beat_stills.py /tmp/draftN.json /tmp/beatsN`) and LOOK at every still. If a beat is not
+   clearly visible, fix the set/shot and render again. Only then save.
    Take your time on each story: the hook, a twist that follows from the premise, a cliffhanger. Reread it
    as a 15-year-old who has never seen the series: would they get it on the first watch?
    Each episode runs about **2 minutes** and must look different from the others: different main sets,

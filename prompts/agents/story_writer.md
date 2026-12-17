@@ -67,6 +67,27 @@ The format and every piece type are documented at the end of `pipeline/sets.py` 
 - Pick colours and `light` that sell the mood (horror: `dim`/`dark` + candles, cold colours, cobwebs).
 - At most 2 custom sets per episode; mix them with catalog sets.
 
+## Story first, then build what it needs, then check it (Jeremy, 17.12.2026, highest priority after format)
+"The stories must not adapt to the building kit. First the story, then look in the kit, then build what is
+missing. Then check what happens in the story: it must also happen in the video."
+1. **Write the story first**, without thinking about which pieces exist.
+2. **List every visual event** the narration claims ("the snowmen turned around", "twelve snowmen form a wall",
+   "her house was gone, just snow", "the globe was empty") in a `"beats"` list:
+   `[{"line": 12, "event": "all snowmen turn to face the camera", "how": "snowman pieces with keys rot 180->0"}]`.
+   Every claim a viewer would expect to SEE needs a beat. At least 6 beats per episode.
+3. **Check the kit** (catalog sets, piece types, props, actions, cameras). For everything missing, build it:
+   - with custom sets, `group` pieces (several parts that move together) and the built-in `snowman`;
+   - with `"show": [from_line, to_line]` (something appears/disappears exactly when the narration says so;
+     e.g. a house that is there in line 3 and replaced by a snow pile from line 15);
+   - with `"keys"` (something moves/turns at a line: `{"line": 9, "rot": 0, "dur": 1.2}`,
+     `{"line": 14, "at": [x, y, z], "dur": 2}`);
+   - with a shot `"shake": 1` when the ground/sky trembles;
+   - if it truly cannot be built from these, the session adds a new piece type to `pipeline/sets.py`.
+   Never weaken the story because a piece is missing.
+4. **Verify**: show each beat in the line where it is said (camera pointed at it: the thing must be in frame,
+   e.g. `wide`/`drone`/`dolly` for a wall of snowmen, not a close-up of Milo). The session renders
+   `python tools/beat_stills.py <draft> /tmp/beats` and looks at every still before saving.
+
 ## Surreal worlds (Jeremy's reference channels, 17.12.2026)
 The best "In this town" Shorts build the WHOLE town around the rule, often at a crazy scale: a town living on
 a giant stack of pancakes, a town where one half is underwater, a town inside a fridge, a town on a giant's
