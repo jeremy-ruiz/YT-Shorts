@@ -72,11 +72,11 @@ def overlay_need(line):
 
 # How strongly a line is acted: (exaggeration, cfg_weight) for Chatterbox.
 # Higher exaggeration = more emotion; lower cfg_weight = slower, more dramatic delivery.
-EMOTIONS = {  # 17.12.2026 Jeremy: "more emphasis" -> everything acted ~40% stronger, a bit slower
-    "calm": (0.65, 0.4), "whisper": (0.45, 0.4), "sad": (0.55, 0.35), "nervous": (0.8, 0.35),
-    "excited": (1.05, 0.28), "angry": (1.15, 0.28), "shocked": (1.0, 0.3), "laugh": (1.05, 0.28),
+EMOTIONS = {  # 17.12.2026 Jeremy: "more emphasis" (twice) -> acted strongly, a bit slower; hook gets extra in tts.py
+    "calm": (0.75, 0.38), "whisper": (0.55, 0.38), "sad": (0.65, 0.33), "nervous": (0.9, 0.32),
+    "excited": (1.15, 0.26), "angry": (1.25, 0.26), "shocked": (1.1, 0.28), "laugh": (1.15, 0.26),
     # storytelling narration: lively, rising/falling melody; creepy: slow, low, leaning in
-    "story": (0.8, 0.35), "creepy": (0.75, 0.25), "mysterious": (0.7, 0.3),
+    "story": (0.9, 0.32), "creepy": (0.85, 0.24), "mysterious": (0.8, 0.28),
 }
 
 

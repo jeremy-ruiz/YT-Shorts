@@ -72,8 +72,10 @@ class Chatterbox:
         if ref and not os.path.isabs(ref):
             ref = os.path.join(HERE, "..", ref)
         ex, cfg = episode.EMOTIONS[episode.emotion(line or {})]
-        ex = min(1.4, ex * voice.get("intensity", 1.0))
-        if len(text.split()) <= 3:  # very short lines + strong emotion make Chatterbox babble
+        boost = (line or {}).get("_boost", 0.0)
+        ex = min(1.6, ex * voice.get("intensity", 1.0) + boost)
+        cfg = max(0.18, cfg - boost * 0.3)  # slower, more drawn-out delivery on the hook
+        if len(text.split()) <= 3 and not boost:  # very short lines + strong emotion make Chatterbox babble
             ex, cfg = min(ex, 0.9), max(cfg, 0.4)
         ex = max(0.4, ex - 0.12 * attempt)  # each retry acts a little calmer (voice check still applies)
         wav = self.m.generate(text, audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg)
@@ -145,6 +147,10 @@ def main():
     ep_path, out_dir = args[:2]
     os.makedirs(os.path.join(out_dir, "lines"), exist_ok=True)
     ep = episode.load(ep_path)
+    # the hook must hit hardest (Jeremy 17.12.2026): extra acting on the first two spoken lines
+    spoken_lines = [l for l in ep["lines"] if l.get("speaker")]
+    for boost, l in zip((0.45, 0.2), spoken_lines):
+        l.setdefault("_boost", boost)
     name = os.environ.get("TTS_ENGINE", VOICES.get("engine", "kokoro"))
     voices = VOICES[name]
     engine = None

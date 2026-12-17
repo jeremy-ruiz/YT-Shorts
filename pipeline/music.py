@@ -30,11 +30,26 @@ def _download(title):
     return wav
 
 
+def _local(path):
+    """A track stored in the repo (music/local/...), converted once to 48 kHz mono."""
+    src = os.path.join(ROOT, path)
+    os.makedirs(CACHE, exist_ok=True)
+    wav = os.path.join(CACHE, os.path.basename(path).rsplit(".", 1)[0] + ".48k.wav")
+    if not os.path.exists(wav):
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-ac", "1", "-ar", "48000", wav], check=True)
+    return wav
+
+
 def pick(ep):
     mood = ep.get("music")
     if not mood:
         return None, None
     mood = LIB["aliases"].get(mood, mood)
+    # "local": mood -> {"file": "music/local/x.mp3", "credit": "..."}; a set "default" replaces every mood
+    local = LIB.get("local", {})
+    entry = local.get(mood) or local.get("default")
+    if entry and os.path.exists(os.path.join(ROOT, entry["file"])):
+        return _local(entry["file"]), entry.get("credit")
     titles = LIB["moods"].get(mood, [])
     if not titles:
         return None, None
