@@ -1,0 +1,42 @@
+name: SFX import
+
+# Copies the recorded CC0 sound effects listed in sfx/import.tsv (name, repo, path) into sfx/lib/<name>.ogg,
+# normalised to 48 kHz mono, and records the licenses (all CC0-1.0).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Copy sounds
+        run: |
+          mkdir -p sfx/lib
+          for r in $(cut -f2 sfx/import.tsv | sort -u); do
+            git clone -q --depth 1 --filter=blob:none --sparse "https://github.com/$r" "/tmp/$(basename $r)"
+          done
+          while IFS=$'\t' read -r name repo path; do
+            d="/tmp/$(basename $repo)"
+            (cd "$d" && git sparse-checkout add "$(dirname "$path")" > /dev/null 2>&1 || true)
+            if [ -f "$d/$path" ]; then
+              ffmpeg -loglevel error -y -i "$d/$path" -ac 1 -ar 48000 -c:a libvorbis -q:a 5 "sfx/lib/$name.ogg"
+            else
+              echo "missing: $repo $path"
+            fi
+          done < sfx/import.tsv
+          for r in $(cut -f2 sfx/import.tsv | sort -u); do
+            echo "== $r" >> sfx/LICENSES.txt; head -5 "/tmp/$(basename $r)/LICENSE" >> sfx/LICENSES.txt || true
+          done
+          ls sfx/lib | wc -l; du -sh sfx/lib
+      - name: Commit
+        run: |
+          git config user.name "brickhollow-bot"
+          git config user.email "brickhollow-bot@users.noreply.github.com"
+          git add sfx/lib sfx/LICENSES.txt
+          git commit -q -m "Recorded CC0 sound effects (sfx/lib)" || exit 0
+          git pull --rebase -q origin main && git push -q origin HEAD:main
