@@ -1,0 +1,84 @@
+name: Meta test (Facebook + Instagram)
+
+# Checks the META_PAGE_TOKEN / FB_PAGE_ID / IG_USER_ID secrets and can post one already rendered
+# episode from the renders branch. mode=check only reads (nothing is posted).
+# mode=post publishes PUBLICLY (Facebook Page Reels and Instagram Reels have no private mode).
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = only test the secrets, post = really post"
+        type: choice
+        options: [check, post]
+        default: check
+      platforms:
+        description: "facebook, instagram or facebook,instagram"
+        default: "facebook,instagram"
+      episode: {description: "Episode id (must exist on the renders branch)", default: "ep09"}
+
+permissions:
+  contents: read
+
+jobs:
+  meta:
+    runs-on: ubuntu-latest
+    env:
+      META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Check token
+        run: |
+          python - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import os, requests
+          G = "https://graph.facebook.com/v25.0"
+          t = os.environ.get("META_PAGE_TOKEN", "")
+          if not t:
+              raise SystemExit("❌ Secret META_PAGE_TOKEN fehlt")
+          ok = True
+          dbg = requests.get(f"{G}/debug_token", params={"input_token": t, "access_token": t}, timeout=30).json()
+          d = dbg.get("data", {})
+          exp = d.get("expires_at")
+          print(f"- Token-Typ: **{d.get('type', '?')}**, läuft ab: **{'nie' if exp == 0 else exp}**")
+          print(f"- Berechtigungen: {', '.join(d.get('scopes', [])) or '?'}")
+          page = os.environ.get("FB_PAGE_ID", "")
+          if page:
+              p = requests.get(f"{G}/{page}", params={"fields": "name,instagram_business_account",
+                                                      "access_token": t}, timeout=30).json()
+              if "error" in p:
+                  ok = False; print(f"- ❌ Facebook-Seite: {p['error'].get('message')}")
+              else:
+                  print(f"- ✅ Facebook-Seite: **{p['name']}**")
+                  linked = p.get("instagram_business_account", {}).get("id")
+                  ig = os.environ.get("IG_USER_ID", "")
+                  if ig and linked and ig != linked:
+                      ok = False; print("- ❌ IG_USER_ID passt nicht zum Instagram-Konto der Seite")
+          else:
+              print("- ⏭️ FB_PAGE_ID fehlt")
+          ig = os.environ.get("IG_USER_ID", "")
+          if ig:
+              i = requests.get(f"{G}/{ig}", params={"fields": "username", "access_token": t}, timeout=30).json()
+              if "error" in i:
+                  ok = False; print(f"- ❌ Instagram: {i['error'].get('message')}")
+              else:
+                  print(f"- ✅ Instagram: **@{i['username']}**")
+          else:
+              print("- ⏭️ IG_USER_ID fehlt")
+          if not ok:
+              raise SystemExit(1)
+          PY
+      - name: Get video
+        if: inputs.mode == 'post'
+        run: |
+          mkdir -p /tmp/meta
+          git fetch -q --depth=1 origin renders
+          git show "FETCH_HEAD:renders/${{ inputs.episode }}.mp4" > /tmp/meta/final.mp4
+          ls -la /tmp/meta
+      - name: Post (public)
+        if: inputs.mode == 'post'
+        run: python -m agents.publish.run episodes/${{ inputs.episode }}.json /tmp/meta/final.mp4 "${{ inputs.platforms }}" | tee -a "$GITHUB_STEP_SUMMARY"

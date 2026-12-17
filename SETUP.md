@@ -77,10 +77,15 @@ Instagram geht über die Facebook-Seite, darum beides zusammen. Ein Schlüssel r
 4. **Graph API Explorer** (developers.facebook.com/tools/explorer): deine App wählen →
    *User Token* → Berechtigungen anhaken: `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`,
    `instagram_basic`, `instagram_content_publish`, `business_management` → **Generate Access Token**.
-5. Auf deinem Laptop: `pip install requests` und `python tools/meta_token.py`
-   → App-ID, App-Secret (*App-Einstellungen → Allgemein*) und den Token einfügen, Seite wählen.
-6. Die drei angezeigten Werte als Secrets: **`META_PAGE_TOKEN`**, **`FB_PAGE_ID`**, **`IG_USER_ID`**.
+5. Token ohne Python (nur Browser): Im **Access Token Debugger** (developers.facebook.com/tools/debug/accesstoken)
+   den Token prüfen → **Extend Access Token** → den langen Token kopieren. Zurück im Graph API Explorer diesen
+   Token einsetzen und `me/accounts?fields=name,access_token,instagram_business_account` abfragen.
+   (Alternative mit Python: `python tools/meta_token.py`.)
+6. Die drei Werte als Secrets: **`META_PAGE_TOKEN`** (access_token der Seite), **`FB_PAGE_ID`** (id der Seite),
+   **`IG_USER_ID`** (instagram_business_account.id).
    Der Seiten-Token läuft nicht ab (ausser du änderst dein Facebook-Passwort).
+7. Test: Actions → **Meta test** → *mode = check* (postet nichts). Danach *mode = post* für einen echten Testpost
+   (öffentlich, Facebook-Seiten-Reels und Instagram haben keinen privaten Modus).
 
 ## 5. TikTok
 
