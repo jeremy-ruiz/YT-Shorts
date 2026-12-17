@@ -53,13 +53,9 @@ Im selben Google-Cloud-Projekt:
 3. Auf deinem Laptop: `pip install google-auth-oauthlib` und `cd pipeline && python get_token.py`
    → Browser öffnet sich, mit dem Kanal-Konto anmelden.
 4. Die drei angezeigten Werte als Secrets: **`YT_CLIENT_ID`**, **`YT_CLIENT_SECRET`**, **`YT_REFRESH_TOKEN`**.
-5. **Audit beantragen** (wichtig, gratis): Ohne Prüfung sperrt YouTube jedes per Schnittstelle hochgeladene
-   Video als *privat*, und es lässt sich nicht öffentlich stellen. Formular:
-   https://support.google.com/youtube/contact/yt_api_form → „YouTube API Services – Audit and Quota Extension“.
-   Beschreiben: eigenes Tool, lädt nur die eigenen Brickhollow-Videos auf den eigenen Kanal hoch, nach
-   manueller Freigabe; Link zu diesem Repo und zu `https://jeremy-ruiz.github.io/YT-Shorts/privacy.html`.
-   Bis die Prüfung durch ist: Repository-Variable **`PLATFORMS`** = `instagram,facebook,tiktok` setzen und das
-   Video aus dem Freigabe-Issue selbst in der YouTube-App hochladen (1 Minute). Nach dem Audit die Variable löschen.
+5. **Kein Audit nötig** (Stand Dez. 2026, Antwort des YouTube-API-Teams): Uploads aus ungeprüften Projekten werden
+   nicht mehr auf privat gesperrt, und `videos.insert` kostet 1 Einheit aus einem eigenen Topf von 100 Uploads/Tag.
+   Testen ohne Veröffentlichung: Workflow **YouTube test upload** (`yt-test.yml`) lädt eine fertige Folge privat hoch.
 
 ## 4. Instagram und Facebook (Meta)
 
