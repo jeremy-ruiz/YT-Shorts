@@ -1,47 +1,47 @@
 {
  "fps": 24,
- "duration": 19.583333333333332,
+ "duration": 20.5,
  "engine": "chatterbox",
  "lines": [
   {
    "start": 0.0,
-   "end": 3.75,
-   "speech_end": 3.625,
+   "end": 4.0,
+   "speech_end": 3.875,
    "speaker": "Milo",
    "text": "In this town, if you hear your name at NIGHT... you NEVER answer."
   },
   {
-   "start": 3.75,
-   "end": 6.333333333333333,
-   "speech_end": 6.208333333333333,
+   "start": 4.0,
+   "end": 6.916666666666667,
+   "speech_end": 6.791666666666667,
    "speaker": "Milo",
    "text": "I always thought it was just a story grown-ups tell kids."
   },
   {
-   "start": 6.333333333333333,
-   "end": 10.25,
-   "speech_end": 10.125,
+   "start": 6.916666666666667,
+   "end": 10.833333333333334,
+   "speech_end": 10.708333333333334,
    "speaker": "Milo",
    "text": "Until last Tuesday. Three in the morning. Someone whispered... MILO."
   },
   {
-   "start": 10.25,
-   "end": 13.25,
-   "speech_end": 13.125,
+   "start": 10.833333333333334,
+   "end": 14.416666666666666,
+   "speech_end": 14.291666666666666,
    "speaker": "Milo",
    "text": "And the voice? It sounded EXACTLY like my mom."
   },
   {
-   "start": 13.25,
-   "end": 16.083333333333332,
-   "speech_end": 15.958333333333334,
+   "start": 14.416666666666666,
+   "end": 16.875,
+   "speech_end": 16.75,
    "speaker": "Milo",
    "text": "But my mom was standing right NEXT to me!"
   },
   {
-   "start": 16.083333333333332,
-   "end": 19.583333333333332,
-   "speech_end": 18.0,
+   "start": 16.875,
+   "end": 20.5,
+   "speech_end": 18.916666666666668,
    "speaker": "Milo",
    "text": "So who was calling me from the basement?"
   }
@@ -49,37 +49,37 @@
  "shots": [
   {
    "start": 0.0,
-   "end": 3.75,
+   "end": 4.0,
    "line": 0,
    "shot": 0
   },
   {
-   "start": 3.75,
-   "end": 6.333333333333333,
+   "start": 4.0,
+   "end": 6.916666666666667,
    "line": 1,
    "shot": 0
   },
   {
-   "start": 6.333333333333333,
-   "end": 10.25,
+   "start": 6.916666666666667,
+   "end": 10.833333333333334,
    "line": 2,
    "shot": 0
   },
   {
-   "start": 10.25,
-   "end": 13.25,
+   "start": 10.833333333333334,
+   "end": 14.416666666666666,
    "line": 3,
    "shot": 0
   },
   {
-   "start": 13.25,
-   "end": 16.083333333333332,
+   "start": 14.416666666666666,
+   "end": 16.875,
    "line": 4,
    "shot": 0
   },
   {
-   "start": 16.083333333333332,
-   "end": 19.583333333333332,
+   "start": 16.875,
+   "end": 20.5,
    "line": 5,
    "shot": 0
   }
