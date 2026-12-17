@@ -1,0 +1,57 @@
+name: Music sampler
+
+# Builds one MP3 with ~20 s of every track of a mood from music/library.json, so Jeremy can pick by ear.
+on:
+  workflow_dispatch:
+    inputs:
+      mood: {description: "Mood from music/library.json", default: "eerie"}
+
+permissions:
+  contents: write
+
+jobs:
+  sampler:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Build sampler
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, urllib.parse, urllib.request, os
+          lib = json.load(open("music/library.json"))
+          mood = "${{ inputs.mood }}"
+          titles = lib["moods"][lib["aliases"].get(mood, mood)]
+          os.makedirs("s", exist_ok=True)
+          parts, names = [], []
+          for i, t in enumerate(titles):
+              try:
+                  req = urllib.request.Request(lib["_base"] + urllib.parse.quote(t) + ".mp3",
+                                               headers={"User-Agent": "brickhollow-shorts"})
+                  open(f"s/{i}.mp3", "wb").write(urllib.request.urlopen(req, timeout=60).read())
+              except Exception as e:
+                  print("skip", t, e); continue
+              subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "20", "-t", "20", "-i", f"s/{i}.mp3",
+                              "-af", "afade=t=in:d=1,afade=t=out:st=18.5:d=1.5,loudnorm=I=-16", "-ar", "44100",
+                              "-ac", "2", f"s/{i}.wav"], check=True)
+              parts.append(f"s/{i}.wav"); names.append(t)
+          subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-t", "1.2", "-i",
+                          "anullsrc=r=44100:cl=stereo", "s/gap.wav"], check=True)
+          with open("s/list.txt", "w") as f:
+              for p in parts:
+                  f.write(f"file '{os.path.basename(p)}'\nfile 'gap.wav'\n")
+          subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", "s/list.txt",
+                          "-b:a", "160k", "sampler.mp3"], check=True)
+          open("sampler.txt", "w").write("\n".join(f"{k + 1}. {n} ({k * 21.2:.0f}s)" for k, n in enumerate(names)))
+          print(open("sampler.txt").read())
+          PY
+      - name: Commit to the voice-samples branch
+        run: |
+          git config user.name "brickhollow-bot"
+          git config user.email "brickhollow-bot@users.noreply.github.com"
+          d=music/${{ inputs.mood }}
+          git fetch origin voice-samples:refs/remotes/origin/voice-samples
+          git worktree add -B voice-samples /tmp/vs origin/voice-samples
+          mkdir -p /tmp/vs/$d && cp sampler.mp3 sampler.txt /tmp/vs/$d/
+          git -C /tmp/vs add $d && git -C /tmp/vs commit -m "Music sampler $d"
+          git -C /tmp/vs push origin HEAD:voice-samples
