@@ -9,7 +9,7 @@ import sys
 
 from agents import common
 
-WORDS_PER_SECOND = 2.7  # Chatterbox, conversational pace
+WORDS_PER_SECOND = 3.0  # Chatterbox as rendered (ep09/ep10 17.12.: estimate 105 s -> real 95 s)
 
 
 def estimate_seconds(ep):
@@ -158,8 +158,10 @@ def validate(ep, cat=None):
                 err.append(f"custom set '{sname}': show {sh} needs line indexes")
     secs = estimate_seconds(ep)
     lo, hi = cfg["target_seconds"]
-    if not lo <= secs <= hi:
-        warn.append(f"estimated length {secs:.0f} s is outside {lo}-{hi} s")
+    if secs < lo:  # Jeremy wants ~2 minutes; short episodes must get more story, not be accepted
+        err.append(f"estimated length {secs:.0f} s is below {lo} s: add story lines")
+    elif secs > hi:
+        warn.append(f"estimated length {secs:.0f} s is above {hi} s")
     last = next((ln for ln in reversed(lines) if ln.get("speaker")), None)
     if last and not re.search(r"\?|!|\.\.\.|…", str(last.get("text", ""))):
         warn.append("the last spoken line does not read like a cliffhanger")
