@@ -85,6 +85,18 @@ def _town_backdrop(ox, rng, y0=32, rows=2, snow=False, night=False, lights=None,
                 hd.data.materials[0] = _emissive((1.0, 0.85, 0.6, 1), 8)
         for k in range(rng.randint(1, 3)):
             _car(f"{tag}c{r}{k}", ox + rng.uniform(-55, 55), y - 4.2, rng)
+    # the near side of town (only seen from high cameras, which all stand in front of y = -22): park trees,
+    # hedges and parked cars, so establish/far shots do not start over an empty lawn
+    for k in range(18):
+        fx, fy = ox + rng.uniform(-62, 62), rng.uniform(-48, -26)
+        if snow:
+            _pine(fx, fy, rng.uniform(1.0, 1.6), (0.1, 0.33, 0.2, 1))
+        else:
+            _round_tree(f"{tag}f{k}", fx, fy, rng.uniform(0.9, 1.4), rng)
+    for k in range(6):
+        box(f"{tag}fh{k}", (rng.uniform(4, 9), 1.2, 1.2), (ox + rng.uniform(-60, 60), rng.uniform(-46, -27), 0.6),
+            (0.9, 0.93, 1.0, 1) if snow else (0.3, 0.58, 0.27, 1), bevel=0.4)
+    box(f"{tag}fpath", (150, 4, 0.05), (ox, -36, 0.03), (0.75, 0.72, 0.66, 1) if not snow else (0.8, 0.82, 0.88, 1), bevel=0)
     # landmark (clock tower or church) and hills on the horizon
     ly = y0 + rows * 24 + 6
     _clock_tower(ox + rng.choice((-1, 1)) * rng.uniform(18, 32), ly)

@@ -160,8 +160,40 @@ EFFECTS = {"ping": _ping, "buzz": _buzz, "impact": _impact, "whoosh": _whoosh, "
 _cache = {}
 
 
+import os
+import subprocess
+
+LIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sfx")
+
+
+def recorded():
+    """Names of the recorded CC0 effects (sfx/import.tsv; files in sfx/lib after the SFX import workflow)."""
+    try:
+        return [l.split("\t")[0] for l in open(os.path.join(LIB, "import.tsv")) if l.strip()]
+    except OSError:
+        return []
+
+
+def _load_recorded(name):
+    path = os.path.join(LIB, "lib", f"{name}.ogg")
+    if not os.path.exists(path):
+        return None
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
+                         capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, dtype=np.float32).copy()
+    peak = float(np.max(np.abs(x))) if len(x) else 0.0
+    if peak > 1e-4:
+        x *= 0.8 / peak
+    return x
+
+
 def make(name):
-    if name not in EFFECTS:
+    """A sound effect: recorded (sfx/lib) when available, else the synthesized one."""
+    if name not in _cache:
+        rec = _load_recorded(name)
+        if rec is not None:
+            _cache[name] = rec
+    if name not in _cache and name not in EFFECTS:
         raise KeyError(f"unknown sound effect: {name}")
     if name not in _cache:
         _cache[name] = EFFECTS[name]()

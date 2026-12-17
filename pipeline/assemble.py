@@ -151,7 +151,20 @@ def mix_audio(ep, timing, build):
     music_stop = None
     for s in timing["shots"]:
         shot = ep["lines"][s["line"]]["shots"][s["shot"]]
-        for name, off in shot.get("sfx", []):
+        amb = shot.get("amb")  # ambience bed under the whole shot (wind, night, rain, room tone...)
+        if amb:
+            a = sfx.make(amb)
+            i0, i1 = int(s["start"] * SR), min(n, int(s["end"] * SR))
+            if len(a) and i1 > i0:
+                a = np.tile(a, (i1 - i0) // len(a) + 1)[: i1 - i0].copy()
+                f = min(len(a) // 3, int(0.3 * SR))
+                if f > 1:
+                    a[:f] *= np.linspace(0, 1, f)
+                    a[-f:] *= np.linspace(1, 0, f)
+                fx[i0:i1] += a * 0.22
+        for item in shot.get("sfx", []):
+            name, off = item[0], item[1]
+            vol = item[2] if len(item) > 2 else 1.0
             if name == "tick":
                 clip = sfx.make("tick")
                 t = s["start"] + off
@@ -159,7 +172,7 @@ def mix_audio(ep, timing, build):
                     place(fx, clip, t, 0.8)
                     t += 0.5
             else:
-                place(fx, sfx.make(name), s["start"] + off)
+                place(fx, sfx.make(name) * vol, s["start"] + off)
         if shot.get("music") == "stop" and music_stop is None:
             music_stop = s["start"]
 

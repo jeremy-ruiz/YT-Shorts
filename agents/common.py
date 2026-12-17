@@ -110,6 +110,10 @@ def catalog():
     sets = re.findall(r'"(\w+)"\s*:', offsets)
     effects = re.findall(r'"(\w+)"\s*:\s*_\w+', re.search(r"EFFECTS = \{([^}]*)\}", sfx_src, re.S).group(1))
     music = re.findall(r'style == "(\w+)"', sfx_src)
+    try:
+        effects += [l.split("\t")[0] for l in read("sfx", "import.tsv").splitlines() if l.strip()]
+    except Exception:
+        pass
     chars = re.findall(r'^    "(\w+)": \{', chars_src[chars_src.index("CHARACTERS"):], re.M)
     chars += re.findall(r'^CHARACTERS\["(\w+)"\] =', chars_src, re.M)
     props = re.findall(r'name == "(\w+)"', sets_src[sets_src.index("def build_prop("):])

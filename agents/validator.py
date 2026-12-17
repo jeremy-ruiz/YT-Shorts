@@ -109,8 +109,10 @@ def validate(ep, cat=None):
             if shot.get("set") and shot["set"] not in cat["sets"]:
                 err.append(f"{w}: unknown set '{shot['set']}'")
             for cue in shot.get("sfx", []):
-                if not isinstance(cue, list) or len(cue) != 2 or cue[0] not in cat["sfx"]:
+                if not isinstance(cue, list) or len(cue) not in (2, 3) or cue[0] not in cat["sfx"]:
                     err.append(f"{w}: bad sfx cue {cue} (allowed names: {cat['sfx']})")
+            if shot.get("amb") and shot["amb"] not in cat["sfx"]:
+                err.append(f"{w}: unknown ambience '{shot['amb']}'")
             for prop in shot.get("props", {}):
                 if prop.split("#")[0] not in cat["props"]:
                     err.append(f"{w}: unknown prop '{prop}'")

@@ -231,8 +231,10 @@ def camera_path(spec, actors, ox):
         return pts
     if kind == "pullout":  # reveal: starts tight on a face, pulls far back and up to show where we really are
         hx, hy, hz = head_pos(actors, arg, ox)
-        return [(0, (hx, hy - 6.5, hz + 0.3), (hx, hy, hz), 45), (0.35, (hx, hy - 16, hz + 5), (hx, hy + 2, hz - 1), 35),
-                (1, (hx, hy - 70, hz + 48), (hx, hy + 20, 0), 24)]
+        return [(0, (hx, hy - 6.5, hz + 0.3), (hx, hy, hz), 45), (0.3, (hx, hy - 18, hz + 6), (hx, hy + 2, hz - 1), 35),
+                (1, (hx, hy - 150, hz + 115), (hx, hy + 50, 0), 22)]
+    if kind == "far":  # the whole world from very far (where a pullout ends): for scale reveals
+        return [(0, (cx, -150, 118), (cx, 50, 0), 22), (1, (cx, -158, 124), (cx, 50, 0), 22)]
     if kind == "establish":  # opening shot: the whole town from far away, slowly flying in toward the scene
         return [(0, (cx, -70, 58), (cx, 40, 0), 24), (0.55, (cx, -52, 36), (cx, 25, 1), 25),
                 (1, (cx, -36, 18), (cx, 6, 3), 27)]

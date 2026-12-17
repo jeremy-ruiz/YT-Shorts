@@ -95,6 +95,13 @@ The format and every piece type are documented at the end of `pipeline/sets.py` 
 - **Sound effects must match what we see**, at the exact moment: a door sound only when a door moves, an
   impact only on a real hit or a reveal, a ping only for a phone notification. No random impacts as
   punctuation. Fewer, fitting sounds beat many generic ones.
+  Recorded CC0 effects exist for real actions: door_open/door_close/door_knock/door_lock/creak, steps_snow/
+  steps_street/steps_wood/run_street/run_snow, page_turn/book_open/paper_tear, glass_break, key_drop,
+  phone_vibrate/phone_ring/message, switch_on/switch_off, car_door, dog_bark, thunder, clock_creepy, chains,
+  whispers, scratch, creature, hit_creepy, sub_drop, boom, rumble, riser_real, reverse_whoosh, appear/vanish,
+  magic, shop_bell, doorbell (full list: sfx/import.tsv). A cue may carry a volume: ["steps_snow", 0.2, 0.6].
+  Give outdoor/indoor shots an ambience bed with `"amb"`: amb_night, amb_wind, amb_room, amb_city, amb_rain,
+  amb_forest, amb_restaurant, amb_underwater, amb_hum, amb_waves, amb_chimes.
 - **Details everywhere:** every custom set has at least 40 pieces, and the frame is never empty: props on
   tables, things on walls, light sources, weather (snow, leaves, fog), small story clues in the background.
 
