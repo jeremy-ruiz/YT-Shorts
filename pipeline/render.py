@@ -286,6 +286,7 @@ def main():
 
     all_shots = [ep["lines"][s["line"]]["shots"][s["shot"]] for s in timing["shots"]]
     default_set = ep.get("set", "town")
+    sets.register_custom(ep.get("custom_sets"))
     ep_time = ep.get("time", "day")
     used = {}
     for sh in all_shots:

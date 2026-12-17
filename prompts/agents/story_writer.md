@@ -55,6 +55,18 @@ Prefer premises that open with a strange town rule, spoken by Milo in the first 
 escalation, and a twist that follows from the rule. Music for these: `"music": "eerie"` (mysterious,
 ghostly) unless the story is clearly sad or comedy.
 
+## Story-specific locations (Jeremy, 17.12.2026: "build specific environments for each story, as detailed
+## as possible, with lots of stuff")
+When the story happens somewhere the catalog has no set for (haunted house, hospital room, lighthouse,
+graveyard, bus, attic, museum, diner …), define it under `custom_sets` and use its name as `set`.
+The format and every piece type are documented at the end of `pipeline/sets.py` ("custom sets").
+- Make it rich: **at least 40 pieces, better 60–100**: furniture, wall decoration, small objects on
+  surfaces, light sources (candles, lamps, glowing windows/screens), clutter in corners, background depth.
+- Keep the centre (x −4…4, y −2…3) free for the actors; put big furniture at the sides and back (y 4…11).
+- Rooms: back wall at `size[1]` (y), side walls at ±width/2. Outdoor: things up to y 60 give depth.
+- Pick colours and `light` that sell the mood (horror: `dim`/`dark` + candles, cold colours, cobwebs).
+- At most 2 custom sets per episode; mix them with catalog sets.
+
 ## Output
 Reply with one JSON object only (no prose), in the same structure as the example episode you are given:
 `id`, `title` (≤ 70 chars, curiosity, no clickbait lies), `thumbnail_text`, `description` (2 short lines + a

@@ -1033,3 +1033,187 @@ def build_suburb(ox, rng, night=False):
         _car(k, ox + rng.choice((-1, 1)) * rng.uniform(14, 55), -4.6, rng)
     for k in range(9):
         _cloud(k, ox + rng.uniform(-110, 110), rng.uniform(140, 190), rng.uniform(35, 70), rng.uniform(1.2, 2.2), rng)
+
+
+# ---------------------------------------------------------------- custom sets (built from the episode JSON)
+# A story can define its own location under "custom_sets" when no catalog set fits (haunted house, lighthouse,
+# hospital room, bus …). Coordinates are relative to the set: actors stand around y=0 and face -Y (camera
+# side); x from about -12 to 12; back wall / background at larger y; z is up (a character is ~5.2 tall).
+#
+# "custom_sets": {"lighthouse": {
+#     "kind": "room" | "outdoor",
+#     "size": [width, back_y, height]          # room only, default [20, 12, 10]
+#     "wall": [r,g,b], "floor": [r,g,b],        # room colours / outdoor ground colour ("floor")
+#     "time": "day" | "sunset" | "dusk" | "night"   # outdoor sky (default night)
+#     "light": "bright" | "dim" | "dark"            # room light level (default bright)
+#     "pieces": [ {"type": "box", "size": [w,d,h], "at": [x,y,z], "color": [r,g,b]}, ... ] }}
+#
+# Piece types (all take "at" [x,y,z]; "color" [r,g,b] where it makes sense; optional "rot" degrees about z):
+#   box (size, bevel) · glow (size, strength: a lit panel/screen/window) · cylinder (r, h) · sphere (r)
+#   text (text, size: chalk/sign text on a wall facing the camera) · point_light (power, color)
+#   house · tree · pine · palm · car · school_desk · desk · bed · shelf · lamp_post · clock · window (w, h)
+#   door (color) · fence (length) · bush (size) · rock (size) · crate · table · sofa · tv · fireplace · grave
+#   candle · pumpkin · cobweb
+PIECE_TYPES = ["box", "glow", "cylinder", "sphere", "text", "point_light", "house", "tree", "pine", "palm",
+               "car", "school_desk", "desk", "bed", "shelf", "lamp_post", "clock", "window", "door", "fence",
+               "bush", "rock", "crate", "table", "sofa", "tv", "fireplace", "grave", "candle", "pumpkin", "cobweb"]
+
+_LIGHT = {"bright": 1.0, "dim": 0.3, "dark": 0.12}
+
+
+def _c(p, default=(0.7, 0.7, 0.7)):
+    c = p.get("color", default)
+    return tuple(c[:3]) + (1,)
+
+
+def _piece(i, p, ox, rng):
+    t = p["type"]
+    x, y, z = (list(p.get("at", [0, 0, 0])) + [0, 0, 0])[:3]
+    X = ox + x
+    n = f"cp{i}"
+    rot = math.radians(p.get("rot", 0))
+    made = []
+
+    def b(*a, **k):
+        o = box(*a, **k)
+        made.append(o)
+        return o
+
+    if t == "box":
+        b(n, p.get("size", [1, 1, 1]), (X, y, z), _c(p), bevel=p.get("bevel", 0.04))
+    elif t == "glow":
+        made.append(_glow_box(n, p.get("size", [2, 0.1, 1.5]), (X, y, z), _c(p, (1, 0.95, 0.8)), p.get("strength", 4)))
+    elif t == "cylinder":
+        made.append(_cylinder(n, p.get("r", 0.5), p.get("h", 1), (X, y, z), (0, 0, 0), _c(p), None))
+    elif t == "sphere":
+        made.append(_sphere(n, p.get("r", 0.5), (X, y, z), _c(p), emit=p.get("strength", 0)))
+    elif t == "text":
+        made.append(_text(n, str(p.get("text", "")), (X, y, z), p.get("size", 1.0), _c(p, (0.95, 0.95, 0.92)),
+                          emit=p.get("strength", 0.8)))
+    elif t == "point_light":
+        _point(n, (X, y, z), p.get("power", 500), _c(p, (1, 0.8, 0.55))[:3])
+    elif t == "house":
+        _suburb_house(f"c{i}", X, y, rng)
+    elif t == "tree":
+        _round_tree(f"c{i}", X, y, p.get("scale", 1.0), rng)
+    elif t == "pine":
+        _pine(X, y, p.get("scale", 1.6), _c(p, (0.08, 0.32, 0.16)))
+    elif t == "palm":
+        _palm(X, y, p.get("scale", 1.0), rng)
+    elif t == "car":
+        _car(f"c{i}", X, y, rng)
+    elif t == "school_desk":
+        _school_desk(f"c{i}", X, y, rng)
+    elif t == "desk":
+        _desk(X, y, _c(p, (0.75, 0.6, 0.4)), chair=p.get("chair", True))
+    elif t == "bed":
+        col = _c(p, (0.3, 0.4, 0.75))
+        b(n + "f", (6, 3.6, 1.2), (X, y, 0.6), (0.45, 0.32, 0.22, 1), bevel=0.08)
+        b(n + "b", (4.6, 3.7, 0.45), (X + 0.6, y, 1.4), col, bevel=0.15)
+        b(n + "p", (1.3, 2.4, 0.5), (X - 2.2, y, 1.5), (0.95, 0.95, 0.95, 1), bevel=0.2)
+        b(n + "h", (0.3, 3.6, 2.6), (X - 3.0, y, 1.3), (0.45, 0.32, 0.22, 1), bevel=0.05)
+    elif t == "shelf":
+        b(n, (3.2, 1.2, 6), (X, y, 3), _c(p, (0.45, 0.32, 0.22)), bevel=0.04)
+        for k in range(4):
+            for j in range(rng.randint(3, 6)):
+                b(f"{n}bk{k}{j}", (0.3, 0.8, rng.uniform(0.7, 1.1)), (X - 1.2 + j * 0.45, y - 0.15, 0.9 + k * 1.4),
+                  rng.choice(NEON[:4] + [(0.6, 0.2, 0.2, 1), (0.2, 0.3, 0.6, 1)]), bevel=0.02)
+    elif t == "lamp_post":
+        _street_lamp(X, y, _c(p, (1.0, 0.8, 0.5))[:3])
+    elif t == "clock":
+        _clock(n, X, y, z or 7, p.get("r", 0.9))
+    elif t == "window":
+        w, h = p.get("w", 2.0), p.get("h", 2.0)
+        _window(X, y, z or 5, w, h, n)
+    elif t == "door":
+        b(n + "fr", (2.2, 0.25, 4.4), (X, y, 2.2), TRIM, bevel=0.03)
+        b(n, (1.8, 0.3, 4.0), (X, y - 0.05, 2.0), _c(p, (0.45, 0.28, 0.16)), bevel=0.03)
+        b(n + "k", (0.15, 0.35, 0.15), (X + 0.6, y - 0.25, 2.0), (0.9, 0.75, 0.2, 1), bevel=0)
+    elif t == "fence":
+        ln = p.get("length", 6)
+        for k in range(int(ln / 0.5)):
+            b(f"{n}_{k}", (0.15, 0.1, 1.2), (X - ln / 2 + k * 0.5, y, 0.6), _c(p, TRIM[:3]), bevel=0)
+        b(n + "r", (ln, 0.08, 0.12), (X, y - 0.02, 0.85), _c(p, TRIM[:3]), bevel=0)
+    elif t == "bush":
+        s = p.get("size", 1.5)
+        b(n, (s * 1.6, s, s), (X, y, s / 2), _c(p, (0.3, 0.6, 0.28)), bevel=s * 0.35)
+    elif t == "rock":
+        s = p.get("size", 1.0)
+        o = b(n, (s * 1.3, s, s * 0.8), (X, y, s * 0.35), _c(p, (0.5, 0.5, 0.52)), bevel=s * 0.25)
+        o.rotation_euler = (0.1, 0.05, rng.uniform(0, 3))
+    elif t == "crate":
+        b(n, (1.4, 1.4, 1.4), (X, y, z + 0.7), _c(p, (0.6, 0.45, 0.25)), bevel=0.05)
+    elif t == "table":
+        b(n, (4, 2.4, 0.2), (X, y, 2.4), _c(p, (0.6, 0.42, 0.25)), bevel=0.05)
+        for dx in (-1.7, 1.7):
+            for dy in (-0.9, 0.9):
+                b(f"{n}l{dx}{dy}", (0.2, 0.2, 2.3), (X + dx, y + dy, 1.15), (0.35, 0.25, 0.15, 1), bevel=0)
+    elif t == "sofa":
+        col = _c(p, (0.55, 0.25, 0.3))
+        b(n, (5, 2.2, 1.2), (X, y, 0.9), col, bevel=0.2)
+        b(n + "b", (5, 0.7, 2.0), (X, y + 1.0, 1.6), col, bevel=0.25)
+        for sx in (-1, 1):
+            b(f"{n}a{sx}", (0.7, 2.2, 1.7), (X + sx * 2.6, y, 1.1), col, bevel=0.25)
+    elif t == "tv":
+        b(n, (4.2, 0.3, 2.5), (X, y, z or 3.5), (0.05, 0.05, 0.06, 1), bevel=0.05)
+        made.append(_glow_box(n + "s", (3.9, 0.32, 2.2), (X, y - 0.02, z or 3.5), _c(p, (0.5, 0.7, 1.0)),
+                              p.get("strength", 2.5)))
+    elif t == "fireplace":
+        b(n, (5, 1.6, 4.5), (X, y, 2.25), _c(p, (0.65, 0.35, 0.25)), bevel=0.05)
+        b(n + "h", (2.6, 1.7, 2.2), (X, y - 0.05, 1.3), (0.08, 0.06, 0.05, 1), bevel=0)
+        made.append(_glow_box(n + "f", (1.6, 0.5, 0.9), (X, y - 0.3, 0.7), (1.0, 0.45, 0.1, 1), 10))
+        _point(n + "l", (X, y - 1.5, 1.5), 900, (1.0, 0.5, 0.2))
+    elif t == "grave":
+        o = b(n, (1.6, 0.5, 2.2), (X, y, 1.1), _c(p, (0.55, 0.55, 0.58)), bevel=0.3)
+        o.rotation_euler = (math.radians(rng.uniform(-8, 8)), 0, rot)
+    elif t == "candle":
+        b(n, (0.25, 0.25, 0.7), (X, y, z + 0.35), (0.95, 0.92, 0.85, 1), bevel=0.03)
+        made.append(_glow_box(n + "f", (0.12, 0.12, 0.25), (X, y, z + 0.85), (1.0, 0.7, 0.2, 1), 15))
+        _point(n + "l", (X, y - 0.3, z + 1.1), p.get("power", 60), (1.0, 0.65, 0.3))
+    elif t == "pumpkin":
+        made.append(_sphere(n, 0.7, (X, y, 0.6), (1.0, 0.5, 0.05, 1), segs=12))
+        made.append(_glow_box(n + "e", (0.7, 0.1, 0.25), (X, y - 0.68, 0.75), (1.0, 0.8, 0.2, 1), 8))
+    elif t == "cobweb":
+        for k in range(5):
+            o = b(f"{n}{k}", (2.4, 0.02, 0.02), (X, y, z or 8), (0.9, 0.9, 0.92, 1), bevel=0)
+            o.rotation_euler = (0, math.radians(k * 36), 0)
+    if rot and t not in ("grave",):
+        for o in made:
+            o.rotation_euler.z += rot
+
+
+def build_custom(name, spec, ox, rng):
+    if spec.get("kind", "room") == "room":
+        w, back, h = (list(spec.get("size", [20, 12, 10])) + [20, 12, 10])[:3]
+        _room(ox, w, back, h, tuple(spec.get("wall", [0.9, 0.88, 0.82]))[:3] + (1,),
+              tuple(spec.get("floor", [0.6, 0.45, 0.3]))[:3] + (1,))
+        k = _LIGHT.get(spec.get("light", "bright"), 1.0)
+        _area(f"{name}_l1", (ox - w * 0.2, 0, h - 0.4), 7, 650 * k)
+        _area(f"{name}_l2", (ox + w * 0.2, 4, h - 0.4), 7, 500 * k)
+        _area(f"{name}_fill", (ox, -14, h * 0.6), 9, 380 * k, (1.0, 0.97, 0.92)).rotation_euler = (math.radians(80), 0, 0)
+    else:
+        box(f"{name}_ground", (130, 220, 1), (ox, 60, -0.5), tuple(spec.get("floor", [0.33, 0.6, 0.25]))[:3] + (1,),
+            bevel=0)
+        if spec.get("time", "night") == "night":
+            _moon(ox)
+            _stars(ox, rng, 80)
+        elif spec.get("time") == "day":
+            for k in range(6):
+                _cloud(f"{name}{k}", ox + rng.uniform(-100, 100), rng.uniform(140, 190), rng.uniform(35, 65), 1.6, rng)
+    for i, p in enumerate(spec.get("pieces", [])):
+        if p.get("type") in PIECE_TYPES:
+            _piece(f"{name}_{i}", p, ox, rng)
+
+
+def register_custom(custom):
+    """Make the episode's custom sets known to render.py (offsets, camera limits, sky)."""
+    for k, (name, spec) in enumerate(sorted((custom or {}).items())):
+        SET_OFFSET[name] = 5000 + 400 * k
+        if spec.get("kind", "room") == "room":
+            w, back, h = (list(spec.get("size", [20, 12, 10])) + [20, 12, 10])[:3]
+            ROOM_HALF_WIDTH[name] = w / 2 - 1.0
+            ROOM_CEIL[name] = h
+        else:
+            OUTDOOR.add(name)
+            SET_TIME[name] = spec.get("time", "night")
+        BUILDERS[name] = (lambda nm, sp: (lambda ox, rng: build_custom(nm, sp, ox, rng)))(name, spec)

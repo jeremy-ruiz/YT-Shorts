@@ -126,6 +126,7 @@ def catalog():
         "times": ["day", "sunset", "dusk", "night"],
         "set_moods": {"rooftop": "night", "neon_street": "night", "forest": "night", "beach": "sunset",
                       "snow_town": "night", "town/park": "episode time; a shot may set 'time'"},
+        "piece_types": re.findall(r'"(\w+)"', re.search(r"PIECE_TYPES = \[([^\]]*)\]", sets_src, re.S).group(1)),
         "grades": ["camcorder", "flashback", "noir", "dream", "cold", "warm"],
         "sfx": effects,
         "music": music,

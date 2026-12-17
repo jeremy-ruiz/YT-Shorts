@@ -32,6 +32,20 @@ def validate(ep, cat=None):
             err.append(f"missing top-level field '{key}'")
     if len(ep.get("title", "")) > 100:
         err.append("title is longer than 100 characters")
+    custom = ep.get("custom_sets") or {}
+    cat = dict(cat, sets=list(cat["sets"]) + list(custom))
+    for name, spec in custom.items():
+        if name in common.catalog()["sets"]:
+            err.append(f"custom set '{name}' has the name of a catalog set; pick another name")
+        if spec.get("kind", "room") not in ("room", "outdoor"):
+            err.append(f"custom set '{name}': kind must be room or outdoor")
+        pieces = spec.get("pieces", [])
+        bad = sorted({p.get("type") for p in pieces if p.get("type") not in cat["piece_types"]})
+        if bad:
+            err.append(f"custom set '{name}': unknown piece types {bad} (allowed: {cat['piece_types']})")
+        if len(pieces) < cfg.get("min_custom_pieces", 40):
+            err.append(f"custom set '{name}' has only {len(pieces)} pieces; dress it with at least "
+                       f"{cfg.get('min_custom_pieces', 40)} so it looks detailed and lived-in")
     if ep.get("set", "town") not in cat["sets"]:
         err.append(f"unknown episode set '{ep.get('set')}' (allowed: {cat['sets']})")
     if ep.get("time", "day") not in cat["times"]:
