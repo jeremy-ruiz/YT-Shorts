@@ -140,6 +140,40 @@ def envelope(x, win):
     return np.sqrt(moving_avg(x * x, win))
 
 
+def _even(clip, target=0.05, peak=0.45):
+    """One-shot effects come from different libraries at very different levels (a sub drop was 13 dB louder than
+    a light switch). Bring each to the same loudness over its audible part, with a peak cap
+    (Jeremy 18.12.2026: "Soundeffekte zu laut")."""
+    if not len(clip):
+        return clip
+    act = clip[np.abs(clip) > 0.02 * (np.max(np.abs(clip)) or 1)]
+    rms = float(np.sqrt(np.mean(act ** 2))) if len(act) else 0.0
+    if rms <= 1e-6:
+        return clip
+    g = min(target / rms, peak / float(np.max(np.abs(clip))))
+    return clip * g
+
+
+def _level_cap(x, cap, win=0.05, release=0.25):
+    """Slow limiter: wherever the short-term level of x goes above cap, turn it down smoothly."""
+    env = envelope(x, int(win * SR))
+    g = np.minimum(1.0, cap / np.maximum(env, 1e-6))
+    blk = int(0.01 * SR)
+    nb = len(g) // blk + 1
+    gb = np.ones(nb, dtype=np.float32)
+    for b in range(nb):
+        seg = g[b * blk:(b + 1) * blk]
+        if len(seg):
+            gb[b] = seg.min()
+    k = max(1, int(release / 0.01))
+    pad = np.concatenate([np.ones(k), gb, np.ones(k)])
+    gmin = np.array([pad[b:b + 2 * k + 1].min() for b in range(nb)], dtype=np.float32)  # look ahead + hold
+    gs = moving_avg(gmin, max(1, k // 2))
+    gs = np.minimum(gs, gmin * 1.0 + (1 - gmin) * 0.5)  # smoothing must not undo most of the reduction
+    t = np.arange(len(x)) / blk
+    return x * np.interp(t, np.arange(nb), gs).astype(np.float32)
+
+
 def mix_audio(ep, timing, build):
     dur = timing["duration"]
     n = int(dur * SR)
@@ -172,7 +206,7 @@ def mix_audio(ep, timing, build):
                     place(fx, clip, t, 0.8)
                     t += 0.5
             else:
-                place(fx, sfx.make(name) * vol, s["start"] + off)
+                place(fx, _even(sfx.make(name)) * vol, s["start"] + off)
         if shot.get("music") == "stop" and music_stop is None:
             music_stop = s["start"]
 
@@ -194,6 +228,11 @@ def mix_audio(ep, timing, build):
         else:
             m = sfx.music(ep["music"], dur)
         music[: min(n, len(m))] = m[:n]
+        # the bed must stay a bed: tame stabs/drops in the track (the chosen song has a +20 dB hit at 1.8 s that
+        # landed on every hook line, Jeremy 18.12.2026: "am Anfang buggt es")
+        menv = envelope(music, int(0.05 * SR))
+        if np.any(menv > 0):
+            music = _level_cap(music, 1.6 * float(np.median(menv[menv > 1e-4])) if np.any(menv > 1e-4) else 1.0)
         # music bed ~20 dB under the voice peak level
         vref = np.percentile(np.abs(voice[voice != 0]), 99) if np.any(voice) else 0.5
         mref = np.percentile(np.abs(music), 99) or 1.0
@@ -209,7 +248,14 @@ def mix_audio(ep, timing, build):
             music[i:i + fade] *= np.linspace(1, 0, len(music[i:i + fade]))
             music[i + fade:] = 0
 
-    mix = voice + fx * 0.7 + music
+    # effects sit under the voice: duck while someone talks, and never louder than ~ -9 dB below the voice level
+    venv = envelope(voice, int(0.05 * SR))
+    vact = venv[venv > 0.01]
+    vlevel = float(np.median(vact)) if len(vact) else 0.1
+    talk = moving_avg((venv > 0.02).astype(np.float32), int(0.3 * SR))
+    fx *= 1.0 - 0.45 * np.clip(talk, 0, 1)
+    fx = _level_cap(fx, vlevel * 0.55)
+    mix = voice + fx + music
     end_i = int(max(0, dur - END_BLACK) * SR)
     # loudness: aim around -14 LUFS (approximated by RMS of the active parts), peak <= -1 dBFS
     active = mix[np.abs(mix) > 1e-3]
