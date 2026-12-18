@@ -52,6 +52,25 @@ def main(out):
         torch.manual_seed(1234 + 97 * i)
         return cur.say(text, voice, {"text": text, "emotion": emo, "_boost": 0.15, "_index": i + 1})
 
+    def production(text, emo, i):  # exactly what the pipeline does now (tts.main + episode.spoken)
+        import torch
+        torch.manual_seed(1234 + 97 * i)
+        line = {"text": text, "emotion": emo, "_index": i + 1, "speaker": "Milo"}
+        if emo in ("shocked", "angry", "excited", "laugh", "nervous"):
+            line["_boost"] = 0.15
+        return cur.say(episode.spoken(text), voice, line)
+
+    if os.environ.get("MODE") == "neu":
+        global PASSAGE
+        PASSAGE = [
+            ("This morning, my reflection smiled at me. Three seconds BEFORE I did.", "shocked"),
+            ("Also, every sign in Brickhollow is written backwards. Grandpa says the sign guy messed up.", "story"),
+            ("Nobody ever fixed them. You just learn to read them.", "mysterious"),
+            ("So after school, she came over to see it herself.", "story"),
+            ("It was never MY reflection that was late. I'm the reflection.", "shocked"),
+        ]
+        variants_neu = [("neu", production)]
+
     variants = [
         ("1_jetzt", current),                                                                     # as rendered now
         ("2_ruhiger_natuerlich", lambda t, e, i: chatter(cb, t, MILO, 0.5, 0.5, 1234 + 97 * i)),  # calmer, natural pace
@@ -64,6 +83,8 @@ def main(out):
                                                                               else w for w in t.split()),
                                                                MILO, 0.5, 0.5, 1234 + 97 * i)),
     ]
+    if os.environ.get("MODE") == "neu":
+        variants = variants_neu
     gap = np.zeros(int(0.25 * SR), np.float32)
     allv = []
     for k, (name, fn) in enumerate(variants):
