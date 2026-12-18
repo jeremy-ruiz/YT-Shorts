@@ -419,6 +419,7 @@ def main():
 
     tl = timing["lines"]
     sets.animate(lambda i: tl[i]["start"], lambda i: tl[i].get("end", tl[i]["start"] + 2), fps, total)
+    sets.animate_crowd(fps, total)
     for o in sets.ANIM:
         for ob in o[1]:
             set_interp(ob, "CONSTANT")

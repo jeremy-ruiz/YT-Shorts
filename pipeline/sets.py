@@ -64,6 +64,7 @@ def _town_backdrop(ox, rng, y0=32, rows=2, snow=False, night=False, lights=None,
         y = y0 + r * 24
         box(f"{tag}road{r}", (150, 6, 0.06), (ox, y - 5.5, 0.03), street, bevel=0)
         box(f"{tag}walk{r}", (150, 1.6, 0.18), (ox, y - 1.9, 0.09), (0.8, 0.8, 0.78, 1), bevel=0)
+        crowd(ox, rng, 10, (-60, 60), (y - 2.4, y - 1.4), tag=f"{tag}cr{r}")   # people on the back streets too
         x, n = -72 + rng.uniform(0, 6), 0
         while x < 66:
             slot = rng.uniform(12.5, 15.5)
@@ -899,6 +900,8 @@ def build(sets_used, time="day", seed=0):
             build_town(name, "night" if "night" in looks else time, seed=rng.randint(0, 9999), ox=ox)
         else:
             BUILDERS[name](ox, rng)
+        if name in ("town", "park", "snow_town", "neon_street", "beach"):
+            crowd(ox, random.Random(f"{seed}-{name}-crowd"), 22, tag=f"{name}cr")
 
 
 # ---------------------------------------------------------------- detailed suburb (v3 look)
@@ -1554,6 +1557,14 @@ def build_custom(name, spec, ox, rng):
                 _cloud(f"{name}{k}", ox + rng.uniform(-100, 100), rng.uniform(140, 190), rng.uniform(35, 65), 1.6, rng)
     for i, p in enumerate(spec.get("pieces", [])):
         _build_piece(f"{name}_{i}", p, ox, rng)
+    if spec.get("kind", "room") != "room":
+        c = spec.get("crowd", 24)   # passers-by on the sidewalk behind the actors; "crowd": 0 for empty places
+        if isinstance(c, dict):
+            crowd(ox, rng, c.get("count", 24), tuple(c.get("x", (-48, 48))), tuple(c.get("y", (0.5, 1.9))), f"{name}cr")
+            for k, ry in enumerate(c.get("rows", [])):   # more people on back streets (seen from above)
+                crowd(ox, rng, c.get("row_count", 10), tuple(c.get("x", (-48, 48))), (ry - 1, ry + 1), f"{name}cr{k}")
+        elif c:
+            crowd(ox, rng, int(c), tag=f"{name}cr")
     # outdoor story sets sit in a big town: rows of houses behind them (Jeremy 17.12.2026: "grössere Stadt").
     # "backdrop": false for places outside any town (open sea, space, the edge of a globe), "snow" for winter.
     bd = spec.get("backdrop", True)
@@ -1692,3 +1703,94 @@ def register_custom(custom):
             OUTDOOR.add(name)
             SET_TIME[name] = spec.get("time", "night")
         BUILDERS[name] = (lambda nm, sp: (lambda ox, rng: build_custom(nm, sp, ox, rng)))(name, spec)
+
+
+# ---------------------------------------------------------------- crowd: townspeople walking around in the background
+# Jeremy 18.12.2026: "viel mehr Figuren als Statisten ... wenn der Town von oben gezeigt wird, sollen ganz viele
+# andere Personen rumlaufen". Simple blocky passers-by (no lines, no faces at distance), auto-added to outdoor sets.
+CROWD = []  # (root, [leg pivots], [arm pivots], spec)
+_SHIRTS = [(0.85, 0.25, 0.2, 1), (0.2, 0.45, 0.85, 1), (0.95, 0.75, 0.2, 1), (0.3, 0.65, 0.35, 1), (0.6, 0.35, 0.7, 1),
+           (0.95, 0.55, 0.65, 1), (0.25, 0.25, 0.28, 1), (0.95, 0.95, 0.92, 1), (0.15, 0.6, 0.65, 1), (0.8, 0.45, 0.15, 1)]
+_PANTS = [(0.2, 0.25, 0.45, 1), (0.15, 0.15, 0.17, 1), (0.45, 0.35, 0.25, 1), (0.35, 0.4, 0.45, 1), (0.6, 0.55, 0.45, 1)]
+_SKIN = [(0.96, 0.78, 0.62, 1), (0.85, 0.62, 0.45, 1), (0.62, 0.42, 0.28, 1), (0.42, 0.28, 0.18, 1), (0.98, 0.84, 0.7, 1)]
+_HAIR = [(0.1, 0.07, 0.05, 1), (0.35, 0.2, 0.1, 1), (0.85, 0.7, 0.35, 1), (0.6, 0.6, 0.6, 1), (0.55, 0.15, 0.1, 1)]
+
+
+def _pedestrian(n, x, y, rng, scale=1.0):
+    root = bpy.data.objects.new(f"ped{n}", None)
+    bpy.context.collection.objects.link(root)
+    root.location = (x, y, 0)
+    root.scale = (scale, scale, scale)
+    shirt, pants, skin, hair = rng.choice(_SHIRTS), rng.choice(_PANTS), rng.choice(_SKIN), rng.choice(_HAIR)
+    legs, arms = [], []
+    for sx in (-1, 1):
+        hip = bpy.data.objects.new(f"ped{n}hip{sx}", None)
+        bpy.context.collection.objects.link(hip)
+        hip.parent = root
+        hip.location = (sx * 0.42, 0, 2.0)
+        box(f"ped{n}leg{sx}", (0.78, 0.8, 2.0), (0, 0, -1.0), pants, hip, bevel=0.04)
+        box(f"ped{n}shoe{sx}", (0.8, 1.0, 0.3), (0, -0.1, -1.9), (0.12, 0.12, 0.12, 1), hip, bevel=0.04)
+        legs.append(hip)
+        sh = bpy.data.objects.new(f"ped{n}sh{sx}", None)
+        bpy.context.collection.objects.link(sh)
+        sh.parent = root
+        sh.location = (sx * 1.25, 0, 3.85)
+        box(f"ped{n}arm{sx}", (0.66, 0.7, 1.9), (0, 0, -0.85), shirt, sh, bevel=0.04)
+        box(f"ped{n}hand{sx}", (0.6, 0.62, 0.45), (0, 0, -1.95), skin, sh, bevel=0.05)
+        arms.append(sh)
+    box(f"ped{n}torso", (1.85, 0.95, 2.0), (0, 0, 3.0), shirt, root, bevel=0.05)
+    box(f"ped{n}head", (1.15, 1.1, 1.15), (0, 0, 4.6), skin, root, bevel=0.12)
+    box(f"ped{n}hair", (1.25, 1.2, 0.4), (0, 0.05, 5.2), hair, root, bevel=0.08)
+    for sx in (-1, 1):
+        box(f"ped{n}eye{sx}", (0.14, 0.05, 0.2), (sx * 0.25, -0.56, 4.68), (0.05, 0.05, 0.05, 1), root, bevel=0)
+    extra = rng.random()
+    if extra < 0.25:   # cap
+        box(f"ped{n}cap", (1.3, 1.25, 0.3), (0, 0, 5.3), rng.choice(_SHIRTS), root, bevel=0.06)
+        box(f"ped{n}visor", (1.0, 0.6, 0.1), (0, -0.85, 5.2), rng.choice(_SHIRTS), root, bevel=0.02)
+    elif extra < 0.45:  # backpack
+        box(f"ped{n}bag", (1.3, 0.6, 1.5), (0, 0.75, 3.1), rng.choice(_SHIRTS), root, bevel=0.1)
+    elif extra < 0.55:  # long hair
+        box(f"ped{n}long", (1.25, 0.4, 1.3), (0, 0.55, 4.5), hair, root, bevel=0.08)
+    return root, legs, arms
+
+
+def crowd(ox, rng, count=24, x_range=(-48, 48), y_range=(0.5, 1.9), tag="cr", scale=1.0):
+    """Passers-by that walk back and forth along x for the whole episode (animated in animate())."""
+    for k in range(count):
+        x = rng.uniform(*x_range)
+        y = rng.uniform(*y_range)
+        root, legs, arms = _pedestrian(f"{tag}{k}", ox + x, y, rng, scale)
+        CROWD.append((root, legs, arms, {"x0": ox + x_range[0], "x1": ox + x_range[1], "x": ox + x, "y": y,
+                                         "v": rng.uniform(1.1, 2.0) * rng.choice((-1, 1)), "ph": rng.uniform(0, 6.3),
+                                         "stop": rng.random() < 0.2}))
+
+
+def animate_crowd(fps, last_frame, step=3):
+    for root, legs, arms, sp in CROWD:
+        x, v = sp["x"], sp["v"]
+        if sp["stop"]:  # some just stand around (chatting, waiting), turned a little
+            root.rotation_euler = (0, 0, math.radians(rng_angle(sp)))
+            continue
+        for f in range(1, last_frame + step, step):
+            t = (f - 1) / fps
+            # bounce between the ends of the street
+            span = sp["x1"] - sp["x0"]
+            pos = (x - sp["x0"] + v * t) % (2 * span)
+            going = 1 if pos < span else -1
+            px = sp["x0"] + (pos if pos < span else 2 * span - pos)
+            dirn = going * (1 if v > 0 else -1)
+            root.location = (px, sp["y"], 0)
+            root.rotation_euler = (0, 0, math.radians(90 if dirn > 0 else -90))
+            root.keyframe_insert("location", frame=f)
+            root.keyframe_insert("rotation_euler", frame=f)
+            sw = 0.55 * math.sin(2 * math.pi * 1.7 * t + sp["ph"])
+            for k, leg in enumerate(legs):
+                leg.rotation_euler = (sw if k == 0 else -sw, 0, 0)
+                leg.keyframe_insert("rotation_euler", frame=f)
+            for k, arm in enumerate(arms):
+                arm.rotation_euler = (-sw * 0.8 if k == 0 else sw * 0.8, 0, 0)
+                arm.keyframe_insert("rotation_euler", frame=f)
+
+
+def rng_angle(sp):
+    return (sp["ph"] * 57) % 360

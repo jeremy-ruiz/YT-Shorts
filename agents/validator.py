@@ -130,8 +130,9 @@ def validate(ep, cat=None):
                    f"{cfg['max_main_characters']}")
     spoken = [ln for ln in lines if ln.get("speaker")]
     others = [ln for ln in spoken if ln.get("speaker") not in ("Milo", "Narrator")]
-    if spoken and len(others) > max(4, 0.15 * len(spoken)):
-        warn.append(f"{len(others)} of {len(spoken)} lines are spoken by others; Milo should narrate almost all")
+    if len(others) > 2:  # Jeremy 18.12.2026: "nur Milo erzählt, nur ganz selten sprechen andere"
+        err.append(f"{len(others)} lines are spoken by others; Milo narrates the story, other characters get at "
+                   f"most 2 short lines per episode (Milo retells the rest)")
     first = next((ln for ln in lines if ln.get("speaker")), None)
     if first and len(str(first.get("text", "")).split()) > 16:
         warn.append("the first spoken sentence is long; the hook should land in under 2 seconds")

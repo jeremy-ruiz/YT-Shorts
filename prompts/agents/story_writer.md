@@ -7,8 +7,8 @@ The director brief and dialogue rules below are part of this prompt. Where they 
 ## Format rules (approved by Jeremy, highest priority)
 1. First-person narrator: Milo tells the story ("I…"). Narration lines have `"speaker": "Milo"`.
 2. **Milo's voice tells almost the whole story** (Jeremy, 16.12.2026: "only the main character narrates, others
-   rarely speak"). At least ~85 % of spoken lines are Milo; other characters get at most 2–4 short lines in the
-   whole episode, only where hearing them is the point (the betrayal line, the reveal). Milo retells what others
+   rarely speak", again 18.12.: "nur ganz selten"). Other characters get at most 2 short lines in the
+   whole episode (validator error above that), only where hearing them is the point (the betrayal line, the reveal). Milo retells what others
    said ("Rook just laughed and said I was replaceable."). At most 3 characters with speaking lines in total.
    Extras (Student1–3, Stranger) may appear but do not speak.
 3. The most shocking moment comes in the very first sentence (hook in under 2 seconds). Then rewind and explain.
@@ -80,6 +80,9 @@ The format and every piece type are documented at the end of `pipeline/sets.py` 
   `"through:<wall y>"` (flies through a frame/mirror/portal in a wall and turns to look back), `"pullout:<Name>"`,
   `"far"`; `"dolly"` follows walkers (actors with "to"). Actors may have `"z"` (standing on a roof, tower, stage).
   An actor at `"y": -300` is out of frame but still centres the camera on its x (for empty, haunted views).
+  Outdoor sets fill themselves with passers-by (Jeremy 18.12.: "viel mehr Figuren als Statisten"); custom outdoor
+  sets take `"crowd": 30` or `{"count": 30, "x": [-40, 40], "y": [0.5, 1.9], "rows": [26, 50]}` (rows = back streets,
+  seen from above), `"crowd": 0` only for places that must be empty (a ghost town, the dark at 3 AM).
   Cylinders with `"strength"` glow (light pools on the road that read from above).
 - **Open on the town from far away.** The very first shot of every episode is `"camera": "establish"` on the
   main outdoor set: the whole town from high up, flying in toward the scene, under the hook line. Outdoor sets
