@@ -11,6 +11,3 @@ ep08
 ep09
 ep10
 ep11
-ep12
-ep13
-ep14
