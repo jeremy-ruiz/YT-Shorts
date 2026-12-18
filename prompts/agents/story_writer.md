@@ -81,8 +81,11 @@ The format and every piece type are documented at the end of `pipeline/sets.py` 
   `"far"`; `"dolly"` follows walkers (actors with "to"). Actors may have `"z"` (standing on a roof, tower, stage).
   An actor at `"y": -300` is out of frame but still centres the camera on its x (for empty, haunted views).
   Outdoor sets fill themselves with passers-by (Jeremy 18.12.: "viel mehr Figuren als Statisten"); custom outdoor
-  sets take `"crowd": 30` or `{"count": 30, "x": [-40, 40], "y": [0.5, 1.9], "rows": [26, 50]}` (rows = back streets,
+  sets take `"crowd": 30` or `{"count": 30, "x": [-40, 40], "y": [2.6, 3.9], "rows": [26, 50]}` (rows = back streets,
   seen from above), `"crowd": 0` only for places that must be empty (a ghost town, the dark at 3 AM).
+  Outdoor sets also get street dressing automatically (power poles with wires and birds, hydrants, bins, bikes,
+  flower beds, crosswalks, a bus stop; lawns have grass patches); `"dressing": false` turns it off. Add your own
+  story details on top: every location should feel lived in.
   Cylinders with `"strength"` glow (light pools on the road that read from above).
 - **Open on the town from far away.** The very first shot of every episode is `"camera": "establish"` on the
   main outdoor set: the whole town from high up, flying in toward the scene, under the hook line. Outdoor sets

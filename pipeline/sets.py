@@ -1078,7 +1078,8 @@ def _car(n, x, y, rng, face=0):
 
 def build_suburb(ox, rng, night=False):
     """Bright suburban street: characters stand on the sidewalk (y≈0), houses behind, road in front."""
-    box("sub_ground", (160, 220, 1), (ox, 60, -0.5), (0.33, 0.64, 0.24, 1), bevel=0)
+    g = box("sub_ground", (160, 220, 1), (ox, 60, -0.5), (0.33, 0.64, 0.24, 1), bevel=0)
+    _set_pattern(g, (0.33, 0.64, 0.24, 1), "grass")
     # sidewalk tiles + curb
     for k in range(-40, 41):
         box(f"tile{k}", (1.9, 3.6, 0.2), (ox + k * 2, 0.4, 0.1), (0.84, 0.84, 0.82, 1), bevel=0.02)
@@ -1118,6 +1119,7 @@ def build_suburb(ox, rng, night=False):
     for k in range(9):
         _cloud(k, ox + rng.uniform(-110, 110), rng.uniform(140, 190), rng.uniform(35, 70), rng.uniform(1.2, 2.2), rng)
     _town_backdrop(ox, rng, y0=34, rows=2, night=night, tag="subbd")
+    street_dressing(ox, rng, "subdr", road_y=-7, curb_y=-1.9)
 
 
 # ---------------------------------------------------------------- custom sets (built from the episode JSON)
@@ -1156,7 +1158,7 @@ HOUSE_COLS = [(0.95, 0.85, 0.6, 1), (0.6, 0.8, 0.95, 1), (0.95, 0.6, 0.6, 1), (0
               (0.95, 0.7, 0.9, 1)]
 ROOF_COLS = [(0.8, 0.2, 0.15, 1), (0.2, 0.35, 0.7, 1), (0.25, 0.25, 0.3, 1), (0.9, 0.5, 0.15, 1)]
 
-PATTERNS = ("tiles", "planks", "checker", "stone")
+PATTERNS = ("tiles", "planks", "checker", "stone", "grass")
 
 
 def pattern_material(rgba, kind, scale=1.0):
@@ -1179,6 +1181,20 @@ def pattern_material(rgba, kind, scale=1.0):
         t.inputs["Scale"].default_value = 0.25 / scale
         t.inputs["Color1"].default_value = rgba
         t.inputs["Color2"].default_value = (0.95, 0.95, 0.95, 1)
+    elif kind == "grass":  # lawn with lighter/darker patches instead of one flat green
+        t = nt.nodes.new("ShaderNodeTexNoise")
+        t.inputs["Scale"].default_value = 0.09 / scale
+        t.inputs["Detail"].default_value = 6
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].position = 0.35
+        ramp.color_ramp.elements[0].color = tuple(c * 0.8 for c in rgba[:3]) + (1,)
+        ramp.color_ramp.elements[1].position = 0.7
+        ramp.color_ramp.elements[1].color = tuple(min(1, c * 1.15) for c in rgba[:3]) + (1,)
+        nt.links.new(mp.outputs["Vector"], t.inputs["Vector"])
+        nt.links.new(t.outputs["Fac"], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+        bsdf.inputs["Roughness"].default_value = 0.85
+        return m
     elif kind == "stone":
         t = nt.nodes.new("ShaderNodeTexVoronoi")
         t.inputs["Scale"].default_value = 0.35 / scale
@@ -1544,7 +1560,8 @@ def build_custom(name, spec, ox, rng):
         if spec.get("time") == "underwater":  # everything under water reads blue-green
             gcol = tuple(c * 0.55 + w for c, w in zip(gcol[:3], (0.0, 0.18, 0.3))) + (1,)
         g = box(f"{name}_ground", (130, 220, 1), (ox, 60, -0.5), gcol, bevel=0)
-        _set_pattern(g, gcol, spec.get("floor_pattern", ""))
+        greenish = gcol[1] > gcol[0] * 1.15 and gcol[1] > gcol[2] * 1.15
+        _set_pattern(g, gcol, spec.get("floor_pattern", "grass" if greenish else ""))
         if spec.get("time", "night") == "night":
             _moon(ox)
             _stars(ox, rng, 80)
@@ -1557,10 +1574,13 @@ def build_custom(name, spec, ox, rng):
                 _cloud(f"{name}{k}", ox + rng.uniform(-100, 100), rng.uniform(140, 190), rng.uniform(35, 65), 1.6, rng)
     for i, p in enumerate(spec.get("pieces", [])):
         _build_piece(f"{name}_{i}", p, ox, rng)
+    if spec.get("kind", "room") != "room" and spec.get("dressing", True):
+        street_dressing(ox, rng, f"{name}dr", road_y=spec.get("road_y", -5.5), curb_y=-2.2,
+                        night=spec.get("time", "night") == "night", snow=spec.get("backdrop") == "snow")
     if spec.get("kind", "room") != "room":
         c = spec.get("crowd", 24)   # passers-by on the sidewalk behind the actors; "crowd": 0 for empty places
         if isinstance(c, dict):
-            crowd(ox, rng, c.get("count", 24), tuple(c.get("x", (-48, 48))), tuple(c.get("y", (0.5, 1.9))), f"{name}cr")
+            crowd(ox, rng, c.get("count", 24), tuple(c.get("x", (-48, 48))), tuple(c.get("y", (2.6, 3.9))), f"{name}cr")
             for k, ry in enumerate(c.get("rows", [])):   # more people on back streets (seen from above)
                 crowd(ox, rng, c.get("row_count", 10), tuple(c.get("x", (-48, 48))), (ry - 1, ry + 1), f"{name}cr{k}")
         elif c:
@@ -1754,7 +1774,7 @@ def _pedestrian(n, x, y, rng, scale=1.0):
     return root, legs, arms
 
 
-def crowd(ox, rng, count=24, x_range=(-48, 48), y_range=(0.5, 1.9), tag="cr", scale=1.0):
+def crowd(ox, rng, count=24, x_range=(-48, 48), y_range=(2.6, 3.9), tag="cr", scale=1.0):
     """Passers-by that walk back and forth along x for the whole episode (animated in animate())."""
     for k in range(count):
         x = rng.uniform(*x_range)
@@ -1794,3 +1814,95 @@ def animate_crowd(fps, last_frame, step=3):
 
 def rng_angle(sp):
     return (sp["ph"] * 57) % 360
+
+
+
+# ---------------------------------------------------------------- street dressing: the small things that make a street real
+# Jeremy 18.12.2026: "noch viel umfangreicher / detaillierter". Power poles with sagging wires and birds, hydrants,
+# trash bins, mailboxes, manholes, crosswalks, a bus stop, bikes, flower beds, garden gnomes, balls, kerb puddles.
+def street_dressing(ox, rng, tag, road_y=-5.5, curb_y=-2.2, night=False, snow=False):
+    dark = (0.16, 0.16, 0.18, 1)
+    wood = (0.42, 0.3, 0.2, 1)
+    # power poles along the lawns with three wires and a few birds
+    poles = list(range(-60, 61, 20))
+    for k, px in enumerate(poles):
+        x = ox + px + rng.uniform(-1.5, 1.5)
+        box(f"{tag}pole{k}", (0.35, 0.35, 11), (x, 4.6, 5.5), wood, bevel=0.03)
+        box(f"{tag}bar{k}", (3.2, 0.2, 0.25), (x, 4.6, 10.3), wood, bevel=0.02)
+        for sx in (-1.3, 0, 1.3):
+            box(f"{tag}ins{k}{sx}", (0.15, 0.15, 0.3), (x + sx, 4.6, 10.6), (0.85, 0.9, 0.95, 1), bevel=0)
+        if k % 3 == 1:
+            box(f"{tag}trafo{k}", (0.9, 0.9, 1.3), (x, 5.0, 8.4), (0.55, 0.57, 0.6, 1), bevel=0.08)
+    for k in range(len(poles) - 1):
+        x0, x1 = ox + poles[k], ox + poles[k + 1]
+        for sx in (-1.3, 0, 1.3):
+            for seg in range(4):  # sagging wire from 4 pieces
+                a, b = seg / 4, (seg + 1) / 4
+                z = lambda f: 10.7 - 0.9 * 4 * f * (1 - f)
+                box(f"{tag}w{k}{sx}{seg}", ((x1 - x0) / 4 + 0.05, 0.04, 0.04),
+                    (x0 + (a + b) / 2 * (x1 - x0) + sx * 0.0, 4.6 + sx * 0.08, (z(a) + z(b)) / 2), dark, bevel=0)
+        if rng.random() < 0.6:  # birds on the middle wire
+            for j in range(rng.randint(2, 4)):
+                f = rng.uniform(0.2, 0.8)
+                bx = x0 + f * (x1 - x0)
+                bz = 10.7 - 0.9 * 4 * f * (1 - f) + 0.2
+                box(f"{tag}bird{k}{j}", (0.35, 0.22, 0.3), (bx, 4.6, bz), (0.12, 0.12, 0.14, 1), bevel=0.08)
+                box(f"{tag}birdh{k}{j}", (0.18, 0.18, 0.18), (bx + 0.18, 4.6, bz + 0.2), (0.12, 0.12, 0.14, 1), bevel=0.05)
+    # road: manholes, crosswalks, a puddle or two, drain grates at the curb
+    for k, mx in enumerate((-45, -12, 21, 50)):
+        _cylinder(f"{tag}mh{k}", 0.75, 0.04, (ox + mx + rng.uniform(-3, 3), road_y + rng.uniform(-1.5, 1.5), 0.08),
+                  (0, 0, 0), (0.2, 0.2, 0.22, 1), None)
+    for cx in (-36, 36):
+        for j in range(6):
+            box(f"{tag}zebra{cx}{j}", (0.7, 5.6, 0.05), (ox + cx - 2.5 + j * 1.0, road_y, 0.07), (0.95, 0.95, 0.95, 1), bevel=0)
+    for k in range(6):
+        box(f"{tag}grate{k}", (1.0, 0.45, 0.04), (ox + rng.uniform(-55, 55), curb_y - 0.4, 0.07), (0.1, 0.1, 0.1, 1), bevel=0)
+    # sidewalk / lawn edge props (kept out of the middle x -10..10 where the actors usually stand)
+    def spot(lo=12, hi=58):
+        return ox + rng.choice((-1, 1)) * rng.uniform(lo, hi)
+    for k in range(3):  # hydrants
+        x = spot()
+        _cylinder(f"{tag}hyd{k}", 0.32, 1.0, (x, 1.2, 0.5), (0, 0, 0), (0.85, 0.15, 0.12, 1), None)
+        _cylinder(f"{tag}hydt{k}", 0.22, 0.3, (x, 1.2, 1.1), (0, 0, 0), (0.85, 0.15, 0.12, 1), None)
+        box(f"{tag}hydn{k}", (0.8, 0.2, 0.2), (x, 1.2, 0.7), (0.75, 0.12, 0.1, 1), bevel=0.04)
+    for k in range(5):  # trash bins in pairs
+        x = spot()
+        for j, col in enumerate(((0.2, 0.45, 0.25, 1), (0.2, 0.3, 0.6, 1))):
+            box(f"{tag}bin{k}{j}", (0.9, 0.9, 1.4), (x + j * 1.05, 2.6, 0.7), col, bevel=0.06)
+            box(f"{tag}lid{k}{j}", (1.0, 1.0, 0.12), (x + j * 1.05, 2.6, 1.46), tuple(c * 0.8 for c in col[:3]) + (1,), bevel=0.04)
+    for k in range(4):  # bikes leaning on fences / lawns
+        x = spot()
+        col = rng.choice(_SHIRTS)
+        for sx in (-0.9, 0.9):
+            _cylinder(f"{tag}wheel{k}{sx}", 0.6, 0.12, (x + sx, 3.2, 0.6), (math.radians(90), 0, 0), (0.08, 0.08, 0.08, 1), None)
+        box(f"{tag}frame{k}", (1.9, 0.12, 0.14), (x, 3.2, 1.0), col, bevel=0)
+        box(f"{tag}seat{k}", (0.5, 0.25, 0.12), (x - 0.5, 3.2, 1.45), dark, bevel=0.03)
+        box(f"{tag}bars{k}", (0.12, 0.8, 0.12), (x + 0.8, 3.2, 1.55), dark, bevel=0)
+    for k in range(10):  # flower beds along the lawns
+        x = spot(6, 60)
+        for j in range(rng.randint(4, 7)):
+            c = rng.choice(((1.0, 0.35, 0.4, 1), (1.0, 0.85, 0.2, 1), (0.95, 0.95, 1.0, 1), (0.7, 0.4, 0.9, 1), (1.0, 0.55, 0.15, 1)))
+            fx, fy = x + rng.uniform(-1.2, 1.2), 3.6 + rng.uniform(-0.4, 0.4)
+            box(f"{tag}stem{k}{j}", (0.06, 0.06, 0.5), (fx, fy, 0.25), (0.2, 0.5, 0.2, 1), bevel=0)
+            box(f"{tag}fl{k}{j}", (0.3, 0.3, 0.2), (fx, fy, 0.55), c, bevel=0.06)
+    for k in range(4):  # garden gnomes and balls: tiny bits of life
+        x = spot(6, 55)
+        if k % 2:
+            box(f"{tag}gn{k}", (0.4, 0.35, 0.6), (x, 4.2, 0.3), (0.2, 0.35, 0.7, 1), bevel=0.06)
+            box(f"{tag}gnh{k}", (0.3, 0.3, 0.3), (x, 4.2, 0.75), (0.96, 0.8, 0.65, 1), bevel=0.05)
+            box(f"{tag}gnc{k}", (0.32, 0.32, 0.4), (x, 4.2, 1.05), (0.85, 0.15, 0.15, 1), bevel=0.04)
+        else:
+            _cylinder(f"{tag}ball{k}", 0.35, 0.7, (x, 3.9, 0.35), (0, 0, 0), rng.choice(_SHIRTS), None)
+    # bus stop with a bench and timetable
+    bx = ox + rng.choice((-1, 1)) * rng.uniform(25, 45)
+    box(f"{tag}bsroof", (5, 2.2, 0.2), (bx, 2.2, 3.6), (0.3, 0.32, 0.36, 1), bevel=0.03)
+    for sx in (-2.3, 2.3):
+        box(f"{tag}bspost{sx}", (0.15, 0.15, 3.6), (bx + sx, 2.9, 1.8), (0.3, 0.32, 0.36, 1), bevel=0)
+    box(f"{tag}bsglass", (4.6, 0.08, 2.6), (bx, 3.2, 1.9), (0.75, 0.85, 0.95, 1), bevel=0)
+    box(f"{tag}bsbench", (3.4, 0.8, 0.2), (bx, 2.6, 1.0), wood, bevel=0.03)
+    box(f"{tag}bssign", (0.9, 0.1, 0.9), (bx + 2.9, 1.8, 3.4), (0.2, 0.4, 0.8, 1), bevel=0.02)
+    box(f"{tag}bssp", (0.12, 0.12, 3.0), (bx + 2.9, 1.85, 1.5), (0.5, 0.5, 0.52, 1), bevel=0)
+    if night:
+        _point(f"{tag}bslight", (bx, 2.2, 3.3), 250, (0.9, 0.95, 1.0))
+    if snow:  # snow caps on bins and the bus stop
+        box(f"{tag}bssnow", (5.1, 2.3, 0.25), (bx, 2.2, 3.8), (0.95, 0.96, 1.0, 1), bevel=0.1)
