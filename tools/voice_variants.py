@@ -57,6 +57,12 @@ def main(out):
         ("2_ruhiger_natuerlich", lambda t, e, i: chatter(cb, t, MILO, 0.5, 0.5, 1234 + 97 * i)),  # calmer, natural pace
         ("3_schneller_erzaehler", lambda t, e, i: chatter(cb, t, MILO, 0.65, 0.62, 1234 + 97 * i)),  # brisk storytime
         ("4_andere_stimme", lambda t, e, i: chatter(cb, t, None, 0.6, 0.5, 1234 + 97 * i)),       # Chatterbox's own voice
+        # CAPS words ("BEFORE") can be read oddly; the text without caps, stress left to the sentence itself
+        ("5_ohne_grossbuchstaben", lambda t, e, i: current(" ".join(w.lower() if w.isupper() and len(w) > 1 else w
+                                                                    for w in t.split()), e, i)),
+        ("6_ruhig_ohne_grossbuchstaben", lambda t, e, i: chatter(cb, " ".join(w.lower() if w.isupper() and len(w) > 1
+                                                                              else w for w in t.split()),
+                                                               MILO, 0.5, 0.5, 1234 + 97 * i)),
     ]
     gap = np.zeros(int(0.25 * SR), np.float32)
     allv = []
