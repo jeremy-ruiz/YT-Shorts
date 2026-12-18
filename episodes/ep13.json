@@ -11305,7 +11305,8 @@
      ],
      "scale": 1.6
     }
-   ]
+   ],
+   "crowd": 0
   },
   "milo_hall": {
    "kind": "room",
