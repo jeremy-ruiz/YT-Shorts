@@ -75,6 +75,12 @@ The format and every piece type are documented at the end of `pipeline/sets.py` 
 - Pick colours and `light` that sell the mood (horror: `dim`/`dark` + candles, cold colours, cobwebs).
 - At most 2 custom sets per episode; mix them with catalog sets.
 
+## Voice acting (Jeremy 18.12.2026: "manchmal ist die Betonung unpassend ... voll übertrieben")
+- `"emotion"` per line drives how hard the voice acts. Plain information and set-up lines ("Grandpa says the sign
+  guy messed up.") are `"story"` (natural telling). Save `"shocked"`, `"nervous"`, `"angry"` for the few lines
+  where something actually happens (hook, discovery, reveal): at most a quarter of the lines.
+- Don't write CAPS for emphasis on ordinary words; at most one CAPS word in a few key lines.
+
 ## Cinematic craft (Jeremy, 17.12.2026 evening: "Streng dich viel mehr an!!!!!")
 - Camera tools for story moves: `"overlook"` (looking down over the whole town from a tower/roof/hill),
   `"through:<wall y>"` (flies through a frame/mirror/portal in a wall and turns to look back), `"pullout:<Name>"`,

@@ -168,7 +168,10 @@ def main():
     spoken_k = 0
     for l in ep["lines"]:
         if l.get("speaker"):
-            l.setdefault("_boost", 0.15)
+            # Jeremy 18.12.2026: plain story lines sounded overdone ("voll übertrieben: the sign guy messed up").
+            # Only the dramatic moments get the extra push; telling lines stay natural.
+            if episode.emotion(l) in ("shocked", "angry", "excited", "laugh", "nervous"):
+                l.setdefault("_boost", 0.15)
             spoken_k += 1
             l["_index"] = spoken_k
     name = os.environ.get("TTS_ENGINE", VOICES.get("engine", "kokoro"))

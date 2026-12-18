@@ -76,7 +76,8 @@ EMOTIONS = {  # 17.12.2026 Jeremy: "more emphasis" (twice) -> acted strongly, a 
     "calm": (0.75, 0.38), "whisper": (0.55, 0.38), "sad": (0.65, 0.33), "nervous": (0.9, 0.32),
     "excited": (1.15, 0.26), "angry": (1.25, 0.26), "shocked": (1.1, 0.28), "laugh": (1.15, 0.26),
     # storytelling narration: lively, rising/falling melody; creepy: slow, low, leaning in
-    "story": (0.9, 0.32), "creepy": (0.85, 0.24), "mysterious": (0.8, 0.28),
+    # 18.12.2026 Jeremy: plain telling lines were overdone -> story is natural, creepy/mysterious only a bit coloured
+    "story": (0.55, 0.45), "creepy": (0.7, 0.3), "mysterious": (0.62, 0.36),
 }
 
 
