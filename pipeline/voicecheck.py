@@ -44,8 +44,17 @@ NUM.update({f"{i}st": f"{i}th" for i in (1, 21)} | {"2nd": "2th", "3rd": "3th"})
 SOUNDALIKE = {"juneau": "juno", "junos": "juno's", "juneaus": "juno's", "milos": "milo's", "jay": "j"}
 
 
+_TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90}
+_COMPOUND = re.compile(r"\b(" + "|".join(_TENS) + r")(?:[- ](one|two|three|four|five|six|seven|eight|nine))?\b")
+
+
+def _compound(m):  # "twenty-three" -> "23", "forty" -> "40" (Whisper writes these as digits)
+    return str(_TENS[m.group(1)] + (_ONES.index(m.group(2)) if m.group(2) else 0))
+
+
 def words(text):
     text = text.lower().replace("…", " ").replace("o'clock", "oclock")
+    text = _COMPOUND.sub(_compound, text)
     out = []
     for w in re.findall(r"[a-z0-9']+", text):
         w = w.strip("'")
