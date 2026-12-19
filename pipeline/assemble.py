@@ -195,7 +195,7 @@ def mix_audio(ep, timing, build):
                 if f > 1:
                     a[:f] *= np.linspace(0, 1, f)
                     a[-f:] *= np.linspace(1, 0, f)
-                fx[i0:i1] += a * 0.22
+                fx[i0:i1] += a * 0.15   # Jeremy 19.12.2026: "leisere Soundeffekte"
         for item in shot.get("sfx", []):
             name, off = item[0], item[1]
             vol = item[2] if len(item) > 2 else 1.0
@@ -253,8 +253,8 @@ def mix_audio(ep, timing, build):
     vact = venv[venv > 0.01]
     vlevel = float(np.median(vact)) if len(vact) else 0.1
     talk = moving_avg((venv > 0.02).astype(np.float32), int(0.3 * SR))
-    fx *= 1.0 - 0.45 * np.clip(talk, 0, 1)
-    fx = _level_cap(fx, vlevel * 0.55)
+    fx *= 1.0 - 0.6 * np.clip(talk, 0, 1)
+    fx = _level_cap(fx, vlevel * 0.4)   # Jeremy 19.12.2026: effects quieter again (was 0.55)
     mix = voice + fx + music
     end_i = int(max(0, dur - END_BLACK) * SR)
     # loudness: aim around -14 LUFS (approximated by RMS of the active parts), peak <= -1 dBFS

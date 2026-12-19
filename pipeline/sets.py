@@ -1563,7 +1563,8 @@ def build_custom(name, spec, ox, rng):
         greenish = gcol[1] > gcol[0] * 1.15 and gcol[1] > gcol[2] * 1.15
         _set_pattern(g, gcol, spec.get("floor_pattern", "grass" if greenish else ""))
         if spec.get("time", "night") == "night":
-            _moon(ox)
+            if spec.get("moon", True):  # "moon": false when the story builds its own moon
+                _moon(ox)
             _stars(ox, rng, 80)
         elif spec.get("time") == "underwater":
             for k in range(8):
