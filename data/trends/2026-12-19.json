@@ -1,0 +1,97 @@
+{
+ "summary": "No YouTube API data (no raw file for today), so this is web research (virlo.ai 'Roblox Storytelling' tracker, stored copy 18.12.2026). 'In this town' world-rule stories dominate (82 tracked videos), ahead of emotional drama (31), mystery/horror (28) and supernatural abilities (24). The biggest recent hits open with an impossible rule that has a hidden personal cost in the first second, pair cute blocky avatars with dark audio, and end on a cliffhanger that invites comments.",
+ "themes": [
+  {
+   "theme": "Impossible town rule with a hidden cost",
+   "why": "One-sentence premise plus instant stakes",
+   "examples": [
+    "In this town, the day before you die, your shadow disappears (8.2M)",
+    "in this town everyone can build anything out of thin air but only 100 blocks a day (9.9M)"
+   ]
+  },
+  {
+   "theme": "Town divided / something kept away",
+   "why": "Clear visual world and an us-vs-them question",
+   "examples": [
+    "In this town, there's a giant wall between the rich side and the poor side (5.6M)"
+   ]
+  },
+  {
+   "theme": "Dark ritual rules",
+   "why": "Horror-lite dread, viewers stay for the reason behind the rule",
+   "examples": [
+    "In this town, every seven years, we throw one kid into the sea for the sea monster (4.4M)"
+   ]
+  },
+  {
+   "theme": "Imaginary friend / someone who shouldn't be there",
+   "why": "Creepy mystery, rewatch value",
+   "examples": [
+    "Imaginary friend woods mystery (1.8M)"
+   ]
+  }
+ ],
+ "hook_patterns": [
+  "'In this town' + rule in the first second",
+  "Start with the consequence, then rewind",
+  "'And this year, it happened to ME'"
+ ],
+ "twist_patterns": [
+  "The rule protects us from something else",
+  "The narrator is the one the rule is about",
+  "The victims were the free ones all along"
+ ],
+ "title_patterns": [
+  "'In this town, ...' under 70 chars + one emoji",
+  "Rule + 'I didn't' / 'Tonight I ...'"
+ ],
+ "avoid": [
+  "Death-day rules copied from the 8.2M hit",
+  "Violence or ritual sacrifice premises (not allowed for us)",
+  "Another miniature/scale reveal (used in ep10 and ep12)"
+ ],
+ "ideas": [
+  {
+   "title": "Every class photo in this town has one extra kid. This year he took my spot",
+   "hook": "Every class photo in this town has one extra kid. This year... he took my spot.",
+   "premise": "A blurry unknown kid appears in every class photo, one row closer each year.",
+   "twist": "The extra kid swaps places: now he lives Milo's life and Milo is the blurry kid in the back row.",
+   "cliffhanger": "Grandpa Bix: it only took me forty years to get back to the front.",
+   "based_on": "Someone who shouldn't be there + narrator is the one"
+  },
+  {
+   "title": "In this town, you have to say goodnight to the moon. I didn't",
+   "hook": "The moon is so close, I can see the cracks. And it's my fault.",
+   "premise": "Every kid says goodnight to the moon; Milo stops and the moon comes closer every night.",
+   "twist": "The moon is the town's night-light holding faceless shadows still; it came down looking for the one kid it couldn't count.",
+   "cliffhanger": "As it rises, the closest shadow steps toward Milo's door.",
+   "based_on": "Rule protects from something else"
+  },
+  {
+   "title": "The night bus never stops at the last stop. Tonight I made it stop",
+   "hook": "The night bus never stops at the last stop. Tonight, I made it stop.",
+   "premise": "Three kids wait at Hollow End every night and wave at Bus 13, which never stops.",
+   "twist": "The bus is the trap: Milo has been riding the same night for three years; the kids are riders who got off.",
+   "cliffhanger": "Juno, three years older, waves from the back window: she got on to find him.",
+   "based_on": "Victims were the free ones"
+  },
+  {
+   "title": "In this town, the snow remembers every footprint",
+   "hook": "There are footprints in the snow leading to my bed. They're mine. From tomorrow.",
+   "premise": "Snow keeps every footprint; Milo finds ones he hasn't made yet.",
+   "twist": "",
+   "cliffhanger": "",
+   "based_on": "Rule with a hidden cost"
+  },
+  {
+   "title": "In this town, every house has a light for each person inside",
+   "hook": "Our house has four lights tonight. We're three.",
+   "premise": "Windows light up for each person who lives inside.",
+   "twist": "",
+   "cliffhanger": "",
+   "based_on": "Someone who shouldn't be there"
+  }
+ ],
+ "date": "2026-12-19",
+ "top_videos": []
+}

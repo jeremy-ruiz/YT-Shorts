@@ -1,105 +1,97 @@
 {
- "summary": "No YouTube API data yet (no YT_API_KEY), so this report is based on web research of recent viral blocky-animation story Shorts (virlo.ai 'Roblox Storytelling' tracker, Dec 2026). What wins right now: an impossible town rule stated in the very first line ('In this town...'), a personal cost or social betrayal within five seconds, and a clue the viewer can spot on rewatch. Romantic tragedy, horror-lite rules and 'superpower with a catch' concepts get the biggest numbers; cliffhanger endings that invite comments drive engagement and multi-part series.",
+ "summary": "No YouTube API data (no raw file for today), so this is web research (virlo.ai 'Roblox Storytelling' tracker, stored copy 18.12.2026). 'In this town' world-rule stories dominate (82 tracked videos), ahead of emotional drama (31), mystery/horror (28) and supernatural abilities (24). The biggest recent hits open with an impossible rule that has a hidden personal cost in the first second, pair cute blocky avatars with dark audio, and end on a cliffhanger that invites comments.",
  "themes": [
   {
-   "theme": "Impossible town rule",
-   "why": "One-sentence premise anyone gets instantly; the rule itself is the hook.",
+   "theme": "Impossible town rule with a hidden cost",
+   "why": "One-sentence premise plus instant stakes",
    "examples": [
-    "In this town whoever wakes up first each day gets to pick that day's weather",
-    "In this town, every time someone says your name, you get $1."
+    "In this town, the day before you die, your shadow disappears (8.2M)",
+    "in this town everyone can build anything out of thin air but only 100 blocks a day (9.9M)"
    ]
   },
   {
-   "theme": "Rule with a hidden cost / horror-lite",
-   "why": "Immediate stakes without violence; viewers stay to learn the catch.",
+   "theme": "Town divided / something kept away",
+   "why": "Clear visual world and an us-vs-them question",
    "examples": [
-    "sleepwalking horror rule (1.5M, Instagram)",
-    "inescapable dancing town rule (4M, TikTok)",
-    "phone aging curse (839K)"
+    "In this town, there's a giant wall between the rich side and the poor side (5.6M)"
    ]
   },
   {
-   "theme": "Emotional loss / romantic tragedy",
-   "why": "Strong comment and share response from teens.",
+   "theme": "Dark ritual rules",
+   "why": "Horror-lite dread, viewers stay for the reason behind the rule",
    "examples": [
-    "shadow-loss romantic tragedy (7.8M, Instagram)",
-    "melodramatic sad storyline with emotional audio (2.3M, YT Shorts)"
+    "In this town, every seven years, we throw one kid into the sea for the sea monster (4.4M)"
    ]
   },
   {
-   "theme": "Superpower tied to the viewer",
-   "why": "Self-segmentation: viewers comment their own letter/number.",
+   "theme": "Imaginary friend / someone who shouldn't be there",
+   "why": "Creepy mystery, rewatch value",
    "examples": [
-    "name-initial superpower concept (565K, TikTok)",
-    "cryptic number puzzle (118K)"
+    "Imaginary friend woods mystery (1.8M)"
    ]
   }
  ],
  "hook_patterns": [
-  "'In this town, ...' + rule in under 2 seconds",
-  "Start with the shocking consequence, then rewind",
-  "Money/number attached to the rule ('you get $1')",
-  "Direct personal stakes: 'and today it happened to ME'"
+  "'In this town' + rule in the first second",
+  "Start with the consequence, then rewind",
+  "'And this year, it happened to ME'"
  ],
  "twist_patterns": [
-  "The rule had a reason all along",
-  "The friend who explained the rule is the one bending it",
-  "The narrator caused it without knowing",
-  "The reward is actually the cost"
+  "The rule protects us from something else",
+  "The narrator is the one the rule is about",
+  "The victims were the free ones all along"
  ],
  "title_patterns": [
-  "'In this town, ...' + emoji",
-  "Short, under 60 chars, one curiosity gap",
-  "Number or money in the title"
+  "'In this town, ...' under 70 chars + one emoji",
+  "Rule + 'I didn't' / 'Tonight I ...'"
  ],
  "avoid": [
-  "Generic brainrot meme references (past peak in late 2026)",
-  "Long lore setups",
-  "Murder/dark violence premises (not allowed for us)",
-  "Copying the exact rules quoted above"
+  "Death-day rules copied from the 8.2M hit",
+  "Violence or ritual sacrifice premises (not allowed for us)",
+  "Another miniature/scale reveal (used in ep10 and ep12)"
  ],
  "ideas": [
   {
-   "title": "In my town, every lie you tell shows up on your phone 📱",
-   "hook": "My phone just told the whole school I lied. But I didn't say ANYTHING.",
-   "premise": "In Brickhollow every lie you tell pops up as a public notification. Milo gets a lie alert he never told.",
-   "twist": "Juno's notification reveals the 'lie' was Milo saying 'I'm fine' — the phone knows he isn't.",
-   "cliffhanger": "A new alert: 'Juno lied: I don't like Milo back.'",
-   "based_on": "Impossible town rule + emotional twist"
+   "title": "Every class photo in this town has one extra kid. This year he took my spot",
+   "hook": "Every class photo in this town has one extra kid. This year... he took my spot.",
+   "premise": "A blurry unknown kid appears in every class photo, one row closer each year.",
+   "twist": "The extra kid swaps places: now he lives Milo's life and Milo is the blurry kid in the back row.",
+   "cliffhanger": "Grandpa Bix: it only took me forty years to get back to the front.",
+   "based_on": "Someone who shouldn't be there + narrator is the one"
   },
   {
-   "title": "In this town, you can trade one memory for anything 🧠",
-   "hook": "I traded one memory for a perfect test score. Now my best friend is a stranger.",
-   "premise": "At the Brickhollow pawn kiosk you can swap one memory for any wish. Milo swaps a 'boring' memory for an A+.",
-   "twist": "The memory he gave away was the day he met Rook, so Rook remembers him but Milo doesn't remember Rook.",
-   "cliffhanger": "Rook: 'Then why did you trade it back to me last year too?'",
+   "title": "In this town, you have to say goodnight to the moon. I didn't",
+   "hook": "The moon is so close, I can see the cracks. And it's my fault.",
+   "premise": "Every kid says goodnight to the moon; Milo stops and the moon comes closer every night.",
+   "twist": "The moon is the town's night-light holding faceless shadows still; it came down looking for the one kid it couldn't count.",
+   "cliffhanger": "As it rises, the closest shadow steps toward Milo's door.",
+   "based_on": "Rule protects from something else"
+  },
+  {
+   "title": "The night bus never stops at the last stop. Tonight I made it stop",
+   "hook": "The night bus never stops at the last stop. Tonight, I made it stop.",
+   "premise": "Three kids wait at Hollow End every night and wave at Bus 13, which never stops.",
+   "twist": "The bus is the trap: Milo has been riding the same night for three years; the kids are riders who got off.",
+   "cliffhanger": "Juno, three years older, waves from the back window: she got on to find him.",
+   "based_on": "Victims were the free ones"
+  },
+  {
+   "title": "In this town, the snow remembers every footprint",
+   "hook": "There are footprints in the snow leading to my bed. They're mine. From tomorrow.",
+   "premise": "Snow keeps every footprint; Milo finds ones he hasn't made yet.",
+   "twist": "",
+   "cliffhanger": "",
    "based_on": "Rule with a hidden cost"
   },
   {
-   "title": "Whoever finds the gold key runs the school for a day 🔑",
-   "hook": "I found the gold key. And everyone just started doing what I say.",
-   "premise": "Once a year a gold key is hidden at school; the finder makes the rules for one day.",
-   "twist": "Theo hid the key where Milo would find it, so Milo takes the blame when the principal returns.",
-   "cliffhanger": "The key has a second tag: 'Tomorrow it's YOUR turn to hide it.'",
-   "based_on": "Town rule + betrayal"
-  },
-  {
-   "title": "In my town, your shadow leaves when you lie 👤",
-   "hook": "I woke up this morning and my shadow was GONE.",
-   "premise": "Shadows walk away from people who keep a big lie.",
-   "twist": "Milo's shadow is following Juno — it's trying to tell her the truth he won't.",
-   "cliffhanger": "Juno: 'Milo... why is your shadow holding my hand?'",
-   "based_on": "Romantic tragedy, original shadow rule"
-  },
-  {
-   "title": "Everyone in my town gets one free redo per year ⏪",
-   "hook": "I used my one redo of the year. On a TEXT message.",
-   "premise": "Each person gets one day-rewind per year; Milo wastes his on an embarrassing text.",
-   "twist": "Juno used hers on the same moment — to make sure he sent it.",
-   "cliffhanger": "Rook: 'Wait... then who used MY redo?'",
-   "based_on": "Rule + reward-is-cost"
+   "title": "In this town, every house has a light for each person inside",
+   "hook": "Our house has four lights tonight. We're three.",
+   "premise": "Windows light up for each person who lives inside.",
+   "twist": "",
+   "cliffhanger": "",
+   "based_on": "Someone who shouldn't be there"
   }
  ],
- "date": "2026-12-16",
+ "date": "2026-12-19",
  "top_videos": []
 }
