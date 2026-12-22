@@ -25,7 +25,8 @@ DRAFTS = os.path.join(common.ROOT, "episodes", "drafts")
 
 def system_prompt(step):
     return "\n\n".join([
-        common.prompt({"story": "story", "stage": "story_writer"}[step]),
+        common.prompt({"story": "story", "stage": "story_writer"}[step])
+        .replace("{WORDS}", "%d–%d" % validator.word_range()),
         "# Director brief\n" + common.read("prompts", "director.md"),
         "# Dialogue rules\n" + common.read("prompts", "dialogue.md"),
     ])
