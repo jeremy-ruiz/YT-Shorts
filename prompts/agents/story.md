@@ -104,5 +104,5 @@ Reply with one JSON object only:
            "things": [{"name": "...", "look": "...", "does": "what it does in the story"}]}
 }
 ```
-`reveal_line` and `clue_lines` are line indexes counted from 0. 320–370 spoken words in total. `speaker` is null (with
+`reveal_line` and `clue_lines` are line indexes counted from 0. {WORDS} spoken words in total. `speaker` is null (with
 `"duration"` in seconds) for a silent beat. List under `needs` everything the story needs, whether or not it is ordinary.

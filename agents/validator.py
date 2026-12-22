@@ -57,6 +57,12 @@ def story_needs(story):
     return [str(n.get("name", "")).strip() for k in ("places", "people", "things") for n in (story.get("needs") or {}).get(k) or []]
 
 
+def word_range():
+    """Spoken words that fill the target length at the voice's real speed (WORDS_PER_SECOND), with a small margin."""
+    lo, hi = common.CONFIG["target_seconds"]
+    return tuple(int(round(sec * WORDS_PER_SECOND, -1)) for sec in (lo + 1, hi - 12))
+
+
 def validate_story(story, cat):
     """Checks the story itself. Deliberately says nothing about sets, figures or pieces that exist or do not exist."""
     cfg, err = common.CONFIG, []
@@ -72,7 +78,7 @@ def validate_story(story, cat):
     secs = estimate_seconds(dict(story, tail=1.0))
     lo, hi = cfg["target_seconds"]
     if not lo <= secs <= hi + 5:
-        err.append(f"estimated length {secs:.0f} s; the story must run {lo}-{hi} s (about 320-370 spoken words)")
+        err.append(f"estimated length {secs:.0f} s; the story must run {lo}-{hi} s (about {word_range()[0]}-{word_range()[1]} spoken words)")
     if len([ln for ln in spoken if ln["speaker"] not in ("Milo", "Narrator")]) > 2:
         err.append("other characters get at most 2 short lines per episode; Milo retells the rest")
     places = [p.get("name") for p in (story.get("needs") or {}).get("places") or []]
