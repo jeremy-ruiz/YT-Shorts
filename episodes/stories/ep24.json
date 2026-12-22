@@ -1,0 +1,348 @@
+{
+ "title": "In this town, when the light comes, everybody hides 🔦",
+ "logline": "In a harbor town where it is always night, a white light and a brass bell take whoever they find. When they take Rook, Milo lets them find him and learns where his town really is.",
+ "rule": "When the siren howls, put out every lamp and hide from the light. True reason: the Mayor sank the island fifty years ago and hides from the ship that is still searching for the people.",
+ "twists_considered": [
+  "The light is a lighthouse and the town is a ghost ship",
+  "The bell collects people for another town that needs children",
+  "The light is a train that never arrives",
+  "The Mayor is the bell's owner and sells people",
+  "The town lies on the sea floor, and the light and the bell are a rescue ship"
+ ],
+ "twist": {
+  "believed": "The light and the bell are a monster from the sky that takes people forever, and the Mayor's rule keeps the town safe.",
+  "truth": "There is no sky: the town lies in a bubble of air on the sea floor. The light is a rescue ship that has searched for fifty years, and the Mayor's rule hides the people from their rescue because he sank the island.",
+  "reveal_line": 24,
+  "clue_lines": [
+   3,
+   4
+  ],
+  "image": "The town seen from the rising diving bell: a tiny glowing cluster of roofs under a huge bubble of air on the bottom of the sea, fish and a whale above it.",
+  "camera_idea": "The camera rides up with the bell in one line: roofs, blackness, then water, until what we took for the night sky turns out to be the sea above the town."
+ },
+ "lines": [
+  {
+   "speaker": "Milo",
+   "text": "In this town, when the big light comes, you HIDE. Or it takes you.",
+   "emotion": "creepy",
+   "place": "dark harbor town",
+   "see": "From far away: a crooked harbor town in total blackness, hundreds of little yellow windows. A hard white beam falls from the black sky and slides over the roofs; wherever it comes, the windows go dark."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Last night, I stopped hiding.",
+   "emotion": "whisper",
+   "place": "pier",
+   "see": "Milo alone at the end of a pier, the white beam right behind him."
+  },
+  {
+   "speaker": "Milo",
+   "text": "It's always night here. Grandpa Bix says the sun is just an old story.",
+   "emotion": "story",
+   "place": "harbor street",
+   "see": "Harbor street at 'noon': street clock shows twelve, black sky without stars, people shop by lantern light."
+  },
+  {
+   "speaker": "Milo",
+   "text": "We've got a harbor, but no water. Boats just lie there. Nobody thinks that's weird.",
+   "emotion": "laugh",
+   "place": "dry harbor",
+   "see": "Fishing boats lie tilted on dry sand between anchor chains and starfish, kids play football between them."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And it drips. All day, everywhere. But it has never rained.",
+   "emotion": "mysterious",
+   "place": "harbor street",
+   "see": "Drops fall from the black sky into buckets that stand on every doorstep, a woman swaps a full bucket for an empty one."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Twice a night the siren howls, and the Mayor yells, lamps out!",
+   "emotion": "excited",
+   "place": "harbor street",
+   "see": "The siren on its pole turns, the Mayor waves his arms in the street, lamp after lamp goes out."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then the light slides over the roofs. Slowly. Like it's looking for somebody.",
+   "emotion": "creepy",
+   "place": "harbor street",
+   "see": "From behind a window: the white beam creeps over the cobbles, Milo and Grandpa Bix crouch under the sill."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And after the light comes the bell.",
+   "emotion": "whisper",
+   "place": "dry harbor",
+   "see": "A huge riveted brass bell with a round window sinks on a chain out of the black sky."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Three days ago, it got Rook.",
+   "emotion": "shocked",
+   "place": "dry harbor",
+   "see": "Rook stands in the white circle between the boats, his hand over his eyes, the open bell behind him."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The Mayor painted over his window and said, forget him. That's the rule.",
+   "emotion": "angry",
+   "place": "harbor street",
+   "see": "The Mayor's helper rolls black paint over a round window with a name plate reading ROOK."
+  },
+  {
+   "speaker": "Milo",
+   "text": "But I found this in Grandpa's cellar.",
+   "emotion": "mysterious",
+   "place": "cellar",
+   "see": "Cellar with nets and barrels: Milo lifts an old framed photo out of a chest, dust in the lantern light."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Our town. With a blue sky. And water in the harbor.",
+   "emotion": "whisper",
+   "place": "old photo",
+   "see": "The photo fills the screen: the same harbor in bright sunshine, blue water, floating boats, gulls."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Grandpa's hands were shaking. Burn it, he said. They can't know we remember.",
+   "emotion": "nervous",
+   "place": "cellar",
+   "see": "Grandpa Bix with trembling hands holds out the lantern flame, Milo hugs the photo."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I didn't burn it. I got every lantern I could carry.",
+   "emotion": "excited",
+   "place": "pier",
+   "see": "Milo sets lantern after lantern on the planks of the dry pier until it glows like a runway."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The siren went off. The whole town went black. Except me.",
+   "emotion": "story",
+   "place": "dark harbor town",
+   "see": "From above: the town goes completely dark, only the pier shines like a golden line."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The Mayor came running. And he wasn't angry. He was scared.",
+   "emotion": "mysterious",
+   "place": "pier",
+   "see": "The Mayor kicks out lanterns, hat lost, his eyes wide."
+  },
+  {
+   "speaker": "Milo",
+   "text": "He screamed, they'll SEE us! They. Not it.",
+   "emotion": "creepy",
+   "place": "pier",
+   "see": "The Mayor stares up, white light falls on his face."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The light stopped. Right on me.",
+   "emotion": "whisper",
+   "place": "pier",
+   "see": "The beam locks onto Milo, his shadow lies hard on the planks."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The bell came down and opened. Inside, there was a bench. A blanket. And hot cocoa.",
+   "emotion": "story",
+   "place": "pier",
+   "see": "The door of the brass bell swings open: warm lamp, wooden bench, folded red blanket, a steaming mug."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Monsters don't make cocoa. So I got in.",
+   "emotion": "laugh",
+   "place": "inside the bell",
+   "see": "Milo sits on the bench in the bell with the blanket round his shoulders, sniffs at the mug, the door closes."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Up. Over the roofs. Into the black. And then a fish swam by.",
+   "emotion": "mysterious",
+   "place": "inside the bell",
+   "see": "Through the round window: roofs sink away, blackness, then an orange fish looks in."
+  },
+  {
+   "speaker": "Milo",
+   "text": "That was never the sky. We live at the bottom of the SEA.",
+   "emotion": "shocked",
+   "place": "sea floor",
+   "see": "From outside the bell, looking down: the town lies tiny and glowing under one huge bubble of air on the sea floor, fish and a whale pass above it."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And up on the ship, there was Rook. In a blanket.",
+   "emotion": "story",
+   "place": "rescue ship",
+   "see": "Deck of a red and white rescue ship at night under real stars, the big searchlight, Rook wrapped in a red blanket on a crate."
+  },
+  {
+   "speaker": "Rook",
+   "text": "Dude. What took you so long?",
+   "emotion": "laugh",
+   "place": "rescue ship",
+   "see": "Rook grins with a mug in his hand."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Our island sank fifty years ago. That light isn't hunting us. It's been searching for us ever since.",
+   "emotion": "sad",
+   "place": "rescue ship",
+   "see": "A sailor swings the giant searchlight down into the dark water, on the wall hangs a map with a crossed-out island."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And the Mayor knew. Down there, he's the king. Up here, he's the guy who sank us.",
+   "emotion": "angry",
+   "place": "rescue ship",
+   "see": "A yellowed newspaper on the wall: the Mayor's picture above a sinking island."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then the captain asked me about the dripping. And her face went white.",
+   "emotion": "nervous",
+   "place": "rescue ship",
+   "see": "The captain, an older woman in a yellow oilskin, lowers her pencil and stares at Milo."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The bubble's breaking, she said. They've got till midnight.",
+   "emotion": "whisper",
+   "place": "rescue ship",
+   "see": "Ship's clock: ten to twelve. Behind it the dark sea."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I looked down. And the whole town had just turned off its lights.",
+   "emotion": "creepy",
+   "place": "sea floor",
+   "see": "From above through the water: the glowing bubble goes dark window by window, the searchlight slides past it into nothing."
+  }
+ ],
+ "needs": {
+  "places": [
+   {
+    "name": "dark harbor town",
+    "look": "Crooked timber houses round a harbor at night, no stars, no moon, only black; many small round yellow windows, one hard white beam from above."
+   },
+   {
+    "name": "harbor street",
+    "look": "Wet cobbled street, round porthole windows, buckets on every doorstep, siren on a pole, street clock, lanterns, fish sign, seaweed on the walls."
+   },
+   {
+    "name": "dry harbor",
+    "look": "Sand without water, tilted fishing boats, anchors, chains, starfish, coral, quay wall with ladders."
+   },
+   {
+    "name": "cellar",
+    "look": "Low vaulted cellar, fishing nets, barrels, open chest, one lantern, dripping ceiling."
+   },
+   {
+    "name": "old photo",
+    "look": "Framed old photo: the same harbor in sunshine with blue water, floating boats, gulls and a blue sky."
+   },
+   {
+    "name": "pier",
+    "look": "Long wooden pier over dry sand, dozens of lanterns, black sky above, boats left and right."
+   },
+   {
+    "name": "inside the bell",
+    "look": "Round brass cabin with rivets, bench, red blanket, warm lamp, round window, pressure gauge."
+   },
+   {
+    "name": "sea floor",
+    "look": "Deep blue water from above, sea floor with corals and rocks, a huge transparent bubble with the glowing town inside, fish, a whale, light beam from above."
+   },
+   {
+    "name": "rescue ship",
+    "look": "Deck of a red and white rescue ship at night, stars, moon on the waves, giant searchlight, crane with a chain, wheelhouse, lifebelts, map and newspaper on the wall, ship's clock."
+   }
+  ],
+  "people": [
+   {
+    "name": "Milo",
+    "look": "the teenage narrator as always, dark hair, usual hoodie and jeans",
+    "role": "narrator",
+    "detail": "carries lanterns"
+   },
+   {
+    "name": "Rook",
+    "look": "Milo's friend as always, later wrapped in a red blanket with a mug",
+    "role": "taken by the bell, really rescued",
+    "detail": "cocoa mug"
+   },
+   {
+    "name": "Grandpa Bix",
+    "look": "Milo's grandpa as always, old, white beard, here with a lantern",
+    "role": "knows the truth and is afraid",
+    "detail": "trembling hands"
+   },
+   {
+    "name": "The Mayor",
+    "look": "the town's mayor as always, dark suit, top hat, chain of office",
+    "role": "hides the town from the rescue ship",
+    "detail": "shouts lamps out"
+   },
+   {
+    "name": "Captain Inga",
+    "look": "around 60, grey braid, yellow oilskin coat, navy cap, pencil behind her ear",
+    "role": "has searched for the island for fifty years",
+    "detail": "notes everything with a pencil"
+   },
+   {
+    "name": "Bucket lady",
+    "look": "around 40, headscarf, green dress, apron, always with a tin bucket",
+    "role": "swaps the buckets under the drips",
+    "detail": "the buckets are the clue to the leak"
+   }
+  ],
+  "things": [
+   {
+    "name": "searchlight beam",
+    "look": "hard white cone of light from the black sky with a bright circle",
+    "does": "searches the town, really a ship's searchlight"
+   },
+   {
+    "name": "diving bell",
+    "look": "huge riveted brass bell on a chain, round window, door with a wheel",
+    "does": "takes people, really rescues them"
+   },
+   {
+    "name": "buckets",
+    "look": "tin buckets full of water on every doorstep, drops falling in",
+    "does": "clue that the bubble leaks"
+   },
+   {
+    "name": "lanterns",
+    "look": "small brass lanterns with warm yellow glass, dozens of them",
+    "does": "Milo's signal to the light"
+   },
+   {
+    "name": "old photo",
+    "look": "framed photo of the harbor with blue water and sunshine",
+    "does": "shows that the town used to lie on the surface"
+   },
+   {
+    "name": "cocoa mug",
+    "look": "white enamel mug with a red rim, steaming hot cocoa",
+    "does": "shows that the bell is friendly"
+   },
+   {
+    "name": "newspaper",
+    "look": "yellowed front page with the Mayor's picture and a sinking island",
+    "does": "shows who sank the island"
+   },
+   {
+    "name": "bubble",
+    "look": "huge transparent dome of air with a bright shining edge",
+    "does": "keeps the town alive and is breaking"
+   }
+  ]
+ }
+}

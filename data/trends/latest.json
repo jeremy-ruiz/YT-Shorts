@@ -1,96 +1,90 @@
 {
- "summary": "No YouTube API data today, so this is web research (virlo.ai 'Roblox Storytelling' tracker, page updated 22.12.2026; newest dated hits from late November and early December). 'In this town' world-rule stories still lead by far (82 tracked videos), then emotional drama (31), mystery/horror (28) and supernatural abilities (24). Big hits make the whole world visible in the first second (a divided town, a seasonal street split at 4.5M), give the rule a personal cost (shadow-loss tragedy at 8.4M) and end on a cliffhanger. Christmas is in three days: seasonal premises fit now.",
+ "summary": "No YouTube API data today, so this is web research (virlo.ai 'Roblox Storytelling' tracker, stats of 3 Dec 2026, plus format write-ups by reelspun.com and townrule.com). 'In this town' rule stories lead clearly (82 tracked videos), then emotional drama (31), mystery/horror (28) and supernatural abilities (24). The biggest recent hits make the rule a physical, visible law with a personal price: the shadow that disappears the day before you die (8.4M), the dancing town nobody can leave (5M), the street split by season (4.5M). The rule is spoken in the first three seconds and the ending flips what the rule was for.",
  "themes": [
   {
-   "theme": "Divided town",
-   "why": "Instant visual contrast, us vs. them",
+   "theme": "Physical law you can see in one picture",
+   "why": "The whole premise is clear without sound in the first second",
    "examples": [
-    "Seasonal street division (4.5M, TikTok, 1 Dec)",
-    "In this town, there's a giant wall between the rich side and the poor side (7.6M / 5.6M)"
+    "in this town everyone can build anything out of thin air but only 100 blocks a day (9.9M, page's own figure)",
+    "Seasonal street division (4.5M, TikTok, 1 Dec)"
    ]
   },
   {
-   "theme": "Rule with an emotional personal cost",
-   "why": "Comments and shares from teens",
+   "theme": "Rule with an emotional price",
+   "why": "Love, betrayal and loss drive comments and shares",
    "examples": [
-    "In this town, the day before you die, your shadow disappears (8.4M)"
+    "In this town, the day before you die, your shadow disappears. (7.8M-8.4M)",
+    "Old Souls (over 17M, 'In this world' format)"
    ]
   },
   {
-   "theme": "Surreal horror rule",
-   "why": "Cute blocky look + dread",
+   "theme": "Surreal horror with a cute look",
+   "why": "Innocent blocky picture against dread",
    "examples": [
     "Inescapable dancing town rule (5M)",
     "Sleepwalking horror rule (1.5M)"
    ]
-  },
-  {
-   "theme": "Someone who shouldn't be there",
-   "why": "Mystery that rewards rewatching",
-   "examples": [
-    "Imaginary friend woods mystery (1.8M)"
-   ]
   }
  ],
  "hook_patterns": [
-  "'In this town' + the rule in the first second",
-  "Start with the strangest moment, then rewind",
-  "Personal stakes: 'tonight I found out why'"
+  "'In this town' + the rule + the exception ('except mine')",
+  "Rule in line one, concrete consequence with a name in line two",
+  "Narrator admits to breaking the rule: 'Last night I stopped hiding'"
  ],
  "twist_patterns": [
-  "The narrator caused it",
-  "The cursed side is the safe side",
-  "The place itself is not what it seems"
+  "The rule protects someone else than we thought",
+  "The narrator is the problem",
+  "The feared thing is the rescue"
  ],
  "title_patterns": [
-  "'In this town, ...' under 70 chars + one emoji",
-  "Seasonal word (Christmas, stocking, snow) in the title this week"
+  "'In this town, ...' under 70 characters + one emoji",
+  "The narrator as the exception"
  ],
  "avoid": [
-  "Death-day rule from the 8.4M hit",
-  "Miniature/scale-model reveals (used in ep10, ep12)",
-  "Loops and doubles (used in ep14, ep15, ep17)"
+  "Shadow/death-day rule and rich/poor wall (copied everywhere)",
+  "Giants, doubles, loops, miniature reveals and plant people (all used in recent episodes)",
+  "Another winter or Christmas story (ep18-ep21 were all winter)"
  ],
  "ideas": [
   {
-   "title": "Our fireplace had one more stocking this morning. With a name nobody knows",
-   "hook": "This morning, our fireplace had one more stocking. With a name nobody knows.",
-   "premise": "A neighbor knits a stocking for every person in every house and is never wrong. Milo's family has three people, but today there are four.",
-   "twist": "Milo made his little sister vanish with last year's Christmas wish; only the stockings remember her.",
-   "cliffhanger": "She has been waiting under the town tree since last Christmas.",
-   "based_on": "Rule with an emotional personal cost + seasonal"
+   "title": "In this town, every house walks at night. Except mine 🏠",
+   "hook": "In this town, every house gets up at night and WALKS. Except mine.",
+   "premise": "At ten the houses unfold their legs and wander off. Only Milo's house never moves, and he follows the others one night to find out why.",
+   "twist": "The houses stand guard around Milo's house because it is a mouth, the mother's voice in the kitchen is its lure, and Milo brings it visitors.",
+   "cliffhanger": "Juno texts: I'm at your place, your mom let me in.",
+   "based_on": "Physical law + the narrator is the problem"
   },
   {
-   "title": "In this town, one side is always summer. Never cross after dark",
-   "hook": "My best friend lives on the summer side. Tonight I found out why.",
-   "premise": "Main Street splits the town into eternal winter and eternal summer; crossing after dark is forbidden.",
-   "twist": "The summer side is a garden that grows people; the winter is what keeps it from spreading.",
-   "cliffhanger": "Milo's shoes are wet and the grass is growing over them.",
-   "based_on": "Divided town"
+   "title": "In this town, if nobody loves you, you float away 🎈",
+   "hook": "In this town, if nobody loves you, you FLOAT away.",
+   "premise": "A red thread ties everyone to the person who loves them most. When threads are found cut, Milo catches his best friend with scissors.",
+   "twist": "Juno cut only dead ends and tied the unloved to her own arm; Milo's betrayal snapped the one thread that held her, so the whole town goes up with her.",
+   "cliffhanger": "Her shoes are not touching the floor anymore.",
+   "based_on": "Rule with an emotional price"
   },
   {
-   "title": "It's snowed on our hill for 50 years. It's on purpose",
-   "hook": "It's snowed on our hill for fifty years. And it's on purpose.",
-   "premise": "The town lives under endless snow; Milo finds the machine making it and switches it off.",
-   "twist": "The hill is a sleeping giant and the snow was its blanket.",
-   "cliffhanger": "A giant eye opens and looks down Main Street at Milo.",
-   "based_on": "The place is not what it seems"
+   "title": "In this town, when the light comes, everybody hides 🔦",
+   "hook": "In this town, when the big light comes, you HIDE. Or it takes you.",
+   "premise": "In a town of endless night a white light sweeps the roofs and a brass bell takes whoever it finds. When it takes Rook, Milo lets it find him.",
+   "twist": "The town lies on the sea floor in a bubble of air; the light and the bell are a rescue ship that has searched for fifty years.",
+   "cliffhanger": "The air is running out and the town has just switched off its lamps to hide.",
+   "based_on": "The feared thing is the rescue"
   },
   {
-   "title": "In this town, the ice remembers every skater",
-   "hook": "Under the ice I heard my own voice.",
-   "premise": "",
-   "twist": "",
-   "cliffhanger": "",
-   "based_on": "Surreal horror rule"
+   "title": "I sold my name at the night market. Now nobody can call me 🏮",
+   "hook": "I sold my NAME last night. For a pair of sneakers.",
+   "premise": "At the market under the bridge you can pay with anything you own, even things you can't hold.",
+   "twist": "The seller is every kid who sold a name before him, and he needs one more to go home.",
+   "cliffhanger": "Mom sets the table and calls the seller Milo.",
+   "based_on": "Rule with an emotional price"
   },
   {
-   "title": "In this town, every kid gets a balloon above their house",
-   "hook": "My balloon popped this morning.",
-   "premise": "",
-   "twist": "",
-   "cliffhanger": "",
-   "based_on": "Rule with a personal cost"
+   "title": "In this town, the phone booth on the beach only rings for liars ☎️",
+   "hook": "The phone on the beach is ringing. And everybody's looking at me.",
+   "premise": "The booth rings once a year, and whoever it rings for has to answer in front of the town.",
+   "twist": "It rings for the one person who told the truth; the town has been lying together.",
+   "cliffhanger": "The voice says: they all know what is under the sand.",
+   "based_on": "Mystery and horror"
   }
  ],
  "date": "2026-12-22",

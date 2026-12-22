@@ -9,6 +9,7 @@ from mathutils import Matrix
 
 import figure
 import props3d as P
+import worlds as W
 import characters
 from characters import _new_mesh_object, box, material
 
@@ -474,6 +475,8 @@ LOOKS = {
     "sunset": ((1.0, 0.55, 0.28), (0.30, 0.22, 0.55), 1.0, 2.6, (1.0, 0.62, 0.35), (76, 0, -55)),
     "dusk": ((0.60, 0.38, 0.60), (0.06, 0.08, 0.28), 0.9, 0.9, (0.85, 0.6, 0.9), (70, 0, 30)),
     "night": ((0.05, 0.07, 0.18), (0.005, 0.01, 0.04), 0.8, 0.35, (0.55, 0.65, 1.0), (55, 0, 20)),
+    "abyss": ((0.010, 0.014, 0.030), (0.001, 0.002, 0.006), 1.0, 0.16, (0.55, 0.68, 1.0), (40, 0, 25)),   # black above, no star
+    "deepsea": ((0.012, 0.10, 0.19), (0.0, 0.015, 0.07), 1.0, 0.9, (0.55, 0.85, 1.0), (22, 0, 12)),
     "underwater": ((0.10, 0.55, 0.85), (0.0, 0.12, 0.45), 1.0, 2.4, (0.65, 0.9, 1.0), (28, 0, 12)),
 }
 
@@ -528,7 +531,7 @@ def figure_lights(meshes):
     return out
 
 
-FIGURE_LIGHT = {"day": 0.25, "sunset": 0.5, "dusk": 0.8, "night": 1.15, "underwater": 0.4,   # outdoors
+FIGURE_LIGHT = {"day": 0.25, "sunset": 0.5, "dusk": 0.8, "night": 1.15, "abyss": 1.3, "deepsea": 0.5, "underwater": 0.4,   # outdoors
                 "bright": 0.2, "dim": 0.75, "dark": 0.85}                                      # rooms
 
 
@@ -689,6 +692,7 @@ def build_suburb(ox, rng, night=False):
 #     "size": [width, back_y, height]          # room only, default [20, 12, 10]
 #     "wall": [r,g,b], "floor": [r,g,b],        # room colours / outdoor ground colour ("floor")
 #     "time": "day" | "sunset" | "dusk" | "night" | "underwater"   # outdoor sky (default night)
+#     "establish": [[0, [x,y,z], [aim], lens], …]   # own path for the camera "establish" (cliff town, bubble …)
 #     "floor_pattern": "tiles" | "planks" | "checker" | "stone"   # optional pattern on floor/ground
 #     "light": "bright" | "dim" | "dark"            # room light level (default bright)
 #     "pieces": [ {"type": "box", "size": [w,d,h], "at": [x,y,z], "color": [r,g,b]}, ... ] }}
@@ -719,6 +723,18 @@ def build_suburb(ox, rng, night=False):
 #   ep21: giant_face (size [rx, ry, rz], snow 0..1: 1 = smooth snowy hill, less = melted, the face shows) · giant_eye (scale,
 #   look [x, y, z]) · snow_machine (on) · church_bell (scale; z = top) · spiral_stairs (h) · snowplow · firewood (w, h) ·
 #   icicles (w; z = eave height) · steam (r, count) · pond (r)
+#   ep22 (worlds.py): leg_house (house on four jointed legs: style 0-6, up 0 folded .. 1 standing, scale, acts: [{line, t, to
+#   [x, y], rot, up, dur}] = it walks with real steps) · maw_house + maw_door (side) + maw_teeth (row) + pupil + eyelid + kitchen_door (open): Milo's
+#   house that is a face · throat (length, r) · lure_lamp (z = ceiling) · mail_bag · cap_item · rope_ladder (h; z = top) ·
+#   bell_frame · water (size) · pier (length, w, h) · boat (kind: fishing/row, heel) · reeds (count)
+#   ep23: tall_house (style: pastel/harbor, k 0-11, lit) · cliff (r [rx, ry], h; set "ground": false) · cloud_sea (r; z = top) ·
+#   bell_tower (open bell room at z 48, barred window at z 9.5) · fountain · stone_wall (w, h) · dog (pose: stand/sleep/up) · thread ("to", sag, r) ·
+#   red_thread (a, b = [x, y, z] or "id" of a person piece / actor name + .L/.R wrist; follows them; until 0..1 = snaps) ·
+#   window_wall (w, h, cx, ww, sill, wh: a window with a room behind it) · roof_walk (w; walk at z = 0) · chimney (h) · broken_end (h) · attic (round window at y 8) · wall_stairs (w, h)
+#   ep24: beam (searchlight cone ending at "at": r, h, dx, dy, power) · diving_bell + bell_door (rot) · bell_cabin (inside) · lantern (lit, power) ·
+#   street_lantern (lit) · street_clock (hour) · siren (z = top of its post) · drops (z -> to_z, count, w, d) · tin_bucket · barrel · fish_net (z = top) ·
+#   chest · photo_frame (w, h) · gull · anchor · starfish · big_fish / whale (nose to +x, spin) · bubble (r) · searchlight (dip) · lifebelt · crane (reach, h) ·
+#   ship_deck · ship_far · newspaper · sea_map · timber_wall (sign) · paint_patch (k 0-2). "time": "abyss" = no sky at all, "deepsea" = far down
 PIECE_TYPES = ["box", "glow", "cylinder", "sphere", "text", "point_light", "house", "tree", "pine", "palm",
                "car", "school_desk", "desk", "bed", "shelf", "lamp_post", "clock", "window", "door", "fence",
                "bush", "rock", "crate", "table", "sofa", "tv", "fireplace", "grave", "candle", "pumpkin", "cobweb",
@@ -739,6 +755,15 @@ PIECE_TYPES = ["box", "glow", "cylinder", "sphere", "text", "point_light", "hous
                # ep21 the hill that snores: a sleeping giant under the town
                "giant_face", "giant_eye", "snow_machine", "church_bell", "spiral_stairs", "snowplow", "firewood", "icicles",
                "steam", "pond",
+               # ep22 the town whose houses walk (worlds.py)
+               "leg_house", "maw_house", "maw_door", "maw_teeth", "pupil", "eyelid", "kitchen_door", "throat", "lure_lamp", "mail_bag", "cap_item",
+               "rope_ladder", "bell_frame", "water", "pier", "boat", "reeds",
+               # ep23 the cliff town tied together by red threads
+               "tall_house", "cliff", "cloud_sea", "bell_tower", "fountain", "stone_wall", "window_wall", "roof_walk", "chimney", "dog", "thread", "red_thread", "broken_end", "attic", "wall_stairs",
+               # ep24 the dark harbor at the bottom of the sea
+               "beam", "diving_bell", "bell_door", "bell_cabin", "lantern", "street_lantern", "street_clock", "siren", "drops", "tin_bucket", "barrel",
+               "fish_net", "chest", "photo_frame", "gull", "anchor", "starfish", "big_fish", "whale", "bubble", "searchlight", "lifebelt", "crane",
+               "ship_deck", "ship_far", "newspaper", "sea_map", "timber_wall", "paint_patch",
                # a real figure with its own face, clothes and action (named character or townsperson number)
                "person"]
 
@@ -883,7 +908,9 @@ def _piece(i, p, ox, rng):
         made.append(o)
         return o
 
-    if t == "_snowman":
+    if t in W.PIECES:
+        made += W.PIECES[t](X, y, z, p, rng)
+    elif t == "_snowman":
         made.append(P.snowman(X, y, rng, p.get("scale", 1.0)))
     elif t == "box":
         b(n, p.get("size", [1, 1, 1]), (X, y, z), _c(p), bevel=p.get("bevel", 0.04))
@@ -1299,13 +1326,14 @@ def build_custom(name, spec, ox, rng):
         gcol = tuple(spec.get("floor", [0.33, 0.6, 0.25]))[:3] + (1,)
         if spec.get("time") == "underwater":  # everything under water reads blue-green
             gcol = tuple(c * 0.55 + w for c, w in zip(gcol[:3], (0.0, 0.18, 0.3))) + (1,)
-        g = box(f"{name}_ground", (420, 420, 1), (ox, 60, -0.5), gcol, bevel=0)
+        g = box(f"{name}_ground", (420, 420, 1), (ox, 60, -0.5 if spec.get("ground", True) else -900), gcol, bevel=0)   # "ground": false = the pieces bring their own
         greenish = gcol[1] > gcol[0] * 1.15 and gcol[1] > gcol[2] * 1.15
         _set_pattern(g, gcol, spec.get("floor_pattern", "grass" if greenish else "snow" if spec.get("backdrop") == "snow" else ""))
         if spec.get("time", "night") == "night":
             if spec.get("moon", True):  # "moon": false when the story builds its own moon
                 _moon(ox)
-            _stars(ox, rng, 80)
+            if spec.get("stars", True):   # false when the same place is also shown by day
+                _stars(ox, rng, 80)
         elif spec.get("time") == "underwater":
             for k in range(8):
                 _piece(f"{name}_auto_fish{k}", {"type": "fish_school", "at": [rng.uniform(-40, 40), rng.uniform(20, 70),
@@ -1365,6 +1393,13 @@ def _build_piece(name, p, ox, rng):
     x, y, z = (list(p.get("at", [0, 0, 0])) + [0, 0, 0])[:3]
     if t == "person":
         return _person(name, p, ox, rng)
+    if t == "leg_house":
+        q = W.leg_house(ox + x, y, z, p, rng, name=name)
+        W.LEGHOUSES.append((q, p, ox))
+        return q["objs"]
+    if t == "red_thread":   # taut thread between two people/points, tied when the cast exists (render.py)
+        W.THREADS.append((p, ox))
+        return []
     if t == "tower_walker":
         q = P.tower_walker(ox + x, y, p.get("hour", 0.0), p.get("snow", True), name=name)
         q["root"].rotation_euler.z = math.radians(p.get("rot", 0))
@@ -1381,7 +1416,7 @@ def _build_piece(name, p, ox, rng):
     if t == "group":
         parts = p.get("parts", [])
         objs = _new_objects(lambda: [_piece(f"{name}_{k}", q, 0, rng) for k, q in enumerate(parts)
-                                     if q.get("type") in PIECE_TYPES + ["_snowman"] and q.get("type") not in ("group", "snowman", "person", "tower_walker")])
+                                     if q.get("type") in PIECE_TYPES + ["_snowman"] and q.get("type") not in ("group", "snowman", "person", "tower_walker", "leg_house", "red_thread")])
         pivot = bpy.data.objects.new(f"{name}_pivot", None)
         bpy.context.collection.objects.link(pivot)
         pivot.location = (ox + x, y, z)
@@ -1424,7 +1459,8 @@ def animate(line_start, line_end, fps, last_frame):
                     o.hide_render = hidden
                     o.keyframe_insert("hide_render", frame=f)
         loc = tuple(pivot.location)
-        rz = pivot.rotation_euler.z
+        rz, ry = pivot.rotation_euler.z, math.radians(p.get("tilt", 0))
+        pivot.rotation_euler.y = ry
         pivot.keyframe_insert("location", frame=1)
         pivot.keyframe_insert("rotation_euler", frame=1)
         for k in sorted(p.get("keys", []), key=lambda k: (k.get("line", 0), k.get("t", 0))):
@@ -1433,7 +1469,7 @@ def animate(line_start, line_end, fps, last_frame):
             f0 = fr(t0)
             f1 = f0 + max(0, int(round(k.get("dur", 0) * fps)))
             pivot.location = loc
-            pivot.rotation_euler = (0, 0, rz)
+            pivot.rotation_euler = (0, ry, rz)
             pivot.keyframe_insert("location", frame=max(1, f0 - (1 if f1 == f0 else 0)))
             pivot.keyframe_insert("rotation_euler", frame=max(1, f0 - (1 if f1 == f0 else 0)))
             if "at" in k:
@@ -1441,8 +1477,10 @@ def animate(line_start, line_end, fps, last_frame):
                 loc = (ox + kx, ky, kz)
             if "rot" in k:
                 rz = math.radians(k["rot"])
+            if "tilt" in k:   # sideways swing (a bell, a boat, a lamp)
+                ry = math.radians(k["tilt"])
             pivot.location = loc
-            pivot.rotation_euler = (0, 0, rz)
+            pivot.rotation_euler = (0, ry, rz)
             pivot.keyframe_insert("location", frame=f1)
             pivot.keyframe_insert("rotation_euler", frame=f1)
 
@@ -1520,6 +1558,7 @@ def crowd(ox, rng, count=24, x_range=(-60, 60), y_range=(2.4, 4.6), tag="cr", sc
 
 
 HOLDS = ("cup", "donut", "phone")
+PEOPLE = {}         # "id" of a person piece -> its parts (red threads are tied to them)
 
 
 def held(name, parts, what, k=0):
@@ -1556,6 +1595,8 @@ def _person(name, p, ox, rng):
     h = p.get("holds")
     if h:
         held(name, parts, h, rng.randrange(9))
+    if p.get("id"):
+        PEOPLE[p["id"]] = parts
     TAKEN.append((ox + x, y, 1.2))
     CROWD.append((parts, {"do": "act", "p": p, "ox": ox, "at": (ox + x, y, z), "ph": rng.uniform(0, 6.3), "name": name}))
     return []
@@ -1702,9 +1743,10 @@ def _act(p, sp, fps, last_frame, line_start, line_end, step):
     for i, c in enumerate(cues):   # where each cue starts and ends (walks)
         c["from"] = pos
         if c["to"]:
-            c["goal"] = (sp["ox"] + c["to"][0], c["to"][1], pos[2])
+            c["goal"] = (sp["ox"] + c["to"][0], c["to"][1], c["to"][2] if len(c["to"]) > 2 else pos[2])
             c["dist"] = math.dist(pos, c["goal"])
             c["dur"] = c["dur"] or c["dist"] / 3.0
+            c["fly"] = len(c["to"]) > 2   # [x, y, z]: floats there without walking
             c["dir"] = math.atan2(c["goal"][0] - pos[0], -(c["goal"][1] - pos[1]))
             pos = c["goal"]
     f = f0
@@ -1721,7 +1763,9 @@ def _act(p, sp, fps, last_frame, line_start, line_end, step):
         if c["to"]:
             k = min(1.0, max(0.0, tt / c["dur"]))
             at = tuple(a + (b - a) * k for a, b in zip(c["from"], c["goal"]))
-            if k < 1:
+            if c["fly"]:
+                pass
+            elif k < 1:
                 rz, gait = c["dir"], c["dist"] * k / (3.6 * h)
                 action = action if {"walk", "run"} & set(action.split("+")) else "walk"
             elif {"walk", "run"} & set(action.split("+")):
@@ -1814,8 +1858,18 @@ def check_places(shots, specs, default_set, seat, fps):
         """Something solid between the camera and a face?"""
         d = [b - a for a, b in zip(cam, head)]
         ln = math.sqrt(sum(v * v for v in d))
-        hit, loc, _, _, ob, _ = scene.ray_cast(dg, cam, [v / ln for v in d], distance=max(0.1, ln - 1.4))
-        return ob.name if hit else None
+        u, start, left = [v / ln for v in d], cam, max(0.1, ln - 1.4)
+        for _ in range(6):
+            hit, loc, _, _, ob, _ = scene.ray_cast(dg, start, u, distance=left)
+            if not hit:
+                return None
+            if ob.name.split(".")[0] not in ("beam", "beamdisc", "bubble"):   # light and air hide nobody
+                return ob.name
+            left -= math.dist(start, loc) + 0.02
+            if left <= 0:
+                return None
+            start = tuple(p + 0.02 * v for p, v in zip(loc, u))
+        return None
 
     def down(x, y, z):
         hit, loc, *_ = scene.ray_cast(dg, (x, y, z), (0, 0, -1))
@@ -1849,7 +1903,7 @@ def check_places(shots, specs, default_set, seat, fps):
                     rz = math.radians({"front": 0, "back": 180, "left": -90, "right": 90}.get(fc, 0) if isinstance(fc, str) else fc)
                     chairs.setdefault((round(x, 2), round(y, 2), z, round(rz, 2)), []).append(
                         (int(round(s["start"] * fps)) + 1, int(round(s["end"] * fps)) + 1))
-            else:
+            elif not a.get("air"):   # "air": true = floats on purpose
                 top = down(x, y, z + 4.6)
                 if top is not None and abs(top - z) > 0.35:
                     print(f"WARN {tag}: " + (f"stands inside something {top - z:.1f} high" if top > z else f"floats {z - top:.1f} above the ground"))

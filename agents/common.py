@@ -129,7 +129,7 @@ def catalog():
         "actions": sorted(actions),
         "faces": ["front", "left", "right", "full_left", "full_right", "away"],
         "sets": sets,
-        "times": ["day", "sunset", "dusk", "night", "underwater"],
+        "times": ["day", "sunset", "dusk", "night", "abyss", "deepsea", "underwater"],
         "floor_patterns": ["tiles", "planks", "checker", "stone"],
         "set_moods": {"rooftop": "night", "neon_street": "night", "forest": "night", "beach": "sunset",
                       "snow_town": "night", "town/park": "episode time; a shot may set 'time'"},

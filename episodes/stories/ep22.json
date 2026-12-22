@@ -1,0 +1,338 @@
+{
+ "title": "In this town, every house walks at night. Except mine 🏠",
+ "logline": "Every night at ten the houses of Milo's town unfold their legs and walk off. Milo follows them to find out why his own house never moves, and learns what he has been bringing his friends home to.",
+ "rule": "Be inside when the bell rings at ten, because then the houses walk. True reason: every night they form a ring around the one thing that only looks like a house, so nobody outside can stumble into it.",
+ "twists_considered": [
+  "The houses run from a flood that never comes",
+  "Milo's house is dead and the others mourn it",
+  "The houses carry the people away because the town was sold",
+  "Milo's house is asleep and the others keep it asleep",
+  "Milo's house is a mouth, Mom is the lure and Milo is the bait that brings the visitors"
+ ],
+ "twist": {
+  "believed": "The walking houses are strange, Milo's quiet house with Mom in the kitchen is the only safe one, and the ring of houses protects it.",
+  "truth": "Milo's house is a creature with an open mouth, Mom's voice is its lure, and Milo has been feeding it by bringing friends home. The other houses guard the town against it.",
+  "reveal_line": 24,
+  "clue_lines": [
+   6,
+   8,
+   9
+  ],
+  "image": "The hallway seen from outside through the open red door: carpet as a tongue, banister posts as teeth, two upstairs windows as blinking eyes.",
+  "camera_idea": "One long pull backwards from the kitchen door along the red carpet and out of the front door, until the hallway we have seen the whole time turns into a mouth in a face."
+ },
+ "lines": [
+  {
+   "speaker": "Milo",
+   "text": "In this town, every house gets up at night and WALKS. Except mine.",
+   "emotion": "creepy",
+   "place": "walking town",
+   "see": "From far away: a round green valley under a huge moon. Two dozen little houses stride through it on long wooden legs, lamps swinging. In the middle one house with a red door sits still on the grass."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And last night, I found out why.",
+   "emotion": "whisper",
+   "place": "walking town",
+   "see": "Milo, small, stands on the dark grass, the walking houses behind him, looking at the house with the red door."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Here's how it works. At ten, the bell rings, and you'd better be inside.",
+   "emotion": "story",
+   "place": "main street",
+   "see": "Evening on Main Street: the iron bell swings in its frame, people hurry into their doors."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then the legs unfold, and your whole street just wanders off.",
+   "emotion": "excited",
+   "place": "main street",
+   "see": "A house lifts itself up on four jointed wooden legs, flower pots shaking, and takes its first step."
+  },
+  {
+   "speaker": "Milo",
+   "text": "You fall asleep by the bakery. You wake up by the lake.",
+   "emotion": "story",
+   "place": "lake",
+   "see": "Morning: a cottage on folded legs stands right at the lake shore, a sleepy man in pyjamas opens the door and nearly steps into the water."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Mr. Pim, our mailman, hadn't found the right address in nineteen years.",
+   "emotion": "laugh",
+   "place": "main street",
+   "see": "Mr. Pim with his huge blue mail bag turns a letter round and round in front of an empty plot with only a mailbox."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Last Tuesday, he finally found ours. He was so proud.",
+   "emotion": "story",
+   "place": "red door house",
+   "see": "Mr. Pim, beaming, walks up the path to the red door with a letter; the door stands open for him."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Because our house never moves. Not one inch.",
+   "emotion": "mysterious",
+   "place": "red door house",
+   "see": "Milo's house in daylight: two upstairs windows like calm eyes, a wide red door, a red carpet running out over the step."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Mom says we're just lucky. She says it from the kitchen. She's always in the kitchen.",
+   "emotion": "story",
+   "place": "hallway",
+   "see": "Inside: long hallway, thick red carpet, white banister posts, at the end a kitchen door with warm light under it. Milo drops his school bag."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And every day she yells the same thing. Bring a friend home, honey!",
+   "emotion": "laugh",
+   "place": "hallway",
+   "see": "The light under the kitchen door flickers in the rhythm of the words. Milo rolls his eyes."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I do. I'm nice like that.",
+   "emotion": "story",
+   "place": "red door house",
+   "see": "Milo leads a cheerful kid with a green cap up the path to the red door."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Last night, I missed the bell.",
+   "emotion": "nervous",
+   "place": "lake",
+   "see": "Night at the lake: Milo with a fishing rod on the jetty turns round, the bell sounds far away."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The ground shook. Every house stood up at once.",
+   "emotion": "shocked",
+   "place": "lake",
+   "see": "Behind Milo the row of houses on the shore rises on its legs into the moonlight."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Old Mrs. Odell leaned out of her window and threw me a ladder.",
+   "emotion": "story",
+   "place": "lake",
+   "see": "A crooked purple house bends down to Milo, an old lady with curlers drops a rope ladder."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I always thought they wander around. They don't. They all go to the same place.",
+   "emotion": "mysterious",
+   "place": "porch ride",
+   "see": "Milo and Mrs. Odell on the swaying porch high above the trees, on both sides more houses walk in the same direction."
+  },
+  {
+   "speaker": "Milo",
+   "text": "They go to MY house.",
+   "emotion": "whisper",
+   "place": "ring of houses",
+   "see": "From high above: the houses form a closed ring around the house with the red door, all front doors facing it."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Shoulder to shoulder. All night long. Like guards.",
+   "emotion": "creepy",
+   "place": "ring of houses",
+   "see": "Along the ring: house next to house, windows glowing, all looking at the red door."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So something was coming for us. And Mom was in there alone.",
+   "emotion": "nervous",
+   "place": "porch ride",
+   "see": "Milo at the railing, frightened, looking down at his house. Mrs. Odell shakes her head and holds his sleeve."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I jumped off and ran. The bakery put its leg in my way. It didn't want me to go in.",
+   "emotion": "excited",
+   "place": "ring of houses",
+   "see": "Milo runs across the grass, the bakery house plants one big wooden leg in front of him, he ducks under it."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Mom! Mom, we have to leave!",
+   "emotion": "shocked",
+   "place": "hallway",
+   "see": "Milo in the hallway, out of breath, the kitchen door at the end glows."
+  },
+  {
+   "speaker": "Milo",
+   "text": "In the kitchen, honey, she said. So for the first time ever, I opened that door.",
+   "emotion": "story",
+   "place": "hallway",
+   "see": "Milo's hand on the kitchen door, the warm light on his face."
+  },
+  {
+   "speaker": "Milo",
+   "text": "There's no kitchen.",
+   "emotion": "whisper",
+   "place": "throat",
+   "see": "Behind the door: no room. A round, dark red tunnel going down, one little lamp hanging from the ceiling on a stalk."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Just Mr. Pim's mailbag. And a green cap.",
+   "emotion": "sad",
+   "place": "throat",
+   "see": "At the edge of the tunnel lie the blue mail bag, letters, and the green cap."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And Mom's voice, coming out of the walls.",
+   "emotion": "creepy",
+   "place": "throat",
+   "see": "The little lamp flickers in the rhythm of a voice, the ribbed walls move with it. Milo backs away."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The carpet is a tongue. The banister is teeth.",
+   "emotion": "shocked",
+   "place": "mouth",
+   "see": "The camera glides backwards down the hallway and out of the front door: carpet, white posts top and bottom, red door frame, and the two windows blink. The house is a face with an open mouth."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The houses weren't guarding us. They were guarding everybody else.",
+   "emotion": "mysterious",
+   "place": "ring of houses",
+   "see": "The ring of houses, wide: all of them lean a step back from the open red mouth, Milo tiny on the lawn in between."
+  },
+  {
+   "speaker": "Milo",
+   "text": "My house never had to walk. It has me.",
+   "emotion": "whisper",
+   "place": "mouth",
+   "see": "Milo on the lawn turns to us, behind him the house smiles."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then my phone buzzed. It was Juno.",
+   "emotion": "story",
+   "place": "mouth",
+   "see": "Milo's phone lights up in his hand. Message from Juno: I'm at your place! Your mom let me in :)"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Juno… get OUT of there!",
+   "emotion": "shocked",
+   "place": "mouth",
+   "see": "Upstairs, behind one of the eye windows, Juno waves happily. Below her the red door swings shut."
+  }
+ ],
+ "needs": {
+  "places": [
+   {
+    "name": "walking town",
+    "look": "Round valley at night, giant moon, hills, many small colourful houses on long jointed wooden legs, lamps in the windows, one house with a red door on flat grass in the middle."
+   },
+   {
+    "name": "main street",
+    "look": "Evening, cobbles, iron bell in a wooden frame, houses with folded wooden legs at the corners, empty plots with only a mailbox left."
+   },
+   {
+    "name": "lake",
+    "look": "Still lake with a jetty, reeds, boats, a row of houses on legs on the shore; once in golden morning light, once under the moon."
+   },
+   {
+    "name": "red door house",
+    "look": "Milo's house from the front: cream walls, two round-topped upstairs windows like eyes, a very wide red door, red carpet over the step, lawn with a stone path."
+   },
+   {
+    "name": "hallway",
+    "look": "Long warm hallway, thick red carpet, walls in dusty pink, white banister posts on both sides, kitchen door at the end with light under it."
+   },
+   {
+    "name": "porch ride",
+    "look": "Wooden porch of Mrs. Odell's crooked purple house, high above the tree tops, rocking chair, lantern, other walking houses left and right."
+   },
+   {
+    "name": "ring of houses",
+    "look": "Moonlit meadow from above, about fourteen houses on legs in a closed ring, all doors facing the red door house in the middle."
+   },
+   {
+    "name": "throat",
+    "look": "Round dark red tunnel with ribbed walls behind the kitchen door, one small glowing lamp hanging on a curved stalk, lost things on the edge."
+   },
+   {
+    "name": "mouth",
+    "look": "The red door house at night with the door wide open: red carpet hanging out as a tongue, white posts above and below as teeth, windows with pupils as eyes."
+   }
+  ],
+  "people": [
+   {
+    "name": "Milo",
+    "look": "the teenage narrator as always, dark hair, usual hoodie and jeans",
+    "role": "narrator",
+    "detail": "always brings somebody home"
+   },
+   {
+    "name": "Mr. Pim",
+    "look": "around 60, thin, grey moustache, blue uniform and cap, huge blue mail bag",
+    "role": "finds the right address and disappears",
+    "detail": "the mail bag that is as big as he is"
+   },
+   {
+    "name": "Mrs. Odell",
+    "look": "old, small, pink curlers, purple dressing gown, round glasses",
+    "role": "takes Milo on her walking house, tries to stop him",
+    "detail": "curlers"
+   },
+   {
+    "name": "Green cap kid",
+    "look": "about 12, small, bright green cap, orange shirt, freckles, wide grin",
+    "role": "one of the friends Milo brings home",
+    "detail": "the green cap"
+   },
+   {
+    "name": "Juno",
+    "look": "Milo's friend as always, same hair, same jacket, cheerful smile",
+    "role": "the next visitor",
+    "detail": "waves from the window"
+   }
+  ],
+  "things": [
+   {
+    "name": "walking house",
+    "look": "small wooden house on four long jointed legs with flat feet",
+    "does": "gets up at ten, walks, stands guard"
+   },
+   {
+    "name": "iron bell",
+    "look": "heavy dark iron bell hanging in a tall wooden frame on Main Street",
+    "does": "rings at ten"
+   },
+   {
+    "name": "mail bag",
+    "look": "huge blue canvas bag with a strap, white letters sticking out",
+    "does": "proves that Mr. Pim never left"
+   },
+   {
+    "name": "green cap",
+    "look": "bright green baseball cap, lying alone on the dark red floor",
+    "does": "proves that the friend never left"
+   },
+   {
+    "name": "stalk lamp",
+    "look": "small round warm glowing lamp hanging on a curved fleshy stalk",
+    "does": "the kitchen light, really a lure"
+   },
+   {
+    "name": "rope ladder",
+    "look": "two long ropes with flat wooden rungs, hanging from the porch",
+    "does": "Milo climbs on the house"
+   },
+   {
+    "name": "phone",
+    "look": "Milo's phone in his hand, bright screen with a message from Juno",
+    "does": "cliffhanger"
+   }
+  ]
+ }
+}

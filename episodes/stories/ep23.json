@@ -1,0 +1,337 @@
+{
+ "title": "In this town, if nobody loves you, you float away 🎈",
+ "logline": "A red thread keeps everyone in Milo's cliff town on the ground, tied to the person who loves them most. When threads get cut at night, Milo turns in his best friend and finds out what she was really holding.",
+ "rule": "Your red thread leads to the person who loves you most; if they stop, it snaps and you float away. True reason half the town is still here: Juno has been tying everyone with a dead thread to her own arm.",
+ "twists_considered": [
+  "The floating people go to a better town above the clouds",
+  "The Mayor cuts threads to get rid of critics",
+  "Milo cuts the threads in his sleep",
+  "The threads belong to one giant kite",
+  "Juno cut only dead ends and tied everybody to herself, and Milo's betrayal snapped the only thread that held her"
+ ],
+ "twist": {
+  "believed": "Juno sneaks around at night and cuts people's threads so that they float away; locking her up saves the town, and Milo's own thread goes to his mom.",
+  "truth": "Juno saved everyone nobody loves by tying them to her own arm, Milo included. Milo was the only one holding her, and when he turned on her, her thread snapped, so she and everyone tied to her now float away.",
+  "reveal_line": 26,
+  "clue_lines": [
+   4,
+   6
+  ],
+  "image": "Juno's forearm wrapped in dozens of red threads, and then the whole town seen from outside: people hovering above the roofs, every thread leading to one small window in the bell tower.",
+  "camera_idea": "Pull back from Juno's wrist out through the arch of the bell tower along the threads until the whole sky full of people hangs on one girl's arm."
+ },
+ "lines": [
+  {
+   "speaker": "Milo",
+   "text": "In this town, if nobody loves you, you FLOAT away.",
+   "emotion": "creepy",
+   "place": "cliff town",
+   "see": "From far away: a town of tall narrow pastel houses on a windy cliff above the clouds, hundreds of red threads stretched between windows, doors and people. Above the roofs a small man in a brown suit rises into the sky like a lost balloon."
+  },
+  {
+   "speaker": "Milo",
+   "text": "This morning, it was my math teacher.",
+   "emotion": "shocked",
+   "place": "cliff town",
+   "see": "Mr. Alder close: brown suit, tie flying up, chalk still in his hand, a cut red thread dangling from his wrist, the roofs far below."
+  },
+  {
+   "speaker": "Milo",
+   "text": "See, everybody here has a red thread on their wrist. It leads to the person who loves you most.",
+   "emotion": "story",
+   "place": "market square",
+   "see": "Market square: an old couple, a mother and a toddler, all joined wrist to wrist by thin red threads."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The twins have each other. The baker has a very fat dog.",
+   "emotion": "laugh",
+   "place": "market square",
+   "see": "The baker behind his stall, his thread leads down to the collar of a round little dog; the twins next to them share one thread."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Mine goes out my window and over the roofs. It's got this weird double knot.",
+   "emotion": "mysterious",
+   "place": "milo window",
+   "see": "Milo at his round attic window holds up his wrist: red thread with two fat loops, it runs out over the roofs."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I always figured it was my mom.",
+   "emotion": "story",
+   "place": "milo window",
+   "see": "Milo shrugs and looks over the roofs to where the thread disappears."
+  },
+  {
+   "speaker": "Milo",
+   "text": "My best friend Juno never shows hers. Long sleeves, even in July.",
+   "emotion": "story",
+   "place": "market square",
+   "see": "Juno in a yellow raincoat in bright sunshine, pulls her sleeve down over her hand."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And if somebody stops loving you? Snap. Up you go.",
+   "emotion": "creepy",
+   "place": "market square",
+   "see": "A thread in close-up goes slack and breaks. Behind it a pair of shoes lifts off the cobbles."
+  },
+  {
+   "speaker": "Milo",
+   "text": "But Mr. Alder's thread didn't snap. The Mayor held up the end. It was cut. With scissors.",
+   "emotion": "mysterious",
+   "place": "market square",
+   "see": "The Mayor on the fountain step holds up a clean cut red end, the crowd stares."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Somebody was doing this on purpose.",
+   "emotion": "whisper",
+   "place": "market square",
+   "see": "Faces in the crowd, everybody holds their own thread tight."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So that night, I hid on the roof and waited.",
+   "emotion": "story",
+   "place": "roofs",
+   "see": "Night on the roofs: Milo crouches behind a chimney, threads glowing faintly in the moonlight."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Two a.m. A yellow raincoat, climbing over the roofs. Snip.",
+   "emotion": "nervous",
+   "place": "roofs",
+   "see": "A figure in a yellow raincoat with the hood up kneels at a window and cuts a thread with big silver scissors."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The hood fell back. It was Juno.",
+   "emotion": "shocked",
+   "place": "roofs",
+   "see": "Juno in the moonlight, scissors in hand, sees Milo and freezes."
+  },
+  {
+   "speaker": "Juno",
+   "text": "Milo, wait. It's not what you think.",
+   "emotion": "sad",
+   "place": "roofs",
+   "see": "Juno holds out her hand, her sleeve pulled down tight."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I didn't wait. I told everybody.",
+   "emotion": "sad",
+   "place": "market square",
+   "see": "Morning: Milo on the fountain step points up the hill, the crowd turns its head."
+  },
+  {
+   "speaker": "Milo",
+   "text": "They took her scissors and locked her in the bell tower. My best friend. And I was glad.",
+   "emotion": "angry",
+   "place": "market square",
+   "see": "The Mayor turns a big key in the door of the tall bell tower, a yellow raincoat behind the barred window. Milo stands with crossed arms."
+  },
+  {
+   "speaker": "Milo",
+   "text": "That should've been the end of it.",
+   "emotion": "story",
+   "place": "market square",
+   "see": "Quiet square, the baker sweeps, his dog sleeps."
+  },
+  {
+   "speaker": "Milo",
+   "text": "At noon, the baker's feet left the ground.",
+   "emotion": "shocked",
+   "place": "market square",
+   "see": "The baker rises slowly, broom in hand, the little dog hangs barking on its hind legs."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then the twins. Then half of Main Street.",
+   "emotion": "nervous",
+   "place": "market square",
+   "see": "The twins, the old couple and ten others hover above the square, legs kicking."
+  },
+  {
+   "speaker": "Milo",
+   "text": "But Juno was locked up. So who was cutting?",
+   "emotion": "mysterious",
+   "place": "market square",
+   "see": "Milo between dangling shoes looks up; all the threads of the floating people run in one direction, up to the bell tower."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I grabbed my own thread and followed it. Over the square. Up the tower.",
+   "emotion": "story",
+   "place": "tower stairs",
+   "see": "Milo runs up a winding stair, his red thread runs ahead of him along the wall together with dozens of others."
+  },
+  {
+   "speaker": "Milo",
+   "text": "It never went to my mom.",
+   "emotion": "whisper",
+   "place": "tower stairs",
+   "see": "The threads all slip under one old wooden door. Milo's hand on the handle."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I opened the door, and Juno pulled up her sleeve.",
+   "emotion": "story",
+   "place": "bell room",
+   "see": "Bell room in evening light, Juno under the big bell, she pushes up the yellow sleeve."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Dozens of threads. The baker. The twins. Me. All tied to HER, with a double knot.",
+   "emotion": "shocked",
+   "place": "bell room",
+   "see": "Her whole forearm is wrapped in red threads with fat double loops, they fan out through the open arches in every direction."
+  },
+  {
+   "speaker": "Milo",
+   "text": "She only cut the dead ends. Then she tied those people to herself, so they'd never find out.",
+   "emotion": "sad",
+   "place": "roofs",
+   "see": "Night, earlier: Juno kneels at a window, ties a limp grey thread end onto her own wrist while the baker sleeps inside."
+  },
+  {
+   "speaker": "Milo",
+   "text": "With Mr. Alder, she was ten seconds too late.",
+   "emotion": "whisper",
+   "place": "roofs",
+   "see": "Juno on the roof edge reaches up into the dawn, the thread end slips just past her fingers, Mr. Alder rises."
+  },
+  {
+   "speaker": "Milo",
+   "text": "She was holding down half the town. And just one person was holding her.",
+   "emotion": "mysterious",
+   "place": "bell tower outside",
+   "see": "Outside, wide: the camera pulls back from the bell room, from Juno's arm the threads run to dozens of people floating above the whole town like balloons."
+  },
+  {
+   "speaker": "Milo",
+   "text": "There was one more thread on her wrist. Fresh. Snapped yesterday.",
+   "emotion": "creepy",
+   "place": "bell room",
+   "see": "Close: on her other wrist a single red thread with a torn end."
+  },
+  {
+   "speaker": "Milo",
+   "text": "It used to go to me.",
+   "emotion": "sad",
+   "place": "bell room",
+   "see": "Milo holds the other torn end in his hand."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then I looked down. Her shoes weren't touching the floor.",
+   "emotion": "whisper",
+   "place": "bell room",
+   "see": "Juno's shoes with double-knotted laces hang above the floorboards, she rises towards the open arch."
+  }
+ ],
+ "needs": {
+  "places": [
+   {
+    "name": "cliff town",
+    "look": "Tall narrow pastel houses crowded on a cliff above a sea of clouds, bell tower at the highest point, red threads stretched everywhere, bright windy morning."
+   },
+   {
+    "name": "market square",
+    "look": "Cobbled square with a round fountain, bakery stall, bunting, tall pastel houses, red threads overhead, the bell tower's door at the edge."
+   },
+   {
+    "name": "milo window",
+    "look": "Attic room with a round window, telescope, bed, view over roofs and threads."
+   },
+   {
+    "name": "roofs",
+    "look": "Steep tiled roofs at night, chimneys, skylights, full moon, faintly glowing red threads, clouds below the cliff."
+   },
+   {
+    "name": "tower stairs",
+    "look": "Winding stone stairs, small windows with light shafts, dozens of red threads running along the wall up to an old wooden door."
+   },
+   {
+    "name": "bell room",
+    "look": "Open room at the top of the tower, big bronze bell, four open arches with sky, floorboards, warm low light, threads fanning out."
+   },
+   {
+    "name": "bell tower outside",
+    "look": "The top of the bell tower from outside over the whole town, threads run from the arch to dozens of people floating over the roofs."
+   }
+  ],
+  "people": [
+   {
+    "name": "Milo",
+    "look": "the teenage narrator as always, dark hair, usual hoodie and jeans",
+    "role": "narrator",
+    "detail": "red thread with a double knot on his wrist"
+   },
+   {
+    "name": "Juno",
+    "look": "Milo's best friend as always, but in a long yellow raincoat with sleeves over her hands",
+    "role": "suspect, really the one who holds the town",
+    "detail": "ties everything with a double knot, also her laces"
+   },
+   {
+    "name": "Mr. Alder",
+    "look": "around 50, tall, thin, brown suit, bow tie, glasses, chalk in his hand",
+    "role": "the first who floats away",
+    "detail": "never lets go of the chalk"
+   },
+   {
+    "name": "The baker",
+    "look": "big round man, white apron, baker's hat, red cheeks, moustache",
+    "role": "loved only by his dog, or so he thinks",
+    "detail": "his very fat little dog"
+   },
+   {
+    "name": "The twins",
+    "look": "two girls about 10, same orange dress, same two buns",
+    "role": "share one thread, float up together",
+    "detail": "always hold hands"
+   },
+   {
+    "name": "The Mayor",
+    "look": "the town's mayor as always, dark suit, top hat, chain of office",
+    "role": "locks Juno up",
+    "detail": "holds up the cut end"
+   }
+  ],
+  "things": [
+   {
+    "name": "red thread",
+    "look": "thin bright red thread, tied round the wrist, faintly glowing at night",
+    "does": "keeps you on the ground"
+   },
+   {
+    "name": "double knot",
+    "look": "two fat red loops on a wrist, same as Juno's shoe laces",
+    "does": "clue to who tied the thread"
+   },
+   {
+    "name": "scissors",
+    "look": "big silver tailor's scissors, shining in the moonlight",
+    "does": "make Juno look guilty"
+   },
+   {
+    "name": "fat dog",
+    "look": "round little beige dog with short legs and a red collar",
+    "does": "the baker's only love, stays behind on the ground"
+   },
+   {
+    "name": "bronze bell",
+    "look": "huge bronze bell on a wooden beam in the tower room",
+    "does": "Juno's prison"
+   },
+   {
+    "name": "tower key",
+    "look": "big old iron key in the Mayor's hand",
+    "does": "locks Juno away"
+   }
+  ]
+ }
+}

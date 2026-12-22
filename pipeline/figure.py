@@ -10,7 +10,7 @@ import bpy
 import numpy as np
 
 import faces
-from geo import Geo, mat, resample, rounded_box
+from geo import Geo, mat, resample, rot, rounded_box
 
 HEAD = np.array([1.36, 1.26, 1.30])   # head size, centre at z = HZ above the head joint
 HR, HZ = 0.42, 0.68
@@ -300,6 +300,13 @@ def shoe(g, spec):
         for sx in (-1, 1):  # side stripe
             g.rbox((0.03, 0.3, 0.09), (sx * 0.335, -0.02, z + 0.28), mat(acc), 0.012, r=(0.5, 0, 0))
         g.rings([((0, y, z + 0.18), X, Z, w + 0.015, 0.09) for y, w in foot[:4]], sole, e=3, seg=18)  # toe cap
+    if "double_knot" in spec.get("acc", ()):   # two fat red loops on every shoe
+        red = mat((.80, .015, .035), glow=.35)
+        for s in (-1, 1):
+            g.torus(.15, .045, (s * .17, -.50, z + .50), red, r=(1.0, 0, s * .3), seg=16, sc=(1.15, .8))
+            g.torus(.11, .04, (s * .13, -.56, z + .42), red, r=(1.0, 0, s * .5), seg=14, sc=(1.1, .8))
+            g.tube([(0, -.50, z + .47), (s * .14, -.62, z + .38), (s * .20, -.66, z + .24)], .034, red, seg=6)
+        g.ball(.09, (0, -.52, z + .48), red, seg=10)
     for k in range(4 if kind == "sneaker" else 3):  # laces
         y, zz = -0.42 + k * 0.1, z + 0.44 + k * 0.045
         g.tube([(-0.13, y, zz - 0.02), (0, y - 0.01, zz + 0.02), (0.13, y, zz - 0.02)], 0.022, mat(WHITE if kind == "sneaker" else dark(c, .5)), seg=6)
@@ -373,6 +380,30 @@ def build_arm(spec, sx):
     if "watch" in acc and sx < 0:
         lo.torus(0.24, 0.045, (0, 0, -0.70), mat(BLACK, "leather"))
         lo.cyl(0.12, 0.05, (-0.26, 0, -0.70), mat(STEEL, "metal"), r=(0, math.pi / 2, 0))
+    if "thread_arm" in acc and sx < 0:   # sleeve pushed up, dozens of red threads around the bare forearm (ep23)
+        import worlds as W
+        lo = Geo()
+        lo.zloft(limb(.05, -0.78, 0.22, 0.185), sk)
+        lo.zloft([(.16, .285, .27), (0, .31, .31), (-.10, .33, .33), (-.18, .30, .30)], cl, e=3.4)
+        for k in range(3):
+            lo.torus(.315 - .01 * k, .05, (0, 0, -.02 - k * .07), cl, seg=22)
+        merge(lo, h)
+        for k in range(11):
+            lo.torus(.235 - k * .002, .028, (0, 0, -.24 - k * .052), W._thread_mat(), r=(.16 * math.sin(k * 2.1), .16 * math.cos(k * 1.7), 0), seg=20)
+        for k, (a, zz) in enumerate(((-90, -.34), (-20, -.52), (180, -.44), (-120, -.66), (-55, -.72))):
+            n = W.knot_geo(Geo(), (0, 0, 0), .62)
+            R = rot(0, 0, math.radians(a + 90))
+            for v, q in zip(n.v, n.n):
+                v[:] = v @ R.T + np.array((0, 0, zz))
+                q[:] = q @ R.T
+            merge(lo, n)
+    for name, side, L in (("cut_thread", -1, 1.6), ("torn_thread", 1, .75)):   # a thread that leads to nobody any more
+        if name in acc and sx == side:
+            import worlds as W
+            merge(lo, W.knot_geo(Geo(), (0, 0, -.76), .82))
+            lo.tube([(0, -.34, -.76), (.12 * sx, -.62, -1.2), (.02, -.6, -.9 - L * .7), (.16 * sx, -.66, -.9 - L)], .045, W._thread_mat(), seg=6)
+            for k in range(4):
+                lo.tube([(.16 * sx, -.66, -.9 - L), (.16 * sx + .1 * math.cos(k * 1.6), -.66 + .1 * math.sin(k * 1.6), -1.12 - L)], .014, W._thread_mat(), seg=4)
     if "wristbands" in acc:
         lo.zloft([(-0.76, .24, .26), (-0.6, .25, .27)], mat((0.8, 0.05, 0.06), "knit"))
     return up, lo
@@ -523,6 +554,11 @@ def build_torso(spec):
         for sx in (-1, 1):
             g.rings([((sx * x, -.6, 3.76), np.array([0, 0, 1.]), np.array([0, 1., 0]), h, .05) for x, h in ((.03, .06), (.12, .12), (.27, .17), (.31, .13))][::sx], bt, e=3)
         g.ball(.075, (0, -.63, 3.76), bt)
+    if "blanket" in acc:   # wool blanket round the shoulders, open in front
+        bl = mat(spec.get("blanket", (.72, .03, .05)), "knit")
+        g.shell([(1.35, 1.36, .92), (2.2, 1.40, .90), (3.1, 1.38, .84), (3.75, 1.16, .74), (4.05, .74, .60), (4.2, .60, .54)], bl, .09, keep=lambda d, z: abs(d + 90) > (34 if z < 3.2 else 24), e=2.6, seg=90)
+        for zz, a, b in ((1.62, 1.46, 1.02), (1.95, 1.49, 1.0)):
+            g.shell([(zz, a, b), (zz + .12, a, b)], mat((.92, .90, .84), "knit"), .03, keep=lambda d, z: abs(d + 90) > 34, e=2.6, seg=90)
     if "scarf" in acc:
         sc = mat(spec.get("scarf", GOLD), "knit")
         g.torus(.52, .16, (0, 0, 3.98), sc, sc=(1.05, .92))
@@ -551,6 +587,10 @@ def build_torso(spec):
                  chest(sx * .62, 2.8, .06), (sx * .82, -.42, 2.5), (sx * .97, 0, 2.38), (sx * .78, .55, 2.35)]
             band(g, bd, P, .1, .035)
             g.rbox((.2, .05, .12), chest(sx * .59, 3.12, .1), mat(BLACK), .02)
+    if "mailbag" in acc:   # canvas bag as big as its owner, on the back, with a strap across the chest
+        import worlds
+        worlds._bag_geo(g, (0, 1.05, 1.55), 1.05)
+        band(g, mat((.02, .07, .28), "cloth"), [(-.60, .7, 3.7), (-.62, .2, 3.98), (-.55, -.25, 3.95), chest(-.35, 3.5, .1), chest(.1, 2.95, .1), chest(.55, 2.4, .1), (.97, -.1, 2.1), (.85, .6, 2.0)], .13, .035)
     if "chain" in acc:
         for k in range(15):
             a = math.pi * k / 14
@@ -566,7 +606,8 @@ def build_torso(spec):
     if "badge" in acc:
         g.rbox((.24, .04, .28), chest(.5, 3.4, .1), mat(GOLD, "metal"), .02)
     if "apron" in acc:
-        g.shell([(1.3, .96, .6), (2.0, .9, .505), (3.3, .94, .51)], mat(spec.get("apron", (.6, .1, .08)), "cloth"), .07, keep=lambda d, z: abs(d + 90) < (62 if z < 2.4 else 34), e=e, seg=90)
+        lo = [(1.3, 1.17, .82), (1.6, 1.08, .72), (2.06, .97, .57), (2.2, .93, .52)] if spec.get("bottom") == "skirt" else [(1.3, .96, .6), (2.0, .9, .505)]
+        g.shell(lo + [(3.3, .94, .51)], mat(spec.get("apron", (.6, .1, .08)), "cloth"), .07, keep=lambda d, z: abs(d + 90) < (62 if z < 2.4 else 34), e=e, seg=90)
     if "sash" in acc:
         rd, go = mat((.6, .02, .04), "cloth"), mat(GOLD, "metal")
         P = [(-.72, .3, 3.98), (-.74, -.2, 3.98), chest(-.6, 3.72, .17), chest(-.25, 3.2, .19), chest(.15, 2.7, .17), chest(.55, 2.25, .14), (.98, -.2, 1.98)]
@@ -600,6 +641,12 @@ def build_head(spec, rng):
         if drop:
             for k in range(6):
                 lock(g, m, (-52 - k * 15, 36), (-50 - k * 16, 28 - 6 * abs(k - 2.5) / 2.5), w=.15, th=.08, off=.06)
+    if "curlers" in acc:
+        for az, el in [(a, e) for e, n in ((40, 9), (62, 6), (84, 1)) for a in range(-90, 270, 360 // n)]:
+            p, nn = surf(direc(az, el), .2)
+            g.cyl(.17, .46, p, mat((.90, .32, .52)), r=(0, 1.57, math.radians(az + 90)), seg=12)
+            for q in (-.2, .2):
+                g.cyl(.185, .05, p + rot(0, 0, math.radians(az + 90)) @ np.array([q, 0, 0]), mat((.98, .62, .75)), r=(0, 1.57, math.radians(az + 90)), seg=12)
     hatc = spec.get("hat", (.25, .05, .5))
     if hat == "cap":
         hm, hd = mat(hatc, "cloth"), mat(dark(hatc, .65), "cloth")
@@ -612,6 +659,13 @@ def build_head(spec, rng):
         g.rings([((0, y, z), X, np.array([0, .2, 1.]), w, .035) for y, z, w in ((-.5, 1.10, .60), (-.72, 1.09, .58), (-.95, 1.03, .5), (-1.12, .97, .34), (-1.18, .945, .12))], hd, e=3, seg=20)
         ring = [surf(direc(az, 31), .12)[0] for az in range(-180, 180, 12)]
         g.tube(ring, .035, hd, closed=True, seg=7)
+    if "bakers_hat" in acc:
+        wh = mat((.90, .90, .88), "cloth")
+        g.zloft([(1.10, .76, .73), (1.14, .79, .76), (1.62, .76, .73), (1.66, .72, .69)], wh, e=2.4, seg=36)
+        for k in range(9):
+            a = k * 2 * math.pi / 9
+            g.ball(.40, (.52 * math.cos(a), .50 * math.sin(a), 1.92), wh, scale=(1, 1, .92), seg=14)
+        g.ball(.72, (0, 0, 2.05), wh, scale=(1, 1, .62), seg=20)
     if hat == "beanie":
         kn = mat(hatc, "knit")
         cap(g, kn, lambda az: 28, .15, rows=10)
@@ -625,11 +679,15 @@ def build_head(spec, rng):
         g.zloft([(1.24, .68, .64), (1.7, .64, .6), (2.2, .7, .66), (2.26, .66, .62)], hm, e=2.4, seg=36)
         g.shell([(1.3, .675, .635), (1.48, .66, .62)], mat((.5, .02, .04), "cloth"), .02, e=2.4)
     if hat == "hood":
-        hm = mat(spec["shirt"] if "jacket" not in spec else spec["jacket"], "cloth")
+        hm = mat(spec.get("hood_color", spec.get("jacket", spec["shirt"])), "cloth")
         hl = hairline(44, -50, -75)
         cap(g, hm, lambda az: max(hl(az), -78), .14, rows=14)
         rim = [surf(direc(-90 + a, hl(-90 + a) + 1), .15)[0] for a in range(-70, 71, 7)]
-        g.tube(rim, .06, mat(dark(spec.get("jacket", spec["shirt"]), .75), "cloth"), seg=8)
+        g.tube(rim, .06, mat(dark(spec.get("hood_color", spec.get("jacket", spec["shirt"])), .75), "cloth"), seg=8)
+        if "hood_color" in spec:   # a headscarf: knot under the chin
+            g.ball(.16, (0, -.55, .02), hm, seg=10)
+            for sx in (-1, 1):
+                g.poly([(-.1, 0), (.1, 0), (.17, -.5), (-.17, -.5)][::-1], .05, hm, at=(sx * .1, -.62, 0), r=(0, -sx * .45, 0))
     if hat == "helmet":
         cap(g, mat(hatc), lambda az: 34, .24, rows=10)
     front = lambda x, z, o=0.03: (x, surf((x, -math.sqrt(max(.02, .4 - x * x)), z - HZ), o)[0][1], z)

@@ -169,6 +169,36 @@ def pose(t, action, phase=0.0, speaking=False, gait=None, seat=SEAT, height=1.0)
     if "reach" in acts:   # hand forward at chest height: door handle, button, shelf
         p["armR"], p["elbowR"] = (-1.05, 0, 0), (-0.45, 0, 0)
         p["lean"] = (0.06, 0, 0)
+    if "show_wrist" in acts:   # left forearm raised in front of the chest, back of the wrist towards the viewer
+        p["armL"], p["elbowL"] = (-0.85, 0.12, 0.1), (-1.35, -1.05, 0)
+    if "show_wrist_r" in acts:   # the same with the right arm
+        p["armR"], p["elbowR"] = (-0.85, -0.12, -0.1), (-1.35, 1.05, 0)
+    if "sleeve" in acts:   # the right hand holds the left sleeve at the wrist
+        p["armL"], p["elbowL"] = (-0.56, 0.04, 0.1), (-1.15, -0.95, 0)
+        p["armR"], p["elbowR"] = (-0.80 + 0.04 * breath, -0.02, -0.15), (-1.22, 1.42, 0)
+        p["head"] = (0.16, 0.05, 0.10)
+    if "hold_up" in acts:   # shows something high in the right hand
+        p["armR"], p["elbowR"] = (-2.35, -0.25, 0), (-0.45, 0, 0)
+        p["head"] = (-0.12, 0, -0.12)
+    if "kneel" in acts and not sitting:
+        p["lift"] = -1.02
+        p["legL"], p["kneeL"] = (-1.35, 0.06, 0), (1.45, 0, 0)
+        p["legR"], p["kneeR"] = (0.18, -0.05, 0), (1.45, 0, 0)
+    if "crouch" in acts and not sitting:
+        p["lift"] = -0.78
+        both(p, "leg", -1.15, 0.10)
+        both(p, "knee", 1.75)
+        p["lean"] = (0.30, 0, 0)
+        p["head"] = (p["head"][0] - 0.25, p["head"][1], p["head"][2])
+    if "float" in acts:   # no ground under the feet: arms out, legs paddle slowly
+        s, c = math.sin(w * 0.42 + phase), math.cos(w * 0.42 + phase)
+        p["armL"], p["elbowL"] = (-0.25 + 0.25 * s, 1.15 + 0.15 * c, 0), (-0.35 - 0.2 * c, 0, 0)
+        if not acts & {"hold_up", "reach", "show_wrist_r"}:
+            p["armR"], p["elbowR"] = (-0.25 - 0.25 * s, -1.15 - 0.15 * c, 0), (-0.35 + 0.2 * c, 0, 0)
+        p["legL"], p["kneeL"] = (-0.30 + 0.35 * s, 0.10, 0), (0.55 + 0.3 * c, 0, 0)
+        p["legR"], p["kneeR"] = (-0.30 - 0.35 * s, -0.10, 0), (0.55 - 0.3 * c, 0, 0)
+        p["lean"] = (0.10 + 0.06 * c, 0.07 * s, 0.05 * s)
+        p["lift"] = 0.10 * c
     if "look_down" in acts:
         p["head"] = (0.36, 0, 0)
     if "look_up" in acts:
@@ -271,7 +301,7 @@ def setup_render(out, fps):
 def head_pos(actors, who, ox, end=False):
     a = actors.get(who, {})
     x = a.get("to", a.get("x", 0)) if end else a.get("x", 0)
-    return (x + ox, a.get("y", 0.0), a.get("z", 0.0) + 4.7 * characters.CHARACTERS.get(who, {}).get("height", 1.0)
+    return (x + ox, a.get("y", 0.0), a.get("to_z" if end and "to_z" in a else "z", 0.0) + 4.7 * characters.CHARACTERS.get(who, {}).get("height", 1.0)
             + (a.get("seat", SEAT) - 1.64 if {"sit", "type"} & set(a.get("action", "").split("+")) else 0))
 
 
@@ -468,11 +498,11 @@ def main():
             speech_end = int(round(line["speech_end"] * fps)) + 1
             action = a.get("action", "idle")
             acts = set(action.split("+"))
-            says = line["speaker"] == n
+            says = line["speaker"] in (n, characters.CHARACTERS.get(n, {}).get("voice"))   # "voice": "Juno" = Juno in other clothes
             emo = a.get("emotion") or (ep_line.get("emotion") if says else None)
             expr = faces.face_for(acts, emo)
             z, dist, h = a.get("z", 0.0), abs(x1 - x0), p["height"]
-            y1 = a.get("to_y", y)
+            y1, z1 = a.get("to_y", y), a.get("to_z", z)   # to_z: floats up or down during the shot
             if acts & {"walk", "run"} and y1 != y:   # walking in depth: turn into the direction of travel
                 face = math.atan2(x1 - x0, -(y1 - y))
                 dist = math.hypot(x1 - x0, y1 - y)
@@ -490,7 +520,7 @@ def main():
                 k = min(1.0, (f - f0) / max(1, f1 - f0))
                 if dist and not acts & {"walk", "run"}:
                     k = k * k * (3 - 2 * k)
-                key(p["root"], "location", (x0 + (x1 - x0) * k, y + (y1 - y) * k, z), f)  # z: on a roof, tower, stage
+                key(p["root"], "location", (x0 + (x1 - x0) * k, y + (y1 - y) * k, z + (z1 - z) * ((f - f0) / max(1, f1 - f0))), f)  # z: on a roof, tower, stage
                 key(p["root"], "rotation_euler", (0, 0, face), f)
                 talking = says and f < speech_end
                 ps = pose(t, action, phase, talking, gait=dist * k / stride if dist else None,
@@ -511,7 +541,11 @@ def main():
 
         if shot.get("camera") == "path" and not shot.get("path"):
             raise SystemExit(f"line {s['line'] + 1}: camera 'path' needs a \"path\" list")
-        path = camera_path(shot.get("camera", "wide"), actors, ox, shot.get("path"))
+        own = (ep.get("custom_sets") or {}).get(shot.get("set", default_set), {}).get("establish")
+        if shot.get("camera") == "establish" and own:   # the world is special: the set brings its own flight in from far away
+            path = camera_path("path", actors, ox, own)
+        else:
+            path = camera_path(shot.get("camera", "wide"), actors, ox, shot.get("path"))
         half = sets.ROOM_HALF_WIDTH.get(shot.get("set", default_set))
         if half:
             path = [(fr, (min(max(loc[0], ox - half), ox + half),) + tuple(loc[1:]), aim, lens)
@@ -549,6 +583,9 @@ def main():
             cam_data.keyframe_insert("lens", frame=f)
 
     tl = timing["lines"]
+    sets.W.tie_threads(parts, sets.PEOPLE, [(int(round(s["start"] * fps)) + 1, int(round(s["end"] * fps)) + 1, sets.SET_OFFSET[sh.get("set", default_set)],
+                                             sh["actors"], s["line"]) for s, sh in zip(timing["shots"], all_shots)], fps, total)
+    sets.W.animate_legs(fps, total, lambda i: tl[i]["start"], lambda i: tl[i].get("end", tl[i]["start"] + 2))
     sets.animate(lambda i: tl[i]["start"], lambda i: tl[i].get("end", tl[i]["start"] + 2), fps, total)
     sets.animate_crowd(fps, total, lambda i: tl[i]["start"], lambda i: tl[i].get("end", tl[i]["start"] + 2))
     for o in sets.ANIM:

@@ -17,7 +17,7 @@ MOUTH = (122, 28, 40, 255)
 TONGUE = (232, 98, 108, 255)
 WHITE = (255, 255, 255, 255)
 
-EXPRESSIONS = ["neutral", "smile", "smirk", "shock", "sad", "angry", "nervous", "laugh", "look_left", "look_right", "tear"]
+EXPRESSIONS = ["neutral", "smile", "smirk", "shock", "sad", "angry", "nervous", "laugh", "look_left", "look_right", "tear", "sleep"]
 STATES = ["closed", "half", "open", "blink"]
 
 # which expression an action shows (first match wins)
@@ -26,11 +26,11 @@ ACTION_FACE = [("phone_shock", "shock"), ("shock", "shock"), ("laugh", "laugh"),
 EMOTION_FACE = {"excited": "smile", "angry": "angry", "sad": "sad", "shocked": "shock", "nervous": "nervous",
                 "laugh": "laugh", "whisper": "nervous", "creepy": "nervous", "mysterious": "neutral",
                 "calm": "neutral", "story": "neutral", "smile": "smile", "smirk": "smirk", "neutral": "neutral",
-                "look_left": "look_left", "look_right": "look_right", "tear": "tear", "shock": "shock"}
+                "look_left": "look_left", "look_right": "look_right", "tear": "tear", "shock": "shock", "sleep": "sleep"}
 
 
 def face_for(acts, emotion=None):
-    if emotion in ("look_left", "look_right", "tear"):   # the eyes tell the story, whatever the body does
+    if emotion in ("look_left", "look_right", "tear", "sleep"):   # the eyes tell the story, whatever the body does
         return emotion
     for act, face in ACTION_FACE:
         if act in acts:
@@ -51,6 +51,7 @@ SPEC = {
     # only the eyes move (left/right as seen on screen when the figure faces the camera)
     "look_left": ((1.08, 0.8, -38, 0), (-10, 4, -14), "line"),
     "look_right": ((1.08, 0.8, 38, 0), (-10, 4, -14), "line"),
+    "sleep": ((1.0, 1.0, 0, 0), (0, 4, 0), "line"),   # eyes stay shut
     "tear": ((1.12, 0.78, 0, 0), (-26, 12, -20), "smile"),   # a frozen smile while a tear runs down
 }
 
@@ -224,7 +225,7 @@ def draw(look, expr, state):
                 b.ellipse([_u(v) for v in (x - 4, y - 4, x + 4, y + 4)], fill=(176, 128, 92, 255))
         img = Image.alpha_composite(img, st.rotate(18, center=(_u(775), _u(658)), resample=Image.BICUBIC))
     _brows(ImageDraw.Draw(img), look, expr)
-    _eyes(img, look, expr, state == "blink")
+    _eyes(img, look, expr, state == "blink" or expr == "sleep")
     if not look.get("masked"):
         _mouth(img, look, expr, "closed" if state == "blink" else state)
     if expr == "tear" and state != "blink":
