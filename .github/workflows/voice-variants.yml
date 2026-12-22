@@ -1,33 +1,72 @@
 name: Voice variants
 
-# One MP3 with the same opening passage in several voice settings, for Jeremy to choose (voice-samples branch).
+# The same passage read by several free voices, for Jeremy to choose (saved on the voice-samples branch).
 on:
   workflow_dispatch:
     inputs:
-      mode: {description: "empty = all variants, neu = current pipeline settings only", default: ""}
+      mode: {description: "JSON list of engines", default: '["now","chatterbox","qwen_custom","qwen_design","voxcpm"]'}
+      from_run: {description: "Only collect the finished takes of this earlier run", default: ""}
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
-  variants:
+  speak:
+    if: ${{ inputs.from_run == '' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: ${{ fromJSON(inputs.mode) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox
+      - name: Install the engine
+        run: |
+          case "${{ matrix.engine }}" in
+            now) pip install chatterbox-tts faster-whisper soundfile ;;
+            chatterbox) pip install chatterbox-tts soundfile ;;
+            qwen_*) pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install qwen-tts==0.1.1 ;;
+            voxcpm) pip install torch==2.8.0 torchaudio==2.8.0 torchcodec==0.7.0 --index-url https://download.pytorch.org/whl/cpu && pip install voxcpm==2.0.3 ;;
+          esac
+      - run: python tools/voice_natural.py ${{ matrix.engine }} out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: take-${{ matrix.engine }}
+          path: out
+  collect:
+    needs: speak
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: take-*
+          merge-multiple: true
+          path: out
+          run-id: ${{ inputs.from_run || github.run_id }}
+          github-token: ${{ github.token }}
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - run: pip install chatterbox-tts soundfile
-      - run: MODE=${{ inputs.mode }} VOICE_CHECK=0 python tools/voice_variants.py out
+      - run: pip install faster-whisper soundfile numpy
+      - run: python tools/voice_natural.py report out
       - name: Commit to the voice-samples branch
         run: |
           git config user.name "brickhollow-bot"
           git config user.email "brickhollow-bot@users.noreply.github.com"
+          for f in out/*.wav; do ffmpeg -loglevel error -y -i "$f" -b:a 160k "${f%.wav}.mp3"; done
           d=variants/$(date +%Y%m%d-%H%M)
           git fetch origin voice-samples:refs/remotes/origin/voice-samples
           git worktree add -B voice-samples /tmp/vs origin/voice-samples
-          mkdir -p /tmp/vs/$d && cp out/*.mp3 /tmp/vs/$d/
+          mkdir -p /tmp/vs/$d && cp out/*.mp3 out/report.json /tmp/vs/$d/
           git -C /tmp/vs add $d && git -C /tmp/vs commit -m "Voice variants $d"
           for i in 1 2 3; do git -C /tmp/vs pull --rebase origin voice-samples || true; git -C /tmp/vs push origin HEAD:voice-samples && break; sleep 5; done

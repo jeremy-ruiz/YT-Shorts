@@ -1,5 +1,12 @@
 {
   "engine": "chatterbox",
+  "narration": {
+    "Milo": {
+      "engine": "qwen",
+      "speaker": "Aiden",
+      "style": "Tells a creepy story to a friend, casually and quietly confident, like a popular YouTube storyteller. Natural conversational rhythm, small pauses, understated emotion, never theatrical, no announcer voice."
+    }
+  },
   "kokoro": {
     "Narrator": {
       "voice": "am_michael",

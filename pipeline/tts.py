@@ -1,11 +1,13 @@
 """Generate the voice track for an episode.
 
-Usage: python tts.py episodes/ep01.json build/ep01 [--shard=k/n]
-With --shard only every n-th spoken line is synthesized into build/ep01/lines/ (for parallel jobs);
+Usage: python tts.py episodes/ep01.json build/ep01 [--shard=k/n --part=narration|others]
+Milo's narration ("narration" in voices.json, Qwen3-TTS) is spoken in whole passages, see narration.py;
+the other characters line by line with the engine below. The two need different packages, hence --part.
+With --shard only every n-th passage or line is synthesized into build/ep01/lines/ (for parallel jobs);
 without it, existing line files are reused and the rest is synthesized, then the timeline is built.
 Writes build/ep01/voice.wav and build/ep01/timing.json (line and shot times).
 
-Engine: env TTS_ENGINE, else "engine" in voices.json (chatterbox): chatterbox, kokoro or pocket.
+Engine: env TTS_ENGINE (then also for the narration), else "engine" in voices.json (chatterbox): chatterbox, kokoro or pocket.
 pocket and chatterbox download their models from Hugging Face on first use.
 Voices per character are set in voices.json next to this file.
 """
@@ -18,6 +20,7 @@ import soundfile as sf
 
 sys.path.insert(0, os.path.dirname(__file__))
 import episode  # noqa: E402
+import narration  # noqa: E402
 
 HERE = os.path.dirname(__file__)
 FPS = 24
@@ -158,6 +161,24 @@ def synth(engine, voices, line):
     return audio.astype(np.float32)
 
 
+def narrate(ep, out_dir, todo):
+    """Speak passages (lists of line indexes) of a narrator and write one file + pause per line."""
+    engine, todo = narration.Qwen(), list(todo)
+    for ids in todo:  # grows when a passage has to be split
+        voice = VOICES["narration"][ep["lines"][ids[0]]["speaker"]]
+        texts = [ep["lines"][i]["text"] for i in ids]
+        print(f"passage {ids[0]}-{ids[-1]}: {sum(len(t.split()) for t in texts)} words", flush=True)
+        takes, sr, problems = narration.speak(engine, voice, texts)
+        if problems and len(ids) > 1:  # shorter passages are easier: try again in two halves
+            todo += [ids[:len(ids) // 2], ids[len(ids) // 2:]]
+            continue
+        if problems:
+            FAILED.extend(f"lines {ids[0]}-{ids[-1]}: {p}" for p in problems)
+        for i, (audio, gap) in zip(ids, takes or []):
+            sf.write(line_wav(out_dir, i), resample(audio, sr), SR)
+            json.dump({"gap": gap}, open(line_wav(out_dir, i)[:-4] + ".json", "w"))
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     opts = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
@@ -177,18 +198,32 @@ def main():
     name = os.environ.get("TTS_ENGINE", VOICES.get("engine", "kokoro"))
     voices = VOICES[name]
     engine = None
+    narrators = {} if os.environ.get("TTS_ENGINE") else VOICES.get("narration", {})
+    passages = narration.blocks(ep, narrators)
 
     # --shard=k/n: only synthesize every n-th spoken line (k, k+n, ...) and stop; lets jobs run in parallel
     if "shard" in opts:
         k, n = map(int, opts["shard"].split("/"))
-        spoken_ids = [i for i, l in enumerate(ep["lines"]) if l.get("speaker")]
-        engine = ENGINES[name]()
+        part = opts.get("part", "others")
+        spoken_ids = [i for i, l in enumerate(ep["lines"]) if l.get("speaker") and l["speaker"] not in narrators]
+        if part == "narration":
+            if passages[k::n]:
+                narrate(ep, out_dir, passages[k::n])
+            spoken_ids = []
+        elif spoken_ids[k::n]:
+            engine = ENGINES[name]()
         for i in spoken_ids[k::n]:
             sf.write(line_wav(out_dir, i), synth(engine, voices, ep["lines"][i]), SR)
-        print(f"shard {k}/{n}: {len(spoken_ids[k::n])} lines")
+        print(f"shard {k}/{n} {part}: {len(passages[k::n]) if part == 'narration' else len(spoken_ids[k::n])}")
         if FAILED:  # never ship a garbled line: stop the episode here
             sys.exit(f"voice check failed for {len(FAILED)} line(s): {FAILED}")
         return
+
+    todo = [ids for ids in passages if not all(os.path.exists(line_wav(out_dir, i)) for i in ids)]
+    if todo:
+        narrate(ep, out_dir, todo)
+        if FAILED:
+            sys.exit(f"voice check failed: {FAILED}")
 
     # 1) place every line on a timeline (frames). Lines may overlap when "interrupt" is set.
     placed, f, prev_speech_end, prev_start = [], 0, 0, 0
@@ -210,7 +245,10 @@ def main():
         placed.append((f, n, audio))
         prev_start, prev_speech_end = f, f + n
         # keep the line on screen long enough to read its phone overlay
-        slot = max(n + frames(line.get("gap", GAP)), frames(episode.overlay_need(line)))
+        gap = line.get("gap", GAP)
+        if line.get("speaker") in narrators and os.path.exists(line_wav(out_dir, i)[:-4] + ".json"):
+            gap = max(line.get("gap", 0), json.load(open(line_wav(out_dir, i)[:-4] + ".json"))["gap"])
+        slot = max(n + frames(gap), frames(episode.overlay_need(line)))
         f = f + slot
     total = max(placed[-1][0] + placed[-1][1] + frames(ep.get("tail", 0.6)), f)
 

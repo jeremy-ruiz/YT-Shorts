@@ -1,12 +1,11 @@
 name: Voice test
 
-# Builds an episode's voice track with another TTS engine and puts it on the voice-samples branch,
-# so it can be compared before a full render.
+# Speaks a whole episode with the voices of the pipeline and puts the track on the voice-samples branch,
+# so it can be heard before a full render.
 on:
   workflow_dispatch:
     inputs:
-      episode: {description: "Episode id", default: "ep01"}
-      engine: {description: "chatterbox or pocket", default: "chatterbox"}
+      episode: {description: "Episode id", default: "ep18"}
 
 permissions:
   contents: write
@@ -14,22 +13,63 @@ permissions:
 jobs:
   voice:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [narration]
+        shard: [0, 1, 2, 3, 4, 5]
+        of: [6]
+        include:
+          - {part: others, shard: 0, of: 1}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - if: matrix.part == 'others'
+        run: pip install chatterbox-tts faster-whisper soundfile numpy
+      - if: matrix.part == 'narration'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox
+          pip install torch==2.16.0 torchaudio==2.11.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install qwen-tts==0.1.1 faster-whisper soundfile numpy
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: ${{ matrix.part == 'others' && 'chatterbox-hf-v1' || 'qwen-aiden-hf-v1' }}
+      - run: python pipeline/tts.py episodes/${{ inputs.episode }}.json build/ep --shard=${{ matrix.shard }}/${{ matrix.of }} --part=${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-lines-${{ matrix.part }}-${{ matrix.shard }}
+          path: build/ep/lines
+          if-no-files-found: ignore
+  track:
+    needs: voice
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - run: pip install chatterbox-tts soundfile
-      - run: TTS_ENGINE=${{ inputs.engine }} python pipeline/tts.py episodes/${{ inputs.episode }}.json out
+      - run: pip install soundfile numpy faster-whisper
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: voice-lines-*
+          merge-multiple: true
+          path: out/lines
+      - run: python pipeline/tts.py episodes/${{ inputs.episode }}.json out
+      - run: python pipeline/voicecheck.py episodes/${{ inputs.episode }}.json out || true
       - name: Commit to the voice-samples branch
         run: |
           git config user.name "brickhollow-bot"
           git config user.email "brickhollow-bot@users.noreply.github.com"
-          d=tests/${{ inputs.episode }}-${{ inputs.engine }}
+          d=tests/${{ inputs.episode }}-$(date +%Y%m%d-%H%M)
+          ffmpeg -loglevel error -y -i out/voice.wav -b:a 160k out/voice.mp3
           git fetch origin voice-samples:refs/remotes/origin/voice-samples
           git worktree add -B voice-samples /tmp/vs origin/voice-samples
-          mkdir -p /tmp/vs/$d && cp out/voice.wav out/timing.json /tmp/vs/$d/
+          mkdir -p /tmp/vs/$d && cp out/voice.mp3 out/timing.json out/voicecheck.json /tmp/vs/$d/
           git -C /tmp/vs add $d && git -C /tmp/vs commit -m "Voice test $d"
-          git -C /tmp/vs push origin HEAD:voice-samples
+          for i in 1 2 3; do git -C /tmp/vs pull --rebase origin voice-samples || true; git -C /tmp/vs push origin HEAD:voice-samples && break; sleep 5; done

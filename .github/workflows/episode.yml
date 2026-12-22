@@ -54,30 +54,42 @@ jobs:
           echo "Episode: ${EP:-none}"
 
   voice:
-    # the voice is the slow part (Chatterbox on CPU), so 8 jobs each speak every 8th line.
-    # Every line is checked with Whisper and redone until it matches the script; the run fails otherwise.
+    # 6 jobs each speak some passages of Milo's narration (Qwen3-TTS on CPU, about 60 words in one take),
+    # one job speaks the few lines of the other characters (Chatterbox).
+    # Everything is checked with Whisper and redone until it matches the script; the run fails otherwise.
     needs: pick
     if: needs.pick.outputs.ep != ''
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        part: [narration]
+        shard: [0, 1, 2, 3, 4, 5]
+        of: [6]
+        include:
+          - {part: others, shard: 0, of: 1}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
-      - run: pip install chatterbox-tts faster-whisper soundfile numpy
+      - if: matrix.part == 'others'
+        run: pip install chatterbox-tts faster-whisper soundfile numpy
+      - if: matrix.part == 'narration'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox
+          pip install torch==2.16.0 torchaudio==2.11.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install qwen-tts==0.1.1 faster-whisper soundfile numpy
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: chatterbox-hf-v1
-      - run: python pipeline/tts.py episodes/${{ needs.pick.outputs.ep }}.json build/ep --shard=${{ matrix.shard }}/8
+          key: ${{ matrix.part == 'others' && 'chatterbox-hf-v1' || 'qwen-aiden-hf-v1' }}
+      - run: python pipeline/tts.py episodes/${{ needs.pick.outputs.ep }}.json build/ep --shard=${{ matrix.shard }}/${{ matrix.of }} --part=${{ matrix.part }}
       - uses: actions/upload-artifact@v4
         with:
-          name: voice-lines-${{ matrix.shard }}
+          name: voice-lines-${{ matrix.part }}-${{ matrix.shard }}
           path: build/ep/lines
+          if-no-files-found: ignore
 
   prepare:
     needs: [pick, voice]
