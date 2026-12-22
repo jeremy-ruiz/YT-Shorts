@@ -12,6 +12,12 @@ from agents import common
 WORDS_PER_SECOND = 3.0  # Chatterbox as rendered (ep09/ep10 17.12.: estimate 105 s -> real 95 s)
 
 
+def camera_needs_path(shot):
+    keys = shot.get("path")
+    return shot.get("camera") == "path" and not (isinstance(keys, list) and len(keys) > 1
+                                                 and all(len(k) >= 3 and len(k[1]) == 3 and len(k[2]) == 3 for k in keys))
+
+
 def estimate_seconds(ep):
     total = 0.0
     for line in ep.get("lines", []):
@@ -87,11 +93,15 @@ def validate(ep, cat=None):
                         err.append(f"{w}: unknown action '{act}' for {name}")
                 if a.get("face", "front") not in cat["faces"]:
                     err.append(f"{w}: unknown face '{a.get('face')}' for {name}")
-            front = sorted(float(a.get("x", 0)) for a in actors.values()
-                           if a.get("face", "front") in ("front", "back") and "walk" not in str(a.get("action")))
-            if any(b - a < 4.0 for a, b in zip(front, front[1:])):
-                err.append(f"{w}: actors facing the camera stand closer than 4 apart; their arms overlap "
-                           "(use x gaps of 4+, or face them towards each other)")
+            front = [(float(a.get("x", 0)), float(a.get("y", 0)), float(a.get("z", 0)), n) for n, a in actors.items()
+                     if a.get("face", "front") in ("front", "back") and "walk" not in str(a.get("action"))]
+            for i1, p in enumerate(front):
+                for q in front[i1 + 1:]:
+                    if abs(p[0] - q[0]) < 4.0 and abs(p[1] - q[1]) < 1.8 and abs(p[2] - q[2]) < 1:
+                        err.append(f"{w}: {p[3]} and {q[3]} face the camera closer than 4 apart; their arms overlap "
+                                   "(use x gaps of 4+, a y gap of 2+, or face them towards each other)")
+            if camera_needs_path(shot):
+                err.append(f"{w}: camera 'path' needs \"path\": [[time 0..1, [x, y, z], [aim x, y, z], lens], ...]")
             camera = str(shot.get("camera", "wide")).rstrip("!")
             kind, _, arg = camera.partition(":")
             if kind not in cat["cameras"]:

@@ -1531,18 +1531,9 @@ def heap(x, y, rng, s=1.0, name="heap"):
 COCOA = (.13, .05, .02)
 
 
-def _mirror(g):
-    """Swap left and right of everything collected so far."""
-    for v, n in zip(g.v, g.n):
-        v[:, 0] *= -1
-        n[:, 0] *= -1
-    g.f[:] = [tuple(reversed(f)) for f in g.f]
-    return g
-
-
 def cocoa_urn(x, y, name="urn"):
-    """Table with a copper cocoa urn, cups and a price card. The tap handle is at (+0.25, 0.1, 4.0): a figure standing
-    behind the table at x + 1.45, y + 2.1 with action "reach" has the right hand on it."""
+    """Table with a copper cocoa urn, cups and a price card. The tap handle is at (-0.25, 0.1, 4.0): a figure standing
+    behind the table at x - 1.65, y + 2.0 with action "reach" has the right hand on it."""
     g, cu, br = Geo(), mat((.50, .22, .09), "metal"), mat(BRASS, "metal")
     g.rbox((3.6, 2.4, .2), (0, 0, 2.6), mat(WOOD, "wood"), .06)
     g.zloft([(1.0, 1.95, 1.35), (2.71, 1.84, 1.24)], mat((.45, .03, .04), "cloth"), e=8)
@@ -1561,8 +1552,8 @@ def cocoa_urn(x, y, name="urn"):
     for k in range(4):
         cup(g, (-1.35 + .42 * (k % 2), .65 - .5 * (k // 2) - .35, 2.75), FAIR[k], 1.0, full=False)
     g.poly([(-.35, 0), (.35, 0), (.35, .5), (-.35, .5)], .04, mat(WHITE), at=(1.1, -1.05, 2.76), r=(-.25, 0, 0))
-    o = put(_mirror(g), name, (x, y, 0))
-    text("50c", (-1.1, -1.03, 3.02), .3, (.05, .03, .03)).parent = o
+    o = put(g, name, (x, y, 0))
+    text("50c", (1.1, -1.03, 3.02), .3, (.05, .03, .03)).parent = o
     return o
 
 
@@ -1579,7 +1570,7 @@ def cocoa_spill(x, y, name="spill"):
     for k, (px, ln) in enumerate(((-1.15, 1.3), (-.85, 2.0), (-.55, .9))):
         g.tube([(px, -1.15, 2.76), (px, -1.31, 2.7), (px, -1.36, 2.7 - ln * .5), (px, -1.40, 2.7 - ln)], [.12, .09, .06, .1], m, seg=8)
     g.ball(1, (-.85, -1.75, .03), m, scale=(.9, .55, .03), seg=20)
-    return put(_mirror(g), name, (x, y, 0))
+    return put(g, name, (x, y, 0))
 
 
 def party_hat(x, y, z, name="phat"):
@@ -1595,13 +1586,13 @@ def party_hat(x, y, z, name="phat"):
 def tower_hole(x, y, name="hole"):
     """Where the clock tower stood: a dark square pit with a broken stone rim, snapped pipes and scattered bricks."""
     g, r, st = Geo(), random.Random(3), mat((.33, .31, .28), "brick", scale=3)
-    g.box((10.4, 10.4, .04), (0, 0, .03), mat((.004, .004, .006)))
+    g.box((10.4, 10.4, .04), (0, 0, .03), mat((.003, .003, .004), "cloth"))
     for k in range(4):   # steps of masonry vanish into the dark (drawn as ever darker frames)
         q = 5.0 - k * .55
         for a in range(4):
             c, s = math.cos(a * math.pi / 2), math.sin(a * math.pi / 2)
             v = .16 / (1 + k * 1.6)
-            g.box((q * 2, .5, .02), (c * 0 - s * q, s * 0 + c * q, .06 + .002 * k), mat((v, v * .95, v * .88)), r=(0, 0, a * math.pi / 2))
+            g.box((q * 2, .5, .02), (c * 0 - s * q, s * 0 + c * q, .06 + .002 * k), mat((v, v * .95, v * .88), "cloth"), r=(0, 0, a * math.pi / 2))
     for k in range(70):
         a = k * 2 * math.pi / 70
         d = 5.5 / max(abs(math.cos(a)), abs(math.sin(a))) + r.uniform(-.25, .5)
@@ -1615,7 +1606,9 @@ def tower_hole(x, y, name="hole"):
     for k in range(5):
         a = k * 1.3
         g.tube([(3.9 * math.cos(a), 3.9 * math.sin(a), 0), (4.0 * math.cos(a), 4.0 * math.sin(a), .8), (3.4 * math.cos(a + .1), 3.4 * math.sin(a + .1), 1.5)], .13, mat((.35, .15, .07), "metal"))
-    return put(g, name, (x, y, 0))
+    o = put(g, name, (x, y, 0))
+    o.location.z = .1   # above streets and paths of the backdrop
+    return o
 
 
 def clock_wall(x, y, z, size, rng):
