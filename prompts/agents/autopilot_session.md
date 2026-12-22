@@ -30,11 +30,13 @@ gh api 'repos/jeremy-ruiz/YT-Shorts/issues?state=open&labels=freigabe&per_page=2
    `/nochmal N <wish>` names the option (N counts from 1 in that list) and the wish. That option's file is in
    `episodes/drafts/` already.
    `gh api repos/jeremy-ruiz/YT-Shorts/issues/<n>/comments --jq '.[] | [.user.login, .body]'`
-2. `python3 -m agents.story_writer --brief --id epXX --feedback "<feedback>"` → write the new episode JSON
-   to `/tmp/draft.json` → `python3 -m agents.story_writer --save /tmp/draft.json --id epXX`
-   (repeat until it says the path, i.e. no errors).
-3. Sound pass (step B.3) on the draft.
-4. `git add episodes/drafts && git commit -m "Rewrite epXX after Jeremy's feedback" && git push origin main`.
+2. If the wish touches the story: `python3 -m agents.story_writer --story-brief --id epXX --feedback "<feedback>"` → new
+   story → `--story-save /tmp/story.json --id epXX`. If it is only about the picture or sound, keep the story.
+   Then the staging: `python3 -m agents.story_writer --brief --id epXX --feedback "<feedback>"` → write the new episode JSON
+   to `/tmp/draft.json` → beat stills as in step B.3 → `python3 -m agents.story_writer --save /tmp/draft.json --id epXX`
+   (repeat until it says the path, i.e. no errors). Drafts from before 22.12.2026 have no story file: write one first.
+3. Sound pass (step B.4) on the draft.
+4. `git add episodes/drafts episodes/stories pipeline && git commit -m "Rewrite epXX after Jeremy's feedback" && git push origin main`.
    The push makes GitHub render it again for the same choice issue.
 
 ## B. New episode
@@ -45,26 +47,27 @@ gh api 'repos/jeremy-ruiz/YT-Shorts/issues?state=open&labels=freigabe&per_page=2
    If it does not exist (no YouTube key yet), research with web search instead (recent viral Roblox
    story / storytime Shorts: titles, hooks, twists), follow `prompts/agents/trend_scout.md` with what you
    found, and save with `python3 -m agents.trend_scout --save /tmp/trends.json` (no raw file).
-2. **Story writer, three times** (ideas 1, 2 and 3 of the trend report; three clearly different stories):
-   `python3 -m agents.story_writer --brief --idea N` → write the episode JSON to `/tmp/draftN.json`
-   → `python3 -m agents.story_writer --save /tmp/draftN.json --id <id from the brief>` until it saves.
-   Run `--brief` again after each save: it then gives the next free id.
-   **Story first, then kit, then build, then verify** (Jeremy's rule, see the story-writer brief): write the
-   story, list its visual beats, build every missing thing (custom sets, groups, show/keys, or a new piece type
-   in `pipeline/sets.py`), then render the beat stills (`pip install bpy==5.3.1` once, Python 3.13;
-   `python tools/beat_stills.py /tmp/draftN.json /tmp/beatsN --all`) and LOOK at every shot on the contact sheets.
-   Go through the error check list in the story-writer brief; fix every fault and every `WARN` line, render again. Only then save.
-   Take your time on each story: the hook, a twist that follows from the premise, a cliffhanger. Reread it
-   as a 15-year-old who has never seen the series: would they get it on the first watch?
-   Each episode runs about **2 minutes** and must look different from the others: different main sets,
-   at least 4 sets each, location changes every 20–30 s with establishing shots (see the story-writer brief).
-   The three drafts of one evening should not share a main set. Milo narrates almost everything; others
-   speak only 2–4 short key lines per episode. Genre: creepy "In this town…" rule stories, eerie music,
-   no blood or violence.
-3. **Sound designer** for each of the three drafts:
+2. **Three stories, before anything else** (Jeremy, 22.12.2026: "Ich will aber das die story unabhängig des baukasten
+   erstellt wird"). For ideas 1, 2 and 3 of the trend report, three clearly different stories in different worlds:
+   `python3 -m agents.story_writer --story-brief --idea N` → write the story JSON to `/tmp/storyN.json`
+   → `python3 -m agents.story_writer --story-save /tmp/storyN.json --id <id from the brief>` until it saves.
+   Run `--story-brief` again after each save: it then gives the next free id.
+   Until all three stories are saved, do not run `--brief`, do not open `pipeline/` and do not read other episodes: you
+   must not know what exists while you write. Take your time: the hook, a twist that follows from the premise, a
+   cliffhanger. Reread it as a 15-year-old who has never seen the series: would they get it on the first watch?
+3. **Staging, for each of the three stories.** `python3 -m agents.story_writer --brief --id epXX` now shows the story and
+   what already exists. Go through the story's needs one by one: what fits is reused, what is close is adapted, and
+   **everything else is built new**: custom sets, custom characters, new models in `pipeline/props3d.py` with a new piece type in
+   `pipeline/sets.py`. The story text stays as it is. Write the episode JSON to `/tmp/draftN.json`, render the beat stills
+   (`pip install bpy==5.3.1` once, Python 3.13; `python tools/beat_stills.py /tmp/draftN.json /tmp/beatsN --all`) and
+   LOOK at every shot on the contact sheets next to the story's `see` and `look` texts. Go through the error check list in the
+   brief; fix every fault and every `WARN` line, render again. Only then
+   `python3 -m agents.story_writer --save /tmp/draftN.json --id epXX`.
+   If you changed `pipeline/`, also render a few stills of an older episode to be sure it still works.
+4. **Sound designer** for each of the three drafts:
    `python3 -m agents.sound_designer --brief episodes/drafts/epXX.json` → write the plan to `/tmp/sound.json`
    → `python3 -m agents.sound_designer --apply /tmp/sound.json episodes/drafts/epXX.json`.
-4. One commit with all three: `git add episodes/drafts data/trends && git commit -m "Drafts epXX epYY epZZ"
+5. One commit with all three, including what you built: `git add episodes/drafts episodes/stories pipeline data/trends && git commit -m "Drafts epXX epYY epZZ"
    && git push origin main`. GitHub opens the choice issue from this push and renders them overnight.
 
 If anything fails (push refused, validator errors you cannot fix), stop and report what failed in your

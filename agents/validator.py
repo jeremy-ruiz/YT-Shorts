@@ -28,6 +28,96 @@ def estimate_seconds(ep):
     return total + float(ep.get("tail", 1.0))
 
 
+def twist_errors(tw, n_lines):
+    """Jeremy 17.12.: the twist at the end must be shocking, not "there's another one"."""
+    err = []
+    if not tw:
+        err.append("add a 'twist': {'believed': what the viewer thought, 'truth': what is really going on, "
+                   "'reveal_line': index, 'clue_lines': [indexes in the first third], 'image': what we SEE at the reveal}")
+    else:
+        for k in ("believed", "truth", "image", "camera_idea"):
+            if not str(tw.get(k, "")).strip():
+                err.append(f"twist: '{k}' is missing")
+        rl = tw.get("reveal_line")
+        if not isinstance(rl, int) or not 0 <= rl < n_lines:
+            err.append("twist: 'reveal_line' must be a line index")
+        elif rl < n_lines * 0.8:
+            err.append(f"twist: reveal_line {rl} comes too early (must be in the last 20 % of {n_lines} lines)")
+        cl = [c for c in tw.get("clue_lines") or [] if isinstance(c, int)]
+        if not any(0 < c <= n_lines / 3 for c in cl):
+            err.append("twist: needs at least one clue line in the first third, so a rewatch reveals it")
+        weak = re.compile(r"another one|one more|it moved|it's still|still out there|behind me\W*$", re.I)
+        if weak.search(str(tw.get("truth", ""))):
+            err.append("twist: 'truth' reads like a weak 'there's another one / it moved' ending; flip the story instead")
+    return err
+
+
+# ---------------------------------------------------------------- the story (step 1) and the comparison with the kit (step 2)
+def story_needs(story):
+    return [str(n.get("name", "")).strip() for k in ("places", "people", "things") for n in (story.get("needs") or {}).get(k) or []]
+
+
+def validate_story(story, cat):
+    """Checks the story itself. Deliberately says nothing about sets, figures or pieces that exist or do not exist."""
+    cfg, err = common.CONFIG, []
+    for key in ("title", "logline", "rule", "lines", "twist", "needs"):
+        if not story.get(key):
+            err.append(f"missing '{key}'")
+    lines = story.get("lines") or []
+    spoken = [ln for ln in lines if ln.get("speaker")]
+    if len(story.get("title", "")) > 70:
+        err.append("title is longer than 70 characters")
+    if len(story.get("twists_considered") or []) < 5:
+        err.append("'twists_considered' needs at least 5 different twists; pick the strongest one")
+    secs = estimate_seconds(dict(story, tail=1.0))
+    lo, hi = cfg["target_seconds"]
+    if not lo <= secs <= hi + 5:
+        err.append(f"estimated length {secs:.0f} s; the story must run {lo}-{hi} s (about 320-370 spoken words)")
+    if len([ln for ln in spoken if ln["speaker"] not in ("Milo", "Narrator")]) > 2:
+        err.append("other characters get at most 2 short lines per episode; Milo retells the rest")
+    places = [p.get("name") for p in (story.get("needs") or {}).get("places") or []]
+    if len(places) < cfg.get("min_sets", 1):
+        err.append(f"the story moves through only {len(places)} places; at least {cfg['min_sets']}")
+    for k in ("places", "people", "things"):
+        for n in (story.get("needs") or {}).get(k) or []:
+            if not n.get("name") or len(str(n.get("look", "")).split()) < 8:
+                err.append(f"needs.{k}: '{n.get('name')}' needs a name and a 'look' that somebody could draw (at least 8 words)")
+    for i, ln in enumerate(lines):
+        if ln.get("speaker") and ln["speaker"] not in cat["speakers"]:
+            err.append(f"line {i}: '{ln['speaker']}' has no voice (voices: {cat['speakers']})")
+        if ln.get("emotion") and ln["emotion"] not in cat["emotions"]:
+            err.append(f"line {i}: unknown emotion '{ln['emotion']}' (allowed: {cat['emotions']})")
+        if ln.get("place") not in places:
+            err.append(f"line {i}: 'place' must be one of the names in needs.places")
+        if len(str(ln.get("see", "")).split()) < 5:
+            err.append(f"line {i}: 'see' must say what the viewer sees")
+    return err + twist_errors(story.get("twist") or {}, len(lines))
+
+
+def check_against_story(ep, story):
+    """The staging may not bend the story towards the kit (Jeremy, 22.12.2026)."""
+    err = []
+    say = lambda x: [(ln["speaker"], " ".join(str(ln.get("text", "")).split())) for ln in x.get("lines", []) if ln.get("speaker")]
+    a, b = say(story), say(ep)
+    if a != b:
+        k = next((i for i, (p, q) in enumerate(zip(a, b)) if p != q), min(len(a), len(b)))
+        err.append(f"spoken line {k} is not the story's line (story: {a[k:k + 1]}, draft: {b[k:k + 1]}). The story is fixed; "
+                   "build what is missing instead of changing it")
+    checks = {str(c.get("need", "")).strip(): c for c in ep.get("kit_check") or []}
+    for need in story_needs(story):
+        c = checks.get(need)
+        if not c:
+            err.append(f"kit_check: no entry for '{need}'")
+        elif c.get("answer") not in ("reuse", "adapt", "new") or not str(c.get("how", "")).strip():
+            err.append(f"kit_check '{need}': needs answer reuse | adapt | new and 'how'")
+    if checks and all(c.get("answer") == "reuse" for c in checks.values()):
+        err.append("kit_check: everything is 'reuse', so the kit decided the picture. Compare with the story's descriptions "
+                   "again and build or adapt what looks different there")
+    if not ep.get("custom_sets"):
+        err.append("the story's own places are missing: build them under custom_sets")
+    return err
+
+
 def validate(ep, cat=None):
     cat = cat or common.catalog()
     cfg = common.CONFIG
@@ -39,7 +129,14 @@ def validate(ep, cat=None):
     if len(ep.get("title", "")) > 100:
         err.append("title is longer than 100 characters")
     custom = ep.get("custom_sets") or {}
-    cat = dict(cat, sets=list(cat["sets"]) + list(custom))
+    people = ep.get("custom_characters") or {}
+    for name, spec in people.items():
+        if not re.fullmatch(r"[A-Za-z]\w*", name) or name in cat["characters"]:
+            err.append(f"custom character '{name}': use a new name made of letters and digits only")
+        gone = [k for k in ("skin", "hair", "shirt", "pants") if k not in spec]
+        if gone:
+            err.append(f"custom character '{name}': missing {gone}")
+    cat = dict(cat, sets=list(cat["sets"]) + list(custom), characters=list(cat["characters"]) + list(people))
     for name, spec in custom.items():
         if name in common.catalog()["sets"]:
             err.append(f"custom set '{name}' has the name of a catalog set; pick another name")
@@ -49,6 +146,9 @@ def validate(ep, cat=None):
         bad = sorted({p.get("type") for p in pieces if p.get("type") not in cat["piece_types"]})
         if bad:
             err.append(f"custom set '{name}': unknown piece types {bad} (allowed: {cat['piece_types']})")
+        for p in pieces:
+            if p.get("type") == "person" and isinstance(p.get("who"), str) and p["who"] not in cat["characters"]:
+                err.append(f"custom set '{name}': person '{p['who']}' is no character (define it in custom_characters)")
         if len(pieces) < cfg.get("min_custom_pieces", 40):
             err.append(f"custom set '{name}' has only {len(pieces)} pieces; dress it with at least "
                        f"{cfg.get('min_custom_pieces', 40)} so it looks detailed and lived-in")
@@ -166,25 +266,7 @@ def validate(ep, cat=None):
     if first and first["shots"][0].get("camera", "").rstrip("!").split(":")[0] != "establish":
         err.append("the first shot must be camera 'establish' (the town from far away)")
     # Jeremy 17.12.: the twist at the end must be shocking, not "there's another one"
-    tw = ep.get("twist") or {}
-    if not tw:
-        err.append("add a 'twist': {'believed': what the viewer thought, 'truth': what is really going on, "
-                   "'reveal_line': index, 'clue_lines': [indexes in the first third], 'image': what we SEE at the reveal}")
-    else:
-        for k in ("believed", "truth", "image", "camera_idea"):
-            if not str(tw.get(k, "")).strip():
-                err.append(f"twist: '{k}' is missing")
-        rl = tw.get("reveal_line")
-        if not isinstance(rl, int) or not 0 <= rl < n_lines:
-            err.append("twist: 'reveal_line' must be a line index")
-        elif rl < n_lines * 0.8:
-            err.append(f"twist: reveal_line {rl} comes too early (must be in the last 20 % of {n_lines} lines)")
-        cl = [c for c in tw.get("clue_lines") or [] if isinstance(c, int)]
-        if not any(0 < c <= n_lines / 3 for c in cl):
-            err.append("twist: needs at least one clue line in the first third, so a rewatch reveals it")
-        weak = re.compile(r"another one|one more|it moved|it's still|still out there|behind me\W*$", re.I)
-        if weak.search(str(tw.get("truth", ""))):
-            err.append("twist: 'truth' reads like a weak 'there's another one / it moved' ending; flip the story instead")
+    err += twist_errors(ep.get("twist") or {}, n_lines)
     for sname, sspec in (ep.get("custom_sets") or {}).items():
         for p in sspec.get("pieces", []):
             for k in p.get("keys", []) or []:

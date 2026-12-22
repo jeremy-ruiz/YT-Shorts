@@ -22,7 +22,7 @@ Each area has its own specialised agent with its own prompt in `prompts/agents/`
 | Agent | What it does | Code |
 | --- | --- | --- |
 | Trend scout | Finds the fastest-growing Roblox story Shorts of the last 7 days (YouTube Data API) and has Claude explain why they work | `agents/trend_scout.py` |
-| Story writer | Writes the next episode from the trend report, the director brief and Jeremy's format rules; repairs anything the renderer cannot draw | `agents/story_writer.py`, `agents/validator.py` |
+| Story writer | Step 1 writes the story without knowing what exists in the kit; step 2 compares it with the kit, reuses what fits and builds the rest | `agents/story_writer.py`, `agents/validator.py` |
 | Sound designer | Picks the music, where it stops, sound effects and voice emotion per line | `agents/sound_designer.py` |
 | Render | Voice (Chatterbox), 3D render, captions, mix | `.github/workflows/episode.yml` (unchanged) |
 | Publishers | One per platform: YouTube, Instagram Reels, Facebook Reels, TikTok; Snapchat stays manual | `agents/publish/` |

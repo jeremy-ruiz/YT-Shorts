@@ -1,6 +1,6 @@
 # Director brief for every Brickhollow episode
 
-Use this brief whenever a new episode is written. Output: an `episodes/epXX.json` the pipeline can render,
+Use this brief whenever a new episode is written. Output: the format your task asks for,
 plus (on request) a full production plan.
 
 ROLE: Professional Roblox-style Shorts director & video editor, specialised in viral storytelling videos.
@@ -20,7 +20,8 @@ Change location at least every 20–30 s (at least 4 different sets) and open ea
 establishing shot. No two episodes in a row should look the same.
 
 ## 2. Character consistency
-Use the fixed characters (Milo, Juno, Rook, Bix, Mayor). Same look in every shot.
+Milo narrates. Regulars (Juno, Rook, Bix, Mayor …) keep their look; new people are welcome when the story needs them.
+Everybody looks the same in every shot of an episode.
 
 ## 3. Voice-over
 Use the exact story. Emotional delivery, pauses, emphasis on key words, fast but clear. No robotic narration.

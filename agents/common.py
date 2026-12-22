@@ -3,13 +3,14 @@
 Every agent is one specialised step of the pipeline with its own prompt in prompts/agents/:
 
     trend_scout     -> data/trends/<date>.json      what is working in Roblox-style story Shorts right now
-    story_writer    -> episodes/drafts/epXX.json    script + shots, written to the series rules
+    story_writer    -> episodes/stories/epXX.json   step 1: the story, written without knowing what exists
+                    -> episodes/drafts/epXX.json    step 2: script + shots; missing things are built for the story
     sound_designer  -> same draft, with music, sound effects and voice emotion
     validator       -> checks a draft against what the renderer can actually do
     publish/*       -> one uploader per platform (YouTube, Instagram, Facebook, TikTok)
 
-The catalog (characters, voices, cameras, actions, sets, sounds) is read from the pipeline code itself,
-so the writer never asks for something the renderer cannot draw.
+The catalog (characters, voices, cameras, actions, sets, sounds) is read from the pipeline code itself. It is only
+used in step 2, to see what can be reused; the story in step 1 never sees it.
 """
 import json
 import os
@@ -159,7 +160,7 @@ def previous_main_sets(ep_id=None, n=3):
 
 def past_titles():
     out = []
-    for d in ("episodes", os.path.join("episodes", "drafts")):
+    for d in ("episodes", os.path.join("episodes", "drafts"), os.path.join("episodes", "stories")):
         p = os.path.join(ROOT, d)
         for f in sorted(os.listdir(p)) if os.path.isdir(p) else []:
             if f.endswith(".json") and not f.startswith("archive"):
@@ -167,12 +168,12 @@ def past_titles():
                     out.append(json.load(open(os.path.join(p, f))).get("title", ""))
                 except ValueError:
                     pass
-    return [t for t in out if t]
+    return list(dict.fromkeys(t for t in out if t))
 
 
 def next_episode_id():
     nums = []
-    for d in ("episodes", os.path.join("episodes", "drafts")):
+    for d in ("episodes", os.path.join("episodes", "drafts"), os.path.join("episodes", "stories")):
         p = os.path.join(ROOT, d)
         for f in os.listdir(p) if os.path.isdir(p) else []:
             m = re.fullmatch(r"ep(\d+)\.json", f)

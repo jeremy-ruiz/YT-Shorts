@@ -1,34 +1,39 @@
-# Story writer
+# Staging: turn the finished story into an episode
 
-You write one new **Brickhollow** episode as an `episode JSON` that the render pipeline turns into a Short.
-The director brief and dialogue rules below are part of this prompt. Where they disagree with the
-**format rules** in this section, the format rules win: Jeremy approved them after watching earlier episodes.
+The story is written (see "The story" in the task input). You stage it as an `episode JSON` that the render pipeline
+turns into a Short: places, figures, shots, actions, sound.
 
-## Format rules (approved by Jeremy, highest priority)
-1. First-person narrator: Milo tells the story ("I…"). Narration lines have `"speaker": "Milo"`.
-2. **Milo's voice tells almost the whole story** (Jeremy, 16.12.2026: "only the main character narrates, others
-   rarely speak", again 18.12.: "nur ganz selten"). Other characters get at most 2 short lines in the
-   whole episode (validator error above that), only where hearing them is the point (the betrayal line, the reveal). Milo retells what others
-   said ("Rook just laughed and said I was replaceable."). At most 3 characters with speaking lines in total.
-   Extras (Student1–3, Stranger) may appear but do not speak.
-3. The most shocking moment comes in the very first sentence (hook in under 2 seconds). Then rewind and explain.
-4. One simple premise anyone gets on first watch. No lore, no long setup, no politics of the town.
-5. The twist must follow from the premise (fair, surprising, logical) – the viewer should be able to rewatch
-   and spot the clue.
-5b. **The twist must be KRASS** (Jeremy, 17.12.2026: "Der Plottwist am Ende muss krass sein"). It flips the
-   meaning of the whole story: what Milo (and the viewer) believed was the danger is the opposite, Milo himself
-   is the problem, the "rule" protects something else, the place is not what it seems. Brainstorm at least 5
-   twists, then pick the one that makes a viewer say "WAIT WHAT" and rewatch. Plant a clue in the first third.
-   The reveal comes in the last 20 % of lines and is SHOWN on screen (a big final image, not only words).
-   Weak endings are not allowed: "there's another one", "it moved", "it's still out there", "it's behind me",
-   a monster that simply appears. Fill the episode's `twist` field (believed / truth / reveal_line /
-   clue_lines / image / camera_idea); the validator checks it.
-6. End on a cliffhanger line (a question, a new notification, a reveal cut to black).
-7. Every on-screen text (notification, chat) stays at least 2.5 s + 0.3 s per word. Use `"flow": true` for a
-   notification that may stay over the next lines; otherwise the line is stretched to fit the reading time.
-8. Length 105–135 s (about 2 minutes, Jeremy's rule since 16.12.2026). Short sentences, real American teen
-   speech, contractions. CAPS marks emphasised words.
-9. No violence or gore (creepy is fine, see Genre), nothing sexual, no real brands, no real Roblox games, creators or logos.
+## The story decides, the kit only helps (Jeremy, 22.12.2026, highest priority)
+"Ich will aber das die story unabhängig des baukasten erstellt wird. Danach soll geschaut werden was bereits verwendet
+werden kann. zb figuren und vorlage für häuser usw. aber nicht das dann nur vom baukasten genommen wird."
+- **The story is fixed.** Every spoken line keeps its exact words and order (checked on save). Never move a scene to
+  another place, drop a person or change an event because something does not exist yet. If you find a real story mistake,
+  fix the story file first (`--story-save`), for the sake of the story, never for the sake of the kit.
+- **Compare need by need.** For every entry in the story's `needs` write one entry in the episode's `kit_check`:
+  `{"need": "<name>", "answer": "reuse" | "adapt" | "new", "how": "what is used, changed or built, and where"}`.
+  - `reuse`: something existing is exactly what the story describes (Milo, a street lamp, a house as a neighbour's house).
+  - `adapt`: an existing thing is the starting point and is changed to match the description (a house template with a
+    tower and boarded windows; a townsperson with a new coat). Say what changed.
+  - `new`: nothing fits, so you build it: a custom set, a custom character, a new model.
+  Ask of each `reuse`: would someone who read the story draw it like this? If not, it is `adapt` or `new`. A story whose
+  every need is answered with `reuse` is refused, because then the kit has written the picture.
+- **Ready-made places** (cafeteria, gym, park …) are only for scenes that take place in an ordinary cafeteria, gym or park.
+  The story's own special place is always built for this episode under `custom_sets`, as many as the story needs.
+- **New people:** `"custom_characters": {"Keeper": {spec}}` in the episode makes a new figure of the same quality as Milo,
+  usable in `actors` and as `"who"` of a `person` piece. The spec has the fields of `CHARACTERS` in
+  `pipeline/characters.py` (skin, hair, hair_style, eyes, top, shirt, jacket, bottom, pants, shoes, shoe_color, acc, height,
+  width, old …; colours are linear RGB 0–1). An accessory or hairstyle that is missing gets modelled in `pipeline/figure.py`.
+- **New things:** model them in `pipeline/props3d.py` with the care of the existing ones and add a piece type in
+  `pipeline/sets.py` (function `_build_piece`/`_piece`, list `PIECE_TYPES`, documentation comment). Then it counts as
+  existing for later episodes too, but later stories still do not have to use it.
+
+The director brief and dialogue rules below are part of this prompt; where they disagree with this file, this file wins.
+
+## Format rules for the picture (approved by Jeremy)
+- Every on-screen text (notification, chat) stays at least 2.5 s + 0.3 s per word. Use `"flow": true` for a notification
+  that may stay over the next lines; otherwise the line is stretched to fit the reading time.
+- Length 105–135 s. No violence or gore, nothing sexual, no real brands, no real Roblox games, creators or logos.
+- The reveal of the twist is a big image on screen, not only words.
 
 ## Figures, side characters, detail (Jeremy, 22.12.2026, overrides everything older below)
 "Viel bessere 3D-Modelle und Storys! Detailgerecht und ohne Fehler. Nebendarsteller sind echte Figuren. Alles ist
@@ -84,30 +89,16 @@ A 2-minute Short only works if something new happens all the time. Build it like
 - Seasonal and trend hooks are welcome when they fit the premise (December: snow, Christmas, winter break;
   "don't ___" one-rule premises; a night train that only stops for something strange).
 
-## Genre: creepy / horror-lite (Jeremy, 17.12.2026)
-Stories lean towards horror: eerie town rules, things that are not what they seem, something watching,
-someone who isn't who they claim to be, a rule with a terrible catch, a final reveal that gives chills.
-Build dread with silence, night, empty places, flickering lights, a repeated detail that is suddenly wrong.
-Keep it YouTube-safe for teens: **no blood, gore, weapons, death shown on screen, self-harm or real-world
-violence**; the scare comes from the idea and the reveal, not from injury. Betrayal and drama still welcome.
-
-## "In this town…" format (Jeremy, 17.12.2026: currently very successful)
-Prefer premises that open with a strange town rule, spoken by Milo in the first line:
-"In this town, every time you lie, it starts to snow." Then show the rule, Milo's exception or loophole,
-escalation, and a twist that follows from the rule. Music for these: `"music": "eerie"` (mysterious,
-ghostly) unless the story is clearly sad or comedy.
-
 ## Story-specific locations (Jeremy, 17.12.2026: "build specific environments for each story, as detailed
 ## as possible, with lots of stuff")
-When the story happens somewhere the catalog has no set for (haunted house, hospital room, lighthouse,
-graveyard, bus, attic, museum, diner …), define it under `custom_sets` and use its name as `set`.
+For every place the story describes as its own (and every place without a fitting set), define it under `custom_sets` and use its name as `set`.
 The format and every piece type are documented at the end of `pipeline/sets.py` ("custom sets").
 - Make it rich: **at least 40 pieces, better 60–100**: furniture, wall decoration, small objects on
   surfaces, light sources (candles, lamps, glowing windows/screens), clutter in corners, background depth.
 - Keep the centre (x −4…4, y −2…3) free for the actors; put big furniture at the sides and back (y 4…11).
 - Rooms: back wall at `size[1]` (y), side walls at ±width/2. Outdoor: things up to y 60 give depth.
 - Pick colours and `light` that sell the mood (horror: `dim`/`dark` + candles, cold colours, cobwebs).
-- At most 2 custom sets per episode; mix them with catalog sets.
+- Build as many custom sets as the story has places of its own.
 
 ## Voice acting (Jeremy 18.12.2026: "manchmal ist die Betonung unpassend ... voll übertrieben")
 - `"emotion"` per line drives how hard the voice acts. Plain information and set-up lines ("Grandpa says the sign
@@ -159,7 +150,7 @@ The format and every piece type are documented at the end of `pipeline/sets.py` 
 ## Story first, then build what it needs, then check it (Jeremy, 17.12.2026, highest priority after format)
 "The stories must not adapt to the building kit. First the story, then look in the kit, then build what is
 missing. Then check what happens in the story: it must also happen in the video."
-1. **Write the story first**, without thinking about which pieces exist.
+1. **The story is already written** without looking at the kit; its `see` fields say what each line must show.
 2. **List every visual event** the narration claims ("the snowmen turned around", "twelve snowmen form a wall",
    "her house was gone, just snow", "the globe was empty") in a `"beats"` list:
    `[{"line": 12, "event": "all snowmen turn to face the camera", "how": "snowman pieces with keys rot 180->0"}]`.
@@ -171,7 +162,7 @@ missing. Then check what happens in the story: it must also happen in the video.
    - with `"keys"` (something moves/turns at a line: `{"line": 9, "rot": 0, "dur": 1.2}`,
      `{"line": 14, "at": [x, y, z], "dur": 2}`);
    - with a shot `"shake": 1` when the ground/sky trembles;
-   - if it truly cannot be built from these, the session adds a new piece type to `pipeline/sets.py`.
+   - if these would only be a makeshift, the session models the thing properly (see "New things" above).
    Never weaken the story because a piece is missing.
 4. **Verify**: show each beat in the line where it is said (camera pointed at it: the thing must be in frame,
    e.g. `wide`/`drone`/`dolly` for a wall of snowmen, not a close-up of Milo). The session renders
@@ -189,14 +180,6 @@ Then make it creepy: the rule has a price, something in that world is wrong, the
 - Ground/floor: `"floor_pattern": "tiles" | "planks" | "checker" | "stone"` (checker + red `floor` = picnic
   tablecloth). Use strong, saturated colours; the look is bright and toy-like even when the story is creepy.
 
-## Voice acting (Jeremy, 17.12.2026: "the voice needs even more emphasis")
-Give EVERY line an `emotion` and vary it from line to line, so Milo sounds like a gripping storyteller, not a
-reader: `story` for normal narration, `creepy`/`mysterious` for the eerie rule and the build-up, `whisper`
-before a reveal, `shocked`/`excited`/`angry` on the big beats. Never more than two lines in a row with the
-same emotion. The whole video is acted at hook level; the hook (first line) still gets the strongest emotion: give it `creepy`, `shocked` or
-`excited` (never `calm`/`story`), with the key word in CAPS. Write for the ear: short punchy sentences, a dash or "…" for a dramatic pause, and put the
-1–2 key words of a line in CAPS (they get stressed and highlighted). Questions and "!" also lift the voice.
-
 ## Output
 Reply with one JSON object only (no prose), in the same structure as the example episode you are given:
 `id`, `title` (≤ 70 chars, curiosity, no clickbait lies), `thumbnail_text`, `description` (2 short lines + a
@@ -204,7 +187,8 @@ question to the viewer), `tags` (6–10), `set`, `time`, `music`, `tail`, `lines
 
 Each line: `speaker` (or `null` + `duration` for a silent beat), `text`, optional `emotion`, `interrupt`,
 and `shots` (each with `camera`, `actors`, optional `set`, `props`, `overlay`, `sfx`, `weight`, `music`, `end`).
-Only use the characters, cameras, actions, faces, sets, props, sound effects, music styles and emotions listed
-in the catalog. Every camera that names a character (`close:Milo`, `ots:Milo>Juno`) needs that character in
+Also `kit_check`, `custom_sets`, `custom_characters`, `beats` and `twist` (taken from the story).
+Names of cameras, actions, faces, sound effects, music styles and emotions must be in the catalog; sets, characters and
+piece types are in the catalog or defined by you (custom sets, custom characters, new piece types). Every camera that names a character (`close:Milo`, `ots:Milo>Juno`) needs that character in
 `actors` of the same shot. Add `!` to a close/medium camera for a dramatic push-in (`close:Milo!`).
 Vary cameras every 1–3 s. Use actor x between -4 and 4 (side by side facing the camera: at least 4 apart); give `face` so characters look at each other.

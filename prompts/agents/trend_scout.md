@@ -17,8 +17,9 @@ Look for:
 Rules:
 - Base every claim on the data. Quote example titles from the list.
 - Do not copy anyone's story. Ideas must be original Brickhollow stories that use the pattern, not the plot.
-- Every idea must work with: first-person narrator Milo, at most 3 characters (Milo + 2 of Juno, Rook, Theo),
-  places: school hallway, classroom, bedroom, town, park; phone notifications and chats as overlays.
+- Every idea has Milo as first-person narrator and at most 3 speaking characters. Places, people and things are completely
+  free (Jeremy, 22.12.2026: stories must not depend on what already exists in the building kit). Everything can be built.
+  The 5 ideas should play in 5 clearly different worlds.
 
 Answer with one JSON object only:
 

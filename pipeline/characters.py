@@ -72,6 +72,14 @@ CHARACTERS = {  # each one has a signature look so viewers recognise them instan
 CHARACTERS["MiloCopy"] = dict(CHARACTERS["Milo"])
 CHARACTERS["JunoCopy"] = dict(CHARACTERS["Juno"])  # reflections, doubles
 
+
+
+def register_custom(people):
+    """Figures an episode brings along ("custom_characters": {name: spec}), same spec as above; JSON lists become tuples."""
+    for name, spec in (people or {}).items():
+        CHARACTERS[name] = {k: tuple(v) if isinstance(v, list) and k != "acc" else v for k, v in spec.items()}
+
+
 _materials = {}
 
 
