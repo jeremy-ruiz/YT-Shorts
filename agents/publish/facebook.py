@@ -7,7 +7,7 @@ import time
 
 import requests
 
-from agents.publish.common import caption, load, need
+from agents.publish.common import caption, check, load, need
 
 V = os.environ.get("META_API_VERSION", "v25.0")
 GRAPH = f"https://graph.facebook.com/{V}"
@@ -19,17 +19,17 @@ def publish(ep_path, video):
     ep = load(ep_path)
     r = requests.post(f"{GRAPH}/{page}/video_reels", data={"upload_phase": "start", "access_token": token},
                       timeout=60)
-    r.raise_for_status()
+    check(r)
     video_id = r.json()["video_id"]
     size = os.path.getsize(video)
     with open(video, "rb") as f:
         r = requests.post(f"https://rupload.facebook.com/video-upload/{V}/{video_id}", data=f, headers={
             "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)}, timeout=600)
-    r.raise_for_status()
+    check(r)
     r = requests.post(f"{GRAPH}/{page}/video_reels", data={
         "upload_phase": "finish", "video_id": video_id, "video_state": "PUBLISHED",
         "description": caption(ep, 5000), "access_token": token}, timeout=60)
-    r.raise_for_status()
+    check(r)
     for _ in range(18):
         st = requests.get(f"{GRAPH}/{video_id}", params={"fields": "status,permalink_url",
                                                          "access_token": token}, timeout=30).json()

@@ -9,7 +9,7 @@ import time
 
 import requests
 
-from agents.publish.common import caption, load, need
+from agents.publish.common import caption, check, load, need
 
 V = os.environ.get("META_API_VERSION", "v25.0")
 GRAPH = f"https://graph.facebook.com/{V}"
@@ -22,13 +22,13 @@ def publish(ep_path, video):
     r = requests.post(f"{GRAPH}/{ig}/media", data={
         "media_type": "REELS", "upload_type": "resumable", "caption": caption(ep),
         "share_to_feed": "true", "access_token": token}, timeout=60)
-    r.raise_for_status()
+    check(r)
     container = r.json()["id"]
     size = os.path.getsize(video)
     with open(video, "rb") as f:
         r = requests.post(f"https://rupload.facebook.com/ig-api-upload/{V}/{container}", data=f, headers={
             "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)}, timeout=600)
-    r.raise_for_status()
+    check(r)
     for _ in range(30):  # processing usually takes under a minute
         st = requests.get(f"{GRAPH}/{container}", params={"fields": "status_code,status",
                                                           "access_token": token}, timeout=30).json()
@@ -41,7 +41,7 @@ def publish(ep_path, video):
         raise RuntimeError("Instagram processing took too long")
     r = requests.post(f"{GRAPH}/{ig}/media_publish", data={"creation_id": container, "access_token": token},
                       timeout=60)
-    r.raise_for_status()
+    check(r)
     media = r.json()["id"]
     link = requests.get(f"{GRAPH}/{media}", params={"fields": "permalink", "access_token": token},
                         timeout=30).json()

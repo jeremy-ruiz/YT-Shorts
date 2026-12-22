@@ -23,3 +23,10 @@ def need(*names):
 
 class SkipPlatform(Exception):
     """The platform is not set up (no secrets) – skipped, not failed."""
+
+
+def check(r):
+    """raise_for_status, but keep the API's error text (Meta puts the real reason in the body)."""
+    if r.status_code >= 400:
+        raise RuntimeError(f"HTTP {r.status_code} {r.url.split('?')[0]}: {r.text[:500]}")
+    return r
