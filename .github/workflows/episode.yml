@@ -12,6 +12,10 @@ on:
         description: "Upload to YouTube (needs secrets)"
         type: boolean
         default: true
+      preview:
+        description: "Test render from a branch: keep the video on 'renders', do not touch done.txt or the choice issues"
+        type: boolean
+        default: false
   # Daily schedule paused until the next episodes are approved.
 #  schedule:
 #    - cron: "0 9 * * *"  # daily, 10:00 Zurich (winter time)
@@ -204,6 +208,7 @@ jobs:
           git -C /tmp/renders commit -m "Render $ep" || true
           git -C /tmp/renders push origin HEAD:renders
       - name: Mark done
+        if: github.event.inputs.preview != 'true'
         run: |
           git checkout -q main
           git pull -q origin main
@@ -213,7 +218,7 @@ jobs:
   notify:
     # post the video into the choice issue and start the next render of the batch (render-done.yml)
     needs: [pick, assemble]
-    if: always() && needs.pick.outputs.ep != ''
+    if: always() && needs.pick.outputs.ep != '' && github.event.inputs.preview != 'true'
     permissions:
       contents: write
       issues: write

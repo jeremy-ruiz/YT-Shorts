@@ -30,6 +30,36 @@ The director brief and dialogue rules below are part of this prompt. Where they 
    speech, contractions. CAPS marks emphasised words.
 9. No violence or gore (creepy is fine, see Genre), nothing sexual, no real brands, no real Roblox games, creators or logos.
 
+## Figures, side characters, detail (Jeremy, 22.12.2026, overrides everything older below)
+"Viel bessere 3D-Modelle und Storys! Detailgerecht und ohne Fehler. Nebendarsteller sind echte Figuren. Alles ist
+detailgerecht und nicht nur hingerotzt."
+- **Side characters are real characters.** Every episode has 3–5 of them with a name, a job in the plot and one small
+  running detail that pays off (ep18: Mr. Pell's hand on the cocoa tap, the teacher stuck in a laugh, Mom's eyes). Use
+  the named cast (Teacher, Shopkeeper, Mom, Mayor, Bix, Juno, Rook, Ava, Theo …) as `actors`, with `"extra": true` when
+  they are in the picture but should not pull the camera. They act, Milo tells: the line limit for others still holds.
+- **Everybody in the background does something.** In custom sets place people one by one with the piece `person`:
+  `{"type": "person", "who": 0–17 (a townsperson, always the same face) or "Mom", "at": [x, y, z], "rot": 0 = to the
+  camera / 90 = right, "action": "dance", "face": "smile", "talk": true, "holds": "cup"|"donut"|"phone",
+  "acts": [{"line": 12, "t": 0.5, "action": "shock", "rot": 90, "to": [x, y]}]}`. `"to"` makes them walk there.
+  Aim for 10–16 people in a public place, in small groups that look at each other. `"crowd"` adds walkers on a street.
+- `"freeze": [from, to]` on a custom set stops everybody in it. Actions for actors: `freeze` (statue, combine it:
+  `"laugh+freeze"`), `tremble`, `dance`, `clap`, `eat`, `hold`, `reach` (screen-right hand forward), all combinable with `+`.
+  Actor `"emotion"` also takes `look_left`, `look_right` (only the eyes move) and `tear`. `"holds"` works on actors too.
+- **Scale:** a figure is 5.4 high, a door 6.4, a seat 1.2, a table 2.7, a house 17–21 wide and 14 deep (put houses 22 apart),
+  a lamp post 11, a power pole 18, the clock tower 56. Everything in the kit is built to this scale: do not rebuild
+  furniture, houses or street objects from boxes, use the pieces; new things go into `pipeline/props3d.py` with the
+  same care (rounded edges, several materials, small parts), never as a plain box.
+- **Own camera moves:** `"camera": "path", "path": [[0, [x, y, z], [aim x, y, z], lens], [1, …]]`. Use it whenever a preset
+  does not show exactly what the sentence says (a hand, a cup, a clock face). The important thing must fill the frame.
+- **Story logic.** Every strange thing has a reason that the twist explains, including why the town rule exists. Put the
+  clue in the picture as well as in a line, best something the viewer sees all the time without noticing (ep18: the clock
+  tower is missing from the background from the moment everybody freezes). The final image must be readable without sound.
+- **Error check before saving (mandatory).** `python tools/beat_stills.py <draft> /tmp/beats --all`, then look at EVERY shot
+  on the contact sheets and fix until none of these is left: a face hidden, cut off or turned away for no reason; a hand
+  or object the line names is not visible; somebody floats, sits on air, stands inside furniture or another figure;
+  objects overlap; big empty floor or sky; something still there that the story removed; plain boxes. Every `WARN`
+  line the tool prints is a fault to fix.
+
 ## 2-minute episodes: look and pacing (Jeremy, 16.12.2026: "more effort, cool backgrounds that change")
 A 2-minute Short only works if something new happens all the time. Build it like a mini movie:
 - **Acts:** 0–3 s hook (the most shocking moment) → 3–25 s premise and stakes → every 20–30 s a new turn that

@@ -1020,6 +1020,12 @@ def build_suburb(ox, rng, night=False):
 #   faucet (scale; z = spout height) · puddle (r, stretch, color) · drip (w, h, color; z = top) · pancake_stack
 #   (scale, count) · mini_town (r, count; z = surface height) · plate (scale) · giant_cup (scale) · flower (h)
 #   balloon (z = height) · mushroom (scale) · well · bench · sign (text)
+#   look v5: window (w, h, lit; "view": "night" = seen from inside, with curtains) · clock (r, hour) · chair · stool ·
+#   nightstand · grandfather_clock (hour) · workbench · desk_stuff (z = table top) · plant · rug (size) · frame (w, h, kind:
+#   hills/rocket/planet/stripes) · cup · donut · party_hat · clock_wall (size) · hydrant · bike · bin · power_pole · bus_stop ·
+#   string_lights ("to": [x,y,z], sag) · banner (text, w) · snow_heap (size) · stall (goods: cocoa/donuts/toys) · stage (w, text) ·
+#   xmas_tree (scale) · cocoa_urn · cocoa_spill · clock_tower (hour, snow) · tower_hole · footprint ·
+#   tower_walker (walks on "keys": at, rot, lean, crouch, dur) · person (see _person). "snow": true on house, pine, bench, bush.
 PIECE_TYPES = ["box", "glow", "cylinder", "sphere", "text", "point_light", "house", "tree", "pine", "palm",
                "car", "school_desk", "desk", "bed", "shelf", "lamp_post", "clock", "window", "door", "fence",
                "bush", "rock", "crate", "table", "sofa", "tv", "fireplace", "grave", "candle", "pumpkin", "cobweb",

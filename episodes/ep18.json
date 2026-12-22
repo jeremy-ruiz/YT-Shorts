@@ -3573,7 +3573,8 @@
       }
      },
      "set": "new_year_square",
-     "amb": "amb_wind"
+     "amb": "amb_wind",
+     "music": "stop"
     },
     {
      "camera": "path",
