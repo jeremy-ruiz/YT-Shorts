@@ -1,0 +1,4660 @@
+{
+ "id": "ep18",
+ "title": "In this town, everyone FREEZES at midnight on New Year's Eve 🕛",
+ "thumbnail_text": "DON'T MOVE",
+ "description": "Every New Year's Eve the clock strikes thirteen and the whole town freezes. I thought it was the best night of my life.\n\nNew Brickhollow story every day. Could YOU hold still?",
+ "tags": [
+  "brickhollow",
+  "story",
+  "animation",
+  "in this town",
+  "new year",
+  "creepy",
+  "plot twist",
+  "midnight"
+ ],
+ "set": "new_year_square",
+ "time": "night",
+ "music": "eerie",
+ "tail": 1.6,
+ "beats": [
+  {
+   "line": 0,
+   "event": "frozen crowd on the square under the clock tower",
+   "how": "establish + path, freeze [0,1]"
+  },
+  {
+   "line": 3,
+   "event": "Mom locks the window",
+   "how": "Mom reach at the bedroom window"
+  },
+  {
+   "line": 5,
+   "event": "Bix warns: be a statue",
+   "how": "workshop, ots"
+  },
+  {
+   "line": 6,
+   "event": "the clock tower over the square",
+   "how": "path aimed at the tower face"
+  },
+  {
+   "line": 8,
+   "event": "Milo sneaks through the snow",
+   "how": "snow_town walk"
+  },
+  {
+   "line": 9,
+   "event": "party: everybody dances",
+   "how": "crane, 16 persons + 5 named"
+  },
+  {
+   "line": 10,
+   "event": "Mr. Pell pours cocoa, teacher laughs",
+   "how": "cocoa_urn, Teacher laugh"
+  },
+  {
+   "line": 12,
+   "event": "all look at the tower clock",
+   "how": "path up to the tower"
+  },
+  {
+   "line": 14,
+   "event": "everybody frozen, tower missing in the background",
+   "how": "freeze, tower show ends"
+  },
+  {
+   "line": 15,
+   "event": "cocoa runs over the cup",
+   "how": "cocoa_spill"
+  },
+  {
+   "line": 18,
+   "event": "donut, party hat on the Mayor",
+   "how": "holds donut, party_hat"
+  },
+  {
+   "line": 20,
+   "event": "Mr. Pell's hand shakes",
+   "how": "freeze+tremble"
+  },
+  {
+   "line": 21,
+   "event": "teacher cries",
+   "how": "emotion tear"
+  },
+  {
+   "line": 22,
+   "event": "Mom's eyes follow Milo",
+   "how": "look_left / look_right"
+  },
+  {
+   "line": 26,
+   "event": "hole where the tower stood",
+   "how": "tower_hole"
+  },
+  {
+   "line": 27,
+   "event": "giant footprints lead to Milo",
+   "how": "footprints"
+  },
+  {
+   "line": 29,
+   "event": "the tower stands behind Milo",
+   "how": "pull back, tower_walker"
+  },
+  {
+   "line": 30,
+   "event": "the clock face bends down over him",
+   "how": "lean 76"
+  },
+  {
+   "line": 31,
+   "event": "it turns away",
+   "how": "keys rot"
+  },
+  {
+   "line": 32,
+   "event": "phone buzzes, it snaps back",
+   "how": "notification, keys"
+  }
+ ],
+ "twist": {
+  "believed": "the town freezes by magic at midnight and Milo is the only one free to have fun",
+  "truth": "nobody is frozen: they all hold perfectly still because the clock tower walks at the thirteenth strike and takes whoever moves, and Milo has been dancing in front of it all night",
+  "reveal_line": 29,
+  "clue_lines": [
+   5,
+   6,
+   3
+  ],
+  "image": "pull back from Milo's face: the clock tower stands behind him on iron legs and bends down over him",
+  "camera_idea": "the tower is in the background of every early shot; after the thirteenth strike it is silently missing from all of them. The last move pulls back from Milo's face and finds it, right behind him."
+ },
+ "custom_sets": {
+  "new_year_square": {
+   "kind": "outdoor",
+   "time": "night",
+   "backdrop": "snow",
+   "floor": [
+    0.86,
+    0.9,
+    0.97
+   ],
+   "dressing": false,
+   "crowd": 0,
+   "moon": true,
+   "freeze": [
+    [
+     0,
+     1
+    ],
+    [
+     14,
+     null
+    ]
+   ],
+   "pieces": [
+    {
+     "type": "stage",
+     "w": 12,
+     "text": "HAPPY NEW YEAR",
+     "at": [
+      -8,
+      15
+     ]
+    },
+    {
+     "type": "clock_tower",
+     "snow": true,
+     "hour": 11.98,
+     "show": [
+      6,
+      13
+     ],
+     "at": [
+      9,
+      32
+     ]
+    },
+    {
+     "type": "tower_hole",
+     "show": [
+      14,
+      null
+     ],
+     "at": [
+      9,
+      32
+     ]
+    },
+    {
+     "type": "xmas_tree",
+     "scale": 1.0,
+     "at": [
+      -20,
+      14
+     ]
+    },
+    {
+     "type": "stall",
+     "rot": -22,
+     "goods": "donuts",
+     "at": [
+      14.5,
+      7.5
+     ]
+    },
+    {
+     "type": "stall",
+     "rot": 24,
+     "goods": "toys",
+     "at": [
+      -15.5,
+      6.5
+     ]
+    },
+    {
+     "type": "stall",
+     "rot": -20,
+     "goods": "cocoa",
+     "at": [
+      21,
+      14
+     ]
+    },
+    {
+     "type": "cocoa_urn",
+     "at": [
+      6.9,
+      2.6
+     ]
+    },
+    {
+     "type": "cocoa_spill",
+     "show": [
+      14,
+      null
+     ],
+     "at": [
+      6.9,
+      2.6
+     ]
+    },
+    {
+     "type": "party_hat",
+     "show": [
+      18,
+      null
+     ],
+     "at": [
+      -9.0,
+      3.4,
+      6.55
+     ]
+    },
+    {
+     "type": "string_lights",
+     "to": [
+      -13.5,
+      9,
+      12
+     ],
+     "sag": 1.4,
+     "at": [
+      -22,
+      4.5,
+      11
+     ]
+    },
+    {
+     "type": "string_lights",
+     "to": [
+      12.5,
+      8.5,
+      11
+     ],
+     "sag": 1.4,
+     "at": [
+      -3,
+      12.5,
+      12.4
+     ]
+    },
+    {
+     "type": "string_lights",
+     "to": [
+      24,
+      9,
+      11.5
+     ],
+     "sag": 1.4,
+     "at": [
+      12.5,
+      8.5,
+      11
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "power": 700,
+     "at": [
+      -13.5,
+      9
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "power": 700,
+     "at": [
+      12.5,
+      9.6
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "power": 700,
+     "at": [
+      -23.5,
+      4.5
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "power": 700,
+     "at": [
+      24,
+      9.5
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      18.5,
+      2.2
+     ]
+    },
+    {
+     "type": "snowman",
+     "scale": 0.8,
+     "at": [
+      -19.5,
+      2.0
+     ]
+    },
+    {
+     "type": "snow_heap",
+     "size": 0.9,
+     "at": [
+      -12,
+      1.5
+     ]
+    },
+    {
+     "type": "snow_heap",
+     "size": 1.1,
+     "at": [
+      17,
+      4.5
+     ]
+    },
+    {
+     "type": "snow_heap",
+     "size": 1.4,
+     "at": [
+      -23,
+      8
+     ]
+    },
+    {
+     "type": "snow_heap",
+     "size": 1.2,
+     "at": [
+      12,
+      13
+     ]
+    },
+    {
+     "type": "snow_heap",
+     "size": 1.2,
+     "at": [
+      24,
+      5
+     ]
+    },
+    {
+     "type": "snow_heap",
+     "size": 1.5,
+     "at": [
+      -3,
+      20
+     ]
+    },
+    {
+     "type": "bench",
+     "rot": -30,
+     "snow": true,
+     "at": [
+      12.2,
+      3.6
+     ]
+    },
+    {
+     "type": "bench",
+     "rot": 25,
+     "snow": true,
+     "at": [
+      -14,
+      2.6
+     ]
+    },
+    {
+     "type": "crate",
+     "size": 1.6,
+     "at": [
+      18.8,
+      9
+     ]
+    },
+    {
+     "type": "crate",
+     "size": 1.3,
+     "at": [
+      18.9,
+      10.8
+     ]
+    },
+    {
+     "type": "bin",
+     "at": [
+      -11.6,
+      6.8
+     ]
+    },
+    {
+     "type": "hydrant",
+     "at": [
+      20.5,
+      4
+     ]
+    },
+    {
+     "type": "bike",
+     "rot": 12,
+     "at": [
+      -17.5,
+      1.0
+     ]
+    },
+    {
+     "type": "pine",
+     "scale": 1.2,
+     "snow": true,
+     "at": [
+      26,
+      18
+     ]
+    },
+    {
+     "type": "pine",
+     "scale": 1.3,
+     "snow": true,
+     "at": [
+      -27,
+      10
+     ]
+    },
+    {
+     "type": "pine",
+     "scale": 1.1,
+     "snow": true,
+     "at": [
+      20,
+      22
+     ]
+    },
+    {
+     "type": "balloon",
+     "color": [
+      0.75,
+      0.05,
+      0.08
+     ],
+     "at": [
+      -14.3,
+      11,
+      9
+     ]
+    },
+    {
+     "type": "balloon",
+     "color": [
+      0.05,
+      0.2,
+      0.7
+     ],
+     "at": [
+      -1.2,
+      11,
+      9.5
+     ]
+    },
+    {
+     "type": "balloon",
+     "color": [
+      0.8,
+      0.5,
+      0.05
+     ],
+     "at": [
+      16.8,
+      5.2,
+      8.5
+     ]
+    },
+    {
+     "type": "house",
+     "lit": true,
+     "snow": true,
+     "at": [
+      -26.0,
+      50
+     ]
+    },
+    {
+     "type": "house",
+     "lit": true,
+     "snow": true,
+     "at": [
+      -9.0,
+      50
+     ]
+    },
+    {
+     "type": "house",
+     "lit": true,
+     "snow": true,
+     "at": [
+      9.5,
+      50
+     ]
+    },
+    {
+     "type": "house",
+     "lit": true,
+     "snow": true,
+     "at": [
+      27.0,
+      50
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "power": 900,
+     "at": [
+      -11,
+      -9.5
+     ]
+    },
+    {
+     "type": "pine",
+     "scale": 1.0,
+     "snow": true,
+     "at": [
+      -15,
+      -13
+     ]
+    },
+    {
+     "type": "pine",
+     "scale": 1.25,
+     "snow": true,
+     "at": [
+      -19,
+      -7.5
+     ]
+    },
+    {
+     "type": "snow_heap",
+     "size": 1.0,
+     "at": [
+      -8.6,
+      -9
+     ]
+    },
+    {
+     "type": "snow_heap",
+     "size": 1.3,
+     "at": [
+      -9.6,
+      -13.5
+     ]
+    },
+    {
+     "type": "snow_heap",
+     "size": 0.9,
+     "at": [
+      -12.5,
+      -5
+     ]
+    },
+    {
+     "type": "bush",
+     "size": 1.8,
+     "snow": true,
+     "at": [
+      -14.5,
+      -8
+     ]
+    },
+    {
+     "type": "bench",
+     "rot": 60,
+     "snow": true,
+     "at": [
+      -14,
+      -4.5
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "power": 900,
+     "at": [
+      11,
+      -9.5
+     ]
+    },
+    {
+     "type": "pine",
+     "scale": 1.0,
+     "snow": true,
+     "at": [
+      15,
+      -13
+     ]
+    },
+    {
+     "type": "pine",
+     "scale": 1.25,
+     "snow": true,
+     "at": [
+      19,
+      -7.5
+     ]
+    },
+    {
+     "type": "snow_heap",
+     "size": 1.0,
+     "at": [
+      8.6,
+      -9
+     ]
+    },
+    {
+     "type": "snow_heap",
+     "size": 1.3,
+     "at": [
+      9.6,
+      -13.5
+     ]
+    },
+    {
+     "type": "snow_heap",
+     "size": 0.9,
+     "at": [
+      12.5,
+      -5
+     ]
+    },
+    {
+     "type": "bush",
+     "size": 1.8,
+     "snow": true,
+     "at": [
+      14.5,
+      -8
+     ]
+    },
+    {
+     "type": "bench",
+     "rot": -60,
+     "snow": true,
+     "at": [
+      14,
+      -4.5
+     ]
+    },
+    {
+     "type": "person",
+     "who": 0,
+     "rot": 20,
+     "action": "dance",
+     "face": "smile",
+     "talk": false,
+     "at": [
+      -2.2,
+      8.6,
+      0
+     ],
+     "acts": [
+      {
+       "line": 20,
+       "face": "tear",
+       "action": "dance"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": 1,
+     "rot": 60,
+     "action": "clap",
+     "face": "smile",
+     "talk": false,
+     "at": [
+      -6.4,
+      7.6,
+      0
+     ],
+     "acts": [
+      {
+       "line": 20,
+       "face": "nervous",
+       "action": "clap"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": 2,
+     "rot": 35,
+     "action": "wave",
+     "face": "smile",
+     "talk": false,
+     "at": [
+      -10.6,
+      8.0,
+      0
+     ],
+     "acts": [
+      {
+       "line": 20,
+       "face": "nervous",
+       "action": "wave"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": 4,
+     "rot": 0,
+     "action": "dance",
+     "face": "laugh",
+     "talk": false,
+     "at": [
+      1.5,
+      12.5,
+      0
+     ],
+     "acts": [
+      {
+       "line": 20,
+       "face": "tear",
+       "action": "dance"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": 5,
+     "rot": -30,
+     "action": "hold",
+     "face": "smile",
+     "talk": false,
+     "at": [
+      9.6,
+      6.4,
+      0
+     ],
+     "holds": "cup",
+     "acts": [
+      {
+       "line": 20,
+       "face": "nervous",
+       "action": "hold"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": 6,
+     "rot": -65,
+     "action": "talk",
+     "face": "smile",
+     "talk": true,
+     "at": [
+      11.4,
+      0.2,
+      0
+     ],
+     "holds": "donut",
+     "acts": [
+      {
+       "line": 20,
+       "face": "nervous",
+       "action": "talk"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": 7,
+     "rot": 70,
+     "action": "talk",
+     "face": "smile",
+     "talk": true,
+     "at": [
+      -12.4,
+      4.4,
+      0
+     ],
+     "holds": "cup",
+     "acts": [
+      {
+       "line": 20,
+       "face": "tear",
+       "action": "talk"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": 8,
+     "rot": -80,
+     "action": "eat",
+     "face": "neutral",
+     "talk": false,
+     "at": [
+      15.8,
+      3.6,
+      0
+     ],
+     "holds": "donut",
+     "acts": [
+      {
+       "line": 20,
+       "face": "nervous",
+       "action": "eat"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": 9,
+     "rot": 200,
+     "action": "point",
+     "face": "smile",
+     "talk": false,
+     "at": [
+      -16.8,
+      3.2,
+      0
+     ],
+     "acts": [
+      {
+       "line": 20,
+       "face": "nervous",
+       "action": "point"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": 10,
+     "rot": -30,
+     "action": "dance",
+     "face": "smile",
+     "talk": false,
+     "at": [
+      13.2,
+      11.8,
+      0
+     ],
+     "acts": [
+      {
+       "line": 20,
+       "face": "tear",
+       "action": "dance"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": 11,
+     "rot": -20,
+     "action": "laugh",
+     "face": "laugh",
+     "talk": false,
+     "at": [
+      -4.4,
+      5.6,
+      0
+     ],
+     "acts": [
+      {
+       "line": 20,
+       "face": "nervous",
+       "action": "laugh"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": 12,
+     "rot": 150,
+     "action": "reach",
+     "face": "smile",
+     "talk": false,
+     "at": [
+      18.0,
+      6.8,
+      0
+     ],
+     "acts": [
+      {
+       "line": 20,
+       "face": "nervous",
+       "action": "reach"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": 13,
+     "rot": 40,
+     "action": "look_up",
+     "face": "smile",
+     "talk": false,
+     "at": [
+      -20.5,
+      7.0,
+      0
+     ],
+     "acts": [
+      {
+       "line": 20,
+       "face": "tear",
+       "action": "look_up"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": 14,
+     "rot": -50,
+     "action": "wave",
+     "face": "smile",
+     "talk": false,
+     "at": [
+      22,
+      3.5,
+      0
+     ],
+     "acts": [
+      {
+       "line": 20,
+       "face": "nervous",
+       "action": "wave"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": 15,
+     "rot": -65,
+     "action": "talk",
+     "face": "smile",
+     "talk": true,
+     "at": [
+      -8.8,
+      5.9,
+      0
+     ],
+     "holds": "cup",
+     "acts": [
+      {
+       "line": 20,
+       "face": "nervous",
+       "action": "talk"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": 16,
+     "rot": 0,
+     "action": "clap",
+     "face": "smile",
+     "talk": false,
+     "at": [
+      -10.4,
+      12.8,
+      1.76
+     ],
+     "acts": [
+      {
+       "line": 20,
+       "face": "tear",
+       "action": "clap"
+      }
+     ]
+    },
+    {
+     "type": "footprint",
+     "rot": 8,
+     "show": [
+      26,
+      null
+     ],
+     "scale": 0.95,
+     "at": [
+      10.8,
+      22.4
+     ]
+    },
+    {
+     "type": "footprint",
+     "rot": 6,
+     "show": [
+      26,
+      null
+     ],
+     "scale": 0.95,
+     "at": [
+      5.6,
+      17.4
+     ]
+    },
+    {
+     "type": "footprint",
+     "rot": 14,
+     "show": [
+      26,
+      null
+     ],
+     "scale": 0.95,
+     "at": [
+      9.0,
+      13.0
+     ]
+    },
+    {
+     "type": "footprint",
+     "rot": 10,
+     "show": [
+      26,
+      null
+     ],
+     "scale": 0.95,
+     "at": [
+      3.9,
+      8.6
+     ]
+    },
+    {
+     "type": "tower_walker",
+     "hour": 1.0,
+     "show": [
+      29,
+      null
+     ],
+     "keys": [
+      {
+       "line": 29,
+       "t": 0.35,
+       "lean": 14,
+       "crouch": 0.1,
+       "dur": 1.4
+      },
+      {
+       "line": 30,
+       "t": 0,
+       "lean": 76,
+       "crouch": 0.85,
+       "dur": 2.2
+      },
+      {
+       "line": 31,
+       "t": 0.5,
+       "lean": 16,
+       "crouch": 0.15,
+       "rot": 38,
+       "dur": 2.2
+      },
+      {
+       "line": 32,
+       "t": 0.5,
+       "lean": 76,
+       "crouch": 0.85,
+       "rot": 0,
+       "dur": 0.45
+      }
+     ],
+     "at": [
+      3.0,
+      25.5
+     ]
+    }
+   ]
+  },
+  "clock_workshop": {
+   "kind": "room",
+   "size": [
+    22,
+    11,
+    11
+   ],
+   "wall": [
+    0.22,
+    0.1,
+    0.055
+   ],
+   "floor": [
+    0.26,
+    0.13,
+    0.06
+   ],
+   "floor_pattern": "planks",
+   "light": "dim",
+   "pieces": [
+    {
+     "type": "workbench",
+     "at": [
+      5.2,
+      8.4
+     ]
+    },
+    {
+     "type": "stool",
+     "at": [
+      5.2,
+      5.6
+     ]
+    },
+    {
+     "type": "grandfather_clock",
+     "hour": 11.9,
+     "at": [
+      -8.8,
+      9.9
+     ]
+    },
+    {
+     "type": "grandfather_clock",
+     "hour": 8.3,
+     "at": [
+      -6.0,
+      10.0
+     ]
+    },
+    {
+     "type": "grandfather_clock",
+     "hour": 3.2,
+     "at": [
+      9.6,
+      10.0
+     ]
+    },
+    {
+     "type": "clock_wall",
+     "size": [
+      8.4,
+      5.4
+     ],
+     "at": [
+      -0.8,
+      10.85,
+      7.6
+     ]
+    },
+    {
+     "type": "window",
+     "view": "night",
+     "w": 4.2,
+     "h": 3.4,
+     "snow": true,
+     "at": [
+      5.2,
+      10.8,
+      7.2
+     ]
+    },
+    {
+     "type": "fireplace",
+     "rot": 90,
+     "at": [
+      -9.6,
+      3.2
+     ]
+    },
+    {
+     "type": "rug",
+     "size": [
+      9,
+      5.4
+     ],
+     "color": [
+      0.4,
+      0.07,
+      0.05
+     ],
+     "at": [
+      -1,
+      1.4
+     ]
+    },
+    {
+     "type": "shelf",
+     "rot": -90,
+     "w": 3.6,
+     "h": 7.4,
+     "at": [
+      10.2,
+      5.6
+     ]
+    },
+    {
+     "type": "table",
+     "size": [
+      4.0,
+      1.8
+     ],
+     "at": [
+      -1.6,
+      9.3
+     ]
+    },
+    {
+     "type": "candle",
+     "at": [
+      -2.9,
+      9.3,
+      2.72
+     ]
+    },
+    {
+     "type": "candle",
+     "at": [
+      0.0,
+      9.2,
+      2.72
+     ]
+    },
+    {
+     "type": "crate",
+     "size": 1.5,
+     "at": [
+      9.4,
+      2.2
+     ]
+    },
+    {
+     "type": "crate",
+     "size": 1.1,
+     "at": [
+      9.3,
+      2.3,
+      1.5
+     ]
+    },
+    {
+     "type": "plant",
+     "scale": 0.8,
+     "at": [
+      -4.2,
+      9.7
+     ]
+    },
+    {
+     "type": "cobweb",
+     "at": [
+      -10.4,
+      10.7,
+      10
+     ]
+    },
+    {
+     "type": "cobweb",
+     "at": [
+      10.2,
+      10.7,
+      10.1
+     ]
+    },
+    {
+     "type": "chair",
+     "rot": 40,
+     "color": [
+      0.25,
+      0.06,
+      0.04
+     ],
+     "at": [
+      -7.2,
+      6.4
+     ]
+    },
+    {
+     "type": "frame",
+     "rot": 90,
+     "kind": "planet",
+     "at": [
+      -10.9,
+      7.4,
+      7.2
+     ]
+    },
+    {
+     "type": "cup",
+     "at": [
+      -1.2,
+      9.0,
+      2.72
+     ]
+    },
+    {
+     "type": "bucket",
+     "scale": 0.7,
+     "full": false,
+     "at": [
+      8.4,
+      -0.6,
+      0
+     ]
+    },
+    {
+     "type": "nightstand",
+     "at": [
+      -10.0,
+      8.0
+     ]
+    },
+    {
+     "type": "clock",
+     "rot": -90,
+     "r": 0.5,
+     "hour": 2.0,
+     "at": [
+      10.85,
+      -3.0,
+      8.3
+     ]
+    },
+    {
+     "type": "clock",
+     "rot": -90,
+     "r": 0.8,
+     "hour": 3.7,
+     "at": [
+      10.85,
+      -1.25,
+      8.8
+     ]
+    },
+    {
+     "type": "clock",
+     "rot": -90,
+     "r": 0.6,
+     "hour": 5.4,
+     "at": [
+      10.85,
+      0.5,
+      8.3
+     ]
+    },
+    {
+     "type": "clock",
+     "rot": -90,
+     "r": 0.7,
+     "hour": 7.1,
+     "at": [
+      10.85,
+      2.25,
+      8.8
+     ]
+    },
+    {
+     "type": "clock",
+     "rot": -90,
+     "r": 0.5,
+     "hour": 8.8,
+     "at": [
+      10.85,
+      4.0,
+      8.3
+     ]
+    },
+    {
+     "type": "clock",
+     "rot": 90,
+     "r": 0.6,
+     "hour": 1.0,
+     "at": [
+      -10.85,
+      -4.0,
+      8.0
+     ]
+    },
+    {
+     "type": "clock",
+     "rot": 90,
+     "r": 0.8,
+     "hour": 3.3,
+     "at": [
+      -10.85,
+      -2.3,
+      8.6
+     ]
+    },
+    {
+     "type": "clock",
+     "rot": 90,
+     "r": 0.5,
+     "hour": 5.6,
+     "at": [
+      -10.85,
+      -0.6000000000000001,
+      8.0
+     ]
+    },
+    {
+     "type": "clock",
+     "rot": 90,
+     "r": 0.7,
+     "hour": 7.8999999999999995,
+     "at": [
+      -10.85,
+      1.0999999999999996,
+      8.6
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 0.22,
+     "h": 0.09,
+     "color": [
+      0.8,
+      0.5,
+      0.12
+     ],
+     "at": [
+      -2.6,
+      9.0,
+      2.86
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 0.27,
+     "h": 0.09,
+     "color": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "at": [
+      -2.05,
+      9.3,
+      2.86
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 0.32,
+     "h": 0.09,
+     "color": [
+      0.8,
+      0.5,
+      0.12
+     ],
+     "at": [
+      -1.5,
+      9.0,
+      2.86
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 0.22,
+     "h": 0.09,
+     "color": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "at": [
+      -0.95,
+      9.3,
+      2.86
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 0.27,
+     "h": 0.09,
+     "color": [
+      0.8,
+      0.5,
+      0.12
+     ],
+     "at": [
+      -0.3999999999999999,
+      9.0,
+      2.86
+     ]
+    },
+    {
+     "type": "cylinder",
+     "r": 0.32,
+     "h": 0.09,
+     "color": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "at": [
+      0.1499999999999999,
+      9.3,
+      2.86
+     ]
+    },
+    {
+     "type": "point_light",
+     "power": 260,
+     "color": [
+      1,
+      0.72,
+      0.42
+     ],
+     "at": [
+      -3.2,
+      1,
+      8.6
+     ]
+    },
+    {
+     "type": "point_light",
+     "power": 260,
+     "color": [
+      1,
+      0.72,
+      0.42
+     ],
+     "at": [
+      3.4,
+      1,
+      8.6
+     ]
+    }
+   ]
+  }
+ },
+ "lines": [
+  {
+   "speaker": "Milo",
+   "text": "In this town, everybody FREEZES at midnight on New Year's Eve.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "camera": "establish",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind",
+     "weight": 1.3
+    },
+    {
+     "camera": "path",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind",
+     "sfx": [
+      [
+       "clock_creepy",
+       0.1,
+       0.35
+      ]
+     ],
+     "path": [
+      [
+       0,
+       [
+        -1,
+        -15,
+        5
+       ],
+       [
+        0,
+        6,
+        5
+       ],
+       27
+      ],
+      [
+       1,
+       [
+        0,
+        -11,
+        4.8
+       ],
+       [
+        0,
+        6,
+        4.6
+       ],
+       27
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The clock strikes, and the whole square just stops. Like statues.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "camera": "medium:Teacher",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind"
+    },
+    {
+     "camera": "path",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind",
+     "path": [
+      [
+       0,
+       [
+        4.2,
+        -5.5,
+        5.0
+       ],
+       [
+        6.1,
+        4,
+        4.0
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        4.8,
+        -4.8,
+        5.2
+       ],
+       [
+        6.1,
+        4,
+        4.0
+       ],
+       36
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "That's why every kid here has one rule. Be asleep BEFORE midnight.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "wide",
+     "set": "bedroom",
+     "amb": "amb_room",
+     "actors": {
+      "Mom": {
+       "x": -1.2,
+       "y": 1.5,
+       "action": "point",
+       "face": "right"
+      },
+      "Milo": {
+       "x": 4.6,
+       "y": 5.2,
+       "action": "sit+look_up",
+       "face": "left"
+      }
+     }
+    },
+    {
+     "camera": "ots:Mom>Milo",
+     "set": "bedroom",
+     "amb": "amb_room",
+     "actors": {
+      "Mom": {
+       "x": -1.2,
+       "y": 1.5,
+       "action": "cross",
+       "face": "right"
+      },
+      "Milo": {
+       "x": 4.6,
+       "y": 5.2,
+       "action": "sit+sad",
+       "face": "left"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Mom never told me why. She just locked my window and checked it twice.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        1.5,
+        -4.5,
+        5.2
+       ],
+       [
+        -4.6,
+        8,
+        5
+       ],
+       32
+      ],
+      [
+       1,
+       [
+        0.3,
+        -2.8,
+        5.2
+       ],
+       [
+        -4.8,
+        8,
+        5
+       ],
+       34
+      ]
+     ],
+     "set": "bedroom",
+     "amb": "amb_room",
+     "actors": {
+      "Mom": {
+       "x": -5.0,
+       "y": 8.3,
+       "action": "reach",
+       "face": "away"
+      },
+      "Milo": {
+       "x": 4.6,
+       "y": 5.2,
+       "action": "sit",
+       "face": "left",
+       "extra": true
+      }
+     },
+     "sfx": [
+      [
+       "door_lock",
+       0.8,
+       0.35
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I asked Grandpa Bix. He fixes every clock in this town.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "wide",
+     "set": "clock_workshop",
+     "amb": "clock",
+     "actors": {
+      "Bix": {
+       "x": 1.2,
+       "y": 2.0,
+       "action": "idle",
+       "face": "left"
+      },
+      "Milo": {
+       "x": -3.2,
+       "y": 1.0,
+       "action": "talk",
+       "face": "right"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "He said, if you ever hear a THIRTEENTH strike, you be a statue, kid.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "ots:Milo>Bix",
+     "set": "clock_workshop",
+     "amb": "clock",
+     "actors": {
+      "Bix": {
+       "x": 1.2,
+       "y": 2.0,
+       "action": "whisper",
+       "face": "left"
+      },
+      "Milo": {
+       "x": -3.2,
+       "y": 1.0,
+       "action": "idle",
+       "face": "right"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then he looked up at the clock tower and said, she gets restless in winter.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "camera": "medium:Bix",
+     "set": "clock_workshop",
+     "amb": "clock",
+     "actors": {
+      "Bix": {
+       "x": 1.2,
+       "y": 2.0,
+       "action": "look_up+think",
+       "face": "left"
+      },
+      "Milo": {
+       "x": -3.2,
+       "y": 1.0,
+       "action": "idle",
+       "face": "right"
+      }
+     }
+    },
+    {
+     "camera": "path",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh",
+       "face": "right"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "dance",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind",
+     "sfx": [
+      [
+       "clock_creepy",
+       0.2,
+       0.3
+      ]
+     ],
+     "path": [
+      [
+       0,
+       [
+        0,
+        -8,
+        5
+       ],
+       [
+        8,
+        32,
+        24
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        1,
+        -6,
+        6
+       ],
+       [
+        8.6,
+        32,
+        29
+       ],
+       34
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "She? It's a building. I figured he was just being Grandpa.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "close:Milo",
+     "set": "clock_workshop",
+     "amb": "clock",
+     "actors": {
+      "Milo": {
+       "x": -3.2,
+       "y": 1.0,
+       "action": "smirk",
+       "face": "front"
+      },
+      "Bix": {
+       "x": 1.2,
+       "y": 2.0,
+       "action": "idle",
+       "face": "left",
+       "extra": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So this year, I climbed out the bathroom window.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "dolly",
+     "set": "snow_town",
+     "amb": "amb_wind",
+     "actors": {
+      "Milo": {
+       "x": -5,
+       "y": -0.4,
+       "action": "walk",
+       "face": "right",
+       "to": 4
+      }
+     },
+     "sfx": [
+      [
+       "steps_snow",
+       0.1,
+       0.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And the whole town was out there, partying without us!",
+   "emotion": "excited",
+   "shots": [
+    {
+     "camera": "crane",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh",
+       "face": "right"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "dance",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      },
+      "Milo": {
+       "x": 0,
+       "y": -3.5,
+       "action": "shock",
+       "face": "away"
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_city",
+     "weight": 1.2
+    },
+    {
+     "camera": "close:Milo",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh",
+       "face": "right"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "dance",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      },
+      "Milo": {
+       "x": 0,
+       "y": -3.0,
+       "action": "shock",
+       "face": "front"
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_city"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Mr. Pell was pouring cocoa. My teacher was actually LAUGHING.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh",
+       "face": "right"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "dance",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_city",
+     "path": [
+      [
+       0,
+       [
+        4.2,
+        -5.0,
+        5.0
+       ],
+       [
+        6.1,
+        4,
+        4.0
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        4.8,
+        -4.6,
+        5.2
+       ],
+       [
+        6.1,
+        4,
+        4.0
+       ],
+       34
+      ]
+     ]
+    },
+    {
+     "camera": "medium:Teacher",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh",
+       "face": "right"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "dance",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_city"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Even Juno snuck out. She was up on the stage, dancing.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh",
+       "face": "right"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "dance",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_city",
+     "path": [
+      [
+       0,
+       [
+        -5.6,
+        3.2,
+        7.6
+       ],
+       [
+        -7.5,
+        12.6,
+        5.6
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        -6.4,
+        4.6,
+        7.2
+       ],
+       [
+        -7.5,
+        12.6,
+        5.7
+       ],
+       36
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Ten. Nine. Eight. Everybody counted down with the big clock.",
+   "emotion": "excited",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "look_up",
+       "face": "away"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "look_up",
+       "face": "away",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "look_up",
+       "face": "away",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      },
+      "Milo": {
+       "x": 0,
+       "y": -1,
+       "action": "look_up",
+       "face": "away"
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_city",
+     "path": [
+      [
+       0,
+       [
+        0,
+        -13,
+        4.5
+       ],
+       [
+        5,
+        20,
+        13
+       ],
+       26
+      ],
+      [
+       1,
+       [
+        1,
+        -10,
+        4.8
+       ],
+       [
+        7,
+        28,
+        21
+       ],
+       28
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "It struck twelve times. And then... it struck once more.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh",
+       "face": "right"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "dance",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind",
+     "sfx": [
+      [
+       "clock_creepy",
+       0.1,
+       0.5
+      ],
+      [
+       "boom",
+       2.6,
+       0.4
+      ]
+     ],
+     "path": [
+      [
+       0,
+       [
+        3,
+        0,
+        8
+       ],
+       [
+        9,
+        27,
+        27
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        6,
+        8,
+        14
+       ],
+       [
+        9,
+        27,
+        29.5
+       ],
+       36
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Everybody froze.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      },
+      "Milo": {
+       "x": 0,
+       "y": -2.2,
+       "action": "idle",
+       "face": "away"
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind",
+     "weight": 1,
+     "path": [
+      [
+       0,
+       [
+        0,
+        -17,
+        6.5
+       ],
+       [
+        0,
+        6,
+        4.4
+       ],
+       27
+      ],
+      [
+       1,
+       [
+        0,
+        -15.5,
+        6.2
+       ],
+       [
+        0,
+        6,
+        4.4
+       ],
+       27
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Mr. Pell's cocoa kept running, right over the cup. He didn't even blink.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind",
+     "sfx": [
+      [
+       "faucet",
+       0.1,
+       0.2
+      ]
+     ],
+     "path": [
+      [
+       0,
+       [
+        4.6,
+        -4.6,
+        5.2
+       ],
+       [
+        6.2,
+        3.2,
+        3.7
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        5.6,
+        -3.6,
+        5.6
+       ],
+       [
+        6.3,
+        2.6,
+        3.1
+       ],
+       38
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I waved right in my teacher's face. Nothing.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      },
+      "Milo": {
+       "x": -2.3,
+       "y": 1.0,
+       "action": "wave",
+       "face": "full_left"
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind",
+     "path": [
+      [
+       0,
+       [
+        -3.4,
+        -8.5,
+        4.9
+       ],
+       [
+        -3.4,
+        1.6,
+        4.2
+       ],
+       38
+      ],
+      [
+       1,
+       [
+        -3.4,
+        -7.4,
+        4.8
+       ],
+       [
+        -3.4,
+        1.6,
+        4.3
+       ],
+       40
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "No grown-ups. No rules. So yeah, I went a little crazy.",
+   "emotion": "excited",
+   "shots": [
+    {
+     "camera": "two",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      },
+      "Milo": {
+       "x": 0,
+       "y": -1.5,
+       "action": "dance",
+       "face": "front",
+       "emotion": "laugh"
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I ate nine donuts. I put a party hat on the Mayor's hat.",
+   "emotion": "laugh",
+   "shots": [
+    {
+     "camera": "medium:Milo",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      },
+      "Milo": {
+       "x": 0,
+       "y": -1.5,
+       "action": "eat",
+       "face": "front",
+       "holds": "donut",
+       "emotion": "smile"
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind"
+    },
+    {
+     "camera": "path",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      },
+      "Milo": {
+       "x": -6.0,
+       "y": 2.4,
+       "action": "laugh",
+       "face": "left"
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind",
+     "path": [
+      [
+       0,
+       [
+        -7.2,
+        -8,
+        5.4
+       ],
+       [
+        -7.6,
+        3,
+        5.0
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        -7.3,
+        -6.8,
+        5.6
+       ],
+       [
+        -7.7,
+        3,
+        5.3
+       ],
+       34
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then I went back for cocoa. And I saw Mr. Pell's hand.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      },
+      "Milo": {
+       "x": -2.5,
+       "y": -0.6,
+       "action": "walk",
+       "face": "right",
+       "to": 1.6,
+       "to_y": 0.2
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind",
+     "sfx": [
+      [
+       "steps_snow",
+       0.1,
+       0.35
+      ]
+     ],
+     "path": [
+      [
+       0,
+       [
+        0,
+        -11,
+        5
+       ],
+       [
+        1.5,
+        1,
+        4.0
+       ],
+       32
+      ],
+      [
+       1,
+       [
+        3.0,
+        -9,
+        5.2
+       ],
+       [
+        4.4,
+        1.5,
+        4.0
+       ],
+       34
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "It was SHAKING.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze+tremble",
+       "face": "front",
+       "emotion": "nervous"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      },
+      "Milo": {
+       "x": 1.6,
+       "y": 0.2,
+       "action": "idle",
+       "face": "right"
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind",
+     "sfx": [
+      [
+       "strings_creepy",
+       0,
+       0.3
+      ]
+     ],
+     "path": [
+      [
+       0,
+       [
+        4.6,
+        -4.4,
+        5.2
+       ],
+       [
+        6.2,
+        3.2,
+        4.0
+       ],
+       44
+      ],
+      [
+       1,
+       [
+        4.7,
+        -3.2,
+        5.2
+       ],
+       [
+        6.0,
+        3.4,
+        4.3
+       ],
+       46
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "My teacher was still smiling. But she was crying.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "close:Teacher!",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "front",
+       "emotion": "tear"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And my mom was there too. Only her eyes moved. They followed me.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "camera": "close:Mom",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "front",
+       "emotion": "look_left"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind"
+    },
+    {
+     "camera": "close:Mom",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "front",
+       "emotion": "look_right"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind",
+     "cut": true
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "They weren't frozen. They were holding STILL.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "camera": "close:Milo",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      },
+      "Milo": {
+       "x": 2.5,
+       "y": -1.5,
+       "action": "shock",
+       "face": "front"
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind",
+     "music": "stop"
+    },
+    {
+     "camera": "path",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze+tremble",
+       "face": "front",
+       "emotion": "nervous"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze+tremble",
+       "face": "right",
+       "emotion": "tear"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze+tremble",
+       "face": "right",
+       "emotion": "nervous"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze+tremble",
+       "face": "left",
+       "emotion": "nervous"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze+tremble",
+       "face": "front",
+       "emotion": "nervous",
+       "z": 1.76
+      },
+      "Milo": {
+       "x": 2.5,
+       "y": -1.5,
+       "action": "shock",
+       "face": "away"
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind",
+     "sfx": [
+      [
+       "whispers",
+       0.1,
+       0.25
+      ]
+     ],
+     "path": [
+      [
+       0,
+       [
+        -9,
+        -12,
+        6
+       ],
+       [
+        -4,
+        4,
+        4.4
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        6,
+        -12,
+        6
+       ],
+       [
+        3,
+        4,
+        4.4
+       ],
+       30
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "Milo... stop moving.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "nervous",
+       "z": 1.76
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind",
+     "path": [
+      [
+       0,
+       [
+        -7.2,
+        5.6,
+        6.9
+       ],
+       [
+        -7.5,
+        12.6,
+        6.3
+       ],
+       48
+      ],
+      [
+       1,
+       [
+        -7.2,
+        6.2,
+        6.8
+       ],
+       [
+        -7.5,
+        12.6,
+        6.4
+       ],
+       54
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I looked up to check the time.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "close:Milo",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      },
+      "Milo": {
+       "x": 2.5,
+       "y": -1.5,
+       "action": "look_up",
+       "face": "right",
+       "emotion": "nervous"
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The clock tower was GONE.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind",
+     "sfx": [
+      [
+       "sub_drop",
+       0.3,
+       0.4
+      ]
+     ],
+     "path": [
+      [
+       0,
+       [
+        5,
+        4,
+        15
+       ],
+       [
+        8.8,
+        26,
+        8
+       ],
+       28
+      ],
+      [
+       1,
+       [
+        6,
+        10,
+        19
+       ],
+       [
+        9,
+        30,
+        0
+       ],
+       30
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Just a hole. And footprints as big as cars. Walking up behind ME.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      },
+      "Milo": {
+       "x": 2.5,
+       "y": -1.5,
+       "action": "freeze+shock",
+       "face": "front"
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind",
+     "path": [
+      [
+       0,
+       [
+        9,
+        20,
+        24
+       ],
+       [
+        9,
+        30,
+        0
+       ],
+       26
+      ],
+      [
+       0.55,
+       [
+        10,
+        8,
+        24
+       ],
+       [
+        9,
+        17,
+        0
+       ],
+       26
+      ],
+      [
+       1,
+       [
+        3.6,
+        -9.5,
+        13
+       ],
+       [
+        3.2,
+        2.5,
+        2.2
+       ],
+       28
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "It doesn't strike thirteen to tell you the time.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "camera": "close:Milo",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      },
+      "Milo": {
+       "x": 2.5,
+       "y": -1.5,
+       "action": "freeze",
+       "face": "front",
+       "emotion": "nervous"
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind",
+     "sfx": [
+      [
+       "clock",
+       0.1,
+       0.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "It strikes thirteen to see who MOVES.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      },
+      "Milo": {
+       "x": 2.5,
+       "y": -1.5,
+       "action": "freeze",
+       "face": "front",
+       "emotion": "look_right"
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind",
+     "sfx": [
+      [
+       "rumble",
+       0.2,
+       0.5
+      ],
+      [
+       "hit_creepy",
+       1.1,
+       0.5
+      ]
+     ],
+     "shake": 0.4,
+     "path": [
+      [
+       0,
+       [
+        2.5,
+        -8.5,
+        5
+       ],
+       [
+        2.5,
+        -1.5,
+        4.9
+       ],
+       45
+      ],
+      [
+       0.35,
+       [
+        2.6,
+        -13,
+        4.5
+       ],
+       [
+        2.6,
+        0,
+        7
+       ],
+       32
+      ],
+      [
+       1,
+       [
+        3.4,
+        -27,
+        3.0
+       ],
+       [
+        3.0,
+        14,
+        25
+       ],
+       19
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "That's why kids have to be asleep. Kids can't hold still.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      },
+      "Milo": {
+       "x": 2.5,
+       "y": -1.5,
+       "action": "freeze",
+       "face": "front",
+       "emotion": "nervous"
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind",
+     "sfx": [
+      [
+       "creak",
+       0.1,
+       0.5
+      ],
+      [
+       "chains",
+       0.8,
+       0.3
+      ]
+     ],
+     "path": [
+      [
+       0,
+       [
+        -1.5,
+        -11,
+        1.6
+       ],
+       [
+        3.0,
+        -1,
+        9.5
+       ],
+       21
+      ],
+      [
+       1,
+       [
+        0,
+        -10,
+        1.8
+       ],
+       [
+        3.0,
+        -1,
+        9.5
+       ],
+       21
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "It ticked right over my head. I didn't breathe. And slowly, it turned away...",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "close:Milo",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      },
+      "Milo": {
+       "x": 2.5,
+       "y": -1.5,
+       "action": "freeze",
+       "face": "front",
+       "emotion": "look_right"
+      }
+     },
+     "set": "new_year_square",
+     "amb": "clock_creepy"
+    },
+    {
+     "camera": "path",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      },
+      "Milo": {
+       "x": 2.5,
+       "y": -1.5,
+       "action": "freeze",
+       "face": "front",
+       "emotion": "nervous"
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind",
+     "sfx": [
+      [
+       "creak",
+       0.3,
+       0.4
+      ]
+     ],
+     "path": [
+      [
+       0,
+       [
+        2.2,
+        -20,
+        3.5
+       ],
+       [
+        3.5,
+        10,
+        17
+       ],
+       21
+      ],
+      [
+       1,
+       [
+        2.2,
+        -21,
+        3.5
+       ],
+       [
+        3.5,
+        12,
+        19
+       ],
+       21
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And then... my phone buzzed.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      },
+      "Milo": {
+       "x": 2.5,
+       "y": -1.5,
+       "action": "freeze",
+       "face": "front",
+       "emotion": "nervous"
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind",
+     "weight": 0.8,
+     "path": [
+      [
+       0,
+       [
+        2.5,
+        -8.2,
+        4.9
+       ],
+       [
+        2.5,
+        -1.5,
+        5.0
+       ],
+       42
+      ],
+      [
+       1,
+       [
+        2.5,
+        -7.6,
+        4.9
+       ],
+       [
+        2.5,
+        -1.5,
+        5.0
+       ],
+       42
+      ]
+     ]
+    },
+    {
+     "camera": "path",
+     "actors": {
+      "Shopkeeper": {
+       "x": 5.25,
+       "y": 4.6,
+       "extra": true,
+       "action": "reach+freeze",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Teacher": {
+       "x": -4.6,
+       "y": 2.2,
+       "extra": true,
+       "action": "laugh+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mayor": {
+       "x": -9.0,
+       "y": 3.4,
+       "extra": true,
+       "action": "clap+freeze",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Mom": {
+       "x": 0.2,
+       "y": 6.2,
+       "extra": true,
+       "action": "wave+freeze",
+       "face": "left",
+       "emotion": "smile"
+      },
+      "Juno": {
+       "x": -7.5,
+       "y": 12.6,
+       "extra": true,
+       "action": "dance+freeze",
+       "face": "front",
+       "emotion": "smile",
+       "z": 1.76
+      },
+      "Milo": {
+       "x": 2.5,
+       "y": -1.5,
+       "action": "freeze",
+       "face": "front",
+       "emotion": "shock"
+      }
+     },
+     "set": "new_year_square",
+     "amb": "amb_wind",
+     "weight": 1.2,
+     "sfx": [
+      [
+       "phone_vibrate",
+       0.05,
+       0.6
+      ],
+      [
+       "hit_creepy",
+       0.9,
+       0.6
+      ]
+     ],
+     "overlay": {
+      "type": "notification",
+      "app": "messages",
+      "text": "Rook: HAPPY NEW YEAR BRO!!!"
+     },
+     "end": "black",
+     "path": [
+      [
+       0,
+       [
+        -1.0,
+        -11.5,
+        1.8
+       ],
+       [
+        3.0,
+        -1,
+        9.0
+       ],
+       21
+      ],
+      [
+       1,
+       [
+        -0.6,
+        -11,
+        1.9
+       ],
+       [
+        3.0,
+        -1,
+        9.5
+       ],
+       21
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
