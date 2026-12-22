@@ -1,0 +1,296 @@
+{
+ "title": "It never stops snowing in my town. Tonight I found out why ❄️",
+ "logline": "Hollow Hill has had snow every single day for fifty years, and nobody may complain. Milo finds the machine that makes it and switches it off.",
+ "rule": "It always snows in Hollow Hill and nobody turns off the snow; people keep quiet and the plow driver hums a lullaby. True reason: the town is built on the face of a sleeping giant, and the snow is the blanket that keeps him asleep.",
+ "twists_considered": [
+  "The snow is ash from a hidden volcano",
+  "The town is inside a snow globe on someone's shelf",
+  "The snow machine hides a prison for a monster under the church",
+  "The mayor sells the snow to other towns",
+  "The hill is a sleeping giant's face and the snow is his blanket"
+ ],
+ "twist": {
+  "believed": "the endless snow is a curse or a stupid old rule that makes everyone miserable",
+  "truth": "the hill is the face of a sleeping giant: the Twin Ponds are its nostrils, the snow its blanket, the lullaby and the quiet signs keep him asleep. Milo turned it off and woke him",
+  "reveal_line": 20,
+  "clue_lines": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "image": "the camera pulls back over the melted town and the hill becomes a giant face in the ground: ponds as nostrils, church on its forehead; then the giant eye opening at the end of Main Street",
+  "camera_idea": "the pullout from the street to high above, so the shape of the hill can finally be read as a face once the snow is gone. It fits because the snow was hiding the shape all along."
+ },
+ "lines": [
+  {
+   "speaker": null,
+   "duration": 2.2,
+   "place": "snow_hill_town",
+   "see": "From far away: a small town built on one enormous round snowy hill, houses climbing up its sides, a church bell tower on top puffing white snow from its roof into the sky. Two round ponds near the bottom steam in the cold. The camera flies in toward the town."
+  },
+  {
+   "speaker": "Milo",
+   "text": "It hasn't stopped snowing in my town for fifty years. Tonight I found out it's on PURPOSE.",
+   "emotion": "shocked",
+   "place": "bell_tower_top",
+   "see": "Milo at the top of the church bell tower at night, snow blowing past his face, staring at something huge and metal behind the bell."
+  },
+  {
+   "speaker": "Milo",
+   "text": "In this town, it always snows. Every day. Every summer. And nobody is allowed to complain.",
+   "emotion": "story",
+   "place": "main_street_snow",
+   "see": "Main Street climbing up the hill: deep snow, people shoveling, kids sledding, a banner WELCOME TO HOLLOW HILL, NEVER STOP SHOVELING."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The town is built on one big hill. At the bottom are the Twin Ponds. They never freeze. They steam.",
+   "emotion": "mysterious",
+   "place": "twin_ponds",
+   "see": "Two perfectly round ponds side by side at the bottom of the hill, warm steam puffing up from them, then stopping, then puffing again, slow and even."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Grandpa Bix says the hill snores. I always thought he was joking.",
+   "emotion": "story",
+   "place": "bix_porch",
+   "see": "Grandpa Bix on his porch in a big fur hat, rocking in his chair with a mug, pointing his pipe at the ground with a wink."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Mr. Grubb drives the snowplow every night. He always hums the same song. A lullaby.",
+   "emotion": "story",
+   "place": "main_street_snow",
+   "see": "An old orange snowplow rolling slowly down the street at night, Mr. Grubb in earmuffs behind the wheel, humming, eyes half closed."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And every house has the same sign by the door. Shh. Keep it quiet.",
+   "emotion": "mysterious",
+   "place": "main_street_snow",
+   "see": "Close on a little wooden sign by a red door: SHH. KEEP IT QUIET. The same sign by the next door and the next."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Last week, Juno and I made a bet. Who could find where the snow comes from.",
+   "emotion": "story",
+   "place": "bix_porch",
+   "see": "Milo and Juno shaking hands on the porch steps, both in puffy coats, Juno grinning."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Weather people say there are no clouds over our town. The snow just starts at the church.",
+   "emotion": "mysterious",
+   "place": "main_street_snow",
+   "see": "Wide shot up at the night sky: clear stars everywhere, except one stream of snow pouring from the top of the church bell tower like smoke from a chimney."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So last night, we climbed the bell tower.",
+   "emotion": "nervous",
+   "place": "bell_tower_stairs",
+   "see": "Milo and Juno climbing a narrow spiral wooden staircase with a flashlight, old ropes hanging, snow drifting down from above."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Behind the bell was a machine. Old. Huge. Pipes going into the roof. Snow blowing out the top.",
+   "emotion": "creepy",
+   "place": "bell_tower_top",
+   "see": "A giant rusty snow machine behind the church bell: brass pipes, a big fan, gauges, a lever, snow blasting up through a hole in the roof."
+  },
+  {
+   "speaker": "Milo",
+   "text": "There was a switch. And a sign. NEVER TURN OFF.",
+   "emotion": "nervous",
+   "place": "bell_tower_top",
+   "see": "Close on a big red lever, painted ON, with a metal sign above it in old letters: NEVER TURN OFF."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I thought, fifty years of shoveling. Everybody hates it. Somebody should be brave.",
+   "emotion": "story",
+   "place": "bell_tower_top",
+   "see": "Milo with his hand on the lever, Juno shaking her head behind him."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I pulled it.",
+   "emotion": "whisper",
+   "place": "bell_tower_top",
+   "see": "Milo pulls the lever down. The fan slows. The roaring stops."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The snow stopped. For the first time ever, the sun came up over the hill.",
+   "emotion": "calm",
+   "place": "main_street_snow",
+   "see": "Morning: the last flakes fall, golden sunlight breaks over the hill, people step out of their houses blinking, shading their eyes."
+  },
+  {
+   "speaker": "Milo",
+   "text": "People came outside. Some cheered. Mr. Grubb stopped humming. He just stared at the ground.",
+   "emotion": "nervous",
+   "place": "main_street_snow",
+   "see": "Neighbors cheering in the sun; in the middle, Mr. Grubb climbing down from his plow, staring at the melting snow with a pale face."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then the snow started melting. Fast. And the Twin Ponds pulled the air in.",
+   "emotion": "creepy",
+   "place": "twin_ponds",
+   "see": "The ponds stop steaming and suck in, the water dipping down, snow sliding toward them, people's scarves pulled toward the water."
+  },
+  {
+   "speaker": "Juno",
+   "text": "Milo... the hill is breathing.",
+   "emotion": "whisper",
+   "place": "twin_ponds",
+   "see": "Juno standing by the ponds, her hat blown back, staring at the huge slow rise and fall of the ground."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The ground under the houses lifted. Then dropped. Slow. Like a chest.",
+   "emotion": "creepy",
+   "place": "main_street_snow",
+   "see": "The whole street rises gently and sinks back, houses tilting a little, snow sliding off roofs."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Grandpa Bix wasn't joking. The hill DOES snore.",
+   "emotion": "shocked",
+   "place": "bix_porch",
+   "see": "Grandpa Bix on his porch, holding his mug tight, no wink now, the porch rising and falling under him."
+  },
+  {
+   "speaker": "Milo",
+   "text": "We didn't build a town on a hill. We built it on a giant. A sleeping one.",
+   "emotion": "shocked",
+   "place": "giant_pullout",
+   "see": "The camera pulls far back over the town: with the snow melted, the hill is a giant round face lying in the ground, the Twin Ponds are its nostrils, the church sits on its forehead, the houses are freckles on its cheeks."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And the snow was never a curse. It was his blanket.",
+   "emotion": "sad",
+   "place": "giant_pullout",
+   "see": "Snow slides off the giant's cheek like a blanket slipping off a sleeper."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The lullaby. The quiet signs. The plow. Fifty years of keeping him asleep.",
+   "emotion": "mysterious",
+   "place": "main_street_snow",
+   "see": "Quick shots: Mr. Grubb's lips humming again; the SHH sign; the plow pushing snow back up the hill."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I ran back to the tower to turn it on. The lever was stuck.",
+   "emotion": "nervous",
+   "place": "bell_tower_top",
+   "see": "Milo pulling the red lever with both hands, his feet on the machine, it won't move."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And through the melted snow at the end of Main Street... a giant eye just opened... and it's looking right at me...",
+   "emotion": "creepy",
+   "place": "giant_eye",
+   "see": "Low shot down Main Street: at the end of the street, the snow cracks apart and a gigantic eye, taller than the houses, slowly opens and its pupil turns to look straight up the street at Milo. Cut to black."
+  }
+ ],
+ "needs": {
+  "places": [
+   {
+    "name": "snow_hill_town",
+    "look": "a whole town built on a single huge round snowy hill seen from far away at night, houses on its slopes, a church bell tower on top blowing snow into the sky, two round steaming ponds at the bottom, clear starry sky"
+   },
+   {
+    "name": "main_street_snow",
+    "look": "steep Main Street climbing the hill: deep snow, wooden houses with red doors and little SHH signs, lamp posts, sleds, snow shovels leaning on walls, an orange snowplow, banner WELCOME TO HOLLOW HILL"
+   },
+   {
+    "name": "twin_ponds",
+    "look": "two perfectly round dark ponds side by side at the foot of the hill, warm steam rising, a little wooden fence and a bench, snowy reeds, a sign DO NOT SWIM"
+   },
+   {
+    "name": "bix_porch",
+    "look": "Grandpa Bix's wooden porch with a rocking chair, a thermometer, hanging icicles, firewood stacked high, a warm yellow window and a snowy step"
+   },
+   {
+    "name": "bell_tower_stairs",
+    "look": "narrow spiral wooden staircase inside an old church tower, bell ropes hanging, small arched windows, snow drifting in from above"
+   },
+   {
+    "name": "bell_tower_top",
+    "look": "the top room of the bell tower: a big bronze bell, and behind it a huge rusty snow machine with brass pipes, a fan, gauges, a big red lever and a sign NEVER TURN OFF, snow blowing up through a hole in the roof"
+   },
+   {
+    "name": "giant_pullout",
+    "look": "bird's-eye view of the town after the snow melts: the hill is a giant round sleeping face, ponds are nostrils, the church on its forehead, houses on its cheeks"
+   },
+   {
+    "name": "giant_eye",
+    "look": "the bottom of Main Street where the snow cracks apart and a gigantic eye, taller than the houses, opens in the ground"
+   }
+  ],
+  "people": [
+   {
+    "name": "Milo",
+    "look": "14-year-old boy, orange hoodie under a puffy blue winter coat, messy brown hair, blue headphones, band-aid on his cheek",
+    "role": "narrator",
+    "detail": "always tugs his hood down against the snow"
+   },
+   {
+    "name": "Juno",
+    "look": "Milo's best friend, purple beanie with a pom-pom, round glasses, yellow scarf, freckles, purple puffy jacket",
+    "role": "climbs the tower with Milo",
+    "detail": "her glasses always fog up"
+   },
+   {
+    "name": "Grandpa Bix",
+    "look": "old man with a white beard, huge brown fur hat, thick red flannel coat, pipe, a steaming mug",
+    "role": "knows the hill snores",
+    "detail": "winks when he jokes, and stops winking at the end"
+   },
+   {
+    "name": "Mr. Grubb",
+    "look": "chubby snowplow driver, grey fur earmuffs, orange safety vest, thick moustache, work gloves",
+    "role": "keeps the giant asleep",
+    "detail": "always hums the same lullaby"
+   },
+   {
+    "name": "neighbors",
+    "look": "townspeople in puffy coats, scarves and boots, carrying snow shovels and sleds",
+    "role": "shovel snow every day",
+    "detail": "they all shovel the snow back uphill"
+   }
+  ],
+  "things": [
+   {
+    "name": "snow machine",
+    "look": "huge old rusty machine with brass pipes, a big fan, round gauges and a red lever, blasting snow up through the roof",
+    "does": "makes all the snow"
+   },
+   {
+    "name": "lever",
+    "look": "a big red iron lever marked ON with a metal sign NEVER TURN OFF above it",
+    "does": "switches the snow off"
+   },
+   {
+    "name": "SHH signs",
+    "look": "small hand-painted wooden signs SHH. KEEP IT QUIET. next to every front door",
+    "does": "keep the town quiet"
+   },
+   {
+    "name": "snowplow",
+    "look": "old orange snowplow truck with a big yellow blade and flashing light on top",
+    "does": "pushes snow back up the hill"
+   },
+   {
+    "name": "giant eye",
+    "look": "a gigantic eye with a brown iris and a dark pupil, wet and shining, opening between cracked snow",
+    "does": "wakes up and looks at Milo"
+   }
+  ]
+ }
+}

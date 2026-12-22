@@ -1,0 +1,287 @@
+{
+ "title": "In this town, one side is always summer. Never cross after dark ☀️❄️",
+ "logline": "Brickhollow is split down Main Street into eternal winter and eternal summer. Milo's best friend has never crossed to the cold side, and one night Milo crosses to the warm side after dark.",
+ "rule": "Main Street is split by a yellow line: winter on one side, summer on the other; nobody crosses after sunset. True reason: the summer side is a living garden that grows people and keeps whoever stands on it at night; the frost of the winter side is the only thing that stops it from spreading.",
+ "twists_considered": [
+  "The winter side is the dead side and Milo is a ghost",
+  "The summer people are robots powered by the sun",
+  "The line is a mirror and the summer side is the past",
+  "Officer Dana is keeping the summer people prisoners",
+  "The summer side is a garden that grows people; winter keeps it from spreading, and Rook is one of the plants"
+ ],
+ "twist": {
+  "believed": "the winter side is the cursed, sad side, and the rule protects the happy summer side from it",
+  "truth": "the summer side is a garden: its people are plants that look like people and root into the lawn at night. Winter is what protects the town, and Rook has been one of the plants all along (barefoot, never grows, green hair tips, his mom waters him)",
+  "reveal_line": 20,
+  "clue_lines": [
+   5,
+   6,
+   7
+  ],
+  "image": "from high above: the summer half of town laid out in rows like a garden bed, every person standing rooted on a lawn, sprinklers between them, the white wall of winter along the yellow line",
+  "camera_idea": "the camera rises from Rook's backyard straight up to a bird's-eye view of the summer side so the neat rows of lawns and people suddenly read as a planted garden, then drops back down to Milo's own shoes. It fits because the twist is about seeing the town as a garden."
+ },
+ "lines": [
+  {
+   "speaker": null,
+   "duration": 2.2,
+   "place": "split_town",
+   "see": "The whole town from far away, cut exactly in half by a painted yellow line down Main Street: the left half deep in snow under grey clouds, the right half bright green summer under a blazing sun, sprinklers sparkling. The camera flies in toward the line."
+  },
+  {
+   "speaker": "Milo",
+   "text": "My best friend lives on the summer side. Tonight I found out WHY.",
+   "emotion": "shocked",
+   "place": "the_line",
+   "see": "Milo in a winter coat on the snowy side of the yellow line, staring across at a dark, warm summer street at night."
+  },
+  {
+   "speaker": "Milo",
+   "text": "In this town, Main Street has a line down the middle. Left side, always winter. Right side, always summer.",
+   "emotion": "story",
+   "place": "main_street_split",
+   "see": "Main Street by day: snowdrifts and people in parkas on the left, lawns, ice cream, people in shorts on the right. Snowflakes stop dead in the air above the line."
+  },
+  {
+   "speaker": "Milo",
+   "text": "You can visit during the day. But you never cross after dark.",
+   "emotion": "mysterious",
+   "place": "the_line",
+   "see": "A big painted sign at the line: NO CROSSING AFTER SUNSET. Officer Dana stands beside it with a silver whistle."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I live on the winter side. Snow in July. Rook lives on the summer side. Sprinklers in December.",
+   "emotion": "story",
+   "place": "main_street_split",
+   "see": "Split shot: Milo shoveling snow in front of his grey house; across the line, Rook lying on bright grass next to a sprinkler."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Rook never comes over. He says the cold makes him sick. He's been barefoot since third grade.",
+   "emotion": "story",
+   "place": "the_line",
+   "see": "Rook standing right at the line, bare feet on the grass, toes curling away from the snow. The tips of his spiky hair are leaf-green."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Funny thing. He hasn't grown an inch since then. Just his hair.",
+   "emotion": "mysterious",
+   "place": "the_line",
+   "see": "Milo and Rook side by side at the line, Milo a head taller now; Rook's green hair tips have grown long and curl like little leaves."
+  },
+  {
+   "speaker": "Milo",
+   "text": "His mom waters their lawn all day. Even at night. Even when it rains.",
+   "emotion": "story",
+   "place": "rook_backyard",
+   "see": "Mrs. Vance in a sun hat with a green garden hose, watering the lawn in the rain, smiling, never letting go of the hose."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Every night at sunset, Officer Dana blows her whistle, and everybody goes home.",
+   "emotion": "story",
+   "place": "the_line",
+   "see": "Sunset: Officer Dana blows her whistle; people on both sides walk away from the line."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Last night, Rook didn't come to the line to say bye. First time in six years.",
+   "emotion": "nervous",
+   "place": "the_line",
+   "see": "Milo alone at the line at dusk, waving at an empty summer sidewalk."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I waited. The sun went down. The whistle blew. And I crossed.",
+   "emotion": "nervous",
+   "place": "the_line",
+   "see": "Close on Milo's boot stepping over the yellow line from snow onto warm grass. Behind him, the whistle sound and Officer Dana's flashlight."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The summer side at night is warm. Too warm. And dead quiet.",
+   "emotion": "creepy",
+   "place": "summer_side_night",
+   "see": "A summer street at night: warm orange streetlights, crickets, every lawn perfectly green, fireflies, not a single sound from the houses."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Everybody was outside. Standing on their lawns. Not talking. Faces up. Like they were waiting for the sun.",
+   "emotion": "creepy",
+   "place": "summer_side_night",
+   "see": "Neighbors in shorts and sundresses standing still on their lawns at night, heads tilted up, arms slightly out, eyes closed."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then the sprinklers came on. All at once.",
+   "emotion": "whisper",
+   "place": "summer_side_night",
+   "see": "Every sprinkler on the street turns on at the same moment, hissing, the water glittering in the streetlights."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And every single person leaned toward the water.",
+   "emotion": "nervous",
+   "place": "summer_side_night",
+   "see": "All the neighbors slowly lean toward the sprinklers like flowers turning to light."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I found Rook in his backyard. Standing in the grass.",
+   "emotion": "nervous",
+   "place": "rook_backyard",
+   "see": "Rook alone in the middle of his backyard lawn at night, his back to Milo, his mom's hose still running beside him."
+  },
+  {
+   "speaker": "Rook",
+   "text": "Milo? You're not supposed to be here.",
+   "emotion": "whisper",
+   "place": "rook_backyard",
+   "see": "Rook turns his head. His face looks tired and a little pale green."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I grabbed his arm to pull him to the line. He didn't move.",
+   "emotion": "nervous",
+   "place": "rook_backyard",
+   "see": "Milo pulling Rook's arm with both hands; Rook's body doesn't shift at all."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I looked down. His feet weren't feet anymore. They were roots. Deep in the lawn.",
+   "emotion": "shocked",
+   "place": "rook_backyard",
+   "see": "Close on Rook's bare feet: they run into thick pale roots that go down into the soil, the grass growing around his ankles."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Everyone over here is the same.",
+   "emotion": "creepy",
+   "place": "summer_side_night",
+   "see": "Low shot along the street: under every standing neighbor, roots in the lawn."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The summer side isn't a neighborhood. It's a GARDEN.",
+   "emotion": "shocked",
+   "place": "water_tower_view",
+   "see": "From high above: the summer half of town is laid out in rows, every lawn a bed, every person planted in it, sprinklers in lines between them. The winter half is a white wall of snow along the yellow line."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And winter isn't the curse. The frost is the only thing that stops it from growing onto our side.",
+   "emotion": "creepy",
+   "place": "water_tower_view",
+   "see": "Along the yellow line, green roots creep under the snow toward the winter side and freeze white where they touch the frost."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Rook was never sick of the cold. The cold would stop him.",
+   "emotion": "sad",
+   "place": "rook_backyard",
+   "see": "Rook looking at Milo with sad, kind eyes; a small leaf unfolds from his hair."
+  },
+  {
+   "speaker": "Rook",
+   "text": "Stay. It's warm here.",
+   "emotion": "calm",
+   "place": "rook_backyard",
+   "see": "Rook smiles and holds out his hand."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then I looked at my own feet. My shoes were wet... and the grass was growing over them...",
+   "emotion": "creepy",
+   "place": "rook_backyard",
+   "see": "Close on Milo's sneakers on the wet lawn: blades of grass curling up over the laces, a thin white root pushing out of the sole. Far behind, Officer Dana's whistle. Cut to black."
+  }
+ ],
+ "needs": {
+  "places": [
+   {
+    "name": "split_town",
+    "look": "the whole town seen from far away, cut in half by a straight yellow line: left half snow, grey sky, smoking chimneys; right half bright green lawns, blue pools, sun, sprinklers; a water tower stands near the line"
+   },
+   {
+    "name": "main_street_split",
+    "look": "Main Street by day with shops on both sides: winter side with snowdrifts, a hot cocoa stand and people in parkas; summer side with an ice cream truck, lawn chairs and people in shorts; snowflakes stop in mid-air over the yellow line"
+   },
+   {
+    "name": "the_line",
+    "look": "the painted yellow line across Main Street with a big sign NO CROSSING AFTER SUNSET, a small guard booth with a lamp, snow piled on one side, perfect grass on the other"
+   },
+   {
+    "name": "rook_backyard",
+    "look": "a perfect summer backyard: very green lawn, a hammock, a kiddie pool, a garden hose always running, fireflies at night, a white picket fence, a sun-yellow house"
+   },
+   {
+    "name": "summer_side_night",
+    "look": "a summer street at night: warm orange streetlights, perfect lawns with sprinklers, fireflies, quiet houses with dark windows, neighbors standing still on their lawns"
+   },
+   {
+    "name": "water_tower_view",
+    "look": "bird's-eye view over the summer half: lawns lined up in rows like garden beds, people standing on them, sprinkler lines, the white winter half along the yellow line"
+   }
+  ],
+  "people": [
+   {
+    "name": "Milo",
+    "look": "14-year-old boy, orange hoodie under a puffy winter coat, messy brown hair, blue headphones, band-aid on his cheek",
+    "role": "narrator, lives on the winter side",
+    "detail": "always stops with his boots one inch from the line"
+   },
+   {
+    "name": "Rook",
+    "look": "Milo's best friend, short, black spiky hair with leaf-green tips, green jacket, shorts, always barefoot, earring",
+    "role": "a plant from the summer side",
+    "detail": "toes curl away from the snow; the green tips of his hair grow into leaves"
+   },
+   {
+    "name": "Mrs. Vance",
+    "look": "Rook's mom, wide straw sun hat, yellow sundress, gardening gloves, a green garden hose in her hand",
+    "role": "gardener who waters her son",
+    "detail": "never lets go of the hose, even in the rain"
+   },
+   {
+    "name": "Officer Dana",
+    "look": "tall woman in a navy police uniform with a fur-lined winter hat, silver whistle on a chain, flashlight",
+    "role": "guards the line",
+    "detail": "blows her whistle every sunset"
+   },
+   {
+    "name": "summer neighbors",
+    "look": "adults and kids in shorts, sundresses and flip-flops, tanned, always smiling, standing on their lawns",
+    "role": "plants of the garden",
+    "detail": "all turn toward the sprinklers at once"
+   }
+  ],
+  "things": [
+   {
+    "name": "yellow line",
+    "look": "a straight, freshly painted yellow line across the road and sidewalks, with snow stopping exactly on it",
+    "does": "divides winter and summer"
+   },
+   {
+    "name": "sign",
+    "look": "big wooden sign with red letters NO CROSSING AFTER SUNSET on two posts",
+    "does": "states the rule"
+   },
+   {
+    "name": "sprinklers",
+    "look": "little brass lawn sprinklers spraying arcs of glittering water",
+    "does": "turn on all at once at night"
+   },
+   {
+    "name": "roots",
+    "look": "thick pale roots growing out of bare feet into the soil, grass around the ankles",
+    "does": "reveal the truth"
+   },
+   {
+    "name": "whistle",
+    "look": "a shiny silver police whistle hanging on a long chain around her neck",
+    "does": "marks sunset"
+   }
+  ]
+ }
+}

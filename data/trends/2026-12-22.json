@@ -1,0 +1,98 @@
+{
+ "summary": "No YouTube API data today, so this is web research (virlo.ai 'Roblox Storytelling' tracker, page updated 22.12.2026; newest dated hits from late November and early December). 'In this town' world-rule stories still lead by far (82 tracked videos), then emotional drama (31), mystery/horror (28) and supernatural abilities (24). Big hits make the whole world visible in the first second (a divided town, a seasonal street split at 4.5M), give the rule a personal cost (shadow-loss tragedy at 8.4M) and end on a cliffhanger. Christmas is in three days: seasonal premises fit now.",
+ "themes": [
+  {
+   "theme": "Divided town",
+   "why": "Instant visual contrast, us vs. them",
+   "examples": [
+    "Seasonal street division (4.5M, TikTok, 1 Dec)",
+    "In this town, there's a giant wall between the rich side and the poor side (7.6M / 5.6M)"
+   ]
+  },
+  {
+   "theme": "Rule with an emotional personal cost",
+   "why": "Comments and shares from teens",
+   "examples": [
+    "In this town, the day before you die, your shadow disappears (8.4M)"
+   ]
+  },
+  {
+   "theme": "Surreal horror rule",
+   "why": "Cute blocky look + dread",
+   "examples": [
+    "Inescapable dancing town rule (5M)",
+    "Sleepwalking horror rule (1.5M)"
+   ]
+  },
+  {
+   "theme": "Someone who shouldn't be there",
+   "why": "Mystery that rewards rewatching",
+   "examples": [
+    "Imaginary friend woods mystery (1.8M)"
+   ]
+  }
+ ],
+ "hook_patterns": [
+  "'In this town' + the rule in the first second",
+  "Start with the strangest moment, then rewind",
+  "Personal stakes: 'tonight I found out why'"
+ ],
+ "twist_patterns": [
+  "The narrator caused it",
+  "The cursed side is the safe side",
+  "The place itself is not what it seems"
+ ],
+ "title_patterns": [
+  "'In this town, ...' under 70 chars + one emoji",
+  "Seasonal word (Christmas, stocking, snow) in the title this week"
+ ],
+ "avoid": [
+  "Death-day rule from the 8.4M hit",
+  "Miniature/scale-model reveals (used in ep10, ep12)",
+  "Loops and doubles (used in ep14, ep15, ep17)"
+ ],
+ "ideas": [
+  {
+   "title": "Our fireplace had one more stocking this morning. With a name nobody knows",
+   "hook": "This morning, our fireplace had one more stocking. With a name nobody knows.",
+   "premise": "A neighbor knits a stocking for every person in every house and is never wrong. Milo's family has three people, but today there are four.",
+   "twist": "Milo made his little sister vanish with last year's Christmas wish; only the stockings remember her.",
+   "cliffhanger": "She has been waiting under the town tree since last Christmas.",
+   "based_on": "Rule with an emotional personal cost + seasonal"
+  },
+  {
+   "title": "In this town, one side is always summer. Never cross after dark",
+   "hook": "My best friend lives on the summer side. Tonight I found out why.",
+   "premise": "Main Street splits the town into eternal winter and eternal summer; crossing after dark is forbidden.",
+   "twist": "The summer side is a garden that grows people; the winter is what keeps it from spreading.",
+   "cliffhanger": "Milo's shoes are wet and the grass is growing over them.",
+   "based_on": "Divided town"
+  },
+  {
+   "title": "It's snowed on our hill for 50 years. It's on purpose",
+   "hook": "It's snowed on our hill for fifty years. And it's on purpose.",
+   "premise": "The town lives under endless snow; Milo finds the machine making it and switches it off.",
+   "twist": "The hill is a sleeping giant and the snow was its blanket.",
+   "cliffhanger": "A giant eye opens and looks down Main Street at Milo.",
+   "based_on": "The place is not what it seems"
+  },
+  {
+   "title": "In this town, the ice remembers every skater",
+   "hook": "Under the ice I heard my own voice.",
+   "premise": "",
+   "twist": "",
+   "cliffhanger": "",
+   "based_on": "Surreal horror rule"
+  },
+  {
+   "title": "In this town, every kid gets a balloon above their house",
+   "hook": "My balloon popped this morning.",
+   "premise": "",
+   "twist": "",
+   "cliffhanger": "",
+   "based_on": "Rule with a personal cost"
+  }
+ ],
+ "date": "2026-12-22",
+ "top_videos": []
+}

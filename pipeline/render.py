@@ -410,7 +410,11 @@ def main():
                                             a.get("emotion") or (ln.get("emotion") if ln.get("speaker") == n else None)))
     parts = {n: characters.build(n, sorted(looks[n])) for n in cast}
     figure_lights = sets.figure_lights([m for p in list(parts.values()) + [c[0] for c in sets.CROWD] for m in p["meshes"]])
-    hands = {(n, a["holds"]): sets.held(n, parts[n], a["holds"]) for sh in all_shots for n, a in sh["actors"].items() if a.get("holds")}
+    hands = {}   # one object per (actor, thing): a dict comprehension would build a new, never hidden copy for every shot
+    for sh in all_shots:
+        for n, a in sh["actors"].items():
+            if a.get("holds") and (n, a["holds"]) not in hands:
+                hands[(n, a["holds"])] = sets.held(n, parts[n], a["holds"])
     prop_names = sorted({n for s in all_shots for n in s["props"]})
     props = {n: sets.build_prop(n.split("#")[0]) for n in prop_names}
 

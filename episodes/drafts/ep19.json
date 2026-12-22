@@ -1,0 +1,6045 @@
+{
+ "id": "ep19",
+ "title": "Our fireplace had one more stocking this morning. Her name is Ellie 🧦",
+ "thumbnail_text": "ONE MORE STOCKING",
+ "description": "Mrs. Holloway knits a stocking for everyone in every house and she is never wrong. This morning ours had one more.\n\nNew Brickhollow story every day. Who would YOU wish away?",
+ "tags": [
+  "brickhollow",
+  "story",
+  "animation",
+  "in this town",
+  "christmas",
+  "creepy",
+  "plot twist",
+  "stocking"
+ ],
+ "set": "xmas_square",
+ "time": "night",
+ "music": "eerie",
+ "tail": 1.6,
+ "kit_check": [
+  {
+   "need": "brickhollow_christmas_eve",
+   "answer": "new",
+   "how": "custom outdoor set xmas_square with the giant wishing tree, string lights, lit snowy houses; establish shot flies in from far away"
+  },
+  {
+   "need": "milo_living_room",
+   "answer": "new",
+   "how": "custom room living_room: fireplace with stockings on the mantel (new stocking model with stitched names), family photos with only three people (new frame kind 'family'), small tree with presents (new), sofa, windows"
+  },
+  {
+   "need": "holloway_shop",
+   "answer": "new",
+   "how": "custom room holloway_shop: new yarn shelves, rocking chair, strings with dozens of named stockings across the ceiling, a MOVED AWAY basket (all new models)"
+  },
+  {
+   "need": "town_square_tree",
+   "answer": "adapt",
+   "how": "kit xmas_tree scaled up 1.7 with its star, plus MAKE A WISH sign, benches, people with presents (new present model)"
+  },
+  {
+   "need": "snowy_street",
+   "answer": "adapt",
+   "how": "custom outdoor set xmas_street from kit houses with snow, lights, fences, snowmen, walkers with presents and Juno's porch"
+  },
+  {
+   "need": "milo_bedroom",
+   "answer": "new",
+   "how": "custom room milo_bedroom: new bunk bed with bare top slats and flower-painted ladder, faded marks on the empty half of the wall, new taped/open closet"
+  },
+  {
+   "need": "Milo",
+   "answer": "reuse",
+   "how": "cast Milo; holds a drawing and the star night light (new held things)"
+  },
+  {
+   "need": "Mrs. Holloway",
+   "answer": "new",
+   "how": "custom character Holloway: grey bun, round glasses, purple cardigan; holds knitting needles (new held thing) with a yellow mitten growing on them"
+  },
+  {
+   "need": "Ellie",
+   "answer": "new",
+   "how": "custom character Ellie: small girl, dark bob with red bow, yellow raincoat, red boots"
+  },
+  {
+   "need": "Mom",
+   "answer": "adapt",
+   "how": "cast Mom in a green Christmas sweater with red pattern, coffee mug in hand"
+  },
+  {
+   "need": "Dad",
+   "answer": "new",
+   "how": "custom character Dad: beard, plaid shirt, glasses"
+  },
+  {
+   "need": "Juno",
+   "answer": "reuse",
+   "how": "cast Juno on her porch"
+  },
+  {
+   "need": "stockings",
+   "answer": "new",
+   "how": "new model stocking (knit cuff, stripes, heel and toe, stitched name, bell), also stocking_line"
+  },
+  {
+   "need": "star",
+   "answer": "reuse",
+   "how": "star on top of the kit xmas_tree"
+  },
+  {
+   "need": "closet",
+   "answer": "new",
+   "how": "new closet model: flower-painted door, tape and DONT OPEN note; open version with raincoat, boots, star light, drawings"
+  },
+  {
+   "need": "drawings",
+   "answer": "new",
+   "how": "new crayon drawing model: girl in yellow and boy in orange holding hands under a tree, ME AND MILO"
+  },
+  {
+   "need": "star night light",
+   "answer": "new",
+   "how": "new star_light model with pink cord, glows when the closet opens"
+  },
+  {
+   "need": "yellow mitten",
+   "answer": "new",
+   "how": "new mitten model in the snow under the tree"
+  }
+ ],
+ "custom_characters": {
+  "Ellie": {
+   "skin": [
+    0.84,
+    0.54,
+    0.38
+   ],
+   "hair": [
+    0.08,
+    0.04,
+    0.02
+   ],
+   "hair_style": "bob",
+   "eyes": [
+    0.1,
+    0.3,
+    0.12
+   ],
+   "lashes": true,
+   "top": "coat",
+   "shirt": [
+    0.95,
+    0.75,
+    0.06
+   ],
+   "jacket": [
+    1.0,
+    0.78,
+    0.05
+   ],
+   "collar": [
+    0.95,
+    0.75,
+    0.06
+   ],
+   "bottom": "pants",
+   "pants": [
+    0.55,
+    0.03,
+    0.05
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.7,
+    0.04,
+    0.05
+   ],
+   "bow": [
+    0.85,
+    0.05,
+    0.07
+   ],
+   "acc": [
+    "bow",
+    "freckles"
+   ],
+   "height": 0.7
+  },
+  "Holloway": {
+   "skin": [
+    0.88,
+    0.66,
+    0.55
+   ],
+   "hair": [
+    0.72,
+    0.72,
+    0.72
+   ],
+   "hair_style": "bun",
+   "eyes": [
+    0.25,
+    0.28,
+    0.32
+   ],
+   "lashes": true,
+   "old": true,
+   "top": "cardigan",
+   "shirt": [
+    0.8,
+    0.78,
+    0.72
+   ],
+   "jacket": [
+    0.42,
+    0.18,
+    0.4
+   ],
+   "bottom": "skirt",
+   "pants": [
+    0.18,
+    0.1,
+    0.16
+   ],
+   "socks": [
+    0.3,
+    0.2,
+    0.25
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.12,
+    0.06,
+    0.05
+   ],
+   "acc": [
+    "round_glasses",
+    "necklace"
+   ],
+   "height": 0.97,
+   "width": 1.08
+  },
+  "Dad": {
+   "skin": [
+    0.86,
+    0.58,
+    0.42
+   ],
+   "hair": [
+    0.2,
+    0.1,
+    0.05
+   ],
+   "hair_style": "sidepart",
+   "eyes": [
+    0.12,
+    0.28,
+    0.5
+   ],
+   "stubble": true,
+   "top": "shirt",
+   "shirt": [
+    0.55,
+    0.08,
+    0.08
+   ],
+   "fabric": "plaid",
+   "color2": [
+    0.05,
+    0.05,
+    0.08
+   ],
+   "bottom": "jeans",
+   "pants": [
+    0.06,
+    0.12,
+    0.28
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.2,
+    0.1,
+    0.05
+   ],
+   "acc": [
+    "beard",
+    "glasses",
+    "watch"
+   ],
+   "height": 1.08,
+   "width": 1.08
+  },
+  "MomXmas": {
+   "skin": [
+    0.84,
+    0.52,
+    0.36
+   ],
+   "hair": [
+    0.19,
+    0.075,
+    0.03
+   ],
+   "hair_style": "bob",
+   "eyes": [
+    0.1,
+    0.3,
+    0.12
+   ],
+   "lashes": true,
+   "top": "sweater",
+   "shirt": [
+    0.06,
+    0.35,
+    0.14
+   ],
+   "color2": [
+    0.85,
+    0.1,
+    0.1
+   ],
+   "bottom": "jeans",
+   "pants": [
+    0.08,
+    0.14,
+    0.3
+   ],
+   "shoes": "sneaker",
+   "shoe_color": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "acc": [
+    "necklace",
+    "watch"
+   ],
+   "height": 1.05
+  }
+ },
+ "custom_sets": {
+  "xmas_square": {
+   "kind": "outdoor",
+   "time": "night",
+   "backdrop": "snow",
+   "floor": [
+    0.86,
+    0.9,
+    0.97
+   ],
+   "dressing": true,
+   "crowd": 0,
+   "pieces": [
+    {
+     "type": "xmas_tree",
+     "at": [
+      0,
+      16
+     ],
+     "scale": 1.7,
+     "power": 900
+    },
+    {
+     "type": "sign",
+     "at": [
+      -6.5,
+      9.5
+     ],
+     "text": "MAKE A WISH",
+     "rot": 12
+    },
+    {
+     "type": "presents",
+     "at": [
+      3.2,
+      12.2
+     ],
+     "count": 7
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      -12,
+      6
+     ],
+     "power": 700
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      12,
+      6
+     ],
+     "power": 700
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      -20,
+      16
+     ],
+     "power": 700
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      20,
+      16
+     ],
+     "power": 700
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      -11,
+      26
+     ],
+     "power": 700
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      11,
+      26
+     ],
+     "power": 700
+    },
+    {
+     "type": "bench",
+     "at": [
+      -14,
+      10
+     ],
+     "rot": 25,
+     "snow": true
+    },
+    {
+     "type": "bench",
+     "at": [
+      14,
+      10
+     ],
+     "rot": -25,
+     "snow": true
+    },
+    {
+     "type": "bench",
+     "at": [
+      -6,
+      22
+     ],
+     "rot": 0,
+     "snow": true
+    },
+    {
+     "type": "bench",
+     "at": [
+      7,
+      22
+     ],
+     "rot": 0,
+     "snow": true
+    },
+    {
+     "type": "house",
+     "at": [
+      -34,
+      40
+     ],
+     "lit": true,
+     "snow": true
+    },
+    {
+     "type": "house",
+     "at": [
+      -12,
+      44
+     ],
+     "lit": true,
+     "snow": true
+    },
+    {
+     "type": "house",
+     "at": [
+      10,
+      44
+     ],
+     "lit": true,
+     "snow": true
+    },
+    {
+     "type": "house",
+     "at": [
+      32,
+      40
+     ],
+     "lit": true,
+     "snow": true
+    },
+    {
+     "type": "house",
+     "at": [
+      -50,
+      24
+     ],
+     "lit": true,
+     "snow": true
+    },
+    {
+     "type": "house",
+     "at": [
+      50,
+      24
+     ],
+     "lit": true,
+     "snow": true
+    },
+    {
+     "type": "pine",
+     "at": [
+      -26,
+      30
+     ],
+     "scale": 1.3,
+     "snow": true
+    },
+    {
+     "type": "pine",
+     "at": [
+      27,
+      31
+     ],
+     "scale": 1.3,
+     "snow": true
+    },
+    {
+     "type": "pine",
+     "at": [
+      -40,
+      12
+     ],
+     "scale": 1.3,
+     "snow": true
+    },
+    {
+     "type": "pine",
+     "at": [
+      41,
+      12
+     ],
+     "scale": 1.3,
+     "snow": true
+    },
+    {
+     "type": "pine",
+     "at": [
+      -22,
+      4
+     ],
+     "scale": 1.3,
+     "snow": true
+    },
+    {
+     "type": "pine",
+     "at": [
+      23,
+      4
+     ],
+     "scale": 1.3,
+     "snow": true
+    },
+    {
+     "type": "snow_heap",
+     "at": [
+      9.91904630081514,
+      24.19260661435199
+     ],
+     "size": 1.064326310042157
+    },
+    {
+     "type": "snow_heap",
+     "at": [
+      0.6435353396225665,
+      13.625435899001051
+     ],
+     "size": 1.397771855968529
+    },
+    {
+     "type": "snow_heap",
+     "at": [
+      -11.795563036624038,
+      7.003014415986755
+     ],
+     "size": 0.8827550021958908
+    },
+    {
+     "type": "snow_heap",
+     "at": [
+      -13.415517158325576,
+      11.83890940350449
+     ],
+     "size": 0.8875375910412993
+    },
+    {
+     "type": "snow_heap",
+     "at": [
+      -21.97193947952384,
+      11.788493046346595
+     ],
+     "size": 0.917745549350995
+    },
+    {
+     "type": "snow_heap",
+     "at": [
+      3.8774408890738883,
+      8.44403522265649
+     ],
+     "size": 0.749551403852405
+    },
+    {
+     "type": "snow_heap",
+     "at": [
+      -16.657086384460868,
+      17.645950021605103
+     ],
+     "size": 0.9719932698180246
+    },
+    {
+     "type": "snow_heap",
+     "at": [
+      13.074352175945712,
+      24.682607417250196
+     ],
+     "size": 0.9901063145083324
+    },
+    {
+     "type": "snow_heap",
+     "at": [
+      -22.43592881836409,
+      22.655861887528424
+     ],
+     "size": 1.2289641983580408
+    },
+    {
+     "type": "string_lights",
+     "at": [
+      -12,
+      6,
+      10.5
+     ],
+     "to": [
+      -2,
+      15,
+      19
+     ],
+     "sag": 1.6
+    },
+    {
+     "type": "string_lights",
+     "at": [
+      12,
+      6,
+      10.5
+     ],
+     "to": [
+      2,
+      15,
+      19
+     ],
+     "sag": 1.6
+    },
+    {
+     "type": "string_lights",
+     "at": [
+      -20,
+      16,
+      10.5
+     ],
+     "to": [
+      -11,
+      26,
+      10.5
+     ],
+     "sag": 1.4
+    },
+    {
+     "type": "string_lights",
+     "at": [
+      20,
+      16,
+      10.5
+     ],
+     "to": [
+      11,
+      26,
+      10.5
+     ],
+     "sag": 1.4
+    },
+    {
+     "type": "stall",
+     "at": [
+      -18,
+      9
+     ],
+     "goods": "cocoa",
+     "rot": 22
+    },
+    {
+     "type": "stall",
+     "at": [
+      18,
+      9
+     ],
+     "goods": "toys",
+     "rot": -22
+    },
+    {
+     "type": "snowman",
+     "at": [
+      -9,
+      13
+     ],
+     "scale": 0.9
+    },
+    {
+     "type": "bin",
+     "at": [
+      -15.5,
+      6
+     ]
+    },
+    {
+     "type": "hydrant",
+     "at": [
+      16,
+      4.5
+     ]
+    },
+    {
+     "type": "person",
+     "who": 0,
+     "at": [
+      -11,
+      4.2,
+      0
+     ],
+     "rot": 70,
+     "action": "talk",
+     "face": "smile",
+     "talk": true,
+     "holds": "cup"
+    },
+    {
+     "type": "person",
+     "who": 1,
+     "at": [
+      -8.6,
+      4.8,
+      0
+     ],
+     "rot": -60,
+     "action": "laugh",
+     "face": "smile",
+     "talk": false,
+     "holds": "present"
+    },
+    {
+     "type": "person",
+     "who": 2,
+     "at": [
+      9.5,
+      4.0,
+      0
+     ],
+     "rot": -40,
+     "action": "talk",
+     "face": "smile",
+     "talk": true,
+     "holds": "present"
+    },
+    {
+     "type": "person",
+     "who": 3,
+     "at": [
+      12,
+      5.5,
+      0
+     ],
+     "rot": -110,
+     "action": "idle",
+     "face": "smile",
+     "talk": false,
+     "holds": "cup"
+    },
+    {
+     "type": "person",
+     "who": 4,
+     "at": [
+      -16,
+      12,
+      0
+     ],
+     "rot": 30,
+     "action": "wave",
+     "face": "smile",
+     "talk": false
+    },
+    {
+     "type": "person",
+     "who": 5,
+     "at": [
+      16.5,
+      12.5,
+      0
+     ],
+     "rot": -30,
+     "action": "point",
+     "face": "smile",
+     "talk": false
+    },
+    {
+     "type": "person",
+     "who": 6,
+     "at": [
+      -4.5,
+      20.5,
+      0
+     ],
+     "rot": 180,
+     "action": "look_up",
+     "face": "smile",
+     "talk": false
+    },
+    {
+     "type": "person",
+     "who": 7,
+     "at": [
+      5.5,
+      20,
+      0
+     ],
+     "rot": 160,
+     "action": "look_up",
+     "face": "smile",
+     "talk": false,
+     "holds": "present"
+    },
+    {
+     "type": "person",
+     "who": 8,
+     "at": [
+      -21,
+      7.5,
+      0
+     ],
+     "rot": 60,
+     "action": "eat",
+     "face": "smile",
+     "talk": false,
+     "holds": "donut"
+    },
+    {
+     "type": "person",
+     "who": 9,
+     "at": [
+      21,
+      7,
+      0
+     ],
+     "rot": -60,
+     "action": "talk",
+     "face": "smile",
+     "talk": true,
+     "holds": "cup"
+    },
+    {
+     "type": "person",
+     "who": 10,
+     "at": [
+      -17,
+      3.5,
+      0
+     ],
+     "rot": 40,
+     "action": "talk",
+     "face": "smile",
+     "talk": true
+    },
+    {
+     "type": "person",
+     "who": 11,
+     "at": [
+      14,
+      15,
+      0
+     ],
+     "rot": -80,
+     "action": "hold",
+     "face": "smile",
+     "talk": false,
+     "holds": "present"
+    },
+    {
+     "type": "person",
+     "who": 12,
+     "at": [
+      -26,
+      2.6,
+      0
+     ],
+     "rot": 90,
+     "action": "walk",
+     "face": "smile",
+     "holds": "present",
+     "acts": [
+      {
+       "line": 0,
+       "to": [
+        26,
+        2.6
+       ]
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": 13,
+     "at": [
+      24,
+      3.4,
+      0
+     ],
+     "rot": -90,
+     "action": "walk",
+     "face": "smile",
+     "holds": "present",
+     "acts": [
+      {
+       "line": 0,
+       "to": [
+        -24,
+        3.4
+       ]
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "Ellie",
+     "at": [
+      -2.6,
+      11.6,
+      0
+     ],
+     "rot": -15,
+     "action": "look_up",
+     "face": "sad",
+     "show": [
+      23,
+      null
+     ]
+    },
+    {
+     "type": "snow_heap",
+     "at": [
+      -2.6,
+      11.4
+     ],
+     "size": 0.9,
+     "show": [
+      23,
+      null
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      -3.181181000679058,
+      11.663315719333923,
+      2.6247626956007193
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.17,
+     "show": [
+      23,
+      null
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      -1.9255319576659031,
+      11.733522746439336,
+      2.747990755805881
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.17,
+     "show": [
+      23,
+      null
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      -3.0138254946327367,
+      11.493136518522181,
+      2.686312983141465
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.17,
+     "show": [
+      23,
+      null
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      -1.980586828795706,
+      11.72058969499864,
+      2.647570026650118
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.17,
+     "show": [
+      23,
+      null
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      -3.2584369492501297,
+      11.650526924411365,
+      2.576160464710026
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.17,
+     "show": [
+      23,
+      null
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      -1.9883920428349016,
+      11.402781960239926,
+      2.6636249655967754
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.17,
+     "show": [
+      23,
+      null
+     ]
+    },
+    {
+     "type": "mitten",
+     "at": [
+      2.6,
+      3.6,
+      0
+     ],
+     "show": [
+      22,
+      null
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      2.567607147623691,
+      4.095838990927786,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.11500596958741677,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        2.567607147623691,
+        4.095838990927786,
+        2.180676969781941
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        2.4104929764909486,
+        4.095838990927786,
+        0.9806769697819411
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      3.234037024283208,
+      4.692856134077903,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.09203951975880414,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        3.234037024283208,
+        4.692856134077903,
+        3.616871524676933
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        2.665095855491952,
+        4.692856134077903,
+        2.4168715246769334
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      2.402578621528167,
+      4.090926537965566,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.09366439516981358,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        2.402578621528167,
+        4.090926537965566,
+        2.9683082162105543
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        1.9566385514559572,
+        4.090926537965566,
+        1.7683082162105543
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      2.2539326006084455,
+      4.322738655168507,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.11149359002325093,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        2.2539326006084455,
+        4.322738655168507,
+        3.0738985918362403
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        2.0153455338535555,
+        4.322738655168507,
+        1.8738985918362403
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      2.8837921114623795,
+      4.036261350377083,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.1318723083797923,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        2.8837921114623795,
+        4.036261350377083,
+        1.2322212166300104
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        3.1862484464759033,
+        4.036261350377083,
+        0.03222121663001043
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      1.9620942767020604,
+      4.053174349479185,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.1290805083221565,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        1.9620942767020604,
+        4.053174349479185,
+        2.2702873429604566
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        1.3814331304353766,
+        4.053174349479185,
+        1.0702873429604567
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      2.4988417464370203,
+      4.219839901181316,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.0854025218539683,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        2.4988417464370203,
+        4.219839901181316,
+        0.797867744731191
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        2.241850466266521,
+        4.219839901181316,
+        -0.4021322552688089
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      2.5472639421420444,
+      4.08977801920645,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.14908793285363292,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        2.5472639421420444,
+        4.08977801920645,
+        2.671202075808053
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        2.768035598871206,
+        4.08977801920645,
+        1.4712020758080528
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      1.9087618163686555,
+      4.518796658194281,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.07078926741355605,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        1.9087618163686555,
+        4.518796658194281,
+        2.7185370179727117
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        1.7704006599715956,
+        4.518796658194281,
+        1.5185370179727118
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      2.8440781389447656,
+      4.760113189441105,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.1212578280203793,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        2.8440781389447656,
+        4.760113189441105,
+        3.751337767672453
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        2.9506995446349427,
+        4.760113189441105,
+        2.551337767672453
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      3.3335500270485765,
+      4.168501295234453,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.07553893463470465,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        3.3335500270485765,
+        4.168501295234453,
+        2.282000099204689
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        3.6630655582390257,
+        4.168501295234453,
+        1.082000099204689
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      2.8458329064307817,
+      4.168466931963939,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.11713514262391742,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        2.8458329064307817,
+        4.168466931963939,
+        1.1897902602593666
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        3.1478752163966606,
+        4.168466931963939,
+        -0.010209739740633328
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      2.017420196388376,
+      4.258723800207084,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.09350792557441742,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        2.017420196388376,
+        4.258723800207084,
+        2.294649871529515
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        2.4787938240212433,
+        4.258723800207084,
+        1.094649871529515
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      2.9600582926024748,
+      4.7643216330172535,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.13131481295516703,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        2.9600582926024748,
+        4.7643216330172535,
+        2.7434192159123496
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        2.7026194300938444,
+        4.7643216330172535,
+        1.5434192159123497
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      2.6075376578473737,
+      4.343399547493545,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.07562225802579928,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        2.6075376578473737,
+        4.343399547493545,
+        2.1745931489380217
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        3.02715059205205,
+        4.343399547493545,
+        0.9745931489380217
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      2.0470708613302615,
+      4.366664957124788,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.11616588289428761,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        2.0470708613302615,
+        4.366664957124788,
+        3.755145929047085
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        2.4892921521063283,
+        4.366664957124788,
+        2.555145929047085
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      2.2168120588949,
+      4.373481927489614,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.09918589636433674,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        2.2168120588949,
+        4.373481927489614,
+        1.8273799114047782
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        2.0601067347256095,
+        4.373481927489614,
+        0.6273799114047782
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      2.512390540361367,
+      4.673412444184255,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.0785144422742232,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        2.512390540361367,
+        4.673412444184255,
+        3.8983498962274585
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        2.713621122889851,
+        4.673412444184255,
+        2.698349896227459
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      2.6461455994814767,
+      4.330528739794529,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.10256576723181096,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        2.6461455994814767,
+        4.330528739794529,
+        0.6426536183887714
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        2.426545650093849,
+        4.330528739794529,
+        -0.5573463816112285
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      2.3873241479147813,
+      4.474777780359953,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.09661964322314374,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        2.3873241479147813,
+        4.474777780359953,
+        1.7848601725497586
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        2.1164484682578824,
+        4.474777780359953,
+        0.5848601725497586
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      3.3636426237399535,
+      4.313482803295647,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.08490556286492054,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        3.3636426237399535,
+        4.313482803295647,
+        3.905060988637707
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        3.560330331476856,
+        4.313482803295647,
+        2.7050609886377073
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      2.687153471790264,
+      4.567911068180089,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.14864817197084076,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        2.687153471790264,
+        4.567911068180089,
+        2.300462266941099
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        2.7922248653631887,
+        4.567911068180089,
+        1.100462266941099
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      1.8746313061222282,
+      4.546090424895668,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.09207739888701456,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        1.8746313061222282,
+        4.546090424895668,
+        2.646064465012443
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        2.151413135230418,
+        4.546090424895668,
+        1.4460644650124432
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      3.1371651295813896,
+      4.221718330330714,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.09602197722300833,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        3.1371651295813896,
+        4.221718330330714,
+        1.0194664550891264
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        3.244550593688069,
+        4.221718330330714,
+        -0.1805335449108736
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      2.510614456275909,
+      4.057750467627061,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.11925162275512281,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        2.510614456275909,
+        4.057750467627061,
+        2.0737914524016468
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        2.605084774457764,
+        4.057750467627061,
+        0.8737914524016468
+       ],
+       "dur": 0.9
+      }
+     ]
+    },
+    {
+     "type": "sphere",
+     "at": [
+      2.36611970351786,
+      4.628225327153871,
+      -30
+     ],
+     "color": [
+      0.86,
+      0.9,
+      0.97
+     ],
+     "r": 0.09325600149020818,
+     "strength": 1.5,
+     "show": [
+      21,
+      21
+     ],
+     "keys": [
+      {
+       "line": 21,
+       "t": 0.5,
+       "at": [
+        2.36611970351786,
+        4.628225327153871,
+        2.868908087488054
+       ],
+       "dur": 0
+      },
+      {
+       "line": 21,
+       "t": 0.52,
+       "at": [
+        2.181828487921665,
+        4.628225327153871,
+        1.668908087488054
+       ],
+       "dur": 0.9
+      }
+     ]
+    }
+   ]
+  },
+  "xmas_street": {
+   "kind": "outdoor",
+   "time": "dusk",
+   "backdrop": "snow",
+   "floor": [
+    0.86,
+    0.9,
+    0.97
+   ],
+   "dressing": true,
+   "crowd": {
+    "count": 14,
+    "x": [
+     -30,
+     30
+    ],
+    "y": [
+     2.6,
+     3.9
+    ]
+   },
+   "pieces": [
+    {
+     "type": "house",
+     "at": [
+      -44,
+      18
+     ],
+     "lit": true,
+     "snow": true
+    },
+    {
+     "type": "pine",
+     "at": [
+      -36,
+      10
+     ],
+     "scale": 1.0,
+     "snow": true
+    },
+    {
+     "type": "string_lights",
+     "at": [
+      -52,
+      10.6,
+      8.5
+     ],
+     "to": [
+      -36,
+      10.6,
+      8.5
+     ],
+     "sag": 0.9
+    },
+    {
+     "type": "fence",
+     "at": [
+      -44,
+      7.0
+     ],
+     "length": 12,
+     "snow": true
+    },
+    {
+     "type": "house",
+     "at": [
+      -22,
+      18
+     ],
+     "lit": true,
+     "snow": true
+    },
+    {
+     "type": "snowman",
+     "at": [
+      -15,
+      9.5
+     ],
+     "scale": 0.8
+    },
+    {
+     "type": "string_lights",
+     "at": [
+      -30,
+      10.6,
+      8.5
+     ],
+     "to": [
+      -14,
+      10.6,
+      8.5
+     ],
+     "sag": 0.9
+    },
+    {
+     "type": "fence",
+     "at": [
+      -22,
+      7.0
+     ],
+     "length": 12,
+     "snow": true
+    },
+    {
+     "type": "house",
+     "at": [
+      0,
+      18
+     ],
+     "lit": true,
+     "snow": true
+    },
+    {
+     "type": "pine",
+     "at": [
+      8,
+      10
+     ],
+     "scale": 1.0,
+     "snow": true
+    },
+    {
+     "type": "string_lights",
+     "at": [
+      -8,
+      10.6,
+      8.5
+     ],
+     "to": [
+      8,
+      10.6,
+      8.5
+     ],
+     "sag": 0.9
+    },
+    {
+     "type": "fence",
+     "at": [
+      0,
+      7.0
+     ],
+     "length": 12,
+     "snow": true
+    },
+    {
+     "type": "house",
+     "at": [
+      22,
+      18
+     ],
+     "lit": true,
+     "snow": true
+    },
+    {
+     "type": "snowman",
+     "at": [
+      29,
+      9.5
+     ],
+     "scale": 0.8
+    },
+    {
+     "type": "string_lights",
+     "at": [
+      14,
+      10.6,
+      8.5
+     ],
+     "to": [
+      30,
+      10.6,
+      8.5
+     ],
+     "sag": 0.9
+    },
+    {
+     "type": "fence",
+     "at": [
+      22,
+      7.0
+     ],
+     "length": 12,
+     "snow": true
+    },
+    {
+     "type": "house",
+     "at": [
+      44,
+      18
+     ],
+     "lit": true,
+     "snow": true
+    },
+    {
+     "type": "pine",
+     "at": [
+      52,
+      10
+     ],
+     "scale": 1.0,
+     "snow": true
+    },
+    {
+     "type": "string_lights",
+     "at": [
+      36,
+      10.6,
+      8.5
+     ],
+     "to": [
+      52,
+      10.6,
+      8.5
+     ],
+     "sag": 0.9
+    },
+    {
+     "type": "fence",
+     "at": [
+      44,
+      7.0
+     ],
+     "length": 12,
+     "snow": true
+    },
+    {
+     "type": "snow_heap",
+     "at": [
+      34.0260359996544,
+      4.884168403004311
+     ],
+     "size": 0.8684766049255032
+    },
+    {
+     "type": "snow_heap",
+     "at": [
+      -15.677254164404417,
+      6.333031083622842
+     ],
+     "size": 1.0770895038761454
+    },
+    {
+     "type": "snow_heap",
+     "at": [
+      -30.122197884330156,
+      4.761325347862393
+     ],
+     "size": 0.6382630057332128
+    },
+    {
+     "type": "snow_heap",
+     "at": [
+      -29.924379356753565,
+      6.082776316432443
+     ],
+     "size": 0.8933309526009587
+    },
+    {
+     "type": "snow_heap",
+     "at": [
+      35.640138961775165,
+      5.81228384523679
+     ],
+     "size": 0.9152631123020243
+    },
+    {
+     "type": "snow_heap",
+     "at": [
+      -37.88364197239738,
+      4.901610304752058
+     ],
+     "size": 0.7856354425404803
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      -33,
+      4.5
+     ],
+     "power": 700
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      -11,
+      4.5
+     ],
+     "power": 700
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      11,
+      4.5
+     ],
+     "power": 700
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      33,
+      4.5
+     ],
+     "power": 700
+    },
+    {
+     "type": "bin",
+     "at": [
+      -6,
+      6.2
+     ]
+    },
+    {
+     "type": "hydrant",
+     "at": [
+      6,
+      5.4
+     ]
+    },
+    {
+     "type": "bench",
+     "at": [
+      -26,
+      6.0
+     ],
+     "snow": true
+    },
+    {
+     "type": "snowman",
+     "at": [
+      3.5,
+      9.0
+     ],
+     "scale": 0.7
+    },
+    {
+     "type": "presents",
+     "at": [
+      -20,
+      8.5
+     ],
+     "count": 3
+    },
+    {
+     "type": "person",
+     "who": 14,
+     "at": [
+      -14,
+      6,
+      0
+     ],
+     "rot": 30,
+     "action": "talk",
+     "face": "smile",
+     "talk": true,
+     "holds": "present"
+    },
+    {
+     "type": "person",
+     "who": 15,
+     "at": [
+      -11.5,
+      6.4,
+      0
+     ],
+     "rot": -40,
+     "action": "laugh",
+     "face": "laugh"
+    },
+    {
+     "type": "person",
+     "who": 16,
+     "at": [
+      13,
+      6.2,
+      0
+     ],
+     "rot": -20,
+     "action": "wave",
+     "face": "smile"
+    },
+    {
+     "type": "person",
+     "who": 17,
+     "at": [
+      15.5,
+      5.0,
+      0
+     ],
+     "rot": 200,
+     "action": "talk",
+     "face": "smile",
+     "holds": "present"
+    },
+    {
+     "type": "box",
+     "at": [
+      30,
+      9.8,
+      0.3
+     ],
+     "size": [
+      5,
+      3,
+      0.6
+     ],
+     "color": [
+      0.42,
+      0.25,
+      0.12
+     ],
+     "bevel": 0.05
+    },
+    {
+     "type": "bench",
+     "at": [
+      35,
+      10.5
+     ],
+     "snow": true
+    }
+   ]
+  },
+  "living_room": {
+   "kind": "room",
+   "size": [
+    24,
+    12,
+    11
+   ],
+   "wall": [
+    0.55,
+    0.28,
+    0.2
+   ],
+   "floor": [
+    0.36,
+    0.2,
+    0.1
+   ],
+   "floor_pattern": "planks",
+   "light": "dim",
+   "pieces": [
+    {
+     "type": "fireplace",
+     "at": [
+      0,
+      11.2
+     ],
+     "color": [
+      0.42,
+      0.13,
+      0.08
+     ]
+    },
+    {
+     "type": "rug",
+     "at": [
+      0,
+      3.5
+     ],
+     "size": [
+      10,
+      6
+     ],
+     "color": [
+      0.45,
+      0.07,
+      0.06
+     ]
+    },
+    {
+     "type": "sofa",
+     "at": [
+      -6.5,
+      6.5
+     ],
+     "color": [
+      0.12,
+      0.25,
+      0.18
+     ],
+     "rot": 0
+    },
+    {
+     "type": "chair",
+     "at": [
+      7.2,
+      7.4
+     ],
+     "color": [
+      0.45,
+      0.1,
+      0.08
+     ],
+     "rot": -30
+    },
+    {
+     "type": "table",
+     "at": [
+      -6.5,
+      2.6
+     ],
+     "size": [
+      3.4,
+      1.8
+     ],
+     "h": 1.5
+    },
+    {
+     "type": "cup",
+     "at": [
+      -6.9,
+      2.6,
+      1.6
+     ],
+     "color": [
+      0.7,
+      0.05,
+      0.05
+     ]
+    },
+    {
+     "type": "cup",
+     "at": [
+      -6.0,
+      2.4,
+      1.6
+     ],
+     "color": [
+      0.05,
+      0.3,
+      0.15
+     ]
+    },
+    {
+     "type": "pine",
+     "at": [
+      9.5,
+      10.0
+     ],
+     "scale": 0.55
+    },
+    {
+     "type": "presents",
+     "at": [
+      9.3,
+      7.6
+     ],
+     "count": 6
+    },
+    {
+     "type": "window",
+     "at": [
+      -6.4,
+      11.8,
+      5.6
+     ],
+     "view": "night",
+     "w": 4.6,
+     "h": 4.0,
+     "snow": true
+    },
+    {
+     "type": "window",
+     "at": [
+      6.4,
+      11.8,
+      5.6
+     ],
+     "view": "night",
+     "w": 4.6,
+     "h": 4.0,
+     "snow": true
+    },
+    {
+     "type": "shelf",
+     "at": [
+      -11.0,
+      7.5
+     ],
+     "rot": 90,
+     "w": 3.6,
+     "h": 7.6
+    },
+    {
+     "type": "plant",
+     "at": [
+      -10.5,
+      2.5
+     ],
+     "scale": 1.0
+    },
+    {
+     "type": "nightstand",
+     "at": [
+      -10.8,
+      11.0
+     ]
+    },
+    {
+     "type": "frame",
+     "at": [
+      -11.75,
+      2.5,
+      6.6
+     ],
+     "rot": 90,
+     "kind": "family",
+     "w": 2.0,
+     "h": 1.6
+    },
+    {
+     "type": "frame",
+     "at": [
+      -11.75,
+      0.0,
+      6.0
+     ],
+     "rot": 90,
+     "kind": "family",
+     "w": 1.6,
+     "h": 1.3
+    },
+    {
+     "type": "frame",
+     "at": [
+      11.75,
+      3.0,
+      6.4
+     ],
+     "rot": -90,
+     "kind": "family",
+     "w": 2.2,
+     "h": 1.7
+    },
+    {
+     "type": "frame",
+     "at": [
+      11.75,
+      0.2,
+      7.0
+     ],
+     "rot": -90,
+     "kind": "hills",
+     "w": 1.6,
+     "h": 1.2
+    },
+    {
+     "type": "string_lights",
+     "at": [
+      -11.5,
+      11.6,
+      9.6
+     ],
+     "to": [
+      11.5,
+      11.6,
+      9.6
+     ],
+     "sag": 0.8
+    },
+    {
+     "type": "candle",
+     "at": [
+      -2.4,
+      9.9,
+      5.55
+     ]
+    },
+    {
+     "type": "candle",
+     "at": [
+      2.4,
+      9.9,
+      5.55
+     ]
+    },
+    {
+     "type": "crate",
+     "at": [
+      10.4,
+      1.0
+     ],
+     "color": [
+      0.55,
+      0.1,
+      0.1
+     ],
+     "size": 1.2
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      0,
+      -40
+     ],
+     "on": false
+    },
+    {
+     "type": "point_light",
+     "at": [
+      0,
+      2,
+      9.5
+     ],
+     "color": [
+      1,
+      0.75,
+      0.5
+     ],
+     "power": 300
+    },
+    {
+     "type": "plant",
+     "at": [
+      10.6,
+      11.0
+     ],
+     "scale": 0.9
+    },
+    {
+     "type": "stool",
+     "at": [
+      4.6,
+      1.2
+     ]
+    },
+    {
+     "type": "cup",
+     "at": [
+      3.6,
+      9.7,
+      5.55
+     ],
+     "color": [
+      0.85,
+      0.85,
+      0.8
+     ]
+    },
+    {
+     "type": "donut",
+     "at": [
+      -6.4,
+      2.9,
+      1.6
+     ]
+    },
+    {
+     "type": "candle",
+     "at": [
+      -10.8,
+      11.0,
+      2.05
+     ]
+    },
+    {
+     "type": "frame",
+     "at": [
+      -3.8,
+      11.8,
+      7.8
+     ],
+     "kind": "family",
+     "w": 1.6,
+     "h": 1.2
+    },
+    {
+     "type": "frame",
+     "at": [
+      3.8,
+      11.8,
+      7.8
+     ],
+     "kind": "family",
+     "w": 1.6,
+     "h": 1.2
+    },
+    {
+     "type": "box",
+     "at": [
+      -7.6,
+      6.9,
+      2.4
+     ],
+     "size": [
+      0.9,
+      0.6,
+      1.6
+     ],
+     "color": [
+      0.7,
+      0.55,
+      0.2
+     ],
+     "bevel": 0.25
+    },
+    {
+     "type": "box",
+     "at": [
+      -5.4,
+      6.9,
+      2.4
+     ],
+     "size": [
+      0.9,
+      0.6,
+      1.6
+     ],
+     "color": [
+      0.6,
+      0.1,
+      0.1
+     ],
+     "bevel": 0.25
+    },
+    {
+     "type": "plant",
+     "at": [
+      -1.0,
+      11.2
+     ],
+     "scale": 0.6
+    },
+    {
+     "type": "crate",
+     "at": [
+      10.4,
+      1.0,
+      1.2
+     ],
+     "color": [
+      0.1,
+      0.3,
+      0.12
+     ],
+     "size": 0.8
+    },
+    {
+     "type": "frame",
+     "at": [
+      11.75,
+      6.5,
+      6.6
+     ],
+     "rot": -90,
+     "kind": "family",
+     "w": 1.8,
+     "h": 1.4
+    },
+    {
+     "type": "stocking",
+     "at": [
+      -3.0,
+      9.55,
+      5.15
+     ],
+     "color": [
+      0.05,
+      0.3,
+      0.12
+     ],
+     "text": "MOM"
+    },
+    {
+     "type": "stocking",
+     "at": [
+      -1.25,
+      9.55,
+      5.15
+     ],
+     "color": [
+      0.05,
+      0.12,
+      0.42
+     ],
+     "text": "DAD"
+    },
+    {
+     "type": "stocking",
+     "at": [
+      0.5,
+      9.55,
+      5.15
+     ],
+     "color": [
+      0.85,
+      0.35,
+      0.03
+     ],
+     "text": "MILO"
+    },
+    {
+     "type": "stocking",
+     "at": [
+      2.3,
+      9.55,
+      5.15
+     ],
+     "color": [
+      0.75,
+      0.03,
+      0.04
+     ],
+     "text": "ELLIE",
+     "scale": 0.8,
+     "bell": true,
+     "show": [
+      1,
+      3
+     ]
+    },
+    {
+     "type": "stocking",
+     "at": [
+      2.3,
+      9.55,
+      5.15
+     ],
+     "color": [
+      0.75,
+      0.03,
+      0.04
+     ],
+     "text": "ELLIE",
+     "scale": 0.8,
+     "bell": true,
+     "show": [
+      5,
+      null
+     ],
+     "keys": [
+      {
+       "line": 5,
+       "t": 0.3,
+       "at": [
+        2.42,
+        9.55,
+        5.15
+       ],
+       "dur": 0.3
+      },
+      {
+       "line": 5,
+       "t": 0.5,
+       "at": [
+        2.2,
+        9.55,
+        5.15
+       ],
+       "dur": 0.3
+      },
+      {
+       "line": 5,
+       "t": 0.7,
+       "at": [
+        2.3,
+        9.55,
+        5.15
+       ],
+       "dur": 0.3
+      },
+      {
+       "line": 20,
+       "t": 0.1,
+       "at": [
+        2.45,
+        9.55,
+        5.15
+       ],
+       "dur": 0.5
+      },
+      {
+       "line": 20,
+       "t": 0.4,
+       "at": [
+        2.15,
+        9.55,
+        5.15
+       ],
+       "dur": 0.5
+      },
+      {
+       "line": 20,
+       "t": 0.7,
+       "at": [
+        2.35,
+        9.55,
+        5.15
+       ],
+       "dur": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  "holloway_shop": {
+   "kind": "room",
+   "size": [
+    20,
+    11,
+    11
+   ],
+   "wall": [
+    0.32,
+    0.18,
+    0.28
+   ],
+   "floor": [
+    0.3,
+    0.17,
+    0.08
+   ],
+   "floor_pattern": "planks",
+   "light": "dim",
+   "pieces": [
+    {
+     "type": "yarn_shelf",
+     "at": [
+      -9.2,
+      7.0
+     ],
+     "rot": 90,
+     "w": 6.0,
+     "h": 8.6
+    },
+    {
+     "type": "yarn_shelf",
+     "at": [
+      9.2,
+      7.0
+     ],
+     "rot": -90,
+     "w": 6.0,
+     "h": 8.6
+    },
+    {
+     "type": "yarn_shelf",
+     "at": [
+      -4.5,
+      10.1
+     ],
+     "w": 5.0,
+     "h": 8.6
+    },
+    {
+     "type": "window",
+     "at": [
+      3.6,
+      10.8,
+      5.0
+     ],
+     "view": "night",
+     "w": 5.0,
+     "h": 4.4,
+     "snow": true
+    },
+    {
+     "type": "rocking_chair",
+     "at": [
+      2.2,
+      4.2
+     ],
+     "rot": -15
+    },
+    {
+     "type": "rug",
+     "at": [
+      1.5,
+      3.5
+     ],
+     "size": [
+      6,
+      4.5
+     ],
+     "color": [
+      0.25,
+      0.1,
+      0.35
+     ]
+    },
+    {
+     "type": "basket",
+     "at": [
+      -2.8,
+      2.4
+     ],
+     "text": "MOVED AWAY"
+    },
+    {
+     "type": "table",
+     "at": [
+      6.8,
+      8.8
+     ],
+     "size": [
+      3.4,
+      2.0
+     ]
+    },
+    {
+     "type": "cup",
+     "at": [
+      6.2,
+      8.6,
+      2.75
+     ],
+     "color": [
+      0.5,
+      0.1,
+      0.4
+     ]
+    },
+    {
+     "type": "candle",
+     "at": [
+      7.4,
+      8.9,
+      2.75
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      0,
+      -40
+     ],
+     "on": false
+    },
+    {
+     "type": "nightstand",
+     "at": [
+      5.4,
+      2.0
+     ]
+    },
+    {
+     "type": "plant",
+     "at": [
+      -7.6,
+      1.5
+     ],
+     "scale": 0.8
+    },
+    {
+     "type": "clock",
+     "at": [
+      -1.5,
+      10.8,
+      8.2
+     ],
+     "r": 0.7,
+     "hour": 7.5
+    },
+    {
+     "type": "frame",
+     "at": [
+      0.5,
+      10.8,
+      7.8
+     ],
+     "kind": "hills",
+     "w": 1.8,
+     "h": 1.3
+    },
+    {
+     "type": "cobweb",
+     "at": [
+      -9.6,
+      10.6,
+      10.3
+     ]
+    },
+    {
+     "type": "stool",
+     "at": [
+      -1.0,
+      5.5
+     ]
+    },
+    {
+     "type": "crate",
+     "at": [
+      8.0,
+      2.0
+     ],
+     "color": [
+      0.4,
+      0.22,
+      0.1
+     ],
+     "size": 1.3
+    },
+    {
+     "type": "crate",
+     "at": [
+      8.1,
+      2.0,
+      1.3
+     ],
+     "color": [
+      0.36,
+      0.2,
+      0.08
+     ],
+     "size": 1.0
+    },
+    {
+     "type": "cup",
+     "at": [
+      -0.9,
+      5.4,
+      1.3
+     ],
+     "color": [
+      0.85,
+      0.5,
+      0.1
+     ]
+    },
+    {
+     "type": "plant",
+     "at": [
+      7.8,
+      10.2
+     ],
+     "scale": 0.9
+    },
+    {
+     "type": "candle",
+     "at": [
+      5.4,
+      1.9,
+      2.05
+     ]
+    },
+    {
+     "type": "frame",
+     "at": [
+      -9.8,
+      1.5,
+      7.5
+     ],
+     "rot": 90,
+     "kind": "stripes",
+     "w": 1.6,
+     "h": 1.2
+    },
+    {
+     "type": "stocking",
+     "at": [
+      6.4,
+      9.0,
+      3.4
+     ],
+     "color": [
+      0.95,
+      0.75,
+      0.08
+     ],
+     "text": "ELLIE",
+     "scale": 0.55
+    },
+    {
+     "type": "stocking",
+     "at": [
+      7.2,
+      9.0,
+      3.4
+     ],
+     "color": [
+      0.6,
+      0.03,
+      0.04
+     ],
+     "text": "MILO",
+     "scale": 0.55
+    },
+    {
+     "type": "presents",
+     "at": [
+      -6.5,
+      2.5
+     ],
+     "count": 4
+    },
+    {
+     "type": "rocking_chair",
+     "at": [
+      -6.2,
+      5.0
+     ],
+     "rot": 20
+    },
+    {
+     "type": "stool",
+     "at": [
+      -3.0,
+      9.4
+     ]
+    },
+    {
+     "type": "plant",
+     "at": [
+      -1.6,
+      10.0
+     ],
+     "scale": 0.7
+    },
+    {
+     "type": "stocking_line",
+     "at": [
+      -9.6,
+      0.5,
+      10.2
+     ],
+     "to": [
+      9.6,
+      0.8,
+      10.2
+     ],
+     "count": 12,
+     "sag": 0.7,
+     "names": true
+    },
+    {
+     "type": "stocking_line",
+     "at": [
+      -9.6,
+      2.3,
+      10.2
+     ],
+     "to": [
+      9.6,
+      2.5999999999999996,
+      10.2
+     ],
+     "count": 12,
+     "sag": 0.7,
+     "names": false
+    },
+    {
+     "type": "stocking_line",
+     "at": [
+      -9.6,
+      4.1,
+      10.2
+     ],
+     "to": [
+      9.6,
+      4.3999999999999995,
+      10.2
+     ],
+     "count": 12,
+     "sag": 0.7,
+     "names": true
+    },
+    {
+     "type": "stocking_line",
+     "at": [
+      -9.6,
+      5.9,
+      10.2
+     ],
+     "to": [
+      9.6,
+      6.2,
+      10.2
+     ],
+     "count": 12,
+     "sag": 0.7,
+     "names": false
+    },
+    {
+     "type": "stocking_line",
+     "at": [
+      -9.6,
+      7.7,
+      10.2
+     ],
+     "to": [
+      9.6,
+      8.0,
+      10.2
+     ],
+     "count": 12,
+     "sag": 0.7,
+     "names": true
+    },
+    {
+     "type": "stocking_line",
+     "at": [
+      -9.6,
+      9.5,
+      10.2
+     ],
+     "to": [
+      9.6,
+      9.8,
+      10.2
+     ],
+     "count": 12,
+     "sag": 0.7,
+     "names": false
+    },
+    {
+     "type": "stocking",
+     "at": [
+      -9.0,
+      10.1,
+      9.0
+     ],
+     "color": [
+      0.6,
+      0.03,
+      0.04
+     ],
+     "scale": 0.6
+    },
+    {
+     "type": "stocking",
+     "at": [
+      -8.6,
+      9.9,
+      9.0
+     ],
+     "color": [
+      0.04,
+      0.12,
+      0.38
+     ],
+     "scale": 0.6
+    },
+    {
+     "type": "stocking",
+     "at": [
+      -8.2,
+      9.7,
+      9.0
+     ],
+     "color": [
+      0.75,
+      0.38,
+      0.03
+     ],
+     "scale": 0.6
+    },
+    {
+     "type": "stocking",
+     "at": [
+      -7.8,
+      9.5,
+      9.0
+     ],
+     "color": [
+      0.03,
+      0.25,
+      0.1
+     ],
+     "scale": 0.6
+    },
+    {
+     "type": "stocking",
+     "at": [
+      -2.9,
+      2.4,
+      7.5
+     ],
+     "color": [
+      0.04,
+      0.12,
+      0.38
+     ],
+     "text": "TOM",
+     "scale": 0.62,
+     "keys": [
+      {
+       "line": 3,
+       "t": 0.45,
+       "at": [
+        -2.9,
+        2.4,
+        2.6
+       ],
+       "dur": 0.5
+      }
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      2,
+      2,
+      8.5
+     ],
+     "color": [
+      1,
+      0.72,
+      0.42
+     ],
+     "power": 260
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -5,
+      4,
+      8.5
+     ],
+     "color": [
+      1,
+      0.72,
+      0.42
+     ],
+     "power": 180
+    }
+   ]
+  },
+  "milo_bedroom": {
+   "kind": "room",
+   "size": [
+    24,
+    12,
+    11
+   ],
+   "wall": [
+    0.62,
+    0.7,
+    0.78
+   ],
+   "floor": [
+    0.45,
+    0.3,
+    0.17
+   ],
+   "floor_pattern": "planks",
+   "light": "dim",
+   "pieces": [
+    {
+     "type": "bunk_bed",
+     "at": [
+      -6.2,
+      8.6
+     ],
+     "color": [
+      0.85,
+      0.35,
+      0.05
+     ]
+    },
+    {
+     "type": "closet",
+     "at": [
+      7.2,
+      9.4
+     ],
+     "color": [
+      0.62,
+      0.7,
+      0.78
+     ],
+     "open": false,
+     "taped": true,
+     "show": [
+      0,
+      14
+     ]
+    },
+    {
+     "type": "closet",
+     "at": [
+      7.2,
+      9.4
+     ],
+     "color": [
+      0.62,
+      0.7,
+      0.78
+     ],
+     "open": true,
+     "show": [
+      15,
+      null
+     ]
+    },
+    {
+     "type": "crate",
+     "at": [
+      4.4,
+      7.6
+     ],
+     "color": [
+      0.55,
+      0.42,
+      0.25
+     ],
+     "size": 1.6,
+     "show": [
+      0,
+      13
+     ]
+    },
+    {
+     "type": "crate",
+     "at": [
+      4.5,
+      7.7,
+      1.6
+     ],
+     "color": [
+      0.5,
+      0.38,
+      0.22
+     ],
+     "size": 1.2,
+     "show": [
+      0,
+      13
+     ]
+    },
+    {
+     "type": "crate",
+     "at": [
+      3.4,
+      7.0
+     ],
+     "color": [
+      0.55,
+      0.42,
+      0.25
+     ],
+     "size": 1.2
+    },
+    {
+     "type": "window",
+     "at": [
+      0.6,
+      11.8,
+      5.6
+     ],
+     "view": "night",
+     "w": 4.2,
+     "h": 4.0,
+     "snow": true
+    },
+    {
+     "type": "rug",
+     "at": [
+      -3,
+      3.4
+     ],
+     "size": [
+      7,
+      4.5
+     ],
+     "color": [
+      0.1,
+      0.25,
+      0.45
+     ]
+    },
+    {
+     "type": "desk",
+     "at": [
+      -10.0,
+      3.2
+     ],
+     "color": [
+      0.75,
+      0.6,
+      0.4
+     ]
+    },
+    {
+     "type": "desk_stuff",
+     "at": [
+      -10.0,
+      3.2,
+      2.7
+     ]
+    },
+    {
+     "type": "frame",
+     "at": [
+      -11.75,
+      4.0,
+      7.0
+     ],
+     "rot": 90,
+     "kind": "rocket",
+     "w": 2.4,
+     "h": 3.0
+    },
+    {
+     "type": "frame",
+     "at": [
+      -11.75,
+      0.6,
+      6.8
+     ],
+     "rot": 90,
+     "kind": "planet",
+     "w": 2.0,
+     "h": 2.4
+    },
+    {
+     "type": "frame",
+     "at": [
+      -3.0,
+      11.75,
+      7.6
+     ],
+     "kind": "stripes",
+     "w": 2.2,
+     "h": 1.6
+    },
+    {
+     "type": "nightstand",
+     "at": [
+      -1.2,
+      9.6
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      0,
+      -40
+     ],
+     "on": false
+    },
+    {
+     "type": "star_light",
+     "at": [
+      7.2,
+      10.9,
+      2.05
+     ],
+     "strength": 0,
+     "show": [
+      0,
+      14
+     ]
+    },
+    {
+     "type": "star_light",
+     "at": [
+      7.2,
+      10.9,
+      2.05
+     ],
+     "strength": 7,
+     "power": 60,
+     "show": [
+      15,
+      null
+     ]
+    },
+    {
+     "type": "chair",
+     "at": [
+      -10.0,
+      5.0
+     ],
+     "color": [
+      0.05,
+      0.18,
+      0.55
+     ]
+    },
+    {
+     "type": "cup",
+     "at": [
+      -9.2,
+      2.8,
+      2.72
+     ],
+     "color": [
+      0.85,
+      0.35,
+      0.03
+     ]
+    },
+    {
+     "type": "plant",
+     "at": [
+      -11.0,
+      10.8
+     ],
+     "scale": 0.8
+    },
+    {
+     "type": "frame",
+     "at": [
+      -6.2,
+      11.8,
+      9.2
+     ],
+     "kind": "planet",
+     "w": 1.6,
+     "h": 1.2
+    },
+    {
+     "type": "frame",
+     "at": [
+      -9.0,
+      11.8,
+      7.4
+     ],
+     "kind": "rocket",
+     "w": 1.8,
+     "h": 2.4
+    },
+    {
+     "type": "rug",
+     "at": [
+      -0.4,
+      6.6
+     ],
+     "size": [
+      3,
+      2
+     ],
+     "color": [
+      0.85,
+      0.35,
+      0.05
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -2.4,
+      6.4,
+      0.18
+     ],
+     "size": [
+      1.6,
+      1.0,
+      0.35
+     ],
+     "color": [
+      0.1,
+      0.35,
+      0.6
+     ],
+     "bevel": 0.08
+    },
+    {
+     "type": "box",
+     "at": [
+      -1.0,
+      7.0,
+      0.15
+     ],
+     "size": [
+      0.6,
+      0.5,
+      0.3
+     ],
+     "color": [
+      0.8,
+      0.8,
+      0.75
+     ],
+     "bevel": 0.05
+    },
+    {
+     "type": "bike",
+     "at": [
+      -11.0,
+      -2.0
+     ],
+     "color": [
+      0.6,
+      0.04,
+      0.05
+     ]
+    },
+    {
+     "type": "crate",
+     "at": [
+      3.4,
+      7.0,
+      1.2
+     ],
+     "color": [
+      0.5,
+      0.38,
+      0.22
+     ],
+     "size": 0.9
+    },
+    {
+     "type": "cup",
+     "at": [
+      -0.8,
+      9.6,
+      2.05
+     ],
+     "color": [
+      0.05,
+      0.3,
+      0.6
+     ]
+    },
+    {
+     "type": "candle",
+     "at": [
+      -10.5,
+      3.6,
+      2.72
+     ]
+    },
+    {
+     "type": "frame",
+     "at": [
+      -11.75,
+      -2.6,
+      7.2
+     ],
+     "rot": 90,
+     "kind": "hills",
+     "w": 2.0,
+     "h": 1.5
+    },
+    {
+     "type": "stool",
+     "at": [
+      -8.0,
+      1.0
+     ]
+    },
+    {
+     "type": "snow_heap",
+     "at": [
+      0,
+      -60
+     ]
+    },
+    {
+     "type": "plant",
+     "at": [
+      11.0,
+      1.0
+     ],
+     "scale": 0.7
+    },
+    {
+     "type": "box",
+     "at": [
+      -10.6,
+      2.8,
+      3.15
+     ],
+     "size": [
+      0.4,
+      0.3,
+      0.9
+     ],
+     "color": [
+      0.6,
+      0.6,
+      0.62
+     ],
+     "bevel": 0.05
+    },
+    {
+     "type": "box",
+     "at": [
+      -10.0,
+      3.0,
+      4.6
+     ],
+     "size": [
+      2.4,
+      0.08,
+      0.35
+     ],
+     "color": [
+      0.38,
+      0.2,
+      0.09
+     ],
+     "bevel": 0.02
+    },
+    {
+     "type": "box",
+     "at": [
+      7.0,
+      11.79,
+      2.2
+     ],
+     "size": [
+      4.6,
+      0.02,
+      3.0
+     ],
+     "color": [
+      0.78,
+      0.82,
+      0.86
+     ],
+     "bevel": 0
+    },
+    {
+     "type": "box",
+     "at": [
+      11.79,
+      3.5,
+      2.6
+     ],
+     "size": [
+      0.02,
+      3.2,
+      4.2
+     ],
+     "color": [
+      0.78,
+      0.82,
+      0.86
+     ],
+     "bevel": 0
+    },
+    {
+     "type": "box",
+     "at": [
+      3.0,
+      11.79,
+      6.8
+     ],
+     "size": [
+      1.4,
+      0.02,
+      1.8
+     ],
+     "color": [
+      0.78,
+      0.82,
+      0.86
+     ],
+     "bevel": 0
+    },
+    {
+     "type": "box",
+     "at": [
+      10.2,
+      11.78,
+      6.0
+     ],
+     "size": [
+      0.6,
+      0.02,
+      0.45
+     ],
+     "color": [
+      0.95,
+      0.9,
+      0.2
+     ],
+     "bevel": 0
+    },
+    {
+     "type": "box",
+     "at": [
+      10.9,
+      11.78,
+      4.8
+     ],
+     "size": [
+      0.6,
+      0.02,
+      0.45
+     ],
+     "color": [
+      0.95,
+      0.9,
+      0.2
+     ],
+     "bevel": 0
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "line": 0,
+   "event": "the town on Christmas Eve from far away, giant tree in the square",
+   "how": "establish on xmas_square"
+  },
+  {
+   "line": 1,
+   "event": "four stockings on the mantel, Milo stares",
+   "how": "path on mantel"
+  },
+  {
+   "line": 3,
+   "event": "a stocking drops into the MOVED AWAY basket",
+   "how": "stocking keys z 7.5 -> 2.6"
+  },
+  {
+   "line": 4,
+   "event": "last year: only three stockings",
+   "how": "Ellie stocking hidden on line 4, flashback grade"
+  },
+  {
+   "line": 5,
+   "event": "ELLIE stocking with bell jingles",
+   "how": "close path, keys sway"
+  },
+  {
+   "line": 7,
+   "event": "Milo wishing with his left hand open and empty",
+   "how": "reach + look_up under the tree, flashback"
+  },
+  {
+   "line": 12,
+   "event": "top bunk is bare slats",
+   "how": "bunk_bed model, path up from the lower bunk"
+  },
+  {
+   "line": 14,
+   "event": "closet taped shut with a note in Milo's writing",
+   "how": "closet taped, Milo reaches"
+  },
+  {
+   "line": 15,
+   "event": "inside: raincoat, boots, star night light turns on",
+   "how": "open closet, star_light glowing from line 15"
+  },
+  {
+   "line": 17,
+   "event": "ME AND MILO under a drawing",
+   "how": "path close on the inner back wall"
+  },
+  {
+   "line": 21,
+   "event": "flashback complete: Ellie holds his hand, then turns into falling snow",
+   "how": "Ellie actor in shot 1, glowing snow spheres show [21,21]"
+  },
+  {
+   "line": 22,
+   "event": "yellow mitten in the snow",
+   "how": "mitten show [22,null], close path"
+  },
+  {
+   "line": 25,
+   "event": "Ellie under the tree, covered in snow, looking up",
+   "how": "person Ellie show [23,null] with snow heap, path flies in"
+  }
+ ],
+ "twist": {
+  "believed": "Mrs. Holloway made a mistake, or a strange girl is about to come into Milo's family",
+  "truth": "Ellie is Milo's little sister. Last Christmas he wished on the town star that he didn't have to share a room, and the star erased her from everyone's memory. Only the stockings still count her. She has been waiting under the tree all year",
+  "reveal_line": 21,
+  "clue_lines": [
+   7,
+   12
+  ],
+  "image": "the flashback completed: Milo under the star holding the hand of a small girl in a yellow coat who turns into falling snow; then the girl today, under the tree, covered in a year of snow",
+  "camera_idea": "the same flashback shot of Milo wishing under the star is shown twice: the first time his open, empty left hand looks odd; the second time the girl is in it. The last shot flies from Milo's window to the tree to find her, the way a wish travels."
+ },
+ "lines": [
+  {
+   "speaker": null,
+   "shots": [
+    {
+     "camera": "establish",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "xmas_square",
+     "amb": "amb_wind",
+     "weight": 1.2
+    },
+    {
+     "camera": "path",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "xmas_street",
+     "amb": "amb_wind",
+     "path": [
+      [
+       0,
+       [
+        -6,
+        -26,
+        26
+       ],
+       [
+        0,
+        18,
+        6
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        0,
+        -18,
+        12
+       ],
+       [
+        0,
+        18,
+        6
+       ],
+       32
+      ]
+     ]
+    }
+   ],
+   "duration": 2.2
+  },
+  {
+   "speaker": "Milo",
+   "text": "This morning, our fireplace had one more stocking. With a name nobody knows.",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Milo": {
+       "x": -1.6,
+       "action": "shock",
+       "face": "away",
+       "y": 6.2,
+       "emotion": "nervous"
+      }
+     },
+     "set": "living_room",
+     "amb": "amb_room",
+     "path": [
+      [
+       0,
+       [
+        0.2,
+        0.4,
+        5.4
+       ],
+       [
+        0.2,
+        9.6,
+        4.4
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        0.4,
+        2.0,
+        5.3
+       ],
+       [
+        0.4,
+        9.6,
+        4.4
+       ],
+       32
+      ]
+     ],
+     "sfx": [
+      [
+       "hit_creepy",
+       0.2,
+       0.4
+      ]
+     ]
+    },
+    {
+     "camera": "close:Milo!",
+     "actors": {
+      "Milo": {
+       "x": -1.6,
+       "action": "shock",
+       "face": "front",
+       "y": 5.5,
+       "emotion": "nervous"
+      }
+     },
+     "set": "living_room",
+     "amb": "amb_room"
+    }
+   ],
+   "emotion": "creepy"
+  },
+  {
+   "speaker": "Milo",
+   "text": "In this town, Mrs. Holloway knits a stocking for every person in every house.",
+   "shots": [
+    {
+     "camera": "wide",
+     "actors": {
+      "Holloway": {
+       "x": 2.2,
+       "y": 4.4,
+       "action": "sit+type",
+       "face": "front",
+       "holds": "needles",
+       "emotion": "smile",
+       "extra": true
+      }
+     },
+     "set": "holloway_shop",
+     "amb": "amb_room",
+     "sfx": [
+      [
+       "page_turn",
+       0.3,
+       0.15
+      ]
+     ]
+    },
+    {
+     "camera": "path",
+     "actors": {
+      "Holloway": {
+       "x": 2.2,
+       "y": 4.4,
+       "action": "sit+type",
+       "face": "front",
+       "holds": "needles",
+       "emotion": "smile"
+      }
+     },
+     "set": "holloway_shop",
+     "amb": "amb_room",
+     "path": [
+      [
+       0,
+       [
+        -2,
+        -4,
+        10.5
+       ],
+       [
+        0,
+        4,
+        9.6
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        2,
+        -2,
+        9.8
+       ],
+       [
+        0,
+        6,
+        9.2
+       ],
+       34
+      ]
+     ]
+    }
+   ],
+   "emotion": "story"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Nobody tells her. She just knows. A baby's born, new stocking. Somebody moves away, one less.",
+   "shots": [
+    {
+     "camera": "medium:Holloway",
+     "actors": {
+      "Holloway": {
+       "x": 2.2,
+       "y": 4.4,
+       "action": "sit+type",
+       "face": "front",
+       "holds": "needles",
+       "emotion": "neutral"
+      }
+     },
+     "set": "holloway_shop",
+     "amb": "amb_room"
+    },
+    {
+     "camera": "path",
+     "actors": {
+      "Holloway": {
+       "x": 2.2,
+       "y": 4.4,
+       "action": "sit+type",
+       "face": "front",
+       "holds": "needles",
+       "emotion": "smile",
+       "extra": true
+      }
+     },
+     "set": "holloway_shop",
+     "amb": "amb_room",
+     "path": [
+      [
+       0,
+       [
+        -3.5,
+        -4.5,
+        4.2
+       ],
+       [
+        -2.8,
+        2.4,
+        2.6
+       ],
+       40
+      ],
+      [
+       1,
+       [
+        -3.2,
+        -3.6,
+        3.8
+       ],
+       [
+        -2.8,
+        2.4,
+        2.4
+       ],
+       44
+      ]
+     ],
+     "sfx": [
+      [
+       "cloth",
+       0.5,
+       0.3
+      ]
+     ]
+    }
+   ],
+   "emotion": "mysterious"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Our fireplace always had three. Mom. Dad. Me.",
+   "shots": [
+    {
+     "camera": "wide",
+     "actors": {
+      "MomXmas": {
+       "x": -4.6,
+       "y": 3.0,
+       "action": "laugh",
+       "face": "front",
+       "holds": "cup",
+       "emotion": "laugh"
+      },
+      "Dad": {
+       "x": 4.6,
+       "y": 4.2,
+       "action": "laugh",
+       "face": "front",
+       "emotion": "laugh"
+      },
+      "Milo": {
+       "x": 0.0,
+       "action": "laugh",
+       "face": "front",
+       "y": 4.6,
+       "emotion": "laugh"
+      }
+     },
+     "set": "living_room",
+     "amb": "amb_room",
+     "grade": "flashback"
+    },
+    {
+     "camera": "path",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "living_room",
+     "amb": "amb_room",
+     "grade": "flashback",
+     "path": [
+      [
+       0,
+       [
+        0.2,
+        0.4,
+        5.4
+       ],
+       [
+        0.2,
+        9.6,
+        4.4
+       ],
+       38
+      ],
+      [
+       1,
+       [
+        0.4,
+        2.0,
+        5.3
+       ],
+       [
+        0.4,
+        9.6,
+        4.4
+       ],
+       40
+      ]
+     ]
+    }
+   ],
+   "emotion": "story"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Today there were four. The new one was small. Red. It said Ellie.",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Milo": {
+       "x": 1,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "living_room",
+     "amb": "amb_room",
+     "path": [
+      [
+       0,
+       [
+        1.9,
+        5.0,
+        4.6
+       ],
+       [
+        2.3,
+        9.5,
+        4.3
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        2.1,
+        6.0,
+        4.5
+       ],
+       [
+        2.3,
+        9.5,
+        4.3
+       ],
+       40
+      ]
+     ],
+     "sfx": [
+      [
+       "magic",
+       0.3,
+       0.25
+      ]
+     ]
+    }
+   ],
+   "emotion": "nervous"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Mom laughed. She said Mrs. Holloway finally messed up. Dad didn't laugh.",
+   "shots": [
+    {
+     "camera": "two",
+     "actors": {
+      "MomXmas": {
+       "x": -3.2,
+       "y": 3.0,
+       "action": "laugh",
+       "face": "right",
+       "holds": "cup",
+       "emotion": "laugh"
+      },
+      "Dad": {
+       "x": 2.4,
+       "y": 6.8,
+       "action": "think",
+       "face": "away"
+      }
+     },
+     "set": "living_room",
+     "amb": "amb_room"
+    },
+    {
+     "camera": "medium:Dad",
+     "actors": {
+      "MomXmas": {
+       "x": -3.2,
+       "y": 3.0,
+       "action": "idle",
+       "face": "right",
+       "holds": "cup",
+       "extra": true
+      },
+      "Dad": {
+       "x": 2.4,
+       "y": 6.8,
+       "action": "look_down",
+       "face": "front",
+       "emotion": "confused"
+      }
+     },
+     "set": "living_room",
+     "amb": "amb_room"
+    }
+   ],
+   "emotion": "story"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Last Christmas, I made my wish on the star in the square. I wished for my own room. And I got it.",
+   "shots": [
+    {
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": 1.2,
+       "action": "reach+look_up",
+       "face": "front",
+       "y": 4.2,
+       "emotion": "calm"
+      }
+     },
+     "set": "xmas_square",
+     "amb": "amb_wind",
+     "grade": "flashback"
+    },
+    {
+     "camera": "path",
+     "actors": {
+      "Milo": {
+       "x": 1.2,
+       "action": "reach+look_up",
+       "face": "front",
+       "y": 4.2,
+       "emotion": "calm"
+      }
+     },
+     "set": "xmas_square",
+     "amb": "amb_wind",
+     "grade": "flashback",
+     "path": [
+      [
+       0,
+       [
+        2.2,
+        -4.0,
+        3.2
+       ],
+       [
+        1.8,
+        4.2,
+        3.0
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        2.6,
+        -3.0,
+        3.0
+       ],
+       [
+        2.0,
+        4.2,
+        3.0
+       ],
+       40
+      ]
+     ],
+     "sfx": [
+      [
+       "whoosh",
+       0.1
+      ]
+     ]
+    }
+   ],
+   "emotion": "story"
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I went to ask Mrs. Holloway. Her needles never stopped.",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Milo": {
+       "x": -7.0,
+       "action": "idle",
+       "face": "right",
+       "y": -1.5
+      },
+      "Holloway": {
+       "x": 2.2,
+       "y": 4.4,
+       "action": "sit+type",
+       "face": "front",
+       "holds": "needles",
+       "emotion": "smile",
+       "extra": true
+      }
+     },
+     "set": "holloway_shop",
+     "amb": "amb_wind",
+     "path": [
+      [
+       0,
+       [
+        -12,
+        -10,
+        5
+       ],
+       [
+        -2,
+        3,
+        3.5
+       ],
+       28
+      ],
+      [
+       1,
+       [
+        -10,
+        -8,
+        4.8
+       ],
+       [
+        0,
+        3,
+        3.5
+       ],
+       30
+      ]
+     ],
+     "sfx": [
+      [
+       "shop_bell",
+       0.1,
+       0.4
+      ]
+     ]
+    },
+    {
+     "camera": "ots:Milo>Holloway",
+     "actors": {
+      "Milo": {
+       "x": -1.8,
+       "action": "talk",
+       "face": "right",
+       "y": 0.4
+      },
+      "Holloway": {
+       "x": 2.2,
+       "y": 4.4,
+       "action": "sit+type",
+       "face": "front",
+       "holds": "needles",
+       "emotion": "neutral"
+      }
+     },
+     "set": "holloway_shop",
+     "amb": "amb_room"
+    }
+   ],
+   "emotion": "mysterious"
+  },
+  {
+   "speaker": "Milo",
+   "text": "She said, honey, I don't make mistakes. Ellie's lived in your house for eight years.",
+   "shots": [
+    {
+     "camera": "close:Holloway!",
+     "actors": {
+      "Milo": {
+       "x": -1.8,
+       "action": "idle",
+       "face": "right",
+       "y": 0.4
+      },
+      "Holloway": {
+       "x": 2.2,
+       "y": 4.4,
+       "action": "sit+look_up",
+       "face": "left",
+       "holds": "needles",
+       "emotion": "smirk"
+      }
+     },
+     "set": "holloway_shop",
+     "amb": "amb_room"
+    }
+   ],
+   "emotion": "creepy"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Eight years. I've lived in that house my whole life.",
+   "shots": [
+    {
+     "camera": "dolly",
+     "actors": {
+      "Milo": {
+       "x": -8,
+       "action": "walk",
+       "face": "right",
+       "to": 6
+      }
+     },
+     "set": "xmas_street",
+     "amb": "amb_wind",
+     "sfx": [
+      [
+       "steps_snow",
+       0.0,
+       0.3
+      ]
+     ]
+    },
+    {
+     "camera": "close:Milo",
+     "actors": {
+      "Milo": {
+       "x": 3,
+       "action": "nervous",
+       "face": "front",
+       "y": 0
+      }
+     },
+     "set": "xmas_street",
+     "amb": "amb_wind"
+    }
+   ],
+   "emotion": "nervous"
+  },
+  {
+   "speaker": "Milo",
+   "text": "That night I couldn't sleep. My room is big. Kind of too big.",
+   "shots": [
+    {
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": -4.8,
+       "action": "sit+look_up",
+       "face": "front",
+       "y": 7.0
+      }
+     },
+     "set": "milo_bedroom",
+     "amb": "amb_room",
+     "sfx": [
+      [
+       "clock",
+       0.2
+      ]
+     ]
+    },
+    {
+     "camera": "path",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "milo_bedroom",
+     "amb": "amb_room",
+     "path": [
+      [
+       0,
+       [
+        6,
+        -6,
+        6
+       ],
+       [
+        8,
+        11,
+        3.6
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        4,
+        -4,
+        6
+       ],
+       [
+        9,
+        11,
+        3.6
+       ],
+       32
+      ]
+     ]
+    }
+   ],
+   "emotion": "story"
+  },
+  {
+   "speaker": "Milo",
+   "text": "I have a bunk bed. Just me. I never asked why the top bunk has no mattress.",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Milo": {
+       "x": -4.8,
+       "action": "sit+look_up",
+       "face": "front",
+       "y": 7.0,
+       "emotion": "confused"
+      }
+     },
+     "set": "milo_bedroom",
+     "amb": "amb_room",
+     "path": [
+      [
+       0,
+       [
+        -3.0,
+        1.0,
+        3.2
+       ],
+       [
+        -6.0,
+        8.6,
+        5.4
+       ],
+       26
+      ],
+      [
+       1,
+       [
+        -3.4,
+        2.4,
+        3.6
+       ],
+       [
+        -6.4,
+        8.6,
+        5.6
+       ],
+       28
+      ]
+     ]
+    },
+    {
+     "camera": "path",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "milo_bedroom",
+     "amb": "amb_room",
+     "path": [
+      [
+       0,
+       [
+        -4.6,
+        6.0,
+        1.9
+       ],
+       [
+        -6.0,
+        8.6,
+        5.0
+       ],
+       24
+      ],
+      [
+       1,
+       [
+        -5.0,
+        6.6,
+        1.8
+       ],
+       [
+        -6.2,
+        8.6,
+        5.0
+       ],
+       24
+      ]
+     ]
+    }
+   ],
+   "emotion": "mysterious"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then I noticed the closet. The one I always thought was stuck.",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Milo": {
+       "x": 1.0,
+       "action": "idle",
+       "face": "right",
+       "y": 3.4
+      }
+     },
+     "set": "milo_bedroom",
+     "amb": "amb_room",
+     "path": [
+      [
+       0,
+       [
+        2.5,
+        -2.0,
+        5.0
+       ],
+       [
+        7.0,
+        9.0,
+        3.4
+       ],
+       32
+      ],
+      [
+       1,
+       [
+        3.4,
+        1.0,
+        4.4
+       ],
+       [
+        7.2,
+        9.0,
+        3.2
+       ],
+       36
+      ]
+     ],
+     "sfx": [
+      [
+       "creak",
+       0.4,
+       0.3
+      ]
+     ]
+    }
+   ],
+   "emotion": "nervous"
+  },
+  {
+   "speaker": "Milo",
+   "text": "It wasn't stuck. It was taped shut. With a note. In MY handwriting.",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Milo": {
+       "x": 5.4,
+       "action": "reach",
+       "face": "away",
+       "y": 6.4
+      }
+     },
+     "set": "milo_bedroom",
+     "amb": "amb_room",
+     "path": [
+      [
+       0,
+       [
+        6.2,
+        2.4,
+        5.0
+       ],
+       [
+        7.2,
+        9.3,
+        4.4
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        6.6,
+        4.0,
+        4.6
+       ],
+       [
+        7.2,
+        9.3,
+        4.4
+       ],
+       44
+      ]
+     ],
+     "sfx": [
+      [
+       "paper_tear",
+       0.45,
+       0.45
+      ]
+     ]
+    }
+   ],
+   "emotion": "whisper"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Inside were her things. Tiny boots. A yellow coat. A night light shaped like a star.",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Milo": {
+       "x": 4.2,
+       "action": "shock",
+       "face": "right",
+       "y": 4.8,
+       "emotion": "shocked"
+      }
+     },
+     "set": "milo_bedroom",
+     "amb": "amb_room",
+     "path": [
+      [
+       0,
+       [
+        5.0,
+        0.0,
+        5.2
+       ],
+       [
+        7.2,
+        10.5,
+        4.0
+       ],
+       32
+      ],
+      [
+       1,
+       [
+        6.0,
+        2.2,
+        5.0
+       ],
+       [
+        7.2,
+        10.5,
+        3.8
+       ],
+       40
+      ]
+     ],
+     "sfx": [
+      [
+       "door_open",
+       0.0,
+       0.5
+      ],
+      [
+       "switch_on",
+       0.6,
+       0.3
+      ]
+     ]
+    }
+   ],
+   "emotion": "shocked"
+  },
+  {
+   "speaker": "Milo",
+   "text": "And drawings. All the same. A girl in a yellow coat holding hands with a boy in an orange hoodie.",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Milo": {
+       "x": 7,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "milo_bedroom",
+     "amb": "amb_room",
+     "path": [
+      [
+       0,
+       [
+        7.2,
+        4.8,
+        4.6
+       ],
+       [
+        7.2,
+        11.4,
+        4.4
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        7.2,
+        6.2,
+        4.8
+       ],
+       [
+        7.2,
+        11.4,
+        4.6
+       ],
+       30
+      ]
+     ]
+    }
+   ],
+   "emotion": "sad"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Under every one, in crayon: me and Milo.",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Milo": {
+       "x": 7,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "milo_bedroom",
+     "amb": "amb_room",
+     "path": [
+      [
+       0,
+       [
+        6.0,
+        8.4,
+        4.8
+       ],
+       [
+        5.95,
+        11.8,
+        4.7
+       ],
+       40
+      ],
+      [
+       1,
+       [
+        6.0,
+        9.2,
+        4.75
+       ],
+       [
+        5.95,
+        11.8,
+        4.7
+       ],
+       50
+      ]
+     ]
+    }
+   ],
+   "emotion": "creepy"
+  },
+  {
+   "speaker": "Milo",
+   "text": "I ran downstairs. Mom, who's Ellie? She looked at me like I was crazy.",
+   "shots": [
+    {
+     "camera": "dolly",
+     "actors": {
+      "Milo": {
+       "x": -8,
+       "action": "run",
+       "face": "right",
+       "to": -1.2,
+       "holds": "drawing"
+      }
+     },
+     "set": "living_room",
+     "amb": "amb_room",
+     "sfx": [
+      [
+       "run_wood",
+       0.0,
+       0.3
+      ]
+     ]
+    },
+    {
+     "camera": "ots:Milo>MomXmas",
+     "actors": {
+      "Milo": {
+       "x": -1.2,
+       "action": "show_phone",
+       "face": "right",
+       "y": 1.0,
+       "holds": "drawing"
+      },
+      "MomXmas": {
+       "x": 3.0,
+       "y": 3.4,
+       "action": "shrug",
+       "face": "left",
+       "holds": "cup",
+       "emotion": "confused"
+      },
+      "Dad": {
+       "x": 5.6,
+       "y": 5.8,
+       "action": "idle",
+       "face": "left",
+       "extra": true
+      }
+     },
+     "set": "living_room",
+     "amb": "amb_room"
+    }
+   ],
+   "emotion": "nervous"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Nobody remembered her. Not Mom. Not Dad. Not even Juno.",
+   "shots": [
+    {
+     "camera": "medium:Juno",
+     "actors": {
+      "Juno": {
+       "x": 30,
+       "action": "shrug",
+       "face": "front",
+       "y": 9.5,
+       "z": 0.62,
+       "emotion": "confused"
+      },
+      "Milo": {
+       "x": 26.4,
+       "action": "idle",
+       "face": "right",
+       "y": 5.4,
+       "holds": "drawing",
+       "extra": true
+      }
+     },
+     "set": "xmas_street",
+     "amb": "amb_wind"
+    },
+    {
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "action": "sad",
+       "face": "front",
+       "y": 1,
+       "holds": "drawing"
+      }
+     },
+     "set": "xmas_street",
+     "amb": "amb_wind"
+    }
+   ],
+   "emotion": "sad"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Only the stockings remember.",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "living_room",
+     "amb": "amb_room",
+     "grade": "cold",
+     "path": [
+      [
+       0,
+       [
+        0,
+        -4,
+        6.5
+       ],
+       [
+        0,
+        9.6,
+        4.8
+       ],
+       32
+      ],
+      [
+       1,
+       [
+        0.8,
+        0.5,
+        6.0
+       ],
+       [
+        1.2,
+        9.6,
+        4.6
+       ],
+       40
+      ]
+     ]
+    }
+   ],
+   "emotion": "whisper"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then I remembered the wish. I didn't wish for my own room. I wished I didn't have to SHARE one.",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Milo": {
+       "x": 1.2,
+       "action": "reach+look_up",
+       "face": "front",
+       "y": 4.2,
+       "emotion": "calm"
+      },
+      "Ellie": {
+       "x": 2.6,
+       "y": 4.4,
+       "action": "reach+look_up",
+       "face": "left",
+       "emotion": "smile"
+      }
+     },
+     "set": "xmas_square",
+     "amb": "amb_wind",
+     "grade": "flashback",
+     "path": [
+      [
+       0,
+       [
+        2.2,
+        -4.0,
+        3.2
+       ],
+       [
+        1.8,
+        4.2,
+        3.0
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        2.0,
+        -5.5,
+        3.4
+       ],
+       [
+        1.9,
+        4.2,
+        3.0
+       ],
+       30
+      ]
+     ],
+     "sfx": [],
+     "music": "stop"
+    },
+    {
+     "camera": "path",
+     "actors": {
+      "Milo": {
+       "x": 1.2,
+       "action": "shock+look_up",
+       "face": "front",
+       "y": 4.2,
+       "emotion": "shocked"
+      }
+     },
+     "set": "xmas_square",
+     "amb": "amb_wind",
+     "grade": "flashback",
+     "path": [
+      [
+       0,
+       [
+        2.2,
+        -6.0,
+        3.6
+       ],
+       [
+        2.0,
+        3.6,
+        3.0
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        2.2,
+        -6.5,
+        3.8
+       ],
+       [
+        2.0,
+        3.6,
+        3.2
+       ],
+       28
+      ]
+     ],
+     "sfx": [
+      [
+       "vanish",
+       0.0,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "emotion": "shocked"
+  },
+  {
+   "speaker": "Milo",
+   "text": "And the star listened.",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Milo": {
+       "x": 1.2,
+       "action": "sad",
+       "face": "front",
+       "y": 4.2,
+       "emotion": "sad"
+      }
+     },
+     "set": "xmas_square",
+     "amb": "amb_wind",
+     "grade": "flashback",
+     "path": [
+      [
+       0,
+       [
+        1,
+        -6,
+        6
+       ],
+       [
+        0,
+        16,
+        22
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        1,
+        -8,
+        4
+       ],
+       [
+        0,
+        10,
+        6
+       ],
+       30
+      ]
+     ]
+    },
+    {
+     "camera": "path",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "xmas_square",
+     "amb": "amb_wind",
+     "grade": "flashback",
+     "path": [
+      [
+       0,
+       [
+        3.6,
+        0.6,
+        2.2
+       ],
+       [
+        2.6,
+        3.6,
+        0.2
+       ],
+       40
+      ],
+      [
+       1,
+       [
+        3.3,
+        1.4,
+        1.7
+       ],
+       [
+        2.6,
+        3.6,
+        0.2
+       ],
+       48
+      ]
+     ]
+    }
+   ],
+   "emotion": "sad"
+  },
+  {
+   "speaker": "Milo",
+   "text": "She never left. She's been in this town all year. Right where nobody looks.",
+   "shots": [
+    {
+     "camera": "wide",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "xmas_square",
+     "amb": "amb_wind"
+    },
+    {
+     "camera": "path",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "xmas_square",
+     "amb": "amb_wind",
+     "path": [
+      [
+       0,
+       [
+        -8,
+        -2,
+        3.0
+       ],
+       [
+        -2.6,
+        11.6,
+        3.0
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        -6,
+        1,
+        3.0
+       ],
+       [
+        -2.6,
+        11.6,
+        3.2
+       ],
+       40
+      ]
+     ]
+    }
+   ],
+   "emotion": "creepy"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Tonight is Christmas Eve. One wish.",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Milo": {
+       "x": 0.6,
+       "action": "hold",
+       "face": "away",
+       "y": 9.0,
+       "holds": "star"
+      }
+     },
+     "set": "milo_bedroom",
+     "amb": "amb_room",
+     "path": [
+      [
+       0,
+       [
+        5.0,
+        3.0,
+        6.2
+       ],
+       [
+        0.4,
+        10.6,
+        5.0
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        4.2,
+        4.6,
+        6.2
+       ],
+       [
+        0.4,
+        10.6,
+        5.2
+       ],
+       32
+      ]
+     ]
+    }
+   ],
+   "emotion": "whisper"
+  },
+  {
+   "speaker": "Milo",
+   "text": "And under the big tree in the square... a little girl in a yellow coat has been waiting in the snow since last Christmas...",
+   "shots": [
+    {
+     "camera": "path",
+     "actors": {
+      "Milo": {
+       "x": 0.6,
+       "action": "hold",
+       "face": "away",
+       "y": 9.0,
+       "holds": "star"
+      }
+     },
+     "set": "milo_bedroom",
+     "amb": "amb_room",
+     "path": [
+      [
+       0,
+       [
+        4.2,
+        4.6,
+        6.2
+       ],
+       [
+        0.4,
+        10.6,
+        5.2
+       ],
+       32
+      ],
+      [
+       1,
+       [
+        2.4,
+        4.0,
+        7.4
+       ],
+       [
+        0.6,
+        12,
+        6.4
+       ],
+       30
+      ]
+     ],
+     "weight": 0.6
+    },
+    {
+     "camera": "path",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "xmas_square",
+     "amb": "amb_wind",
+     "path": [
+      [
+       0,
+       [
+        0,
+        -30,
+        30
+       ],
+       [
+        -2,
+        12,
+        4
+       ],
+       30
+      ],
+      [
+       0.6,
+       [
+        -2,
+        -6,
+        8
+       ],
+       [
+        -2.6,
+        11.6,
+        4
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        -2.6,
+        2.8,
+        4.6
+       ],
+       [
+        -2.6,
+        11.6,
+        4.4
+       ],
+       44
+      ]
+     ],
+     "weight": 1.4,
+     "sfx": [
+      [
+       "sub_drop",
+       0.85,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "emotion": "creepy"
+  }
+ ],
+ "review_warnings": [],
+ "sound_notes": "x"
+}

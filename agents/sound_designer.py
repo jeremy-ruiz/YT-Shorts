@@ -30,7 +30,7 @@ def apply(ep, plan, cat):
             if not 0 <= j < len(shots):
                 continue
             if "sfx" in s:
-                shots[j]["sfx"] = [c for c in s["sfx"] if isinstance(c, list) and len(c) == 2 and c[0] in cat["sfx"]]
+                shots[j]["sfx"] = [c for c in s["sfx"] if isinstance(c, list) and len(c) in (2, 3) and c[0] in cat["sfx"]]
             if s.get("music_stop") and not stop_set:
                 for ln in ep["lines"]:  # only one music stop per episode
                     for sh in ln.get("shots", []):

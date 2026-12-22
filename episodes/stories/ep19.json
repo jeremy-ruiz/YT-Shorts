@@ -1,0 +1,304 @@
+{
+ "title": "Our fireplace had one more stocking this morning. Her name is Ellie 🧦",
+ "logline": "In Brickhollow a neighbor knits a stocking for every person in every house and is never wrong. On Christmas Eve, Milo's family has a fourth stocking for a girl nobody remembers.",
+ "rule": "Mrs. Holloway knits one stocking for every person living in a house; the count is never wrong. True reason: the stockings count who really belongs to a family, even when a wish on the town star has made everyone forget them.",
+ "twists_considered": [
+  "Ellie is a ghost who wants to move in",
+  "Mrs. Holloway is a witch replacing Milo with a new child",
+  "Milo is the one who doesn't belong and his stocking will vanish",
+  "The stocking is for a baby on the way that Mom doesn't know about yet",
+  "Milo wished his little sister away last Christmas and the town forgot her; she has been waiting under the tree all year"
+ ],
+ "twist": {
+  "believed": "Mrs. Holloway made a mistake, or a strange girl is about to come into Milo's family",
+  "truth": "Ellie is Milo's little sister. Last Christmas he wished on the town star that he didn't have to share a room, and the star erased her from everyone's memory. Only the stockings still count her. She has been waiting under the tree all year",
+  "reveal_line": 21,
+  "clue_lines": [
+   7,
+   12
+  ],
+  "image": "the flashback completed: Milo under the star holding the hand of a small girl in a yellow coat who turns into falling snow; then the girl today, under the tree, covered in a year of snow",
+  "camera_idea": "the same flashback shot of Milo wishing under the star is shown twice: the first time his open, empty left hand looks odd; the second time the girl is in it. The last shot flies from Milo's window to the tree to find her, the way a wish travels."
+ },
+ "lines": [
+  {
+   "speaker": null,
+   "duration": 2.2,
+   "place": "brickhollow_christmas_eve",
+   "see": "Brickhollow on Christmas Eve from far away: snowy roofs, a giant decorated tree in the square with a glowing star on top, and in every lit window a row of stockings over a fireplace. The camera flies in toward one blue house."
+  },
+  {
+   "speaker": "Milo",
+   "text": "This morning, our fireplace had one more stocking. With a name nobody knows.",
+   "emotion": "creepy",
+   "place": "milo_living_room",
+   "see": "Close on the mantel: four knitted stockings. The last one is small and red. Milo stares at it in his pajamas."
+  },
+  {
+   "speaker": "Milo",
+   "text": "In this town, Mrs. Holloway knits a stocking for every person in every house.",
+   "emotion": "story",
+   "place": "holloway_shop",
+   "see": "Mrs. Holloway in her tiny shop window, knitting fast, needles clicking, hundreds of stockings with names hanging from the ceiling."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Nobody tells her. She just knows. A baby's born, new stocking. Somebody moves away, one less.",
+   "emotion": "mysterious",
+   "place": "holloway_shop",
+   "see": "She snips a thread without looking. A stocking with a name drops into a basket labeled MOVED AWAY."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Our fireplace always had three. Mom. Dad. Me.",
+   "emotion": "story",
+   "place": "milo_living_room",
+   "see": "Flashback-warm shot of the mantel last year: three stockings, MOM, DAD, MILO, the family laughing on the sofa."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Today there were four. The new one was small. Red. It said Ellie.",
+   "emotion": "nervous",
+   "place": "milo_living_room",
+   "see": "Push in on the small red stocking. Stitched letters: ELLIE. A tiny bell on it jingles by itself."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Mom laughed. She said Mrs. Holloway finally messed up. Dad didn't laugh.",
+   "emotion": "story",
+   "place": "milo_living_room",
+   "see": "Mom laughing with a coffee mug; Dad quiet, holding the stocking, frowning as if trying to remember something."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Last Christmas, I made my wish on the star in the square. I wished for my own room. And I got it.",
+   "emotion": "story",
+   "place": "town_square_tree",
+   "see": "Flashback (grainy, warm): Milo under the giant tree, eyes closed, wishing up at the star. His left hand hangs out to the side, open, as if it were holding someone's hand. It is empty."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I went to ask Mrs. Holloway. Her needles never stopped.",
+   "emotion": "mysterious",
+   "place": "holloway_shop",
+   "see": "Milo in the shop doorway, snow blowing in; she keeps knitting, a new tiny yellow mitten taking shape."
+  },
+  {
+   "speaker": "Milo",
+   "text": "She said, honey, I don't make mistakes. Ellie's lived in your house for eight years.",
+   "emotion": "creepy",
+   "place": "holloway_shop",
+   "see": "Close on her face; she finally looks up from the needles, over her glasses, straight at Milo."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Eight years. I've lived in that house my whole life.",
+   "emotion": "nervous",
+   "place": "snowy_street",
+   "see": "Milo walking home fast through the snow, past houses with full mantels in every window."
+  },
+  {
+   "speaker": "Milo",
+   "text": "That night I couldn't sleep. My room is big. Kind of too big.",
+   "emotion": "story",
+   "place": "milo_bedroom",
+   "see": "Milo's bedroom at night: wide and half empty, one side bare, faint marks on the wallpaper where something used to stand."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I have a bunk bed. Just me. I never asked why the top bunk has no mattress.",
+   "emotion": "mysterious",
+   "place": "milo_bedroom",
+   "see": "Milo lying on the lower bunk; above him the top bunk is bare wooden slats. A little ladder, painted with flowers."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then I noticed the closet. The one I always thought was stuck.",
+   "emotion": "nervous",
+   "place": "milo_bedroom",
+   "see": "The small closet door in the corner, half hidden behind boxes. At kid height there are painted flowers on it."
+  },
+  {
+   "speaker": "Milo",
+   "text": "It wasn't stuck. It was taped shut. With a note. In MY handwriting.",
+   "emotion": "whisper",
+   "place": "milo_bedroom",
+   "see": "Close on the door: thick tape and a paper note in messy kid writing: DONT OPEN. Milo's hand peels the tape."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Inside were her things. Tiny boots. A yellow coat. A night light shaped like a star.",
+   "emotion": "shocked",
+   "place": "milo_bedroom",
+   "see": "The closet opens: a little girl's corner, small yellow raincoat on a hook, tiny boots, a star night light that turns on by itself."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And drawings. All the same. A girl in a yellow coat holding hands with a boy in an orange hoodie.",
+   "emotion": "sad",
+   "place": "milo_bedroom",
+   "see": "Crayon drawings taped all over the closet wall: a small girl in yellow and a taller boy in orange, holding hands under a big tree."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Under every one, in crayon: me and Milo.",
+   "emotion": "creepy",
+   "place": "milo_bedroom",
+   "see": "Close on one drawing: the words ME AND MILO in wobbly crayon, a heart next to it."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I ran downstairs. Mom, who's Ellie? She looked at me like I was crazy.",
+   "emotion": "nervous",
+   "place": "milo_living_room",
+   "see": "Milo bursts into the living room holding a drawing; Mom and Dad by the fireplace, Mom shaking her head, confused."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Nobody remembered her. Not Mom. Not Dad. Not even Juno.",
+   "emotion": "sad",
+   "place": "snowy_street",
+   "see": "Quick shots: Juno on her porch shrugging at the drawing; neighbors walking past; nobody knows."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Only the stockings remember.",
+   "emotion": "whisper",
+   "place": "milo_living_room",
+   "see": "Wide on the dark living room: four stockings, the small red one gently swinging."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then I remembered the wish. I didn't wish for my own room. I wished I didn't have to SHARE one.",
+   "emotion": "shocked",
+   "place": "town_square_tree",
+   "see": "The flashback again, now complete: Milo at the tree last Christmas, and holding his left hand is a little girl in a yellow coat. As the star flashes, she turns into falling snow."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And the star listened.",
+   "emotion": "sad",
+   "place": "town_square_tree",
+   "see": "The star on top of the tree glows brighter. Below, only Milo, alone, and a small yellow mitten lying in the snow."
+  },
+  {
+   "speaker": "Milo",
+   "text": "She never left. She's been in this town all year. Right where nobody looks.",
+   "emotion": "creepy",
+   "place": "town_square_tree",
+   "see": "Back to tonight: the square on Christmas Eve, people walking past the tree with presents, none of them looking down at the base of the tree."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Tonight is Christmas Eve. One wish.",
+   "emotion": "whisper",
+   "place": "milo_bedroom",
+   "see": "Milo at his window holding the star night light, looking toward the glowing tree in the distance."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And under the big tree in the square... a little girl in a yellow coat has been waiting in the snow since last Christmas...",
+   "emotion": "creepy",
+   "place": "town_square_tree",
+   "see": "Camera flies from Milo's window all the way across the roofs to the tree: under it, small and still, a little girl in a yellow coat, covered in a year of snow, looking up at the window. Cut to black."
+  }
+ ],
+ "needs": {
+  "places": [
+   {
+    "name": "brickhollow_christmas_eve",
+    "look": "the whole town at night in deep snow, Christmas lights on every roof, a giant tree in the central square with a glowing gold star, warm windows with stockings over fireplaces, people carrying presents"
+   },
+   {
+    "name": "milo_living_room",
+    "look": "cozy family living room: brick fireplace with a real fire, wooden mantel with stockings on brass hooks, a small Christmas tree with presents, sofa, armchair, family photos (only three people in them), window with snow outside"
+   },
+   {
+    "name": "holloway_shop",
+    "look": "tiny old knitting shop: yarn shelves floor to ceiling, hundreds of named stockings hanging from strings across the ceiling, a rocking chair by the window, a basket labeled MOVED AWAY, warm lamp light, snow outside"
+   },
+   {
+    "name": "town_square_tree",
+    "look": "snowy town square with a giant decorated Christmas tree (lights, ornaments, a big glowing star), benches, lamp posts, a wooden sign 'MAKE A WISH', people passing with presents"
+   },
+   {
+    "name": "snowy_street",
+    "look": "residential street at dusk, houses with Christmas lights, snowmen, footprints, every window shows a mantel with stockings"
+   },
+   {
+    "name": "milo_bedroom",
+    "look": "teen bedroom that is too big for one: bunk bed with an empty top bunk (bare slats, flower-painted ladder), one desk, half the room bare with faded marks on the wallpaper, a small corner closet door with painted flowers, posters on Milo's side only"
+   }
+  ],
+  "people": [
+   {
+    "name": "Milo",
+    "look": "14-year-old boy, orange hoodie, messy brown hair, blue headphones around his neck, band-aid on his cheek",
+    "role": "narrator",
+    "detail": "his left hand often hangs open at his side"
+   },
+   {
+    "name": "Mrs. Holloway",
+    "look": "old woman, round glasses on a chain, grey bun, long knitted cardigan, knitting needles always in her hands",
+    "role": "knits every family's stockings, never wrong",
+    "detail": "her needles never stop clicking, even while she talks"
+   },
+   {
+    "name": "Ellie",
+    "look": "8-year-old girl, short dark hair with a red clip, yellow raincoat, red mittens, red boots",
+    "role": "Milo's forgotten little sister",
+    "detail": "one yellow mitten missing"
+   },
+   {
+    "name": "Mom",
+    "look": "40s, curly hair, green Christmas sweater, coffee mug",
+    "role": "doesn't remember Ellie",
+    "detail": "always holds a coffee mug"
+   },
+   {
+    "name": "Dad",
+    "look": "40s, beard, plaid shirt, reading glasses on his head",
+    "role": "almost remembers",
+    "detail": "frowns at the small stocking as if a word is on the tip of his tongue"
+   },
+   {
+    "name": "Juno",
+    "look": "Milo's best friend, purple cap, round glasses, yellow scarf, freckles, purple jacket",
+    "role": "doesn't remember Ellie",
+    "detail": "shrugs"
+   }
+  ],
+  "things": [
+   {
+    "name": "stockings",
+    "look": "hand-knitted with stitched names: MOM, DAD, MILO and a small red one ELLIE with a tiny bell",
+    "does": "count the people of the house"
+   },
+   {
+    "name": "star",
+    "look": "big glowing gold star on top of the town tree",
+    "does": "grants one wish every Christmas Eve"
+   },
+   {
+    "name": "closet",
+    "look": "small corner closet with painted flowers, taped shut with a note DONT OPEN",
+    "does": "hides Ellie's things"
+   },
+   {
+    "name": "drawings",
+    "look": "crayon drawings of a girl in yellow and a boy in orange holding hands, ME AND MILO",
+    "does": "prove Ellie existed"
+   },
+   {
+    "name": "star night light",
+    "look": "small yellow plastic star-shaped night light with a pink cord, glows softly",
+    "does": "turns on by itself"
+   },
+   {
+    "name": "yellow mitten",
+    "look": "one small yellow knitted kid mitten with a red stripe, half buried in snow",
+    "does": "lies in the snow under the tree"
+   }
+  ]
+ }
+}

@@ -275,6 +275,16 @@ def shoe(g, spec):
     acc = spec.get("shoe_accent", (0.75, 0.05, 0.06))
     sole, up = mat(WHITE if kind == "sneaker" else dark(c, 0.35)), mat(c, "leather")
     z = -(HIP - KNEE)
+    if kind == "barefoot":   # bare feet: skin, an arch, five toes (ep20: Rook has never worn shoes since third grade)
+        sk = mat(spec["skin"], "skin")
+        X, Z = np.array([1., 0, 0]), np.array([0, 0, 1.])
+        foot = [(-0.62, .08), (-0.56, .2), (-0.42, .28), (-0.2, .3), (0.1, .27), (0.3, .22), (0.38, .12)]
+        g.rings([((0, y, z + 0.04 + h * 0.5), X, Z, w, h * 0.5 + 0.03) for (y, w), h in
+                 zip(foot, (.06, .1, .14, .2, .26, .3, .24))], sk, e=2.6, seg=18)
+        g.zloft([(z + 0.25, .22, .24, 0, .05), (z + 0.5, .2, .22, 0, .04)], sk)
+        for k in range(5):
+            g.ball(.065 - .008 * k, (-0.22 + k * .11, -0.66 + .02 * abs(k - 1), z + 0.07), sk, scale=(1, 1.2, .9), seg=8)
+        return
     foot = [(-0.745, .02), (-0.72, .13), (-0.68, .25), (-0.5, .34), (-0.2, .35), (0.1, .32), (0.32, .29), (0.42, .16)]
     X, Z = np.array([1., 0, 0]), np.array([0, 0, 1.])
     g.rings([((0, y, z + 0.07), X, Z, w + 0.03, 0.07 if w > .1 else .03) for y, w in foot], sole, e=4, seg=20)

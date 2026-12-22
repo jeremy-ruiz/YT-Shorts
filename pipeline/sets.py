@@ -709,6 +709,16 @@ def build_suburb(ox, rng, night=False):
 #   string_lights ("to": [x,y,z], sag) · banner (text, w) · snow_heap (size) · stall (goods: cocoa/donuts/toys) · stage (w, text) ·
 #   xmas_tree (scale) · cocoa_urn · cocoa_spill · clock_tower (hour, snow) · tower_hole · footprint ·
 #   tower_walker (walks on "keys": at, rot, lean, crouch, dur) · person (see _person). "snow": true on house, pine, bench, bush.
+#   ep19: stocking (text = stitched name, scale, bell; "at" z = hook height) · stocking_line ("to", count, names) ·
+#   bunk_bed (color of the duvet; top bunk bare) · drawing (scale, tilt, text; crayon girl in yellow + boy in orange) ·
+#   mitten (lying) · star_light (strength) · closet (open, taped, color = wall) · basket (text) · yarn_shelf (w, h) ·
+#   rocking_chair · presents (count)
+#   ep20: sprinkler (on) · roots (scale; stand a figure on it) · grass_tufts (w, d, count, h) · ground_patch (size [w, d],
+#   color: a snow field or lawn 2 cm over the ground) · guard_booth · ice_cream_cart · kiddie_pool (r) · hammock · hose_coil ·
+#   water_tower (scale)
+#   ep21: giant_face (size [rx, ry, rz], snow 0..1: 1 = smooth snowy hill, less = melted, the face shows) · giant_eye (scale,
+#   look [x, y, z]) · snow_machine (on) · church_bell (scale; z = top) · spiral_stairs (h) · snowplow · firewood (w, h) ·
+#   icicles (w; z = eave height) · steam (r, count) · pond (r)
 PIECE_TYPES = ["box", "glow", "cylinder", "sphere", "text", "point_light", "house", "tree", "pine", "palm",
                "car", "school_desk", "desk", "bed", "shelf", "lamp_post", "clock", "window", "door", "fence",
                "bush", "rock", "crate", "table", "sofa", "tv", "fireplace", "grave", "candle", "pumpkin", "cobweb",
@@ -720,6 +730,15 @@ PIECE_TYPES = ["box", "glow", "cylinder", "sphere", "text", "point_light", "hous
                "chair", "stool", "nightstand", "grandfather_clock", "workbench", "desk_stuff", "plant", "rug", "frame", "cup", "donut",
                "hydrant", "bike", "bin", "power_pole", "bus_stop", "string_lights", "banner", "snow_heap",
                "stall", "stage", "xmas_tree", "cocoa_urn", "cocoa_spill", "party_hat", "tower_hole", "clock_wall", "clock_tower", "tower_walker", "footprint",
+               # ep19 Christmas: stockings, bunk bed, crayon drawings, closet, knitting shop
+               "stocking", "stocking_line", "bunk_bed", "drawing", "mitten", "star_light", "closet", "basket", "yarn_shelf",
+               "rocking_chair", "presents",
+               # ep20 split town: summer side / winter side
+               "sprinkler", "roots", "grass_tufts", "ground_patch", "guard_booth", "ice_cream_cart", "kiddie_pool", "hammock",
+               "hose_coil", "water_tower",
+               # ep21 the hill that snores: a sleeping giant under the town
+               "giant_face", "giant_eye", "snow_machine", "church_bell", "spiral_stairs", "snowplow", "firewood", "icicles",
+               "steam", "pond",
                # a real figure with its own face, clothes and action (named character or townsperson number)
                "person"]
 
@@ -1007,6 +1026,92 @@ def _piece(i, p, ox, rng):
         made.append(P.power_pole(X, y))
     elif t == "bus_stop":
         made.append(P.bus_stop(X, y, p.get("snow", False), p.get("on", True)))
+    elif t == "stocking":
+        made.append(P.stocking(X, y, z or 5.2, _c(p, (0.6, 0.03, 0.04))[:3], str(p.get("text", "")), p.get("scale", 1.0), p.get("bell", False)))
+        made[-1].rotation_euler.z = rot
+    elif t == "stocking_line":
+        q = list(p.get("to", [x + 8, y, z])) + [z]
+        made += P.stocking_line((X, y, z), (ox + q[0], q[1], q[2]), rng, int(p.get("count", 9)), p.get("sag", 0.6), p.get("names", True))
+    elif t == "bunk_bed":
+        made.append(P.bunk_bed(X, y, rng, _c(p, (0.75, 0.30, 0.05))[:3], rot))
+    elif t == "drawing":
+        made.append(P.drawing(X, y, z or 5, p.get("scale", 1.0), p.get("tilt", 0.0), str(p.get("text", "ME AND MILO")), rot))
+    elif t == "mitten":
+        made.append(P.mitten(X, y, z, p.get("scale", 1.0), p.get("lying", True)))
+    elif t == "star_light":
+        made.append(P.star_light(X, y, z, p.get("strength", 6.0), p.get("scale", 1.0)))
+        if p.get("strength", 6.0) > 0:
+            _point(n + "l", (X, y - 0.6, z + 0.6), p.get("power", 40), (1.0, 0.8, 0.35))
+    elif t == "closet":
+        before = set(bpy.data.objects)
+        P.closet(X, y, tuple(p.get("color", (0.62, 0.70, 0.78)))[:3], p.get("open", False), p.get("taped", True), rng)
+        made += [o for o in bpy.data.objects if o not in before]
+        if p.get("open"):
+            _point(n + "l", (X, y + 1.2, 6.2), p.get("power", 120), (1.0, 0.78, 0.45))
+    elif t == "basket":
+        made.append(P.basket(X, y, str(p.get("text", "MOVED AWAY"))))
+    elif t == "yarn_shelf":
+        made.append(P.yarn_shelf(X, y, rng, p.get("w", 5.0), p.get("h", 8.6), rot))
+    elif t == "rocking_chair":
+        made.append(P.rocking_chair(X, y, rot))
+    elif t == "presents":
+        made.append(P.presents(X, y, rng, int(p.get("count", 6))))
+    elif t == "sprinkler":
+        made.append(P.sprinkler(X, y, p.get("on", True), rng))
+    elif t == "roots":
+        made.append(P.roots(X, y, p.get("scale", 1.0), rng))
+    elif t == "grass_tufts":
+        made.append(P.grass_tufts(X, y, p.get("w", 2.0), p.get("d", 1.2), int(p.get("count", 60)), p.get("h", 0.6), rng))
+    elif t == "ground_patch":
+        w, d = (list(p.get("size", [40, 40])) + [40])[:2]
+        col = _c(p, (0.86, 0.9, 0.97))
+        made.append(P.ground_patch(X, y, min(w, 298), d, col[:3]))
+        made[-1].location.z = z
+        if p.get("pattern", "snow"):
+            _set_pattern(made[-1], tuple(col[:3]) + (1,), p.get("pattern", "snow"))
+    elif t == "guard_booth":
+        made.append(P.guard_booth(X, y, p.get("on", True)))
+        made[-1].rotation_euler.z = rot
+        _point(n + "l", (X, y - 2.4, 6.8), p.get("power", 200), (1.0, 0.8, 0.5))
+    elif t == "ice_cream_cart":
+        made.append(P.ice_cream_cart(X, y, rot))
+    elif t == "kiddie_pool":
+        made.append(P.kiddie_pool(X, y, p.get("r", 2.4)))
+    elif t == "hammock":
+        made.append(P.hammock(X, y, rot))
+    elif t == "hose_coil":
+        made.append(P.hose_coil(X, y, z))
+        made[-1].rotation_euler.z = rot
+    elif t == "water_tower":
+        made.append(P.water_tower(X, y, p.get("scale", 1.0)))
+    elif t == "giant_face":
+        rx, ry, rz = (list(p.get("size", [110, 80, 38])) + [110, 80, 38])[:3]
+        made.append(P.giant_face(X, y, rx, ry, rz, p.get("snow", 1.0), rng))
+        made[-1].location.z = z
+    elif t == "giant_eye":
+        made.append(P.giant_eye(X, y, p.get("scale", 1.0), tuple(p.get("look", (0, -1, 0.25)))))
+        made[-1].location.z = z
+    elif t == "snow_machine":
+        made.append(P.snow_machine(X, y, p.get("on", True), rng))
+        made[-1].rotation_euler.z = rot
+    elif t == "church_bell":
+        made.append(P.church_bell(X, y, z or 9, p.get("scale", 1.0)))
+    elif t == "spiral_stairs":
+        made.append(P.spiral_stairs(X, y, p.get("h", 16.0)))
+    elif t == "snowplow":
+        made.append(P.snowplow(X, y, rot))
+        if p.get("on", True):
+            _point(n + "l", (X - 2.6, y, 9), 150, (1.0, 0.55, 0.1))
+    elif t == "firewood":
+        made.append(P.firewood(X, y, p.get("w", 4.0), p.get("h", 3.0)))
+        made[-1].rotation_euler.z = rot
+    elif t == "icicles":
+        made.append(P.icicles(X, y, z or 6, p.get("w", 6.0)))
+        made[-1].rotation_euler.z = rot
+    elif t == "steam":
+        made.append(P.steam(X, y, z, p.get("r", 3.0), int(p.get("count", 26)), rng))
+    elif t == "pond":
+        made.append(P.pond(X, y, p.get("r", 6.0)))
     elif t == "banner":
         made.append(P.banner(X, y, z or 9, str(p.get("text", "")), p.get("w", 8.0), p.get("color", (0.45, 0.03, 0.04))[:3]))
     elif t == "snow_heap":
@@ -1424,6 +1529,8 @@ def held(name, parts, what, k=0):
     g = P.Geo()
     if what == "cup":
         P.cup(g, (0, 0, -0.2), P.FAIR[k % len(P.FAIR)], 1.15)
+    elif what in P.HELD:
+        P.HELD[what](g)
     else:
         P.donut(g, (0, 0, 0), k)
     o = g.obj(name + "_held", parts["twistR"], (0, -0.30, -1.12))

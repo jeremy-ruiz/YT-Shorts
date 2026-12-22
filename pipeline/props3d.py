@@ -706,7 +706,7 @@ def frame(x, y, z, w, h, rng, name="frame", kind=None):
     for sx in (-1, 1):
         g.box((.14, .14, h + .14), (sx * w / 2, -.05, 0), mat(DWOOD, "wood"))
         g.box((w + .14, .14, .14), (0, -.05, sx * h / 2), mat(DWOOD, "wood"))
-    sky = {"hills": (.25, .55, .80), "rocket": (.02, .03, .12), "stripes": (.80, .75, .62), "planet": (.03, .02, .10)}[kind]
+    sky = {"hills": (.25, .55, .80), "rocket": (.02, .03, .12), "stripes": (.80, .75, .62), "planet": (.03, .02, .10), "family": (.55, .62, .70)}[kind]
     g.box((w, .04, h), (0, 0, 0), mat(sky))
     P = lambda pts, c, d=.03: g.poly([(a * w, b * h) for a, b in pts], .02, mat(c), at=(0, -.02 - d, 0))
     if kind == "hills":
@@ -721,6 +721,10 @@ def frame(x, y, z, w, h, rng, name="frame", kind=None):
         g.cyl(.05 * w, .02, (0, -.07, .08 * h), mat((.1, .4, .7)), r=(1.57, 0, 0))
         for k in range(14):
             g.ball(.025, (rng.uniform(-.45, .45) * w, -.03, rng.uniform(-.45, .45) * h), mat(WHITE, glow=.5), seg=5)
+    elif kind == "family":   # a family photo: mom, dad and one kid (ep19: only three people in every picture)
+        for fx, hh, c in ((-.28, .62, (.15, .45, .2)), (.28, .66, (.55, .12, .1)), (0, .42, (.95, .4, .05))):
+            P([(fx - .11, -.5), (fx + .11, -.5), (fx + .11, -.5 + hh * .7), (fx - .11, -.5 + hh * .7)], c)
+            g.ball(.075 * min(w, h * 1.3), (fx * w, -.06, (-.5 + hh * .7 + .1) * h), mat((.85, .6, .45)), scale=(1, .3, 1.15), seg=10)
     elif kind == "planet":
         g.cyl(.26 * w, .02, (0, -.03, 0), mat((.75, .32, .10)), r=(1.57, 0, 0), seg=30)
         g.torus(.36 * w, .02, (0, -.06, 0), mat((.85, .65, .35)), r=(1.45, .35, 0), sc=(1, .28))
@@ -1461,8 +1465,8 @@ def fireplace(x, y, col=(.32, .10, .06), name="fireplace"):
     g, b, st = Geo(), mat(col, "brick", scale=1.5), mat((.48, .45, .40))
     for sx in (-1, 1):
         g.box((1.5, 1.8, 5.2), (sx * 2.25, 0, 2.6), b)
-    g.box((3.2, 1.8, 2.0), (0, 0, 4.2), b)
-    g.box((3.2, .2, 3.4), (0, .8, 1.7), mat((.02, .018, .016), "brick"))
+    g.box((2.98, 1.76, 2.0), (0, 0, 4.2), b)   # fits between the pillars: shared front faces render black
+    g.box((2.98, .2, 3.4), (0, .8, 1.7), mat((.02, .018, .016), "brick"))
     g.box((4.0, 1.5, 6.0), (0, .15, 8.2), b)
     g.rbox((6.6, 2.4, .35), (0, -.1, 5.35), mat(WOOD, "wood"), .08)
     g.rbox((6.6, 3.2, .3), (0, -.5, .15), st, .06)
@@ -1628,3 +1632,707 @@ def clock_wall(x, y, z, size, rng):
             clock(0, 0, 0, r, rng.uniform(0, 12), g=g)
             out.append(put(g, "wclock", (x + cx, y, z + cz)))
     return out
+
+
+# ---------------------------------------------------------------- Christmas stockings (ep19)
+KNIT_W = (.80, .79, .74)
+
+
+def _star_pts(R, r, z0=0.0):
+    return [(R * math.sin(math.pi * k / 5) * (1 if k % 2 == 0 else r), z0 + R * math.cos(math.pi * k / 5) * (1 if k % 2 == 0 else r)) for k in range(10)]
+
+
+def stocking_geo(g, at, col, s=1.0, bell=False, stripes=True):
+    """Knitted stocking hanging from `at` (top of the cuff); toe points to +x."""
+    x, y, z = at
+    kn, wh = mat(col, "knit"), mat(KNIT_W, "knit")
+    g.torus(.14 * s, .025 * s, (x - .25 * s, y, z + .1 * s), mat(dark(col, .7), "cloth"), r=(1.57, 0, 0), seg=10)
+    g.rbox((.95 * s, .42 * s, .44 * s), (x, y, z - .22 * s), wh, .16 * s)
+    g.rbox((.78 * s, .34 * s, 1.35 * s), (x, y, z - .44 * s - .66 * s), kn, .15 * s)
+    g.rbox((1.28 * s, .36 * s, .62 * s), (x + .22 * s, y, z - 1.75 * s), kn, .26 * s)
+    g.ball(.3 * s, (x + .66 * s, y, z - 1.77 * s), wh, scale=(.8, .62, .9), seg=10)
+    g.ball(.28 * s, (x - .3 * s, y, z - 1.8 * s), wh, scale=(.6, .6, .85), seg=10)
+    if stripes:
+        for k in range(2):
+            g.rbox((.8 * s, .36 * s, .12 * s), (x, y, z - .78 * s - .36 * s * k), wh, .05 * s)
+    if bell:
+        g.ball(.13 * s, (x + .42 * s, y - .2 * s, z - .4 * s), mat((.85, .62, .12), "metal"), seg=10)
+        g.tube([(x + .42 * s, y - .2 * s, z - .3 * s), (x + .38 * s, y - .21 * s, z - .1 * s)], .015 * s, mat((.6, .04, .05), "cloth"), seg=5)
+
+
+def stocking(x, y, z, col=(.6, .03, .04), body="", s=1.0, bell=False, name="stocking"):
+    g = Geo()
+    stocking_geo(g, (0, 0, 0), col, s, bell)
+    o = put(g, name, (x, y, z))
+    if body:
+        text(body, (0, -.23 * s, -.22 * s), min(.24, 1.5 / max(3, len(body))) * s, (.45, .03, .04)).parent = o
+    return o
+
+
+NAMES = ["ANNA", "TOM", "ROSA", "BEN", "LILY", "MAX", "IVY", "SAM", "NORA", "LEO", "ZOE", "OTTO", "MAE", "JAY", "ELSA", "FINN",
+         "RUTH", "KAI", "GUS", "NELL", "PIA", "AMOS", "LOU", "VERA"]
+
+
+def stocking_line(p, q, rng, count=9, sag=.6, names=True, name="sline"):
+    """A string across a room with named stockings pegged on it (Mrs. Holloway's ceiling)."""
+    o = wire(p, q, sag, name)
+    g = Geo()
+    P0, Q0 = np.array(p, float), np.array(q, float)
+    for k in range(count):
+        t = (k + .5) / count
+        at = P0 + (Q0 - P0) * t - np.array((0, 0, sag * 4 * t * (1 - t)))
+        col = FAIR[rng.randrange(len(FAIR))]
+        stocking_geo(g, (at[0], at[1], at[2] - .1), col, .62, stripes=rng.random() < .6)
+        g.box((.08, .1, .25), (at[0] - .1, at[1], at[2] - .02), mat(WOOD, "wood"))
+    s = put(g, name + "s", (0, 0, 0))
+    if names:
+        for k in range(0, count, 2):
+            t = (k + .5) / count
+            at = P0 + (Q0 - P0) * t - np.array((0, 0, sag * 4 * t * (1 - t)))
+            text(rng.choice(NAMES), (at[0], at[1] - .16, at[2] - .24), .11, (.4, .03, .03))
+    return o, s
+
+
+def bunk_bed(x, y, rng, col=(.75, .30, .05), rot=0.0, name="bunk"):
+    """Bunk bed along x (head at -x): made-up lower bed, bare slats above (no mattress), flower-painted ladder at +x."""
+    g, w, wd = Geo(), mat((.70, .55, .36), "wood"), mat((.55, .40, .24), "wood")
+    L, W, H = 7.6, 3.6, 7.6
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            g.rbox((.34, .34, H), (sx * L / 2, sy * W / 2, H / 2), w, .06)
+            g.ball(.24, (sx * L / 2, sy * W / 2, H + .05), w, seg=10)
+    for zz in (.55, 4.7):
+        for sy in (-1, 1):
+            g.rbox((L, .2, .55 if zz > 1 else .4), (0, sy * W / 2, zz), wd, .05)
+        for sx in (-1, 1):
+            g.rbox((.2, W, .55), (sx * L / 2, 0, zz), wd, .05)
+    for sx in (-1, 1):   # head and foot boards
+        g.rbox((.12, W - .3, 1.6), (sx * (L / 2 - .02), 0, 2.2), w, .04)
+        g.rbox((.12, W - .3, 1.3), (sx * (L / 2 - .02), 0, 6.3), w, .04)
+    g.rbox((L * .6, .14, .25), (-L * .15, -W / 2, 6.6), w, .05)   # guard rail
+    for k in range(3):
+        g.rbox((.14, .14, 1.8), (-L * .45 + k * L * .3, -W / 2, 5.7), w, .03)
+    for k in range(12):   # bare slats up top
+        g.rbox((.42, W - .2, .1), (-L / 2 + .45 + k * (L - .9) / 11, 0, 4.98), mat((.62, .48, .30), "wood"), .03)
+    g.rbox((L - .3, W - .2, .5), (0, 0, .95), mat(WHITE, "cloth"), .2)   # lower mattress + duvet (top at seat height)
+    c2 = light(col, .3)
+    for i in range(5):
+        for j in range(4):
+            g.rbox((1.02, .86, .22), (-L / 2 + 2.3 + i * .98, -W / 2 + .45 + j * .9, 1.28), mat(col if (i + j) % 2 else c2, "cloth"), .1)
+    g.ball(1.0, (-L / 2 + .95, 0, 1.4), mat((.8, .82, .86), "cloth"), scale=(.62, 1.1, .3), seg=16)
+    lx, ly = L / 2 + .55, -W / 2 + .7   # ladder, leaning a little
+    for sy in (-.55, .55):
+        g.rbox((.18, .18, 6.4), (lx + .25, ly + sy, 3.1), w, .04, r=(0, -.08, 0))
+    fl = [(.95, .35, .55), (.95, .78, .2), (.55, .35, .9), (.3, .7, .95)]
+    for k in range(6):
+        zz = .8 + k * .95
+        g.rbox((.14, 1.1, .14), (lx + .25 - zz * .08 + .25, ly, zz), w, .03)
+        for sy in (-.55, .55):   # painted flowers on the rails
+            c = fl[(k + (sy > 0)) % 4]
+            fx = lx + .25 - (zz + .45) * .08 + .25 - .1
+            for a in range(5):
+                g.ball(.06, (fx - .02, ly + sy + .09 * math.cos(a * 1.26), zz + .45 + .09 * math.sin(a * 1.26)), mat(c), scale=(.4, 1, 1), seg=6)
+            g.ball(.04, (fx - .04, ly + sy, zz + .45), mat((.95, .85, .2)), seg=6)
+    return put(g, name, (x, y, 0), rot)
+
+
+def drawing_geo(g, at, s=1.0, tilt=0.0, k=0):
+    """Crayon drawing on paper (facing -y): girl in a yellow coat holding hands with a boy in an orange hoodie under a big tree."""
+    x, y, z = at
+    R = (0, tilt, 0)
+    def P(pts, col, d=.006, dy=-.012):
+        g.poly([(px * s, pz * s) for px, pz in pts], d, mat(col), at=(x, y + dy, z), r=R)
+    g.box((1.7 * s, .012, 1.25 * s), (x, y, z), mat((.88, .86, .80), "cloth"), r=R)
+    P([(.82, -.6), (-.82, -.6), (-.82, -.5), (.82, -.5)][::-1], (.15, .55, .12))
+    P([(.42, -.5), (.52, -.5), (.52, -.05), (.42, -.05)], (.35, .18, .06))
+    P([(.18, -.1), (.76, -.1), (.47, .5)], (.08, .45, .1), dy=-.016)
+    g.ball(.07 * s, (x + .47 * s, y - .02, z + .52 * s), mat((1, .78, .1), glow=1.5), seg=6)
+    # boy (taller, orange) and girl (smaller, yellow), side by side holding hands
+    P([(-.18, -.5), (-.02, -.5), (-.02, -.08), (-.18, -.08)], (.95, .4, .05))
+    g.ball(.1 * s, (x - .1 * s, y - .02, z + .02 * s), mat((.9, .66, .5)), scale=(1, .2, 1), seg=10)
+    P([(-.2, .06), (0, .06), (-.02, .13), (-.18, .13)], (.35, .16, .05), dy=-.02)
+    P([(-.56, -.5), (-.34, -.5), (-.42, -.2), (-.48, -.2)], (1, .82, .08))
+    g.ball(.085 * s, (x - .45 * s, y - .02, z - .12 * s), mat((.9, .66, .5)), scale=(1, .2, 1), seg=10)
+    g.ball(.03 * s, (x - .39 * s, y - .025, z - .06 * s), mat((.85, .05, .05)), scale=(1, .3, 1), seg=6)
+    g.tube([(x - .38 * s, y - .02, z - .3 * s), (x - .28 * s, y - .02, z - .26 * s), (x - .18 * s, y - .02, z - .27 * s)], .012 * s, mat((.9, .66, .5)), seg=5)
+    for hx, hz in ((-.68, .32), (.7, -.35)):   # crayon hearts
+        g.ball(.05 * s, (x + (hx - .03) * s, y - .02, z + hz * s), mat((.85, .05, .1)), scale=(1, .2, 1), seg=6)
+        g.ball(.05 * s, (x + (hx + .03) * s, y - .02, z + hz * s), mat((.85, .05, .1)), scale=(1, .2, 1), seg=6)
+        g.ball(.04 * s, (x + hx * s, y - .02, z + (hz - .05) * s), mat((.85, .05, .1)), scale=(1, .2, 1), seg=6)
+
+
+def drawing(x, y, z, s=1.0, tilt=0.0, body="ME AND MILO", rot=0.0, name="drawing"):
+    g = Geo()
+    drawing_geo(g, (0, 0, 0), s, tilt)
+    o = put(g, name, (x, y, z), rot)
+    if body:
+        text(body, (0, -.03, .44 * s), .13 * s, (.30, .08, .55)).parent = o
+    return o
+
+
+def mitten_geo(g, at, col=(.95, .75, .08), s=1.0, r=(0, 0, 0)):
+    kn = mat(col, "knit")
+    g.rbox((.5 * s, .2 * s, .6 * s), (at[0], at[1], at[2] + .3 * s), kn, .2 * s, r=r)
+    g.rbox((.18 * s, .17 * s, .3 * s), (at[0] + .3 * s, at[1], at[2] + .32 * s), kn, .08 * s, r=(r[0], r[1] - .5, r[2]))
+    g.rbox((.54 * s, .22 * s, .14 * s), (at[0], at[1], at[2] + .05 * s), mat((.7, .05, .05), "knit"), .06 * s, r=r)
+
+
+def mitten(x, y, z, s=1.0, lying=True, name="mitten"):
+    g = Geo()
+    mitten_geo(g, (0, 0, 0), s=s)
+    o = put(g, name, (x, y, z + (.1 * s if lying else 0)))
+    if lying:
+        o.rotation_euler = (1.45, 0, .5)
+    return o
+
+
+def star_light(x, y, z, glow=6.0, s=1.0, name="starlight"):
+    """Small yellow plastic star night light on a round foot, with a pink cord."""
+    g = Geo()
+    g.poly([(px * s, pz * s + .55 * s) for px, pz in _star_pts(.42, .45)][::-1], .16 * s, mat((1, .82, .2), glow=glow), at=(0, -.08 * s, 0))
+    g.cyl(.25 * s, .12 * s, (0, 0, .06 * s), mat((.95, .6, .7)))
+    g.cyl(.05 * s, .2 * s, (0, 0, .2 * s), mat((.95, .6, .7)))
+    g.tube([(0, .2 * s, .06 * s), (.2 * s, .6 * s, .02), (.6 * s, .8 * s, .02)], .02 * s, mat((.95, .5, .65)), seg=5)
+    return put(g, name, (x, y, z))
+
+
+def closet(x, y, wall=(.62, .70, .78), opened=False, taped=True, rng=None, name="closet"):
+    """Small built-in corner closet with flowers painted on its door at kid height. Closed: thick tape and a
+    note 'DONT OPEN'. Open: a little girl's corner (yellow raincoat, red boots, star night light, drawings)."""
+    rng = rng or random.Random(4)
+    g, wm = Geo(), mat(light(wall, .25), "wood")
+    W, D, H = 4.2, 2.6, 7.4
+    g.rbox((.25, D, H), (-W / 2, D / 2, H / 2), wm, .04)
+    g.rbox((.25, D, H), (W / 2, D / 2, H / 2), wm, .04)
+    g.rbox((W + .3, D, .3), (0, D / 2, H), wm, .05)
+    g.rbox((W + .6, .3, .5), (0, -.05, H + .35), wm, .05)
+    g.box((W - .2, .1, H - .1), (0, D - .05, H / 2), mat(dark(wall, .55), "cloth"))
+    g.box((W - .2, D - .2, .06), (0, D / 2, .04), mat((.30, .17, .08), "wood"))
+    dw, dh = W - .4, H - .4
+    def door_geo(dg, ox, oy):
+        dg.rbox((dw, .14, dh), (ox + dw / 2, oy, dh / 2 + .1), mat(light(wall, .4), "wood"), .04)
+        for k, (fx, fz) in enumerate(((.7, 1.4), (1.5, 2.1), (2.6, 1.6), (3.2, 2.5), (1.1, 2.9))):
+            c = [(.95, .35, .55), (.95, .78, .2), (.55, .35, .9), (.3, .7, .95)][k % 4]
+            dg.tube([(ox + fx, oy - .08, .2), (ox + fx + .05, oy - .08, fz - .3)], .025, mat((.15, .55, .15)), seg=5)
+            for a in range(5):
+                dg.ball(.12, (ox + fx + .05 + .14 * math.cos(a * 1.26), oy - .09, fz + .14 * math.sin(a * 1.26)), mat(c), scale=(1, .3, 1), seg=8)
+            dg.ball(.08, (ox + fx + .05, oy - .1, fz), mat((.95, .85, .2)), scale=(1, .3, 1), seg=6)
+        dg.ball(.12, (ox + dw - .3, oy - .12, 3.4), mat(BRASS, "metal"), seg=10)
+    if not opened:
+        door_geo(g, -dw / 2, -.05)
+        if taped:
+            tp = mat((.70, .62, .42), "cloth")
+            for k, zz in enumerate((1.4, 2.9, 4.4, 5.9)):
+                g.box((.9, .03, .32), (dw / 2 - .05, -.14, zz), tp, r=(0, .08 * (k % 2 - .5), 0))
+            for k in range(3):
+                g.box((dw - .5, .03, .28), (0, -.15, 2.2 + k * 1.6), tp, r=(0, .35 * (k - 1), 0))
+            g.box((1.5, .02, 1.1), (-.2, -.17, 4.4), mat((.9, .9, .86), "cloth"), r=(0, .05, 0))
+    else:
+        dg = Geo()
+        door_geo(dg, 0, 0)
+        d = put(dg, name + "door", (-dw / 2, -.05, 0), -1.95)
+        # inside: hook rail, a small yellow raincoat on a hanger, red boots, shelf with the star night light
+        g.cyl(.06, W - .5, (0, D - .6, H - 1.3), mat(STEEL, "metal"), r=(0, 1.57, 0))
+        y0, yc = mat((1, .80, .06), "leather"), D - .62
+        g.torus(.12, .025, (0, yc, H - 1.25), mat(STEEL, "metal"), r=(1.57, 0, 0), seg=10)
+        g.tube([(-.55, yc, 5.55), (0, yc, 5.95), (.55, yc, 5.55)], .04, mat(WOOD, "wood"), seg=6)
+        g.zloft([(3.6, .62, .26, 0, yc), (4.2, .56, .25, 0, yc), (5.0, .5, .24, 0, yc), (5.45, .55, .22, 0, yc), (5.6, .3, .16, 0, yc)], y0, e=2.6, seg=24)
+        g.zloft([(3.58, .64, .28, 0, yc), (3.72, .64, .28, 0, yc)], mat((.9, .68, .04), "leather"), e=2.6, seg=24)
+        for sx in (-1, 1):
+            g.tube([(sx * .5, yc - .02, 5.45), (sx * .66, yc - .04, 4.9), (sx * .62, yc - .06, 4.2)], [.16, .14, .13], y0, seg=8)
+            g.rbox((.32, .08, .22), (sx * .3, yc - .26, 4.1), mat((.9, .68, .04), "leather"), .04)
+        g.ball(.32, (0, yc + .12, 5.55), y0, scale=(1, .6, .7), seg=12)
+        for k in range(4):
+            g.ball(.05, (0, yc - .27, 3.9 + k * .4), mat((.15, .35, .7)), seg=6)
+        for sx in (-.22, .22):
+            g.rbox((.32, .55, .6), (-1.2 + sx, .9, .3), mat((.7, .04, .05), "leather"), .12)
+            g.rbox((.34, .7, .22), (-1.2 + sx, .8, .11), mat((.7, .04, .05), "leather"), .1)
+        g.rbox((W - .5, 1.4, .12), (0, D - .8, 1.9), wm, .03)
+        DR = ((-1.25, 4.7, .06), (1.25, 4.9, -.08), (-1.3, 3.1, -.05), (1.3, 3.3, .07), (1.25, 6.4, 0))
+        for k, (dx, dz, t) in enumerate(DR):
+            drawing_geo(g, (dx, D - .2, dz), .85, t)
+            g.box((.25, .02, .12), (dx, D - .23, dz + .55), mat((.7, .62, .42), "cloth"))
+        d.parent = None
+        o = put(g, name, (x, y, 0))
+        d.location = (x - dw / 2, y - .05, 0)
+        for dx, dz, t in DR:
+            tx = text("ME AND MILO", (dx, D - .24, dz + .37), .11, (.30, .08, .55))
+            tx.rotation_euler = (math.pi / 2, -t, 0)
+            tx.parent = o
+        return o
+    o = put(g, name, (x, y, 0))
+    if not opened and taped:
+        text("DONT", (-.2, -.2, 4.62), .32, (.08, .05, .3)).parent = o
+        text("OPEN", (-.2, -.2, 4.2), .32, (.08, .05, .3)).parent = o
+    return o
+
+
+def basket(x, y, body="MOVED AWAY", name="basket"):
+    """Wicker basket with a paper label, stockings sticking out."""
+    g, wk = Geo(), mat((.55, .36, .14), "wood")
+    for k in range(7):
+        g.zloft([(k * .22, 1.0 + k * .04, .75 + k * .03), (k * .22 + .2, 1.02 + k * .04, .77 + k * .03)], mat(dark((.55, .36, .14), .8 + .2 * (k % 2)), "wood"), e=3, seg=24)
+    g.torus(1.0, .08, (0, 0, 1.55), wk, sc=(1.3, 1.03), seg=24)
+    for k, c in enumerate(FAIR[:4]):
+        stocking_geo(g, (-.6 + k * .4, .1 - .1 * (k % 2), 2.1 + .1 * (k % 2)), c, .55, stripes=False)
+    g.box((1.4, .03, .5), (0, -.85, .8), mat((.88, .86, .8), "cloth"))
+    o = put(g, name, (x, y, 0))
+    text(body, (0, -.88, .8), .16, (.08, .05, .05)).parent = o
+    return o
+
+
+def yarn_shelf(x, y, rng, w=5.0, h=8.6, rot=0.0, name="yarn"):
+    """Shelf full of yarn balls in every colour, a few with needles stuck in."""
+    g, wd = Geo(), mat(WOOD, "wood")
+    for sx in (-1, 1):
+        g.rbox((.22, 1.6, h), (sx * w / 2, 0, h / 2), wd, .04)
+    g.box((w, .1, h), (0, .75, h / 2), mat(dark(WOOD, .55), "wood"))
+    cols = [(.75, .1, .1), (.95, .7, .1), (.1, .4, .75), (.2, .6, .25), (.85, .45, .65), (.9, .9, .85), (.5, .25, .6), (.95, .45, .1)]
+    for j in range(5):
+        zz = .2 + j * h / 5
+        g.rbox((w, 1.6, .16), (0, 0, zz), wd, .03)
+        n = int(w / .62)
+        for k in range(n):
+            r = rng.uniform(.24, .3)
+            cx = -w / 2 + .4 + k * (w - .8) / (n - 1)
+            c = rng.choice(cols)
+            g.ball(r, (cx, rng.uniform(-.2, .2), zz + .08 + r), mat(c, "knit"), seg=12)
+            g.torus(r * .9, .03, (cx, -.05, zz + .08 + r), mat(dark(c, .8), "knit"), r=(rng.uniform(0, 3), .6, 0), seg=14)
+            if rng.random() < .15:
+                g.tube([(cx - .1, -.1, zz + .3), (cx + .4, -.4, zz + 1.0)], .025, mat((.85, .8, .7)), seg=5)
+    return put(g, name, (x, y, 0), rot)
+
+
+def rocking_chair(x, y, rot=0.0, col=(.32, .16, .07), name="rocker"):
+    g, w = Geo(), mat(col, "wood")
+    for sx in (-1, 1):
+        g.torus(3.0, .1, (sx * .95, 0, 3.0), w, r=(1.57, 0, 1.57), arc=(245, 295), seg=20)
+        g.rbox((.16, .16, 1.0), (sx * .95, -.6, .6), w, .04)
+        g.rbox((.16, .16, 3.8), (sx * .95, .75, 1.9), w, .04, r=(-.12, 0, 0))
+        g.rbox((.16, 1.6, .14), (sx * 1.0, -.05, 2.0), w, .04)
+    g.rbox((2.1, 1.7, .2), (0, 0, 1.05), w, .06)
+    for k in range(5):
+        g.rbox((.16, .1, 2.6), (-.7 + k * .35, .85, 2.5), w, .03, r=(-.12, 0, 0))
+    g.rbox((2.1, .2, .3), (0, 1.05, 3.8), w, .05, r=(-.12, 0, 0))
+    g.rbox((1.8, 1.5, .25), (0, -.05, 1.25), mat((.6, .1, .1), "plaid"), .1)
+    return put(g, name, (x, y, 0), rot)
+
+
+def present(g, at, col, s=1.0, rib=(.85, .7, .2)):
+    q = np.array(at, float)
+    g.rbox((s, s * .8, s * .7), (q[0], q[1], q[2] + s * .35), mat(col), .04)
+    g.box((s * 1.02, .1 * s, s * .72), (q[0], q[1], q[2] + s * .35), mat(rib))
+    g.box((.1 * s, s * .82, s * .72), (q[0], q[1], q[2] + s * .35), mat(rib))
+    g.torus(.12 * s, .04 * s, (q[0] - .1 * s, q[1], q[2] + s * .75), mat(rib), r=(1.57, 0, .5), seg=10)
+    g.torus(.12 * s, .04 * s, (q[0] + .1 * s, q[1], q[2] + s * .75), mat(rib), r=(1.57, 0, -.5), seg=10)
+
+
+def presents(x, y, rng, count=6, name="presents"):
+    g = Geo()
+    for k in range(count):
+        a = k * 2.3
+        present(g, (math.cos(a) * (1 + .3 * k), math.sin(a) * .8, 0), FAIR[k % 5], rng.uniform(.8, 1.3))
+    return put(g, name, (x, y, 0))
+
+
+# ---------------------------------------------------------------- things in a hand (sets.held: "holds": name). Up = +z like a cup.
+def _h_needles(g):
+    for sx in (-1, 1):
+        g.tube([(sx * .25, 0, -.1), (-sx * .3, -.05, .75)], .025, mat((.85, .80, .70), "plastic"), seg=6)
+        g.ball(.06, (sx * .25, 0, -.12), mat((.6, .05, .1)), seg=6)
+    g.rbox((.55, .12, .45), (0, -.02, .2), mat((.95, .75, .08), "knit"), .1)
+    g.tube([(0, 0, .45), (.15, .1, .6), (.4, .2, .4), (.6, .3, -.3)], .02, mat((.95, .75, .08), "knit"), seg=5)
+
+
+def _h_drawing(g):
+    drawing_geo(g, (0, -.05, .55), .7, 0)
+
+
+def _h_hose(g):
+    gm = mat((.08, .45, .12), "plastic")
+    g.tube([(0, .4, -.6), (0, .2, -.2), (0, 0, .1), (0, -.3, .25)], .1, gm, seg=8)
+    g.cyl(.12, .5, (0, -.5, .28), mat(BRASS, "metal"), r=(1.57, 0, 0), r2=.07)
+    for k in range(7):
+        g.ball(.05, (0, -.85 - k * .22, .26 - .02 * k * k), mat((.75, .9, 1.0), "glass"), seg=6)
+
+
+def _h_shovel(g):
+    g.cyl(.07, 4.2, (0, 0, .2), mat(WOOD, "wood"), seg=8)
+    g.rbox((.5, .12, .2), (0, 0, 2.3), mat((.1, .1, .1)), .05)
+    g.rbox((1.3, .12, 1.5), (0, -.1, -2.4), mat((.75, .15, .1), "metal"), .08, r=(.2, 0, 0))
+
+
+def _h_flashlight(g):
+    g.cyl(.12, 1.0, (0, -.3, 0), mat((.08, .08, .1), "metal"), r=(1.57, 0, 0), seg=12)
+    g.cyl(.18, .3, (0, -.9, 0), mat((.08, .08, .1), "metal"), r=(1.57, 0, 0), r2=.13, seg=12)
+    g.cyl(.15, .02, (0, -1.06, 0), mat((1, .95, .8), glow=12), r=(1.57, 0, 0), seg=12)
+
+
+def _h_present(g):
+    present(g, (0, 0, -.35), (.6, .03, .05), .9)
+
+
+def _h_star(g):
+    g.poly([(px, pz + .45) for px, pz in _star_pts(.36, .45)][::-1], .14, mat((1, .82, .2), glow=6), at=(0, -.07, 0))
+    g.cyl(.2, .1, (0, 0, .05), mat((.95, .6, .7)))
+
+
+HELD = {"needles": _h_needles, "drawing": _h_drawing, "hose": _h_hose, "shovel": _h_shovel, "flashlight": _h_flashlight,
+        "present": _h_present, "star": _h_star}
+
+
+# ---------------------------------------------------------------- the split town (ep20): summer side, winter side
+GRASS = (.10, .42, .08)
+
+
+def sprinkler(x, y, on=True, rng=None, name="sprinkler"):
+    """Little brass lawn sprinkler; on = two glittering arcs of water drops."""
+    rng = rng or random.Random(int(x * 7 + y * 3))
+    g, br = Geo(), mat(BRASS, "metal")
+    g.cyl(.35, .12, (0, 0, .06), mat((.1, .3, .1), "plastic"))
+    g.cyl(.08, .7, (0, 0, .4), br, seg=10)
+    g.rbox((1.0, .12, .12), (0, 0, .78), br, .05)
+    for sx in (-1, 1):
+        g.cyl(.07, .14, (sx * .5, 0, .86), br, seg=8)
+    if on:
+        w = mat((.78, .92, 1.0), glow=1.2)
+        for sx in (-1, 1):
+            for k in range(22):
+                t = (k + 1) / 22
+                r = 4.2 * t
+                a = sx * (.35 + rng.uniform(-.15, .15))
+                g.ball(rng.uniform(.05, .09), (sx * r * math.cos(a), r * math.sin(a) * .6, .9 + 3.2 * t * (1 - t) * 2.2), w, seg=6)
+    return put(g, name, (x, y, 0))
+
+
+def roots(x, y, s=1.0, rng=None, name="roots"):
+    """Pale roots that grow out of a figure's feet into the lawn (stand the figure on this spot)."""
+    rng = rng or random.Random(int(x * 13 + y))
+    g, m = Geo(), mat((.78, .70, .52), "wood")
+    for k in range(11):
+        a = k * 2 * math.pi / 11 + rng.uniform(-.2, .2)
+        sx = -.32 if k % 2 else .32
+        L = rng.uniform(1.0, 2.2) * s
+        p0 = (sx * s, 0, .25 * s)
+        p1 = (sx * s + math.cos(a) * L * .4, math.sin(a) * L * .4, .08)
+        p2 = (sx * s + math.cos(a) * L, math.sin(a) * L, .02)
+        g.tube([p0, p1, p2], [.11 * s, .07 * s, .03 * s], m, seg=6)
+    for sx in (-.32, .32):
+        g.zloft([(0, .28 * s, .3 * s, sx * s, 0), (.5 * s, .2 * s, .22 * s, sx * s, 0)], m, e=2.2, seg=12)
+    for k in range(40):   # grass growing around the ankles
+        a, d = rng.uniform(0, 6.28), rng.uniform(.2, .9) * s
+        g.tube([(math.cos(a) * d, math.sin(a) * d, 0), (math.cos(a) * d * 1.05, math.sin(a) * d * 1.05, rng.uniform(.35, .7) * s)], [.035, .005], mat(light(GRASS, .1), "plastic"), seg=4)
+    return put(g, name, (x, y, 0))
+
+
+def grass_tufts(x, y, w=2.0, d=1.2, count=60, h=.6, rng=None, name="tufts"):
+    """Blades of long grass (curling over a shoe, edging a lawn)."""
+    rng = rng or random.Random(int(x * 5 + y * 11))
+    g = Geo()
+    for k in range(count):
+        px, py = rng.uniform(-w / 2, w / 2), rng.uniform(-d / 2, d / 2)
+        hh = rng.uniform(.5, 1.0) * h
+        lean = rng.uniform(-.3, .3)
+        g.tube([(px, py, 0), (px + lean * .5, py, hh * .6), (px + lean, py - .05, hh)], [.04, .025, .004],
+               mat(light(GRASS, rng.uniform(0, .25)), "plastic"), seg=4)
+    return put(g, name, (x, y, 0))
+
+
+def ground_patch(x, y, w, d, col, kind=None, name="patch"):
+    """Big flat layer of ground (a snow field, a lawn) laid 2 cm over the set's own ground."""
+    g = Geo()
+    g.box((w, d, .04), (0, 0, .02), mat(col, "cloth"))
+    o = put(g, name, (x, y, 0))
+    return o
+
+
+def guard_booth(x, y, lit=True, name="booth"):
+    """Small striped guard booth with a lamp and a window (the line on Main Street)."""
+    g = Geo()
+    wd, rf = mat((.12, .15, .32), "wood"), mat((.75, .05, .05), "metal")
+    g.rbox((3.4, 3.0, .25), (0, 0, .12), mat((.4, .4, .42)), .04)
+    for sx in (-1, 1):
+        g.rbox((.2, 3.0, 6.4), (sx * 1.6, 0, 3.4), wd, .04)
+    g.rbox((3.4, .2, 6.4), (0, 1.4, 3.4), wd, .04)
+    g.rbox((3.4, .2, 2.2), (0, -1.4, 1.3), wd, .04)
+    g.box((2.8, .05, 2.6), (0, -1.45, 4.0), mat((.55, .75, .95), "glass"))
+    g.rbox((4.0, 3.6, .3), (0, 0, 6.75), rf, .08)
+    g.rbox((3.0, 2.6, .5), (0, 0, 7.1), rf, .1)
+    for k in range(4):
+        g.box((3.42, .22, .3), (0, -1.52, .6 + k * .45), mat(((.95, .85, .1), (.05, .05, .05))[k % 2]))
+    g.ball(.3, (0, -1.6, 7.0), mat((1, .85, .5), glow=8 if lit else 0), seg=10)
+    g.rbox((1.4, .9, .12), (0, -1.1, 2.4), mat(WOOD, "wood"), .03)
+    return put(g, name, (x, y, 0))
+
+
+def ice_cream_cart(x, y, rot=0.0, name="icecart"):
+    """Ice cream cart with a striped umbrella and painted cones."""
+    g, wh = Geo(), mat((.92, .92, .9))
+    g.rbox((4.0, 2.2, 2.4), (0, 0, 2.0), wh, .25)
+    g.rbox((4.1, 2.3, .3), (0, 0, 3.3), mat((.95, .45, .65)), .1)
+    for sx in (-1.4, 1.4):
+        g.cyl(.6, .25, (sx, -1.2, .65), mat(BLACK), r=(1.57, 0, 0), seg=16)
+        g.cyl(.25, .27, (sx, -1.22, .65), mat(STEEL, "metal"), r=(1.57, 0, 0), seg=12)
+    g.cyl(.06, 5.0, (0, 0, 5.8), mat(STEEL, "metal"))
+    for k in range(8):
+        a0 = k * 45
+        g.torus(.01, .01, (0, 0, 8.3), mat(WHITE))
+        g.zloft([(7.6, 2.6, 2.6), (8.3, .2, .2)], mat(((.9, .2, .25), (.95, .95, .9))[k % 2], "cloth"), e=2, seg=24)
+        break
+    for k, c in enumerate(((.95, .55, .7), (.95, .85, .4), (.55, .35, .2))):
+        g.zloft([(2.6, .02, .02), (3.3, .22, .22)], mat((.85, .6, .3)), at=(-1.2 + k * 1.2, -1.15, 0), e=2, seg=10)
+        g.ball(.26, (-1.2 + k * 1.2, -1.15, 3.42), mat(c), seg=10)
+    return put(g, name, (x, y, 0), rot)
+
+
+def kiddie_pool(x, y, r=2.4, name="pool"):
+    g = Geo()
+    g.torus(r, .35, (0, 0, .35), mat((.2, .55, .95)), seg=36)
+    g.cyl(r, .5, (0, 0, .25), mat((.2, .55, .95)), seg=36)
+    g.cyl(r - .1, .02, (0, 0, .52), mat((.5, .8, 1.0), "glass"), seg=36)
+    g.ball(.35, (r * .4, .3, .7), mat((.95, .85, .1)), scale=(1.2, 1, .6), seg=10)
+    return put(g, name, (x, y, 0))
+
+
+def hammock(x, y, rot=0.0, name="hammock"):
+    g, w = Geo(), mat(WOOD, "wood")
+    for sx in (-1, 1):
+        g.rbox((.3, .3, 5.0), (sx * 4.2, 0, 2.5), w, .05)
+    pts = [(sx, 0, 3.6 - 1.6 * (1 - (sx / 3.4) ** 2)) for sx in np.linspace(-3.4, 3.4, 12)]
+    g.tube(pts, 1, mat((.95, .55, .15), "stripes", (.9, .9, .85)), flat=(.9, .06), ref=(0, 1, 0))
+    for sx in (-1, 1):
+        g.tube([(sx * 3.4, 0, 3.6), (sx * 4.1, 0, 4.4)], .03, mat(WHITE), seg=5)
+    return put(g, name, (x, y, 0), rot)
+
+
+def hose_coil(x, y, z=0.0, name="hose"):
+    g, gm = Geo(), mat((.08, .45, .12), "plastic")
+    for k in range(4):
+        g.torus(.7 - k * .05, .08, (0, 0, .1 + k * .14), gm, seg=24)
+    g.tube([(.7, 0, .2), (1.6, -.6, .08), (3.0, -.4, .08), (4.2, -1.0, .08)], .08, gm, seg=6)
+    return put(g, name, (x, y, z))
+
+
+def water_tower(x, y, s=1.0, text_="", name="wtower"):
+    g, st = Geo(), mat((.70, .72, .75), "metal")
+    for a in range(4):
+        c, sn = math.cos(a * 1.57 + .78), math.sin(a * 1.57 + .78)
+        g.tube([(c * 4.2 * s, sn * 4.2 * s, 0), (c * 3.2 * s, sn * 3.2 * s, 18 * s)], .3 * s, st, seg=8)
+    for zz in (6, 12):
+        g.torus(3.75 * s - zz * .055 * s, .12 * s, (0, 0, zz * s), st, seg=24)
+    g.zloft([(18 * s, 4.6 * s, 4.6 * s), (24 * s, 4.6 * s, 4.6 * s), (26 * s, 3.0 * s, 3.0 * s), (27 * s, .3 * s, .3 * s)], mat((.82, .84, .86), "metal"), e=2, seg=32)
+    g.torus(4.7 * s, .15 * s, (0, 0, 18.4 * s), st, seg=32)
+    return put(g, name, (x, y, 0))
+
+
+# ---------------------------------------------------------------- the snoring hill (ep21)
+SKIN_G = (.80, .55, .42)
+
+
+def _dome_z(x, y, rx, ry, rz):
+    q = 1 - (x / rx) ** 2 - (y / ry) ** 2
+    return rz * math.sqrt(q) if q > 0 else 0.0
+
+
+def giant_face(x, y, rx=110.0, ry=80.0, rz=38.0, snow=1.0, rng=None, name="giant"):
+    """A sleeping giant's face lying in the ground, looking up (+z): forehead towards +y, chin towards -y.
+    snow = 1: a smooth snowy hill (the face cannot be read); snow < 1: the snow has melted to patches and the
+    face shows: closed eyes with lashes, brows, a big nose whose nostrils are the Twin Ponds, lips, a beard of pines."""
+    rng = rng or random.Random(21)
+    g = Geo()
+    skin, sn = mat(SKIN_G, "skin"), mat(SNOW, "cloth")
+    g.ball(1.0, (0, 0, 0), sn if snow >= 1 else skin, scale=(rx, ry, rz), seg=48)
+    if snow >= 1:
+        for k in range(40):
+            a, d = rng.uniform(0, 6.28), rng.uniform(.1, .85)
+            px, py = math.cos(a) * d * rx, math.sin(a) * d * ry
+            g.ball(rng.uniform(4, 9), (px, py, _dome_z(px, py, rx, ry, rz) - 1.5), sn, scale=(1.6, 1.2, .35), seg=12)
+        return put(g, name, (x, y, 0))
+    dz = lambda px, py, up=0.0: _dome_z(px, py, rx, ry, rz) + up
+    ex, ey = .30 * rx, .12 * ry
+    for sx in (-1, 1):   # closed eyes: lid bulge, lash line, brow
+        cx = sx * ex
+        g.ball(1.0, (cx, ey, dz(cx, ey, -1.5)), skin, scale=(.16 * rx, .09 * ry, 3.2), seg=24)
+        g.tube([(cx - .14 * rx + .28 * rx * t, ey - .05 * ry - .03 * ry * math.sin(math.pi * t), dz(cx - .14 * rx + .28 * rx * t, ey - .05 * ry, 1.6)) for t in np.linspace(0, 1, 9)],
+               .7, mat((.10, .05, .03), "hair"), seg=6)
+        for k in range(9):
+            t = (k + .5) / 9
+            px = cx - .13 * rx + .26 * rx * t
+            g.tube([(px, ey - .06 * ry, dz(px, ey - .06 * ry, 1.4)), (px + sx * .6, ey - .10 * ry, dz(px, ey - .1 * ry, 1.2))], .25, mat((.10, .05, .03), "hair"), seg=5)
+        g.tube([(cx - .16 * rx + .32 * rx * t, ey + .16 * ry + .03 * ry * math.sin(math.pi * t), dz(cx - .16 * rx + .32 * rx * t, ey + .16 * ry, 1.8)) for t in np.linspace(0, 1, 9)],
+               [1.6, 2.1, 2.3, 2.3, 2.2, 2.0, 1.7, 1.4, 1.0], mat((.32, .2, .12), "hair"), seg=8)
+    ny = -.12 * ry   # nose: a ridge down the middle ending in a big tip with two nostrils (the Twin Ponds)
+    g.ball(1.0, (0, ny + .05 * ry, dz(0, ny, 0) - 2), skin, scale=(.09 * rx, .22 * ry, 9), seg=24)
+    g.ball(1.0, (0, ny - .12 * ry, dz(0, ny - .12 * ry, 3)), skin, scale=(.13 * rx, .1 * ry, 7), seg=24)
+    for sx in (-1, 1):
+        g.ball(1.0, (sx * .1 * rx, ny - .15 * ry, dz(sx * .1 * rx, ny - .15 * ry, 2)), skin, scale=(.07 * rx, .06 * ry, 5), seg=18)
+    my = -.42 * ry   # lips, a slight smile
+    lip = mat((.66, .30, .26), "skin")
+    g.tube([(-.2 * rx + .4 * rx * t, my + .02 * ry * math.sin(math.pi * t), dz(-.2 * rx + .4 * rx * t, my, 1.2)) for t in np.linspace(0, 1, 13)],
+           [1.2, 2.2, 2.8, 3.0, 3.0, 2.8, 2.6, 2.8, 3.0, 3.0, 2.8, 2.2, 1.2], lip, seg=10)
+    g.tube([(-.18 * rx + .36 * rx * t, my - .03 * ry - .03 * ry * math.sin(math.pi * t), dz(-.18 * rx + .36 * rx * t, my - .03 * ry, 1.0)) for t in np.linspace(0, 1, 11)],
+           [1.0, 2.0, 2.8, 3.2, 3.4, 3.4, 3.2, 2.8, 2.0, 1.0, .8], lip, seg=10)
+    for sx in (-1, 1):   # cheeks blush, ears at the sides
+        g.ball(1.0, (sx * .5 * rx, -.2 * ry, dz(sx * .5 * rx, -.2 * ry, -2)), mat((.86, .5, .42), "skin"), scale=(.14 * rx, .14 * ry, 4), seg=18)
+        g.ball(1.0, (sx * .97 * rx, .05 * ry, 6), skin, scale=(.08 * rx, .16 * ry, 10), seg=18)
+    for k in range(int(140 * snow) + 20):   # what is left of the snow: patches in the hollows and on the forehead
+        a, d = rng.uniform(0, 6.28), rng.uniform(.3, .97)
+        px, py = math.cos(a) * d * rx, math.sin(a) * d * ry
+        if abs(px) < .45 * rx and -.5 * ry < py < .25 * ry:
+            continue
+        g.ball(rng.uniform(2.5, 6), (px, py, dz(px, py, -1.2)), sn, scale=(1.5, 1.1, .3), seg=10)
+    for k in range(70):   # hair: dark pines along the top of the forehead
+        a = rng.uniform(.25, 2.9)
+        px, py = math.cos(a) * .86 * rx * rng.uniform(.95, 1.05), math.sin(a) * .9 * ry
+        g.zloft([(0, 1.6, 1.6), (6, .1, .1)], mat((.04, .16, .06), "plastic"), at=(px, py, dz(px, py * .97, -1)), e=2, seg=8)
+    return put(g, name, (x, y, 0))
+
+
+def giant_eye(x, y, s=1.0, look=(0, -1, .25), name="geye"):
+    """A gigantic open eye in cracked snow: white, brown iris, dark pupil, a wet shine, lids and lashes."""
+    g = Geo()
+    L = np.array(look, float); L /= np.linalg.norm(L)
+    R = 10 * s
+    g.ball(R, (0, 0, R * .2), mat((.92, .9, .86), "plastic"), scale=(1.25, .9, .75), seg=36)
+    c = np.array((0, 0, R * .2)) + L * np.array((R * 1.2, R * .86, R * .72))
+    g.ball(R * .42, tuple(c), mat((.38, .2, .07), "plastic"), scale=(1, .25, 1), r=(0, 0, 0), seg=28)
+    g.ball(R * .2, tuple(c + L * .2), mat((.01, .01, .012), "plastic"), scale=(1, .25, 1), seg=20)
+    g.ball(R * .07, tuple(c + L * .35 + np.array((-R * .12, 0, R * .15))), mat((1, 1, 1), glow=4), seg=10)
+    sk = mat(SKIN_G, "skin")
+    for sz in (1, -1):   # lids
+        g.ball(1.0, (0, R * .05, R * .2 + sz * R * .78), sk, scale=(R * 1.45, R * 1.0, R * .32), seg=28)
+    for k in range(13):
+        t = (k + .5) / 13
+        px = -R * 1.2 + 2.4 * R * t
+        g.tube([(px, -R * .55, R * .2 + R * .55 * (1 - (2 * t - 1) ** 2) * .5 + R * .45), (px * 1.1, -R * 1.1, R * 1.4)], [.5 * s, .1 * s], mat((.08, .04, .02), "hair"), seg=5)
+    rng = random.Random(7)
+    for k in range(50):   # broken snow crust around it
+        a = k * 2 * math.pi / 50
+        d = R * rng.uniform(1.5, 2.3)
+        sz = rng.uniform(1.5, 3.5) * s
+        g.rbox((sz * 1.4, sz, sz * .7), (d * math.cos(a) * 1.2, d * math.sin(a) * .8, rng.uniform(-.5, 1.5) * s), mat(SNOW, "cloth"), .3 * s, r=(rng.uniform(-.5, .5), rng.uniform(-.5, .5), a), seg=1)
+    return put(g, name, (x, y, 0))
+
+
+def snow_machine(x, y, on=True, rng=None, name="snowmachine"):
+    """Old rusty snow machine behind the church bell: boiler, brass pipes into the roof, fan, gauges, red lever.
+    on: lever up (ON) and snow blasting up through the roof; off: lever down, quiet."""
+    rng = rng or random.Random(3)
+    g = Geo()
+    rust, br, ir = mat((.42, .20, .09), "metal"), mat(BRASS, "metal"), mat((.18, .18, .2), "metal")
+    g.rbox((7.0, 4.0, .5), (0, 0, .25), ir, .08)
+    g.zloft([(.5, 2.4, 1.8), (5.8, 2.4, 1.8), (6.6, 1.6, 1.2)], rust, at=(-1.2, .6, 0), e=2.2, seg=28)
+    for zz in (1.4, 3.0, 4.6):
+        g.torus(2.42, .1, (-1.2, .6, zz), ir, sc=(1, .75), seg=28)
+    for k in range(3):   # pipes up into the roof
+        px = -2.6 + k * 1.4
+        g.tube([(px, .6, 6.2), (px, .8, 8.0), (px + .2, .8, 11.5)], .32, br, seg=12)
+        g.torus(.4, .08, (px, .8, 8.0), ir, seg=12)
+    g.cyl(1.6, .5, (2.4, -.6, 4.8), ir, r=(1.57, 0, 0), seg=24)   # big fan housing
+    for k in range(6):
+        a = k * 1.047
+        g.rbox((1.4, .08, .4), (2.4 + .7 * math.cos(a), -.9, 4.8 + .7 * math.sin(a)), mat((.6, .6, .62), "metal"), .05, r=(0, -a, 0))
+    g.ball(.25, (2.4, -.95, 4.8), br, seg=10)
+    for k, (gx, gz) in enumerate(((-2.0, 3.6), (-.6, 3.9), (.6, 3.4))):   # gauges
+        g.cyl(.42, .15, (gx, -1.25, gz), br, r=(1.57, 0, 0), seg=18)
+        g.cyl(.35, .05, (gx, -1.35, gz), mat((.9, .88, .8)), r=(1.57, 0, 0), seg=18)
+        g.box((.04, .02, .3), (gx + .05, -1.4, gz + .1), mat((.7, .05, .05)), r=(0, .6 - k * .5, 0))
+    g.rbox((1.2, .5, 1.6), (2.6, -1.6, 1.6), ir, .08)
+    lev = (0, -.6, .6) if on else (0, -1.4, -.4)   # the lever: up = ON, pulled down = OFF
+    g.tube([(2.6, -1.9, 2.0), (2.6 + lev[0], -1.9 + lev[1], 2.0 + 1.6 + lev[2] * 1.4)], .1, mat((.75, .04, .04), "metal"), seg=8)
+    g.ball(.28, (2.6 + lev[0], -1.9 + lev[1], 2.0 + 1.6 + lev[2] * 1.4), mat((.75, .04, .04), "plastic"), seg=12)
+    if on:
+        for k in range(140):   # snow blasting up through the hole in the roof
+            t = rng.random()
+            g.ball(rng.uniform(.06, .14), (-1.2 + rng.gauss(0, .6 + t * 1.2), .8 + rng.gauss(0, .5 + t), 8 + t * 14), mat(SNOW, "cloth", glow=.4), seg=5)
+    o = put(g, name, (x, y, 0))
+    return o
+
+
+def church_bell(x, y, z, s=1.0, name="bell"):
+    g, br = Geo(), mat((.62, .42, .14), "metal")
+    g.zloft([(-3.6 * s, 2.4 * s, 2.4 * s), (-3.2 * s, 2.3 * s, 2.3 * s), (-2.4 * s, 1.75 * s, 1.75 * s), (-.6 * s, 1.35 * s, 1.35 * s), (0, 1.1 * s, 1.1 * s), (.3 * s, .6 * s, .6 * s)], br, e=2, seg=36)
+    g.torus(2.35 * s, .14 * s, (0, 0, -3.5 * s), br, seg=36)
+    g.ball(.45 * s, (0, 0, -3.3 * s), mat((.3, .2, .1), "metal"), seg=12)
+    g.rbox((5.5 * s, .7 * s, .7 * s), (0, 0, .6 * s), mat(DWOOD, "wood"), .1)
+    return put(g, name, (x, y, z))
+
+
+def spiral_stairs(x, y, h=16.0, r=3.4, name="stairs"):
+    g, w = Geo(), mat((.38, .22, .10), "wood")
+    g.cyl(.45, h, (0, 0, h / 2), mat((.30, .17, .08), "wood"), seg=14)
+    n = int(h / .55)
+    for k in range(n):
+        a = k * .42
+        g.rbox((r, 1.1, .2), (math.cos(a) * r / 2, math.sin(a) * r / 2, .3 + k * .55), w, .04, r=(0, 0, a))
+        g.cyl(.06, 2.6, (math.cos(a) * r, math.sin(a) * r, 1.6 + k * .55), mat(DWOOD, "wood"), seg=6)
+    g.tube([(math.cos(k * .42) * r, math.sin(k * .42) * r, 2.9 + k * .55) for k in range(n)], .08, mat(DWOOD, "wood"), seg=6)
+    return put(g, name, (x, y, 0))
+
+
+def snowplow(x, y, rot=0.0, name="plow"):
+    """Old orange snowplow truck with a big yellow blade and a flashing light on top."""
+    g, o, bl = Geo(), mat((.85, .38, .04)), mat((.9, .75, .05), "metal")
+    g.rbox((11.0, 4.6, 3.0), (0, 0, 3.0), o, .3)
+    g.rbox((4.4, 4.4, .5), (-2.6, 0, 4.6), o, .1)   # cab: floor, pillars, roof; open glass so the driver shows
+    for sx in (-4.6, -.6):
+        for sy in (-2.0, 2.0):
+            g.rbox((.3, .3, 3.6), (sx, sy, 6.6), o, .06)
+    g.rbox((4.6, 4.6, .45), (-2.6, 0, 8.55), o, .12)
+    g.box((3.6, .06, 3.0), (-2.6, -2.2, 6.7), mat((.55, .7, .85), "glass"))
+    g.box((.06, 3.6, 3.0), (-4.6, 0, 6.7), mat((.55, .7, .85), "glass"))
+    g.rbox((1.6, 1.4, 1.2), (-2.2, 1.0, 5.3), mat((.15, .15, .17), "leather"), .15)
+    g.torus(.5, .07, (-3.9, -.4, 6.4), mat((.1, .1, .1)), r=(0, 1.2, 0), seg=16)
+    for sx in (-3.6, 3.2):
+        for sy in (-1, 1):
+            g.cyl(1.25, .9, (sx, sy * 2.25, 1.25), mat(BLACK, "leather"), r=(1.57, 0, 0), seg=20)
+            g.cyl(.55, .95, (sx, sy * 2.25, 1.25), mat(STEEL, "metal"), r=(1.57, 0, 0), seg=14)
+    g.rings([((-7.8 + .5 * math.sin(t * 3.14) * 0, sy, 1.6 + 1.3 * math.sin(t * 3.14) * 0), np.array([1., 0, 0]), np.array([0, 0, 1.]), .25, 1.6)
+             for t, sy in zip(np.linspace(0, 1, 2), (-3.4, 3.4))], bl, e=6, seg=16)
+    g.rbox((.6, 6.8, 2.8), (-7.4, 0, 1.7), bl, .15, r=(0, -.25, 0))
+    for k in range(5):
+        g.box((.2, 6.9, .2), (-7.7, 0, .6 + k * .55), mat((.1, .1, .1)), r=(0, -.25, 0))
+    g.ball(.4, (-2.6, 0, 9.0), mat((1, .55, .05), glow=10), seg=12)
+    g.rbox((.8, 6.0, .5), (-1.0, 0, 4.7), mat((.1, .1, .1)), .1)
+    return put(g, name, (x, y, 0), rot)
+
+
+def firewood(x, y, w=4.0, h=3.0, name="firewood"):
+    g, rng = Geo(), random.Random(int(x * 3 + y))
+    for j in range(int(h / .5)):
+        for k in range(int(w / .5)):
+            g.cyl(.24, 1.6, (-w / 2 + .25 + k * .5 + .25 * (j % 2), 0, .25 + j * .46), mat(rng.choice([(.38, .22, .1), (.45, .28, .14), (.32, .18, .08)]), "wood"), r=(1.57, 0, 0), seg=8)
+            g.cyl(.18, .02, (-w / 2 + .25 + k * .5 + .25 * (j % 2), -.81, .25 + j * .46), mat((.72, .55, .32), "wood"), r=(1.57, 0, 0), seg=8)
+    g.rbox((w + .4, 1.8, .2), (0, 0, h + .2), mat(SNOW, "cloth"), .1)
+    return put(g, name, (x, y, 0))
+
+
+def icicles(x, y, z, w=6.0, name="icicles"):
+    g, rng = Geo(), random.Random(int(x * 9 + y))
+    for k in range(int(w / .3)):
+        L = rng.uniform(.3, 1.4)
+        g.zloft([(-L, .005, .005), (0, .09, .09)], mat((.8, .9, 1.0), "glass"), at=(-w / 2 + k * .3, 0, 0), e=2, seg=6)
+    return put(g, name, (x, y, z))
+
+
+def steam(x, y, z=0.0, r=3.0, count=26, rng=None, name="steam"):
+    """Soft, see-through wisps rising from warm water (the Twin Ponds breathing out)."""
+    rng = rng or random.Random(int(x + y * 7))
+    g, m = Geo(), mat((.9, .92, .95), "glass")
+    for k in range(count):
+        t = rng.random()
+        g.ball(rng.uniform(.3, .6) * (1 + 1.5 * t), (rng.gauss(0, r * .35) * (1 + t), rng.gauss(0, r * .35) * (1 + t), .3 + t * 6), m, scale=(1, 1, .7), seg=10)
+    return put(g, name, (x, y, z))
+
+
+def pond(x, y, r=6.0, name="pond"):
+    g, rng = Geo(), random.Random(int(x * 5 + y))
+    g.cyl(r, .1, (0, 0, .03), mat((.02, .06, .09), "glass"), seg=40)
+    g.cyl(r - .2, .05, (0, 0, .02), mat((.03, .08, .1)), seg=40)
+    for k in range(34):
+        a = k * 2 * math.pi / 34
+        g.ball(rng.uniform(.35, .7), ((r + .2) * math.cos(a), (r + .2) * math.sin(a), .1), mat((.35, .34, .33), "cloth"), scale=(1.3, 1, .6), seg=8)
+    for k in range(12):
+        a = rng.uniform(0, 6.28)
+        g.tube([((r + .5) * math.cos(a), (r + .5) * math.sin(a), 0), ((r + .6) * math.cos(a), (r + .6) * math.sin(a), rng.uniform(1.2, 2.2))], [.06, .02], mat((.55, .5, .3)), seg=4)
+    return put(g, name, (x, y, 0))
