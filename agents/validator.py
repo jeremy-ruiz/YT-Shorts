@@ -9,7 +9,7 @@ import sys
 
 from agents import common
 
-WORDS_PER_SECOND = 3.0  # Chatterbox as rendered (ep09/ep10 17.12.: estimate 105 s -> real 95 s)
+WORDS_PER_SECOND = 2.65  # Milo with the Aiden voice, pauses included (22.12.: ep12 142.8 s, ep18 129.5 s as rendered)
 
 
 def camera_needs_path(shot):

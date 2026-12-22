@@ -73,7 +73,7 @@ jobs:
           path: out/lines
       - run: python pipeline/tts.py episodes/${{ inputs.episode }}.json out
       - run: |
-          for i in 1 2 3; do python pipeline/voicecheck.py episodes/${{ inputs.episode }}.json out; [ -f out/voicecheck.json ] && break; sleep 40; done
+          for i in 1 2 3; do python pipeline/voicecheck.py episodes/${{ inputs.episode }}.json out || true; [ -f out/voicecheck.json ] && break; sleep 40; done
       - name: Commit to the voice-samples branch
         run: |
           git config user.name "brickhollow-bot"

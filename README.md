@@ -7,7 +7,7 @@ Everything runs on free tools.
 | Step | Tool | File |
 | --- | --- | --- |
 | Story | Episode JSON (written by Claude) | `episodes/epXX.json` |
-| Voices | [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) via `kokoro-onnx` (Apache-2.0) | `pipeline/tts.py` |
+| Voices | Milo: [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) "Aiden" (Apache-2.0), others: Chatterbox (MIT) | `pipeline/narration.py`, `pipeline/tts.py` |
 | 3D scene + render | Blender (`bpy`), Cycles on CPU | `pipeline/characters.py`, `pipeline/sets.py`, `pipeline/render.py` |
 | Captions, music, encode | FFmpeg + libass | `pipeline/assemble.py` |
 | Upload | YouTube Data API v3 | `pipeline/upload.py` |
@@ -24,7 +24,7 @@ Each area has its own specialised agent with its own prompt in `prompts/agents/`
 | Trend scout | Finds the fastest-growing Roblox story Shorts of the last 7 days (YouTube Data API) and has Claude explain why they work | `agents/trend_scout.py` |
 | Story writer | Step 1 writes the story without knowing what exists in the kit; step 2 compares it with the kit, reuses what fits and builds the rest | `agents/story_writer.py`, `agents/validator.py` |
 | Sound designer | Picks the music, where it stops, sound effects and voice emotion per line | `agents/sound_designer.py` |
-| Render | Voice (Chatterbox), 3D render, captions, mix | `.github/workflows/episode.yml` (unchanged) |
+| Render | Voice (Qwen3-TTS, Chatterbox), 3D render, captions, mix | `.github/workflows/episode.yml` (unchanged) |
 | Publishers | One per platform: YouTube, Instagram Reels, Facebook Reels, TikTok; Snapchat stays manual | `agents/publish/` |
 
 Flow: `daily.yml` collects trend data → a scheduled Claude session on Jeremy's plan does the three writing agents' work (`prompts/agents/autopilot_session.md`) and pushes 3 drafts in the evening → `draft-issue.yml` opens the choice issue and `episode.yml` renders them one after the other overnight (`tools/batch.sh`) → `render-done.yml` posts each video in the issue → in the morning `/ok N` → `approve.yml` publishes option N everywhere; the others go to the archive issue (`/post epXX` there). With `ANTHROPIC_API_KEY` set, `daily.yml` runs the agents over the API instead of the Claude session.
