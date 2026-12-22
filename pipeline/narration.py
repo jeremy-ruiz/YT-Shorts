@@ -18,7 +18,7 @@ WORDS_PER_TAKE = 60
 MIN_BLOCK, MIN_LINE = 0.9, 0.6   # share of the script words Whisper must hear, per take / per line
 SPEED = (2.1, 3.8)               # plausible words per second
 PITCH, PITCH_TOL = 136.0, 3.5    # Hz of the chosen audition; a take further away (semitones) sounds like someone else
-MAX_GAP = 0.8                    # longest natural pause kept between two lines, seconds
+MIN_GAP, MAX_GAP = 0.2, 0.8       # shortest and longest pause between two lines, seconds
 BLOCK_GAP = 0.4                  # pause where two takes meet
 
 
@@ -196,6 +196,6 @@ def speak(engine, voice, texts, tries=5):
     cuts = [trim(audio[a:b], sr) for a, b in pieces]
     out = []
     for k, (a, _, after) in enumerate(cuts):
-        gap = min(MAX_GAP, after + cuts[k + 1][1]) if k + 1 < len(cuts) else BLOCK_GAP
+        gap = min(MAX_GAP, max(MIN_GAP, after + cuts[k + 1][1])) if k + 1 < len(cuts) else BLOCK_GAP
         out.append((a, round(gap, 3)))
     return out, sr, hard
