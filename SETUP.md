@@ -68,8 +68,11 @@ Instagram geht über die Facebook-Seite, darum beides zusammen. Ein Schlüssel r
 3. **developers.facebook.com** → *Meine Apps* → **App erstellen** → Anwendungsfall
    „Andere“ → Typ **Business**. Produkte hinzufügen: **Instagram** (API-Einrichtung mit Facebook Login)
    und **Facebook Login for Business**.
-   Die App darf im **Entwicklungsmodus** bleiben: Weil du Admin der App bist, funktioniert sie für deine
-   eigenen Konten ohne App-Prüfung durch Meta.
+   **Wichtig:** Beiträge aus einer App im Entwicklungsmodus sieht nur, wer eine Rolle in der App hat.
+   Darum die App auf **Live** schalten: *App-Einstellungen → Allgemein* Datenschutz-URL
+   (`…github.io/YT-Shorts/privacy.html`), AGB-URL (`terms.html`), Datenlöschung (`privacy.html`), Kategorie und
+   Icon eintragen, speichern, dann oben den Schalter **Live** / *App veröffentlichen*. Für deine eigene Seite reicht
+   Standard-Zugriff, ein App Review ist nicht nötig.
 4. **Graph API Explorer** (developers.facebook.com/tools/explorer): deine App wählen →
    *User Token* → Berechtigungen anhaken: `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`,
    `instagram_basic`, `instagram_content_publish`, `business_management` → **Generate Access Token**.
