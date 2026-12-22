@@ -1,0 +1,504 @@
+{
+ "fps": 24,
+ "duration": 129.54166666666666,
+ "engine": "chatterbox",
+ "lines": [
+  {
+   "start": 0.0,
+   "end": 4.0,
+   "speech_end": 3.7916666666666665,
+   "speaker": "Milo",
+   "text": "In this town, everybody FREEZES at midnight on New Year's Eve."
+  },
+  {
+   "start": 4.0,
+   "end": 8.708333333333334,
+   "speech_end": 8.208333333333334,
+   "speaker": "Milo",
+   "text": "The clock strikes, and the whole square just stops. Like statues."
+  },
+  {
+   "start": 8.708333333333334,
+   "end": 13.166666666666666,
+   "speech_end": 12.833333333333334,
+   "speaker": "Milo",
+   "text": "That's why every kid here has one rule. Be asleep BEFORE midnight."
+  },
+  {
+   "start": 13.166666666666666,
+   "end": 17.791666666666668,
+   "speech_end": 17.208333333333332,
+   "speaker": "Milo",
+   "text": "Mom never told me why. She just locked my window and checked it twice."
+  },
+  {
+   "start": 17.791666666666668,
+   "end": 22.375,
+   "speech_end": 21.958333333333332,
+   "speaker": "Milo",
+   "text": "So I asked Grandpa Bix. He fixes every clock in this town."
+  },
+  {
+   "start": 22.375,
+   "end": 27.041666666666668,
+   "speech_end": 26.625,
+   "speaker": "Milo",
+   "text": "He said, if you ever hear a THIRTEENTH strike, you be a statue, kid."
+  },
+  {
+   "start": 27.041666666666668,
+   "end": 31.5,
+   "speech_end": 31.083333333333332,
+   "speaker": "Milo",
+   "text": "Then he looked up at the clock tower and said, she gets restless in winter."
+  },
+  {
+   "start": 31.5,
+   "end": 36.5,
+   "speech_end": 36.041666666666664,
+   "speaker": "Milo",
+   "text": "She? It's a building. I figured he was just being Grandpa."
+  },
+  {
+   "start": 36.5,
+   "end": 39.291666666666664,
+   "speech_end": 38.833333333333336,
+   "speaker": "Milo",
+   "text": "So this year, I climbed out the bathroom window."
+  },
+  {
+   "start": 39.291666666666664,
+   "end": 42.958333333333336,
+   "speech_end": 42.5,
+   "speaker": "Milo",
+   "text": "And the whole town was out there, partying without us!"
+  },
+  {
+   "start": 42.958333333333336,
+   "end": 47.5,
+   "speech_end": 47.083333333333336,
+   "speaker": "Milo",
+   "text": "Mr. Pell was pouring cocoa. My teacher was actually LAUGHING."
+  },
+  {
+   "start": 47.5,
+   "end": 50.916666666666664,
+   "speech_end": 50.875,
+   "speaker": "Milo",
+   "text": "Even Juno snuck out. She was up on the stage, dancing."
+  },
+  {
+   "start": 50.916666666666664,
+   "end": 55.875,
+   "speech_end": 55.458333333333336,
+   "speaker": "Milo",
+   "text": "Ten. Nine. Eight. Everybody counted down with the big clock."
+  },
+  {
+   "start": 55.875,
+   "end": 60.916666666666664,
+   "speech_end": 60.208333333333336,
+   "speaker": "Milo",
+   "text": "It struck twelve times. And then... it struck once more."
+  },
+  {
+   "start": 60.916666666666664,
+   "end": 62.375,
+   "speech_end": 61.875,
+   "speaker": "Milo",
+   "text": "Everybody froze."
+  },
+  {
+   "start": 62.375,
+   "end": 67.25,
+   "speech_end": 66.83333333333333,
+   "speaker": "Milo",
+   "text": "Mr. Pell's cocoa kept running, right over the cup. He didn't even blink."
+  },
+  {
+   "start": 67.25,
+   "end": 70.5,
+   "speech_end": 70.08333333333333,
+   "speaker": "Milo",
+   "text": "I waved right in my teacher's face. Nothing."
+  },
+  {
+   "start": 70.5,
+   "end": 75.75,
+   "speech_end": 75.33333333333333,
+   "speaker": "Milo",
+   "text": "No grown-ups. No rules. So yeah, I went a little crazy."
+  },
+  {
+   "start": 75.75,
+   "end": 80.54166666666667,
+   "speech_end": 79.75,
+   "speaker": "Milo",
+   "text": "I ate nine donuts. I put a party hat on the Mayor's hat."
+  },
+  {
+   "start": 80.54166666666667,
+   "end": 84.75,
+   "speech_end": 84.25,
+   "speaker": "Milo",
+   "text": "Then I went back for cocoa. And I saw Mr. Pell's hand."
+  },
+  {
+   "start": 84.75,
+   "end": 86.0,
+   "speech_end": 85.66666666666667,
+   "speaker": "Milo",
+   "text": "It was SHAKING."
+  },
+  {
+   "start": 86.0,
+   "end": 90.20833333333333,
+   "speech_end": 89.54166666666667,
+   "speaker": "Milo",
+   "text": "My teacher was still smiling. But she was crying."
+  },
+  {
+   "start": 90.20833333333333,
+   "end": 95.875,
+   "speech_end": 95.45833333333333,
+   "speaker": "Milo",
+   "text": "And my mom was there too. Only her eyes moved. They followed me."
+  },
+  {
+   "start": 95.875,
+   "end": 99.625,
+   "speech_end": 99.20833333333333,
+   "speaker": "Milo",
+   "text": "They weren't frozen. They were holding STILL."
+  },
+  {
+   "start": 99.625,
+   "end": 101.08333333333333,
+   "speech_end": 100.95833333333333,
+   "speaker": "Juno",
+   "text": "Milo... stop moving."
+  },
+  {
+   "start": 101.08333333333333,
+   "end": 102.95833333333333,
+   "speech_end": 102.625,
+   "speaker": "Milo",
+   "text": "I looked up to check the time."
+  },
+  {
+   "start": 102.95833333333333,
+   "end": 104.58333333333333,
+   "speech_end": 104.20833333333333,
+   "speaker": "Milo",
+   "text": "The clock tower was GONE."
+  },
+  {
+   "start": 104.58333333333333,
+   "end": 109.08333333333333,
+   "speech_end": 108.75,
+   "speaker": "Milo",
+   "text": "Just a hole. And footprints as big as cars. Walking up behind ME."
+  },
+  {
+   "start": 109.08333333333333,
+   "end": 111.83333333333333,
+   "speech_end": 111.5,
+   "speaker": "Milo",
+   "text": "It doesn't strike thirteen to tell you the time."
+  },
+  {
+   "start": 111.83333333333333,
+   "end": 114.20833333333333,
+   "speech_end": 113.875,
+   "speaker": "Milo",
+   "text": "It strikes thirteen to see who MOVES."
+  },
+  {
+   "start": 114.20833333333333,
+   "end": 118.0,
+   "speech_end": 117.66666666666667,
+   "speaker": "Milo",
+   "text": "That's why kids have to be asleep. Kids can't hold still."
+  },
+  {
+   "start": 118.0,
+   "end": 122.875,
+   "speech_end": 122.54166666666667,
+   "speaker": "Milo",
+   "text": "It ticked right over my head. I didn't breathe. And slowly, it turned away..."
+  },
+  {
+   "start": 122.875,
+   "end": 129.54166666666666,
+   "speech_end": 124.45833333333333,
+   "speaker": "Milo",
+   "text": "And then... my phone buzzed."
+  }
+ ],
+ "shots": [
+  {
+   "start": 0.0,
+   "end": 2.25,
+   "line": 0,
+   "shot": 0
+  },
+  {
+   "start": 2.25,
+   "end": 4.0,
+   "line": 0,
+   "shot": 1
+  },
+  {
+   "start": 4.0,
+   "end": 6.333333333333333,
+   "line": 1,
+   "shot": 0
+  },
+  {
+   "start": 6.333333333333333,
+   "end": 8.708333333333334,
+   "line": 1,
+   "shot": 1
+  },
+  {
+   "start": 8.708333333333334,
+   "end": 10.958333333333334,
+   "line": 2,
+   "shot": 0
+  },
+  {
+   "start": 10.958333333333334,
+   "end": 13.166666666666666,
+   "line": 2,
+   "shot": 1
+  },
+  {
+   "start": 13.166666666666666,
+   "end": 17.791666666666668,
+   "line": 3,
+   "shot": 0
+  },
+  {
+   "start": 17.791666666666668,
+   "end": 22.375,
+   "line": 4,
+   "shot": 0
+  },
+  {
+   "start": 22.375,
+   "end": 27.041666666666668,
+   "line": 5,
+   "shot": 0
+  },
+  {
+   "start": 27.041666666666668,
+   "end": 29.291666666666668,
+   "line": 6,
+   "shot": 0
+  },
+  {
+   "start": 29.291666666666668,
+   "end": 31.5,
+   "line": 6,
+   "shot": 1
+  },
+  {
+   "start": 31.5,
+   "end": 36.5,
+   "line": 7,
+   "shot": 0
+  },
+  {
+   "start": 36.5,
+   "end": 39.291666666666664,
+   "line": 8,
+   "shot": 0
+  },
+  {
+   "start": 39.291666666666664,
+   "end": 41.291666666666664,
+   "line": 9,
+   "shot": 0
+  },
+  {
+   "start": 41.291666666666664,
+   "end": 42.958333333333336,
+   "line": 9,
+   "shot": 1
+  },
+  {
+   "start": 42.958333333333336,
+   "end": 45.208333333333336,
+   "line": 10,
+   "shot": 0
+  },
+  {
+   "start": 45.208333333333336,
+   "end": 47.5,
+   "line": 10,
+   "shot": 1
+  },
+  {
+   "start": 47.5,
+   "end": 50.916666666666664,
+   "line": 11,
+   "shot": 0
+  },
+  {
+   "start": 50.916666666666664,
+   "end": 55.875,
+   "line": 12,
+   "shot": 0
+  },
+  {
+   "start": 55.875,
+   "end": 60.916666666666664,
+   "line": 13,
+   "shot": 0
+  },
+  {
+   "start": 60.916666666666664,
+   "end": 62.375,
+   "line": 14,
+   "shot": 0
+  },
+  {
+   "start": 62.375,
+   "end": 67.25,
+   "line": 15,
+   "shot": 0
+  },
+  {
+   "start": 67.25,
+   "end": 70.5,
+   "line": 16,
+   "shot": 0
+  },
+  {
+   "start": 70.5,
+   "end": 75.75,
+   "line": 17,
+   "shot": 0
+  },
+  {
+   "start": 75.75,
+   "end": 78.16666666666667,
+   "line": 18,
+   "shot": 0
+  },
+  {
+   "start": 78.16666666666667,
+   "end": 80.54166666666667,
+   "line": 18,
+   "shot": 1
+  },
+  {
+   "start": 80.54166666666667,
+   "end": 84.75,
+   "line": 19,
+   "shot": 0
+  },
+  {
+   "start": 84.75,
+   "end": 86.0,
+   "line": 20,
+   "shot": 0
+  },
+  {
+   "start": 86.0,
+   "end": 90.20833333333333,
+   "line": 21,
+   "shot": 0
+  },
+  {
+   "start": 90.20833333333333,
+   "end": 93.04166666666667,
+   "line": 22,
+   "shot": 0
+  },
+  {
+   "start": 93.04166666666667,
+   "end": 95.875,
+   "line": 22,
+   "shot": 1
+  },
+  {
+   "start": 95.875,
+   "end": 97.75,
+   "line": 23,
+   "shot": 0
+  },
+  {
+   "start": 97.75,
+   "end": 99.625,
+   "line": 23,
+   "shot": 1
+  },
+  {
+   "start": 99.625,
+   "end": 101.08333333333333,
+   "line": 24,
+   "shot": 0
+  },
+  {
+   "start": 101.08333333333333,
+   "end": 102.95833333333333,
+   "line": 25,
+   "shot": 0
+  },
+  {
+   "start": 102.95833333333333,
+   "end": 104.58333333333333,
+   "line": 26,
+   "shot": 0
+  },
+  {
+   "start": 104.58333333333333,
+   "end": 109.08333333333333,
+   "line": 27,
+   "shot": 0
+  },
+  {
+   "start": 109.08333333333333,
+   "end": 111.83333333333333,
+   "line": 28,
+   "shot": 0
+  },
+  {
+   "start": 111.83333333333333,
+   "end": 114.20833333333333,
+   "line": 29,
+   "shot": 0
+  },
+  {
+   "start": 114.20833333333333,
+   "end": 118.0,
+   "line": 30,
+   "shot": 0
+  },
+  {
+   "start": 118.0,
+   "end": 120.41666666666667,
+   "line": 31,
+   "shot": 0
+  },
+  {
+   "start": 120.41666666666667,
+   "end": 122.875,
+   "line": 31,
+   "shot": 1
+  },
+  {
+   "start": 122.875,
+   "end": 125.54166666666667,
+   "line": 32,
+   "shot": 0
+  },
+  {
+   "start": 125.54166666666667,
+   "end": 129.54166666666666,
+   "line": 32,
+   "shot": 1
+  }
+ ]
+}
