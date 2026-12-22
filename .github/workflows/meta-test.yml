@@ -14,7 +14,8 @@ on:
       platforms:
         description: "facebook, instagram or facebook,instagram"
         default: "facebook,instagram"
-      episode: {description: "Episode id (must exist on the renders branch)", default: "ep09"}
+      episode: {description: "Episode id (episodes/<id>.json)", default: "ep09"}
+      video: {description: "Render file name on the renders branch without .mp4 (empty = episode id)", default: ""}
 
 permissions:
   contents: read
@@ -77,7 +78,7 @@ jobs:
         run: |
           mkdir -p /tmp/meta
           git fetch -q --depth=1 origin renders
-          git show "FETCH_HEAD:renders/${{ inputs.episode }}.mp4" > /tmp/meta/final.mp4
+          git show "FETCH_HEAD:renders/${{ inputs.video || inputs.episode }}.mp4" > /tmp/meta/final.mp4
           ls -la /tmp/meta
       - name: Post (public)
         if: inputs.mode == 'post'
