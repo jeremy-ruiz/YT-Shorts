@@ -1,0 +1,456 @@
+{
+ "fps": 24,
+ "duration": 142.79166666666666,
+ "engine": "chatterbox",
+ "lines": [
+  {
+   "start": 0.0,
+   "end": 2.3333333333333335,
+   "speech_end": 2.2083333333333335,
+   "speaker": null,
+   "text": ""
+  },
+  {
+   "start": 2.3333333333333335,
+   "end": 6.458333333333333,
+   "speech_end": 6.0,
+   "speaker": "Milo",
+   "text": "I turned one TINY house... and the REAL one turned too."
+  },
+  {
+   "start": 6.458333333333333,
+   "end": 14.041666666666666,
+   "speech_end": 13.458333333333334,
+   "speaker": "Milo",
+   "text": "In this town, Grandpa Bix builds the model. Every street. Every house. Every mailbox."
+  },
+  {
+   "start": 14.041666666666666,
+   "end": 18.5,
+   "speech_end": 17.916666666666668,
+   "speaker": "Milo",
+   "text": "And one rule. You can look. But you NEVER touch it."
+  },
+  {
+   "start": 18.5,
+   "end": 23.958333333333332,
+   "speech_end": 23.166666666666668,
+   "speaker": "Milo",
+   "text": "He's been building it since before I was born. It even has tiny people in it."
+  },
+  {
+   "start": 23.958333333333332,
+   "end": 30.291666666666668,
+   "speech_end": 29.5,
+   "speaker": "Milo",
+   "text": "Weird thing is, the model never gets dusty. And the sun in our town never really moves."
+  },
+  {
+   "start": 30.291666666666668,
+   "end": 34.458333333333336,
+   "speech_end": 34.041666666666664,
+   "speaker": "Milo",
+   "text": "Last week Rook dared me to move something. Just a little."
+  },
+  {
+   "start": 34.458333333333336,
+   "end": 37.416666666666664,
+   "speech_end": 37.291666666666664,
+   "speaker": "Rook",
+   "text": "Bro, it's a toy. What's it gonna do, move the real town?"
+  },
+  {
+   "start": 37.416666666666664,
+   "end": 40.25,
+   "speech_end": 39.833333333333336,
+   "speaker": "Milo",
+   "text": "So that night I snuck down to the basement."
+  },
+  {
+   "start": 40.25,
+   "end": 44.875,
+   "speech_end": 44.416666666666664,
+   "speaker": "Milo",
+   "text": "I picked up Rook's tiny red bike... and put it on top of the tiny school."
+  },
+  {
+   "start": 44.875,
+   "end": 49.083333333333336,
+   "speech_end": 48.583333333333336,
+   "speaker": "Milo",
+   "text": "Next morning, the whole school was outside. Staring up."
+  },
+  {
+   "start": 49.083333333333336,
+   "end": 52.25,
+   "speech_end": 51.833333333333336,
+   "speaker": "Milo",
+   "text": "Rook's bike. On the ROOF. Three floors up."
+  },
+  {
+   "start": 52.25,
+   "end": 53.375,
+   "speech_end": 53.25,
+   "speaker": "Rook",
+   "text": "Okay... how did you DO that?"
+  },
+  {
+   "start": 53.375,
+   "end": 56.291666666666664,
+   "speech_end": 55.916666666666664,
+   "speaker": "Milo",
+   "text": "I didn't. The model did."
+  },
+  {
+   "start": 56.291666666666664,
+   "end": 62.041666666666664,
+   "speech_end": 61.333333333333336,
+   "speaker": "Milo",
+   "text": "So I tested it. One tiny tree in the model park, two inches to the left."
+  },
+  {
+   "start": 62.041666666666664,
+   "end": 68.375,
+   "speech_end": 67.58333333333333,
+   "speaker": "Milo",
+   "text": "In the real park, a whole tree had dragged itself across the grass. You could see the marks."
+  },
+  {
+   "start": 68.375,
+   "end": 73.79166666666667,
+   "speech_end": 73.25,
+   "speaker": "Milo",
+   "text": "Then I got stupid. Juno's house always blocked the sunset from my window."
+  },
+  {
+   "start": 73.79166666666667,
+   "end": 76.25,
+   "speech_end": 75.75,
+   "speaker": "Milo",
+   "text": "So I turned it. Just a little."
+  },
+  {
+   "start": 76.25,
+   "end": 82.625,
+   "speech_end": 82.20833333333333,
+   "speaker": "Milo",
+   "text": "The next day, Juno's whole house was facing the wrong way. Her front door opened into the BACKYARD."
+  },
+  {
+   "start": 82.625,
+   "end": 87.16666666666667,
+   "speech_end": 87.04166666666667,
+   "speaker": "Juno",
+   "text": "Milo... my mom is freaking out. Houses don't just TURN."
+  },
+  {
+   "start": 87.16666666666667,
+   "end": 89.625,
+   "speech_end": 89.16666666666667,
+   "speaker": "Milo",
+   "text": "I ran to the basement to turn it back."
+  },
+  {
+   "start": 89.625,
+   "end": 95.04166666666667,
+   "speech_end": 94.66666666666667,
+   "speaker": "Milo",
+   "text": "But Grandpa was already there. Sitting in the dark. Looking at the model."
+  },
+  {
+   "start": 95.04166666666667,
+   "end": 100.83333333333333,
+   "speech_end": 100.16666666666667,
+   "speaker": "Milo",
+   "text": "He didn't even look up. He just said: I told you never to touch it."
+  },
+  {
+   "start": 100.83333333333333,
+   "end": 103.83333333333333,
+   "speech_end": 103.125,
+   "speaker": "Milo",
+   "text": "Then he pointed at something I'd never noticed."
+  },
+  {
+   "start": 103.83333333333333,
+   "end": 109.75,
+   "speech_end": 108.95833333333333,
+   "speaker": "Milo",
+   "text": "In the middle of the model, there's a tiny basement. With a tiny model in it."
+  },
+  {
+   "start": 109.75,
+   "end": 114.95833333333333,
+   "speech_end": 114.54166666666667,
+   "speaker": "Milo",
+   "text": "And bent over it... a tiny boy. In a tiny orange hoodie."
+  },
+  {
+   "start": 114.95833333333333,
+   "end": 116.16666666666667,
+   "speech_end": 115.375,
+   "speaker": "Milo",
+   "text": "Me."
+  },
+  {
+   "start": 116.16666666666667,
+   "end": 121.5,
+   "speech_end": 120.75,
+   "speaker": "Milo",
+   "text": "Then Grandpa whispered: we don't BUILD the town, Milo. We live IN one."
+  },
+  {
+   "start": 121.5,
+   "end": 124.29166666666667,
+   "speech_end": 123.70833333333333,
+   "speaker": "Milo",
+   "text": "I ran outside and looked up at the sky."
+  },
+  {
+   "start": 124.29166666666667,
+   "end": 128.0,
+   "speech_end": 127.20833333333333,
+   "speaker": "Milo",
+   "text": "The sun wasn't a sun. It was a LAMP."
+  },
+  {
+   "start": 128.0,
+   "end": 134.54166666666666,
+   "speech_end": 133.75,
+   "speaker": "Milo",
+   "text": "And past the end of our street, there was a table. And a coffee mug the size of a mountain."
+  },
+  {
+   "start": 134.54166666666666,
+   "end": 137.20833333333334,
+   "speech_end": 136.41666666666666,
+   "speaker": "Milo",
+   "text": "Then the whole sky went dark..."
+  },
+  {
+   "start": 137.20833333333334,
+   "end": 142.79166666666666,
+   "speech_end": 141.0,
+   "speaker": "Milo",
+   "text": "because something HUGE was reaching down... for MY house."
+  }
+ ],
+ "shots": [
+  {
+   "start": 0.0,
+   "end": 2.3333333333333335,
+   "line": 0,
+   "shot": 0
+  },
+  {
+   "start": 2.3333333333333335,
+   "end": 6.458333333333333,
+   "line": 1,
+   "shot": 0
+  },
+  {
+   "start": 6.458333333333333,
+   "end": 14.041666666666666,
+   "line": 2,
+   "shot": 0
+  },
+  {
+   "start": 14.041666666666666,
+   "end": 18.5,
+   "line": 3,
+   "shot": 0
+  },
+  {
+   "start": 18.5,
+   "end": 23.958333333333332,
+   "line": 4,
+   "shot": 0
+  },
+  {
+   "start": 23.958333333333332,
+   "end": 30.291666666666668,
+   "line": 5,
+   "shot": 0
+  },
+  {
+   "start": 30.291666666666668,
+   "end": 34.458333333333336,
+   "line": 6,
+   "shot": 0
+  },
+  {
+   "start": 34.458333333333336,
+   "end": 37.416666666666664,
+   "line": 7,
+   "shot": 0
+  },
+  {
+   "start": 37.416666666666664,
+   "end": 40.25,
+   "line": 8,
+   "shot": 0
+  },
+  {
+   "start": 40.25,
+   "end": 42.583333333333336,
+   "line": 9,
+   "shot": 0
+  },
+  {
+   "start": 42.583333333333336,
+   "end": 44.875,
+   "line": 9,
+   "shot": 1
+  },
+  {
+   "start": 44.875,
+   "end": 49.083333333333336,
+   "line": 10,
+   "shot": 0
+  },
+  {
+   "start": 49.083333333333336,
+   "end": 52.25,
+   "line": 11,
+   "shot": 0
+  },
+  {
+   "start": 52.25,
+   "end": 53.375,
+   "line": 12,
+   "shot": 0
+  },
+  {
+   "start": 53.375,
+   "end": 56.291666666666664,
+   "line": 13,
+   "shot": 0
+  },
+  {
+   "start": 56.291666666666664,
+   "end": 62.041666666666664,
+   "line": 14,
+   "shot": 0
+  },
+  {
+   "start": 62.041666666666664,
+   "end": 68.375,
+   "line": 15,
+   "shot": 0
+  },
+  {
+   "start": 68.375,
+   "end": 73.79166666666667,
+   "line": 16,
+   "shot": 0
+  },
+  {
+   "start": 73.79166666666667,
+   "end": 76.25,
+   "line": 17,
+   "shot": 0
+  },
+  {
+   "start": 76.25,
+   "end": 79.41666666666667,
+   "line": 18,
+   "shot": 0
+  },
+  {
+   "start": 79.41666666666667,
+   "end": 82.625,
+   "line": 18,
+   "shot": 1
+  },
+  {
+   "start": 82.625,
+   "end": 87.16666666666667,
+   "line": 19,
+   "shot": 0
+  },
+  {
+   "start": 87.16666666666667,
+   "end": 89.625,
+   "line": 20,
+   "shot": 0
+  },
+  {
+   "start": 89.625,
+   "end": 95.04166666666667,
+   "line": 21,
+   "shot": 0
+  },
+  {
+   "start": 95.04166666666667,
+   "end": 100.83333333333333,
+   "line": 22,
+   "shot": 0
+  },
+  {
+   "start": 100.83333333333333,
+   "end": 103.83333333333333,
+   "line": 23,
+   "shot": 0
+  },
+  {
+   "start": 103.83333333333333,
+   "end": 109.75,
+   "line": 24,
+   "shot": 0
+  },
+  {
+   "start": 109.75,
+   "end": 114.95833333333333,
+   "line": 25,
+   "shot": 0
+  },
+  {
+   "start": 114.95833333333333,
+   "end": 116.16666666666667,
+   "line": 26,
+   "shot": 0
+  },
+  {
+   "start": 116.16666666666667,
+   "end": 121.5,
+   "line": 27,
+   "shot": 0
+  },
+  {
+   "start": 121.5,
+   "end": 124.29166666666667,
+   "line": 28,
+   "shot": 0
+  },
+  {
+   "start": 124.29166666666667,
+   "end": 128.0,
+   "line": 29,
+   "shot": 0
+  },
+  {
+   "start": 128.0,
+   "end": 134.54166666666666,
+   "line": 30,
+   "shot": 0
+  },
+  {
+   "start": 134.54166666666666,
+   "end": 137.20833333333334,
+   "line": 31,
+   "shot": 0
+  },
+  {
+   "start": 137.20833333333334,
+   "end": 140.0,
+   "line": 32,
+   "shot": 0
+  },
+  {
+   "start": 140.0,
+   "end": 142.79166666666666,
+   "line": 32,
+   "shot": 1
+  }
+ ]
+}
