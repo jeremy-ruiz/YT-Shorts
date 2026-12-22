@@ -108,7 +108,7 @@ jobs:
         run: |
           ep=${{ steps.cmd.outputs.ep }}
           if tools/publish.sh "$ep" "$ISSUE" "Option ${{ steps.cmd.outputs.num }} ($ep)"; then
-            others=$(for e in ${{ steps.cmd.outputs.batch }}; do [ "$e" != "$ep" ] && echo "$e"; done)
+            others=$(for e in ${{ steps.cmd.outputs.batch }}; do [ "$e" != "$ep" ] && echo "$e"; done; true)
             [ -n "$others" ] && tools/batch.sh archive $others
             gh issue edit "$ISSUE" --remove-label video --remove-label freigabe --add-label veroeffentlicht
             gh issue close "$ISSUE" --comment "📦 Die anderen Optionen liegen im Archiv-Issue und können später gepostet werden."
