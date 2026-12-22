@@ -1,11 +1,13 @@
 name: TikTok test upload
 
-# Posts an already rendered episode from the renders branch to TikTok as SELF_ONLY (only you can see it).
+# Sends an already rendered episode from the renders branch to TikTok: mode inbox = draft in your TikTok
+# inbox (you post it in the app), mode direct = posted as SELF_ONLY (only you can see it).
 # Use it to check that the TIKTOK_* secrets work. Nothing is re-rendered or published publicly.
 on:
   workflow_dispatch:
     inputs:
       episode: {description: "Episode id (must exist on the renders branch)", default: "ep09"}
+      mode: {description: "inbox (draft in the app) or direct (only visible to you)", type: choice, options: [inbox, direct], default: inbox}
 
 permissions:
   contents: read
@@ -26,12 +28,13 @@ jobs:
           git fetch -q --depth=1 origin renders
           git show "FETCH_HEAD:renders/$ep.mp4" > /tmp/final.mp4
           ls -la /tmp/final.mp4
-      - name: Post (only visible to you)
+      - name: Send to TikTok
         env:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
           TIKTOK_PRIVACY: SELF_ONLY
+          TIKTOK_MODE: ${{ inputs.mode }}
         run: |
           status=0
           out=$(python -m agents.publish.run episodes/${{ inputs.episode }}.json /tmp/final.mp4 tiktok) || status=$?

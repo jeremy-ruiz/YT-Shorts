@@ -1,7 +1,10 @@
 """TikTok via the Content Posting API (Direct Post, file upload).
 
-Until TikTok has audited the app, posts can only be private (SELF_ONLY) and the TikTok account must be
-set to private. After the audit set the repository variable TIKTOK_PRIVACY=PUBLIC_TO_EVERYONE.
+Two modes (repository variable TIKTOK_MODE):
+- inbox (default): the video lands as a draft in the TikTok inbox; you tap "Post" in the app and choose
+  who sees it. Works before TikTok's app audit, with a public account. Scope video.upload.
+- direct: posts straight away. Before the audit only SELF_ONLY on a private account; after the audit set
+  TIKTOK_MODE=direct and TIKTOK_PRIVACY=PUBLIC_TO_EVERYONE. Scope video.publish.
 Env: TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, TIKTOK_REFRESH_TOKEN (valid 365 days).
 """
 import os
@@ -39,21 +42,32 @@ def publish(ep_path, video):
     need("TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN")
     token = access_token()
     h = {"Authorization": f"Bearer {token}", "Content-Type": "application/json; charset=UTF-8"}
+    size = os.path.getsize(video)
+    # TikTok: one chunk up to 64 MB, else chunks of 5-64 MB; the last chunk takes the remainder
+    chunk = size if size <= 64 * MB else 10 * MB
+    count = size // chunk
+    source = {"source": "FILE_UPLOAD", "video_size": size, "chunk_size": chunk, "total_chunk_count": count}
+    if os.environ.get("TIKTOK_MODE", "inbox") != "direct":
+        r = requests.post(f"{API}/post/publish/inbox/video/init/", headers=h, json={"source_info": source},
+                          timeout=30)
+        publish_id = _upload(r, video, size, chunk, count)
+        return _wait(h, publish_id, "Entwurf in deiner TikTok-Inbox – in der App öffnen und posten")
     info = requests.post(f"{API}/post/publish/creator_info/query/", headers=h, timeout=30).json()
     options = info.get("data", {}).get("privacy_level_options", [])
     privacy = os.environ.get("TIKTOK_PRIVACY", "SELF_ONLY")
     if options and privacy not in options:
         privacy = "SELF_ONLY" if "SELF_ONLY" in options else options[0]
-    size = os.path.getsize(video)
-    # TikTok: one chunk up to 64 MB, else chunks of 5-64 MB; the last chunk takes the remainder
-    chunk = size if size <= 64 * MB else 10 * MB
-    count = size // chunk
     ep = load(ep_path)
     r = requests.post(f"{API}/post/publish/video/init/", headers=h, json={
         "post_info": {"title": caption(ep, 2200), "privacy_level": privacy, "disable_duet": False,
                       "disable_comment": False, "disable_stitch": False, "is_aigc": True},
-        "source_info": {"source": "FILE_UPLOAD", "video_size": size, "chunk_size": chunk, "total_chunk_count": count},
+        "source_info": source,
     }, timeout=30)
+    publish_id = _upload(r, video, size, chunk, count)
+    return _wait(h, publish_id, f"TikTok ({privacy})")
+
+
+def _upload(r, video, size, chunk, count):
     body = r.json()
     if body.get("error", {}).get("code", "ok") != "ok":
         raise RuntimeError(f"TikTok init failed: {body['error']}")
@@ -67,12 +81,16 @@ def publish(ep_path, video):
                 "Content-Type": "video/mp4", "Content-Length": str(len(data)),
                 "Content-Range": f"bytes {start}-{end}/{size}"}, timeout=600)
             r.raise_for_status()
+    return publish_id
+
+
+def _wait(h, publish_id, label):
     for _ in range(30):
         st = requests.post(f"{API}/post/publish/status/fetch/", headers=h, json={"publish_id": publish_id},
                            timeout=30).json().get("data", {})
-        if st.get("status") == "PUBLISH_COMPLETE":
-            return f"TikTok ({privacy}), publish_id {publish_id}"
+        if st.get("status") in ("PUBLISH_COMPLETE", "SEND_TO_USER_INBOX"):
+            return f"{label}, publish_id {publish_id}"
         if st.get("status") == "FAILED":
             raise RuntimeError(f"TikTok publishing failed: {st}")
-        time.sleep(10)
-    return f"TikTok processing ({privacy}), publish_id {publish_id}"
+        time.sleep(15)  # 6 requests/minute per token
+    return f"{label} (wird noch verarbeitet), publish_id {publish_id}"

@@ -15,7 +15,7 @@ key = input("Client Key: ").strip()
 secret = getpass.getpass("Client Secret (hidden): ").strip()
 state = secrets.token_urlsafe(8)
 url = "https://www.tiktok.com/v2/auth/authorize/?" + urllib.parse.urlencode({
-    "client_key": key, "scope": "user.info.basic,video.publish", "response_type": "code",
+    "client_key": key, "scope": "user.info.basic,video.upload,video.publish", "response_type": "code",
     "redirect_uri": REDIRECT, "state": state})
 print("Opening TikTok login …\n", url)
 webbrowser.open(url)

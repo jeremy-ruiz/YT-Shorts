@@ -85,8 +85,9 @@ Instagram geht über die Facebook-Seite, darum beides zusammen. Ein Schlüssel r
 
 ## 5. TikTok
 
-TikTok verlangt eine geprüfte App für öffentliche Posts. Bis dahin landen Videos **privat** in deinem Konto,
-und das TikTok-Konto muss solange auf *Privat* stehen. Du kannst sie dann in der TikTok-App öffentlich stellen.
+Bis TikTok die App geprüft hat, schickt die Pipeline jedes Video als **Entwurf in deine TikTok-Inbox**
+(Variable `TIKTOK_MODE`, Standard `inbox`). Du öffnest die Benachrichtigung in der App, fügst den Text ein und
+tippst auf *Posten* – öffentlich, dein Konto bleibt öffentlich. Nach der Prüfung postet sie direkt (Schritt 7).
 
 1. **GitHub Pages einschalten** (für Datenschutz-Seite und Login): Repo → *Settings* → *Pages* →
    *Deploy from a branch* → `main` / `/docs` → Save. Nach 1–2 Min. ist
@@ -96,7 +97,7 @@ und das TikTok-Konto muss solange auf *Privat* stehen. Du kannst sie dann in der
    - Privacy Policy URL: `https://jeremy-ruiz.github.io/YT-Shorts/privacy.html`
    - Plattform: **Web**, Website: `https://jeremy-ruiz.github.io/YT-Shorts/`
    - Produkte: **Login Kit** und **Content Posting API** (mit *Direct Post* eingeschaltet).
-   - Scopes: `user.info.basic`, `video.publish`.
+   - Scopes: `user.info.basic`, `video.upload`, `video.publish`.
    - Login Kit → Redirect URI: `https://jeremy-ruiz.github.io/YT-Shorts/tiktok-callback.html`
 3. App zur Prüfung einreichen (*Submit for review*). Das Demo-Video kann ein Bildschirm-Video sein, wie
    die Pipeline ein Video hochlädt.
@@ -105,8 +106,9 @@ und das TikTok-Konto muss solange auf *Privat* stehen. Du kannst sie dann in der
    `pip install requests && python tools/tiktok_token.py` → Client Key und Secret eingeben, den Link
    öffnen, anmelden, den angezeigten Code zurück ins Terminal kopieren. Codespace danach löschen.
 5. Secrets: **`TIKTOK_CLIENT_KEY`**, **`TIKTOK_CLIENT_SECRET`**, **`TIKTOK_REFRESH_TOKEN`** (365 Tage gültig).
-6. Test: *Actions* → **TikTok test upload** → *Run workflow*. Das Video erscheint nur für dich sichtbar.
-7. Nach bestandener Prüfung: Repository-Variable **`TIKTOK_PRIVACY`** = `PUBLIC_TO_EVERYONE`.
+6. Test: *Actions* → **TikTok test upload** → *Run workflow*. Das Video kommt als Entwurf in deine Inbox.
+7. Nach bestandener Prüfung: Repository-Variablen **`TIKTOK_MODE`** = `direct` und
+   **`TIKTOK_PRIVACY`** = `PUBLIC_TO_EVERYONE`.
 
 Optional: TikTok gibt manchmal einen neuen Refresh-Token aus. Damit die Pipeline ihn selbst speichert,
 einen *Fine-grained personal access token* mit Recht „Secrets: Read and write“ für dieses Repo als
