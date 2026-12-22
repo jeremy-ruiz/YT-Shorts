@@ -23,6 +23,10 @@ gh api 'repos/jeremy-ruiz/YT-Shorts/issues?state=open&labels=freigabe&per_page=2
 - No open `freigabe` issue → do **step B** only if the time in Zurich is 18:00 or later
   (`TZ=Europe/Zurich date +%H`) and no drafts were pushed today
   (`git log --since=midnight --oneline -- episodes/drafts`). Otherwise stop.
+- **One-time exception, only on 22.12.2026 (Zurich date), Jeremy's wish:** the run from 18:00 does **step B** even
+  though drafts ep19–ep21 were pushed today, and issue #8 counts as decided (Jeremy chose `/ok 3`), even if it is
+  still open. Write ep22–ep24. Skip this if drafts ep22 or later already exist. From 23.12.2026 on this line no
+  longer applies.
 
 ## A. Rewrite after Jeremy's `/nochmal`
 
