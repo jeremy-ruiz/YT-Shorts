@@ -49,10 +49,12 @@ def blocks(ep, narrators):
 class Qwen:
     def __init__(self):
         import torch
+        from huggingface_hub import snapshot_download
         from qwen_tts import Qwen3TTSModel
         self.torch = torch
-        self.m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice", device_map="cpu",
-                                               dtype=torch.float32)
+        # the folder, not the name: with a name transformers asks Hugging Face again, which fails offline
+        folder = snapshot_download("Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice")
+        self.m = Qwen3TTSModel.from_pretrained(folder, device_map="cpu", dtype=torch.float32)
 
     def say(self, text, voice, attempt):
         self.torch.manual_seed(33 + 11 * attempt)

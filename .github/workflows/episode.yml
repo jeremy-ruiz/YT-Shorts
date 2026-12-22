@@ -81,20 +81,13 @@ jobs:
           pip install torch==2.16.0 torchaudio==2.11.1 --index-url https://download.pytorch.org/whl/cpu
           pip install qwen-tts==0.1.1 faster-whisper soundfile numpy
       - uses: actions/cache@v4
-        id: hf
         with:
           path: ~/.cache/huggingface
-          key: ${{ matrix.part == 'others' && 'chatterbox-hf-v1' || 'qwen-aiden-hf-v1' }}
+          key: ${{ matrix.part == 'others' && 'chatterbox-hf-v2' || 'qwen-aiden-hf-v1' }}
       # Hugging Face sometimes answers 429 (too many requests): fetch with retries, then work offline
-      - if: matrix.part == 'narration' && steps.hf.outputs.cache-hit != 'true'
-        run: |
-          for i in 1 2 3 4 5 6; do
-            python -c "from huggingface_hub import snapshot_download as d; d('Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice'); d('Systran/faster-whisper-small.en')" && exit 0
-            sleep $((i * 30))
-          done
-          exit 1
+      - run: python pipeline/voice_models.py ${{ matrix.part }}
       - env:
-          HF_HUB_OFFLINE: ${{ (matrix.part == 'narration' || steps.hf.outputs.cache-hit == 'true') && '1' || '0' }}
+          HF_HUB_OFFLINE: '1'
         run: python pipeline/tts.py episodes/${{ needs.pick.outputs.ep }}.json build/ep --shard=${{ matrix.shard }}/${{ matrix.of }} --part=${{ matrix.part }}
       - uses: actions/upload-artifact@v4
         with:
