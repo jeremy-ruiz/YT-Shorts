@@ -29,7 +29,7 @@ jobs:
             now) pip install chatterbox-tts faster-whisper soundfile ;;
             chatterbox) pip install chatterbox-tts soundfile ;;
             qwen_*) pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install qwen-tts==0.1.1 ;;
-            voxcpm) pip install torch torchaudio torchcodec --index-url https://download.pytorch.org/whl/cpu && pip install voxcpm==2.0.3 ;;
+            voxcpm) pip install torch==2.8.0 torchaudio==2.8.0 torchcodec==0.7.0 --index-url https://download.pytorch.org/whl/cpu && pip install voxcpm==2.0.3 ;;
           esac
       - run: python tools/voice_natural.py ${{ matrix.engine }} out
       - uses: actions/upload-artifact@v4
