@@ -1,45 +1,48 @@
 name: YouTube test upload
 
-# Uploads an already rendered episode from the renders branch to YouTube (private by default).
-# Use it to check that the YT_* secrets work. Nothing is re-rendered or published.
+# This branch only: publish ep18b (ep18 with the new voice) once, on every platform that is set up.
+# Jeremy approved it on 22.12.2026 ("direkt live will ich es").
 on:
   workflow_dispatch:
     inputs:
-      episode: {description: "Episode id (must exist on the renders branch)", default: "ep09"}
-      privacy:
-        description: "Privacy of the test video"
-        type: choice
-        options: [private, unlisted, public]
-        default: private
+      episode: {description: "Episode id (must exist on the renders branch)", default: "ep18b"}
+      privacy: {description: "YouTube privacy", default: "public"}
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: publish-ep18b
 
 jobs:
-  upload:
+  publish:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
-      - name: Install
-        run: pip install google-api-python-client google-auth
+          python-version: "3.12"
+      - run: pip install requests google-api-python-client google-auth
       - name: Get video
         run: |
-          ep=${{ inputs.episode }}
-          mkdir -p /tmp/yt
           git fetch -q --depth=1 origin renders
-          git show "FETCH_HEAD:renders/$ep.mp4" > /tmp/yt/final.mp4
-          git show "FETCH_HEAD:renders/$ep.credits.txt" > /tmp/yt/credits.txt 2>/dev/null || rm -f /tmp/yt/credits.txt
-          ls -la /tmp/yt
-      - name: Upload
+          mkdir -p /tmp/p && git show "FETCH_HEAD:renders/${{ inputs.episode }}.mp4" > /tmp/p/final.mp4
+          ls -la /tmp/p
+      - name: Publish
         env:
+          GH_TOKEN: ${{ github.token }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          YT_PRIVACY: ${{ inputs.privacy }}
+          YT_PUBLISH_PRIVACY: ${{ inputs.privacy }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_PRIVACY: ${{ vars.TIKTOK_PRIVACY || 'SELF_ONLY' }}
+          GH_ADMIN_TOKEN: ${{ secrets.GH_ADMIN_TOKEN }}
         run: |
-          out=$(python pipeline/upload.py episodes/${{ inputs.episode }}.json /tmp/yt/final.mp4)
-          echo "$out"
-          echo "### ✅ Hochgeladen (${{ inputs.privacy }}): ${out#uploaded: }" >> "$GITHUB_STEP_SUMMARY"
+          python -m agents.publish.run episodes/${{ inputs.episode }}.json /tmp/p/final.mp4 ${{ vars.PLATFORMS }} | sed 's/^/RESULT /'
+          exit ${PIPESTATUS[0]}
