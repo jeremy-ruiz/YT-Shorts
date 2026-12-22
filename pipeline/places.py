@@ -1194,7 +1194,7 @@ def park(ox, rng, night=False):
         P.bush(ox + rng.choice((-1, 1)) * rng.uniform(12, 40), rng.uniform(8.5, 19), rng, rng.uniform(1.0, 1.6))
     for k in range(120):
         x, y = rng.uniform(-24, 24), rng.choice((rng.uniform(6.2, 22), rng.uniform(-9, -4)))
-        if math.hypot(x - fx, y - fy) > 7.6 and abs(y - 7.4) > .9:
+        if math.hypot(x - fx, y - fy) > 7.6 and abs(y - 7.4) > .9 and (y > 0 or abs(x) > 3.2):
             grass(ox + x, y, rng, rng.uniform(.6, 1.0), (.09, .28, .045))
     for k in range(5):   # pigeons on the path
         P.bird(ox + rng.uniform(4.2, 9) * rng.choice((-1, 1)), rng.uniform(-2, 2.5), .06)

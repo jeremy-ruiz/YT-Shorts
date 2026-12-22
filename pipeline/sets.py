@@ -751,6 +751,7 @@ def pattern_material(rgba, kind, scale=1.0):
         t.inputs["Color1"].default_value = rgba
         t.inputs["Color2"].default_value = (0.95, 0.95, 0.95, 1)
     elif kind == "snow":   # soft drifts, trampled patches, a faint cold glow so it stays snow at night
+        rgba = tuple(c * 0.82 for c in rgba[:3]) + (1,)   # pure white burns out in the day look
         t = nt.nodes.new("ShaderNodeTexNoise")
         t.inputs["Scale"].default_value = 0.55 / scale
         t.inputs["Detail"].default_value = 8
@@ -766,7 +767,7 @@ def pattern_material(rgba, kind, scale=1.0):
         nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
         nt.links.new(ramp.outputs["Color"], bsdf.inputs["Emission Color"])
         nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
-        bsdf.inputs["Emission Strength"].default_value = 0.05
+        bsdf.inputs["Emission Strength"].default_value = 0.07
         bsdf.inputs["Roughness"].default_value = 0.9
         return m
     elif kind == "grass":  # lawn with lighter/darker patches instead of one flat green
