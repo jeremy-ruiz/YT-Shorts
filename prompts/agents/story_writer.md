@@ -49,6 +49,10 @@ detailgerecht und nicht nur hingerotzt."
   a lamp post 11, a power pole 18, the clock tower 56. Everything in the kit is built to this scale: do not rebuild
   furniture, houses or street objects from boxes, use the pieces; new things go into `pipeline/props3d.py` with the
   same care (rounded edges, several materials, small parts), never as a plain box.
+- **Ready-made places are furnished and inhabited** (`pipeline/places.py`): cafeteria (kitchen staff, pupils eating), gym
+  (pupils on the bleachers), train (passengers), rooftop, forest (campfire, tent), beach (lifeguard, sunbathers), park
+  (fountain, playground), neon_street, basement (monitor wall, boiler). Keep the actors at x -3..3, y -3..3. If the story
+  needs a place without other people ("the train was empty"), list it in the episode: `"empty_sets": ["train"]`.
 - **Own camera moves:** `"camera": "path", "path": [[0, [x, y, z], [aim x, y, z], lens], [1, …]]`. Use it whenever a preset
   does not show exactly what the sentence says (a hand, a cup, a clock face). The important thing must fill the frame.
 - **Story logic.** Every strange thing has a reason that the twist explains, including why the town rule exists. Put the

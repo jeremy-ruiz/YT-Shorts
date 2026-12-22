@@ -396,6 +396,7 @@ def main():
     for sh in all_shots:
         nm = sh.get("set", default_set)
         used.setdefault(nm, set()).add(sets.shot_time(nm, sh.get("time"), ep_time))
+    sets.places.EMPTY = set(ep.get("empty_sets") or [])
     sets.build(used, ep_time, seed=ep.get("seed", ep.get("id", "")))
     sky = sets.setup_sky()
     sets.check_places(timing["shots"], all_shots, default_set, SEAT, fps)
