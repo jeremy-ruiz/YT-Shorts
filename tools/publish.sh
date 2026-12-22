@@ -7,7 +7,8 @@ repo="${GITHUB_REPOSITORY:-jeremy-ruiz/YT-Shorts}"
 gh issue comment "$issue" --body "🚀 $what wird jetzt gepostet …"
 git fetch -q --depth=1 origin renders && git show "FETCH_HEAD:renders/$ep.mp4" > "/tmp/$ep.mp4" || {
   gh issue comment "$issue" --body "❌ Kein Video für $ep gefunden."; exit 1; }
-python -m agents.publish.run "episodes/$ep.json" "/tmp/$ep.mp4" ${PLATFORMS:-} > /tmp/result.md
+VIDEO_URL="https://raw.githubusercontent.com/$repo/renders/renders/$ep.mp4" \
+  python -m agents.publish.run "episodes/$ep.json" "/tmp/$ep.mp4" ${PLATFORMS:-} > /tmp/result.md
 status=$?
 { echo "### Veröffentlicht: $what"; echo; cat /tmp/result.md
   echo "- 📥 Video für Snapchat: https://github.com/$repo/raw/renders/renders/$ep.mp4"; } > /tmp/comment.md

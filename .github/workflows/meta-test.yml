@@ -82,4 +82,6 @@ jobs:
           ls -la /tmp/meta
       - name: Post (public)
         if: inputs.mode == 'post'
+        env:
+          VIDEO_URL: https://raw.githubusercontent.com/${{ github.repository }}/renders/renders/${{ inputs.video || inputs.episode }}.mp4
         run: python -m agents.publish.run episodes/${{ inputs.episode }}.json /tmp/meta/final.mp4 "${{ inputs.platforms }}" | tee -a "$GITHUB_STEP_SUMMARY"
