@@ -1,159 +1,277 @@
-"""Drawn cartoon faces for the blocky characters (one transparent texture per expression).
+"""Drawn faces for the figures: one atlas per look (expressions x mouth states), projected onto the head.
 
-Each expression exists closed and open (talking). render.py shows one face plane at a time.
+Columns = EXPRESSIONS, rows = STATES (mouth closed / half / open, blink). render.py picks a cell per frame.
 """
+import hashlib
 import math
 import os
 import tempfile
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
-S = 512  # texture size; the face plane covers the front of the head
-INK = (25, 20, 22, 255)
-MOUTH = (150, 30, 40, 255)
-TONGUE = (235, 95, 105, 255)
+CELL = 512   # final size of one face
+SS = 2       # drawn larger, then reduced: smooth outlines
+S = CELL * SS
+INK = (38, 26, 28, 255)
+MOUTH = (122, 28, 40, 255)
+TONGUE = (232, 98, 108, 255)
 WHITE = (255, 255, 255, 255)
-SWEAT = (120, 190, 255, 230)
 
-EXPRESSIONS = ["neutral", "smile", "smirk", "shock", "sad", "angry", "nervous", "laugh"]
+EXPRESSIONS = ["neutral", "smile", "smirk", "shock", "sad", "angry", "nervous", "laugh", "look_left", "look_right", "tear"]
+STATES = ["closed", "half", "open", "blink"]
 
 # which expression an action shows (first match wins)
 ACTION_FACE = [("phone_shock", "shock"), ("shock", "shock"), ("laugh", "laugh"), ("angry", "angry"),
-               ("sad", "sad"), ("look_down", "sad"), ("nervous", "nervous"), ("smirk", "smirk"),
-               ("wave", "smile"), ("shrug", "neutral"), ("cross", "neutral"), ("whisper", "smirk")]
+               ("sad", "sad"), ("nervous", "nervous"), ("smirk", "smirk"), ("wave", "smile"), ("whisper", "nervous")]
 EMOTION_FACE = {"excited": "smile", "angry": "angry", "sad": "sad", "shocked": "shock", "nervous": "nervous",
-                "laugh": "laugh", "whisper": "smirk", "calm": "neutral"}
+                "laugh": "laugh", "whisper": "nervous", "creepy": "nervous", "mysterious": "neutral",
+                "calm": "neutral", "story": "neutral", "smile": "smile", "smirk": "smirk", "neutral": "neutral",
+                "look_left": "look_left", "look_right": "look_right", "tear": "tear", "shock": "shock"}
 
 
 def face_for(acts, emotion=None):
+    if emotion in ("look_left", "look_right", "tear"):   # the eyes tell the story, whatever the body does
+        return emotion
     for act, face in ACTION_FACE:
         if act in acts:
             return face
     return EMOTION_FACE.get(emotion or "", "neutral")
 
 
-def _eyes(d, kind):
-    for sx in (-1, 1):
-        cx, cy = S / 2 + sx * 95, 215
-        if kind == "happy":  # ^ ^
-            d.arc((cx - 42, cy - 20, cx + 42, cy + 50), 200, 340, fill=INK, width=20)
-        elif kind == "wide":
-            d.ellipse((cx - 36, cy - 52, cx + 36, cy + 52), fill=WHITE, outline=INK, width=12)
-            d.ellipse((cx - 17, cy - 22, cx + 17, cy + 22), fill=INK)
-        elif kind == "squint":
-            d.rounded_rectangle((cx - 34, cy - 6, cx + 34, cy + 14), 8, fill=INK)
-        else:
-            d.ellipse((cx - 22, cy - 38, cx + 22, cy + 38), fill=INK)
-            d.ellipse((cx - 10, cy - 28, cx + 2, cy - 14), fill=WHITE)
-
-
-def _brows(d, kind):
-    for sx in (-1, 1):
-        cx, cy = S / 2 + sx * 95, 140
-        if kind == "angry":  # inner ends down
-            p = [(cx + sx * 55, cy - 18), (cx - sx * 40, cy + 22)]
-        elif kind in ("sad", "worried"):  # inner ends up
-            p = [(cx + sx * 50, cy + 14), (cx - sx * 40, cy - 22)]
-        elif kind == "raised":
-            p = [(cx - 45, cy - 30), (cx + 45, cy - 30)]
-        elif kind == "smirk":
-            p = [(cx - 45, cy - (24 if sx > 0 else 2)), (cx + 45, cy - (14 if sx > 0 else 2))]
-        else:
-            p = [(cx - 45, cy - 6), (cx + 45, cy - 6)]
-        d.line(p, fill=INK, width=16)
-        for x, y in p:
-            d.ellipse((x - 8, y - 8, x + 8, y + 8), fill=INK)
-
-
-def _mouth(d, kind, open_):
-    cx, cy = S / 2, 375
-    if kind == "o":
-        r = 46 if open_ else 38
-        d.ellipse((cx - r * 0.85, cy - r, cx + r * 0.85, cy + r), fill=MOUTH, outline=INK, width=10)
-        return
-    if open_ or kind == "laugh":
-        if kind in ("smile", "laugh"):
-            h = 95 if kind == "laugh" else 70
-            d.chord((cx - 85, cy - h, cx + 85, cy + h), 0, 180, fill=MOUTH, outline=INK, width=10)
-            d.chord((cx - 45, cy + h * 0.35, cx + 45, cy + h * 0.95), 180, 360, fill=TONGUE)
-        elif kind == "frown":
-            d.chord((cx - 60, cy - 10, cx + 60, cy + 90), 180, 360, fill=MOUTH, outline=INK, width=10)
-        else:
-            d.ellipse((cx - 50, cy - 28, cx + 50, cy + 40), fill=MOUTH, outline=INK, width=10)
-        return
-    if kind == "smile":
-        d.arc((cx - 80, cy - 80, cx + 80, cy + 30), 25, 155, fill=INK, width=16)
-    elif kind == "smirk":
-        d.arc((cx - 40, cy - 70, cx + 100, cy + 25), 20, 120, fill=INK, width=16)
-    elif kind == "frown":
-        d.arc((cx - 65, cy, cx + 65, cy + 90), 205, 335, fill=INK, width=16)
-    elif kind == "wavy":
-        pts = [(cx - 70 + i * 7, cy + 12 * math.sin(i * 0.6)) for i in range(21)]
-        d.line(pts, fill=INK, width=14, joint="curve")
-    else:
-        d.line([(cx - 45, cy), (cx + 45, cy)], fill=INK, width=16)
-
-
-SPEC = {  # eyes, brows, mouth
-    "neutral": ("dot", "flat", "line"),
-    "smile": ("dot", "flat", "smile"),
-    "smirk": ("dot", "smirk", "smirk"),
-    "shock": ("wide", "raised", "o"),
-    "sad": ("dot", "sad", "frown"),
-    "angry": ("squint", "angry", "frown"),
-    "nervous": ("dot", "worried", "wavy"),
-    "laugh": ("happy", "raised", "laugh"),
+# eyes: (openness, iris scale, gaze x, gaze y) · brows: (inner dy, outer dy, height) in 1/1000 of the face
+SPEC = {
+    "neutral": ((1.0, 1.0, 0, 0), (0, 4, 0), "line"),
+    "smile": ((0.95, 1.05, 0, 0), (-4, 6, -10), "smile"),
+    "smirk": ((0.72, 1.0, 14, 2), (4, -8, 6), "smirk"),
+    "shock": ((1.3, 0.62, 0, 0), (-14, 4, -48), "o"),
+    "sad": ((0.8, 1.05, 0, 14), (-30, 16, -4), "frown"),
+    "angry": ((0.72, 0.9, 0, 0), (34, -16, 22), "grit"),
+    "nervous": ((1.1, 0.8, -12, 0), (-24, 12, -18), "wavy"),
+    "laugh": ((0, 1, 0, 0), (-6, 6, -28), "laugh"),
+    # only the eyes move (left/right as seen on screen when the figure faces the camera)
+    "look_left": ((1.08, 0.8, -38, 0), (-10, 4, -14), "line"),
+    "look_right": ((1.08, 0.8, 38, 0), (-10, 4, -14), "line"),
+    "tear": ((1.12, 0.78, 0, 0), (-26, 12, -20), "smile"),   # a frozen smile while a tear runs down
 }
 
 
-def draw(expr, open_, path):
-    img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    eyes, brows, mouth = SPEC[expr]
-    if expr in ("smile", "laugh", "nervous", "shock", "neutral"):  # soft rosy cheeks
-        blush = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-        bd = ImageDraw.Draw(blush)
-        a = 120 if expr in ("laugh", "nervous") else 70
-        for sx in (-1, 1):
-            cx = S / 2 + sx * 150
-            bd.ellipse((cx - 50, 268, cx + 50, 312), fill=(255, 120, 130, a))
-        from PIL import ImageFilter
-        img = Image.alpha_composite(img, blush.filter(ImageFilter.GaussianBlur(9)))
+def _u(v):
+    return v * S / 1000
+
+
+def _rgb(c, k=1.0):
+    """linear colour (Blender) -> sRGB 0..255"""
+    out = []
+    for x in c[:3]:
+        x = max(0.0, min(1.0, x * k))
+        out.append(int(255 * (12.92 * x if x <= 0.0031308 else 1.055 * x ** (1 / 2.4) - 0.055)))
+    return tuple(out)
+
+
+def _line(d, pts, w, col):
+    pts = [(_u(x), _u(y)) for x, y in pts]
+    d.line(pts, fill=col, width=int(_u(w)), joint="curve")
+    r = _u(w) / 2 - 1
+    for x, y in (pts[0], pts[-1]):
+        d.ellipse((x - r, y - r, x + r, y + r), fill=col)
+
+
+def _curve(x0, y0, x1, y1, bend, n=14):
+    return [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n + bend * math.sin(math.pi * i / n)) for i in range(n + 1)]
+
+
+def _eyes(img, look, expr, blink):
+    (op, iris, gx, gy), _, _ = SPEC[expr]
+    lashes, skin = look.get("lashes"), _rgb(look["skin"], 0.8) + (255,)
+    for sx in (-1, 1):
+        cx, cy = 500 + sx * 172, 470
         d = ImageDraw.Draw(img)
-    _brows(d, brows)
-    _eyes(d, eyes)
-    _mouth(d, mouth, open_)
-    if expr == "nervous":  # sweat drop
-        d.polygon([(445, 95), (425, 160), (465, 160)], fill=SWEAT)
-        d.ellipse((423, 140, 467, 184), fill=SWEAT)
-    if expr == "angry":
-        d.line([(430, 60), (470, 100)], fill=(220, 40, 40, 255), width=10)
-        d.line([(470, 60), (430, 100)], fill=(220, 40, 40, 255), width=10)
-    img.save(path)
-    return path
+        if blink or op == 0:  # closed: a soft arc (down when blinking, up when laughing)
+            _line(d, _curve(cx - 72, cy + 12, cx + 72, cy + 12, -44 if op == 0 else 26), 20, INK)
+            if lashes:
+                _line(d, [(cx + sx * 70, cy + 12), (cx + sx * 98, cy - 4)], 13, INK)
+            continue
+        w, h = 74, 100 * min(op, 1.22)
+        top = cy - h if op >= 1 else cy - 100 * op
+        box = [_u(v) for v in (cx - w, cy - h, cx + w, cy + h)]
+        mask = Image.new("L", img.size, 0)
+        ImageDraw.Draw(mask).ellipse(box, fill=255)
+        eye = Image.new("RGBA", img.size, WHITE)
+        e = ImageDraw.Draw(eye)
+        e.ellipse([_u(v) for v in (cx - w * 1.3, cy - h * 1.9, cx + w * 1.3, cy - h * 0.55)], fill=(214, 218, 232, 255))
+        col, r = _rgb(look["eyes"]), 58 * iris
+        ix, iy = cx + gx - sx * 8, cy + 8 + gy
+        for rr, c in ((r, tuple(int(v * 0.45) for v in col)), (r * 0.86, col)):
+            e.ellipse([_u(v) for v in (ix - rr, iy - rr * 1.14, ix + rr, iy + rr * 1.14)], fill=c + (255,))
+        e.ellipse([_u(v) for v in (ix - r * 0.62, iy + r * 0.2, ix + r * 0.62, iy + r * 1.0)],
+                  fill=tuple(min(255, int(v * 1.25 + 25)) for v in col) + (255,))
+        e.ellipse([_u(v) for v in (ix - r * 0.5, iy - r * 0.58, ix + r * 0.5, iy + r * 0.58)], fill=(16, 12, 16, 255))
+        e.ellipse([_u(v) for v in (ix - r * 0.6, iy - r * 0.85, ix - r * 0.02, iy - r * 0.25)], fill=WHITE)
+        e.ellipse([_u(v) for v in (ix + r * 0.25, iy + r * 0.35, ix + r * 0.5, iy + r * 0.6)], fill=(255, 255, 255, 230))
+        img.paste(eye, (0, 0), mask)
+        d = ImageDraw.Draw(img)
+        # upper lid line (thick, follows the eye), thin lower line
+        up = [(cx + (w + 4) * math.cos(t), cy - (h + 2) * math.sin(t)) for t in [math.radians(a) for a in range(8, 173, 6)]]
+        _line(d, up, 17, INK)
+        lo = [(cx + w * math.cos(t), cy + h * math.sin(t)) for t in [math.radians(a) for a in range(35, 146, 8)]]
+        _line(d, lo, 6, skin)
+        if lashes:
+            for a, ln in ((24, 36), (42, 30)):
+                t = math.radians(a)
+                x, y = cx + sx * w * math.cos(t), cy - h * math.sin(t)
+                _line(d, [(x, y), (x + sx * ln * 0.9, y - ln * 0.6)], 12, INK)
 
 
-_cache = {}
+def _brows(d, look, expr):
+    _, (inner, outer, dy), _ = SPEC[expr]
+    col = tuple(int(v * 0.72) for v in _rgb(look["brow"])) + (255,)
+    w = look.get("brow_w", 24)
+    for sx in (-1, 1):
+        cy = 322 + dy - (18 if expr == "smirk" and sx > 0 else 0)
+        _line(d, _curve(500 + sx * 92, cy + inner, 500 + sx * 254, cy + outer, -16), w, col)
 
 
-def textures():
-    """{(expr, open): png path}, drawn once per process."""
-    if not _cache:
-        out = tempfile.mkdtemp(prefix="faces_")
-        for e in EXPRESSIONS:
-            for o in (False, True):
-                _cache[(e, o)] = draw(e, o, os.path.join(out, f"{e}_{int(o)}.png"))
-    return _cache
+def _mouth(img, look, expr, state):
+    kind = SPEC[expr][2]
+    d = ImageDraw.Draw(img)
+    cx, cy = 500, 735
+    lip = tuple(int(v) for v in _rgb(look["skin"], 0.55)) + (255,)
+    if state in ("half", "open") or kind in ("o", "laugh"):
+        w, h = {"half": (62, 34), "open": (78, 66)}.get(state, (58, 60))
+        if kind == "o":
+            w, h = {"half": (50, 56), "open": (62, 84)}.get(state, (42, 48))
+        if kind == "laugh":
+            w, h = {"open": (138, 124)}.get(state, (128, 96))
+        if kind == "smile":
+            w, h = w * 1.35, h * 1.15
+        mask = Image.new("L", img.size, 0)
+        m = ImageDraw.Draw(mask)
+        if kind in ("smile", "laugh"):
+            box = (cx - w, cy - 26 - h, cx + w, cy - 26 + h)
+            m.chord([_u(v) for v in box], 0, 180, fill=255)
+        else:
+            m.rounded_rectangle([_u(v) for v in (cx - w, cy - h, cx + w, cy + h)], _u(min(w, h) * 0.95), fill=255)
+        top = cy - 26 if kind in ("smile", "laugh") else cy - h
+        bottom = cy - 26 + h if kind in ("smile", "laugh") else cy + h
+        fill = Image.new("RGBA", img.size, MOUTH)
+        f = ImageDraw.Draw(fill)
+        f.ellipse([_u(v) for v in (cx - w * 0.62, bottom - (bottom - top) * 0.42, cx + w * 0.62, bottom + 40)], fill=TONGUE)
+        if kind != "o":
+            f.rounded_rectangle([_u(v) for v in (cx - w * 0.82, top - 20, cx + w * 0.82, top + (bottom - top) * 0.26)],
+                                _u(10), fill=WHITE)
+        edge = mask.filter(ImageFilter.MaxFilter(int(_u(9)) | 1))
+        img.paste(Image.new("RGBA", img.size, INK), (0, 0), edge)
+        img.paste(fill, (0, 0), mask)
+        return
+    if kind == "smile":
+        _line(d, _curve(cx - 96, cy - 22, cx + 96, cy - 22, 52), 17, INK)
+        for sx in (-1, 1):
+            _line(d, _curve(cx + sx * 96, cy - 38, cx + sx * 106, cy - 8, 0), 11, lip)
+    elif kind == "smirk":
+        _line(d, _curve(cx - 62, cy + 6, cx + 98, cy - 30, 30), 17, INK)
+        _line(d, [(cx + 94, cy - 46), (cx + 110, cy - 20)], 11, lip)
+    elif kind == "frown":
+        _line(d, _curve(cx - 76, cy + 18, cx + 76, cy + 18, -42), 17, INK)
+    elif kind == "wavy":
+        _line(d, [(cx - 80 + i * 5, cy + 13 * math.sin(i * 0.62)) for i in range(33)], 15, INK)
+    elif kind == "grit":  # clenched teeth
+        box = [_u(v) for v in (cx - 88, cy - 30, cx + 88, cy + 30)]
+        d.rounded_rectangle(box, _u(24), fill=WHITE, outline=INK, width=int(_u(13)))
+        _line(d, [(cx - 78, cy), (cx + 78, cy)], 6, INK)
+        for x in (-44, 0, 44):
+            _line(d, [(cx + x, cy - 24), (cx + x, cy + 24)], 6, INK)
+    else:
+        _line(d, _curve(cx - 58, cy, cx + 58, cy, 10), 17, INK)
+    _line(d, _curve(cx - 26, cy + 44, cx + 26, cy + 44, 8), 9, lip[:3] + (110,))
+
+
+def draw(look, expr, state):
+    base = _rgb(look["skin"])
+    img = Image.new("RGBA", (S, S), base + (0,))
+    # cheeks, nose shadow, wrinkles: soft layer under the ink
+    soft = Image.new("RGBA", (S, S), base + (0,))
+    d = ImageDraw.Draw(soft)
+    a = 130 if expr in ("laugh", "nervous", "smile") else 85
+    blush = tuple(int(b * 0.55 + c * 0.45) for b, c in zip(base, (255, 90, 90)))
+    for sx in (-1, 1):
+        d.ellipse([_u(v) for v in (500 + sx * 300 - 78, 590, 500 + sx * 300 + 78, 672)], fill=blush + (a,))
+    soft = soft.filter(ImageFilter.GaussianBlur(_u(22)))
+    img = Image.alpha_composite(img, soft)
+    d = ImageDraw.Draw(img)
+    shade = _rgb(look["skin"], 0.55) + (255,)
+    _line(d, _curve(474, 612, 526, 612, 17), 13, shade)
+    if look.get("old"):
+        for sx in (-1, 1):
+            _line(d, _curve(500 + sx * 120, 598, 500 + sx * 214, 604, 20), 8, shade)
+            _line(d, _curve(500 + sx * 152, 640, 500 + sx * 172, 730, 0), 9, shade)
+        for y in (214, 252):
+            _line(d, _curve(380, y, 620, y, -12), 8, shade)
+    if look.get("freckles"):
+        for sx in (-1, 1):
+            for x, y in ((196, 618), (236, 600), (276, 622), (216, 648), (258, 652), (300, 596)):
+                d.ellipse([_u(v) for v in (500 + sx * x - 9, y - 9, 500 + sx * x + 9, y + 9)], fill=shade)
+    if look.get("stubble"):
+        st = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+        ImageDraw.Draw(st).rounded_rectangle([_u(v) for v in (150, 660, 850, 1040)], _u(120), fill=_rgb(look["brow"]) + (70,))
+        img = Image.alpha_composite(img, st.filter(ImageFilter.GaussianBlur(_u(30))))
+    if look.get("bandaid"):  # printed on the skin, so it can never float
+        st = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+        b = ImageDraw.Draw(st)
+        b.rounded_rectangle([_u(v) for v in (690, 628, 860, 688)], _u(28), fill=(233, 186, 140, 255), outline=(176, 128, 92, 255), width=int(_u(6)))
+        b.rounded_rectangle([_u(v) for v in (742, 634, 808, 682)], _u(6), fill=(250, 220, 184, 255))
+        for x in (712, 728, 822, 838):
+            for y in (648, 668):
+                b.ellipse([_u(v) for v in (x - 4, y - 4, x + 4, y + 4)], fill=(176, 128, 92, 255))
+        img = Image.alpha_composite(img, st.rotate(18, center=(_u(775), _u(658)), resample=Image.BICUBIC))
+    _brows(ImageDraw.Draw(img), look, expr)
+    _eyes(img, look, expr, state == "blink")
+    if not look.get("masked"):
+        _mouth(img, look, expr, "closed" if state == "blink" else state)
+    if expr == "tear" and state != "blink":
+        d = ImageDraw.Draw(img)
+        d.line([(_u(660), _u(575)), (_u(668), _u(690))], fill=(170, 215, 255, 200), width=int(_u(16)))
+        d.polygon([(_u(668), _u(670)), (_u(640), _u(735)), (_u(696), _u(735))], fill=(140, 200, 255, 245))
+        d.ellipse([_u(v) for v in (638, 706, 698, 766)], fill=(140, 200, 255, 245))
+        d.ellipse([_u(v) for v in (650, 722, 664, 740)], fill=(255, 255, 255, 240))
+    if expr == "nervous":  # sweat drop at the temple
+        d = ImageDraw.Draw(img)
+        d.polygon([(_u(905), _u(250)), (_u(878), _u(322)), (_u(932), _u(322))], fill=(130, 200, 255, 235))
+        d.ellipse([_u(v) for v in (876, 296, 934, 354)], fill=(130, 200, 255, 235))
+        d.ellipse([_u(v) for v in (888, 312, 902, 330)], fill=(255, 255, 255, 235))
+    return img
+
+
+_atlases = {}
+
+
+def atlas(look, exprs=None, cell=CELL):
+    """PNG with one column per expression and one row per state; returns (path, expressions)."""
+    global S
+    exprs = list(exprs or EXPRESSIONS)
+    S = cell * SS
+    key = (repr(sorted(look.items(), key=lambda kv: kv[0])), tuple(exprs), cell)
+    if key not in _atlases:   # kept on disk between runs (drawing one cast takes ~20 s); the file name covers this code too
+        code = open(os.path.abspath(__file__), "rb").read()
+        tag = hashlib.sha1(repr(key).encode() + code).hexdigest()[:16]
+        out = os.path.join(tempfile.gettempdir(), f"brickhollow_face_{tag}.png")
+        if not os.path.exists(out):
+            sheet = Image.new("RGBA", (cell * len(exprs), cell * len(STATES)))
+            for i, e in enumerate(exprs):
+                for j, st in enumerate(STATES):
+                    sheet.paste(draw(look, e, st).resize((cell, cell), Image.LANCZOS), (i * cell, j * cell))
+            tmp = f"{out}.{os.getpid()}.png"
+            sheet.save(tmp, compress_level=1)
+            os.replace(tmp, out)
+        _atlases[key] = out
+    return _atlases[key], exprs
 
 
 if __name__ == "__main__":
+    import shutil
     import sys
-    out = sys.argv[1] if len(sys.argv) > 1 else "/tmp/faces"
-    os.makedirs(out, exist_ok=True)
-    sheet = Image.new("RGBA", (S * 8, S * 2), (255, 205, 160, 255))
-    for i, e in enumerate(EXPRESSIONS):
-        for j, o in enumerate((False, True)):
-            p = draw(e, o, os.path.join(out, f"{e}_{int(o)}.png"))
-            im = Image.open(p)
-            sheet.alpha_composite(im, (i * S, j * S))
-    sheet.convert("RGB").resize((S * 4, S)).save(os.path.join(out, "sheet.jpg"))
+    look = {"skin": (0.86, 0.52, 0.33), "eyes": (0.12, 0.3, 0.1), "brow": (0.16, 0.07, 0.03), "bandaid": True}
+    p, _ = atlas(look, cell=256)
+    im = Image.open(p)
+    bg = Image.new("RGBA", im.size, _rgb(look["skin"]) + (255,))
+    bg.alpha_composite(im)
+    bg.convert("RGB").save(sys.argv[1] if len(sys.argv) > 1 else "/tmp/faces.jpg")

@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import characters  # noqa: E402
 import episode  # noqa: E402
 import faces  # noqa: E402
+import figure  # noqa: E402
 import sets  # noqa: E402
 
 FACING = {"front": 0, "left": -40, "right": 40, "full_left": -90, "full_right": 90, "away": 180,
@@ -33,117 +34,188 @@ def key(obj, path, value, frame):
     obj.keyframe_insert(data_path=path, frame=frame)
 
 
-def pose(parts, f, t, action, phase, speaking, emotion=None):
-    """Key the body pose for frame f; t = seconds since the shot started."""
+REST = {"lift": 0.0, "lean": (0, 0, 0), "head": (0, 0, 0), "legL": (0, 0.02, 0), "legR": (0, -0.02, 0), "kneeL": (0, 0, 0),
+        "kneeR": (0, 0, 0), "armL": (0, 0.07, 0), "armR": (0, -0.07, 0), "elbowL": (-0.14, 0, 0), "elbowR": (-0.14, 0, 0)}
+SEAT = 1.2   # default height of a seat (set "seat" on the actor for other furniture)
+
+
+def both(p, part, x=0.0, out=0.0, turn=0.0):
+    """Mirror a joint on both sides: x = forward/bend, out = away from the body, turn = inwards."""
+    p[part + "L"], p[part + "R"] = (x, out, turn), (x, -out, -turn)
+
+
+def pose(t, action, phase=0.0, speaking=False, gait=None, seat=SEAT, height=1.0):
+    """Body pose at t seconds into the shot; gait = walking cycles covered so far (None = walking on the spot)."""
+    acts, real = set(action.split("+")), t
+    if "freeze" in acts:   # a statue: the pose stops in the middle of the movement, no breathing
+        t, speaking = 0.4, False
     w = t * 2 * math.pi
-    bob = 0.03 * math.sin(w * 0.8 + phase)
-    lift = 0.0
-    lean = (0, 0, 0)
-    armL = (0, 0.05 + 0.03 * math.sin(w * 0.8 + phase), 0)
-    armR = (0, -0.05 - 0.03 * math.sin(w * 0.8 + phase), 0)
-    legL = legR = (0, 0, 0)
-    head = (0, 0, 0.06 * math.sin(w * 0.3 + phase))
-    mouth = 1.0
-    acts = set(action.split("+"))
-    if "sit" in acts or "type" in acts:
-        legL = legR = (-1.57, 0, 0)
-        lift = -0.35
-        bob = 0.01 * math.sin(w * 0.8 + phase)
-    if "walk" in acts:
-        s = 0.55 * math.sin(w * 1.6 + phase)
-        legL, legR, armL, armR = (s, 0, 0), (-s, 0, 0), (-s, 0, 0), (s, 0, 0)
-        bob = 0.08 * abs(math.sin(w * 1.6 + phase))
-    if "run" in acts:
-        s = 0.9 * math.sin(w * 2.6)
-        legL, legR, armL, armR = (s, 0, 0), (-s, 0, 0), (-s, 0, 0), (s, 0, 0)
-        bob = 0.2 * abs(math.sin(w * 2.6))
-    if acts & {"phone", "text", "phone_shock"}:
-        armR = (-1.35, 0, -0.35)
-        head = (0.3, 0, 0)
+    p = dict(REST)
+    breath = math.sin(w * 0.28 + phase)
+    p["head"] = (0.02 * breath, 0.02 * math.sin(w * 0.13 + phase), 0.07 * math.sin(w * 0.17 + phase))
+    p["lean"] = (0.008 * breath, 0.012 * math.sin(w * 0.11 + phase), 0)
+    p["armL"], p["armR"] = (0.03 * breath, 0.08 + 0.015 * breath, 0), (0.03 * breath, -0.08 - 0.015 * breath, 0)
+    sitting = bool(acts & {"sit", "type"})
+    if sitting:
+        p["lift"] = seat / height + 0.36 - 2.0
+        both(p, "leg", -1.5, 0.04)
+        dangle = max(0.0, seat - 0.75) * 0.1
+        p["kneeL"], p["kneeR"] = (1.42 + dangle * math.sin(w * 0.35 + phase), 0, 0), (1.36 - dangle * math.sin(w * 0.35 + phase), 0, 0)
+        both(p, "arm", -0.42, 0.05)
+        both(p, "elbow", -0.75, 0, 0.3)
+    if acts & {"walk", "run"} and not sitting:
+        run = "run" in acts
+        g = (gait if gait is not None else t * (2.1 if run else 1.25)) * 2 * math.pi + phase
+        amp = 0.85 if run else 0.5
+        s = amp * math.sin(g)
+        p["legL"], p["legR"] = (s, 0.02, 0), (-s, -0.02, 0)
+        bend = 1.25 if run else 0.75
+        p["kneeL"], p["kneeR"] = (0.1 + bend * max(0, -math.cos(g)), 0, 0), (0.1 + bend * max(0, math.cos(g)), 0, 0)
+        p["armL"], p["armR"] = (-s * 0.85, 0.09, 0), (s * 0.85, -0.09, 0)
+        e = -1.35 if run else -0.35
+        p["elbowL"], p["elbowR"] = (e - 0.25 * max(0, s), 0, 0), (e - 0.25 * max(0, -s), 0, 0)
+        p["lift"] = 1.9 * (math.cos(s) - 1) * 0.55 + (0.16 * abs(math.cos(g)) if run else 0)
+        p["lean"] = (0.2 if run else 0.045, 0, 0.05 * math.sin(g))
+        p["head"] = (-0.1 if run else 0, 0, -0.05 * math.sin(g))
+    talkfree = acts <= {"idle", "talk", "sit", "sad", "nervous", "smirk", "look_up", "look_down"}
+    if "phone" in acts or "text" in acts or "phone_shock" in acts:
+        tap = 0.05 * math.sin(w * 3.1) if "text" in acts else 0.0
+        p["armR"], p["elbowR"] = (-0.5, -0.02, -0.12), (-1.62, 0.18, 1.45)
+        p["head"] = (0.27, 0, -0.10 + 0.02 * breath)
         if "text" in acts:
-            armR = (-1.35 + 0.04 * math.sin(w * 4), 0, -0.35)
-            armL = (-1.25, 0, 0.35)
+            p["armL"], p["elbowL"] = (-0.55 + tap, 0.0, 0.3), (-1.55 + tap, -0.42, -1.1)
+        if "phone_shock" in acts:
+            k = min(1.0, t / 0.2)
+            p["head"] = (0.27 - 0.15 * k, 0, -0.08)
+            p["lean"] = (-0.07 * k, 0, 0)
+            p["armL"], p["elbowL"] = (-0.75 * k, 0.15, 0.2), (-2.1 * k, -0.2, 0)
     if "show_phone" in acts:
-        armR = (-1.57, 0, 0)
-    if "phone_shock" in acts:
-        head = (-0.15, 0, 0)
-        bob += 0.12 * math.sin(min(t / 0.35, 1) * math.pi)
-        mouth = 3.0
+        p["armR"], p["elbowR"] = (-1.15, -0.05, 0.05), (-1.5, 0, -1.5)
     if "type" in acts:
-        armL, armR = (-1.3 + 0.05 * math.sin(w * 5), 0, 0.15), (-1.3 + 0.05 * math.sin(w * 5 + 1), 0, -0.15)
-        head = (0.25, 0, 0)
+        for s, q in (("L", 1), ("R", -1)):
+            p["arm" + s] = (-0.55, 0.05 * q, 0.1 * q)
+            p["elbow" + s] = (-1.0 + 0.05 * math.sin(w * 3 + q), 0, -1.5 * q)
+        p["head"] = (0.16, 0, 0)
     if "point" in acts:
-        armR = (-1.57, 0, 0)
+        p["armR"], p["elbowR"] = (-1.42, -0.05, 0), (-0.12, 0, 0)
     if "angry" in acts:
-        armR = (-1.45 + 0.15 * math.sin(w * 1.5), 0, 0)
-        lean = (-0.08, 0, 0)
-        head = (-0.05, 0, 0.05 * math.sin(w * 2))
+        p["armR"], p["elbowR"] = (-1.05 + 0.1 * math.sin(w * 1.5), -0.1, 0), (-0.6 - 0.2 * math.sin(w * 1.5), 0, 0)
+        p["armL"], p["elbowL"] = (0.1, 0.28, 0), (-0.5, 0, 0)
+        p["lean"], p["head"] = (0.09, 0, 0), (0.03, 0, 0.05 * math.sin(w * 1.1))
     if "cross" in acts:
-        armL, armR = (-1.2, 0, -0.9), (-1.2, 0, 0.9)
+        p["armL"], p["elbowL"] = (-0.62, 0.10, 0.1), (-1.25, -1.25, 0)
+        p["armR"], p["elbowR"] = (-0.82, -0.10, -0.1), (-1.25, 1.25, 0)
     if "shrug" in acts:
-        k = abs(math.sin(min(t / 0.6, 1) * math.pi))
-        armL, armR = (-0.6 * k, 0.6 * k, 0), (-0.6 * k, -0.6 * k, 0)
-        head = (0, 0.25 * k, 0)
+        k = math.sin(min(t / 0.9, 1) * math.pi) ** 0.6 if t < 0.9 else 0.0
+        both(p, "arm", -0.25 * k, 0.08 + 0.3 * k)
+        p["elbowL"], p["elbowR"] = (-0.14 - 1.25 * k, 0.5 * k, -1.4 * k), (-0.14 - 1.25 * k, -0.5 * k, 1.4 * k)
+        p["head"] = (0, 0.16 * k, 0)
     if "whisper" in acts:
-        lean = (0, -0.18, 0)
-        head = (0.1, -0.2, 0)
-        armR = (-2.3, 0, -0.6)
+        p["lean"], p["head"] = (0.1, -0.05, 0), (0.05, -0.08, 0.05)
+        p["armR"], p["elbowR"] = (-1.2, -0.12, -0.12), (-2.0, 0.42, 0.2)
     if "lean" in acts:
-        lean = (-0.12, 0, 0)
+        p["lean"] = (0.14, 0, 0)
     if "nervous" in acts:
-        head = (0.05, 0, 0.35 * math.sin(w * 0.9 + phase))
-        armL, armR = (-0.4, 0, -0.5), (-0.4, 0, 0.5)
+        p["head"] = (0.06, 0, 0.24 * math.sin(w * 0.55 + phase))
+        p["armL"], p["elbowL"] = (-0.55, 0.05, 0.2), (-1.35 + 0.05 * math.sin(w * 1.8), -0.75, 0)
+        p["armR"], p["elbowR"] = (-0.55, -0.05, -0.2), (-1.35 - 0.05 * math.sin(w * 1.8), 0.75, 0)
     if "shock" in acts:
-        k = min(1.0, t / 0.25)
-        armL, armR = (0, 2.2 * k, 0), (0, -2.2 * k, 0)
-        bob = 0.35 * math.sin(min(t / 0.4, 1) * math.pi)
-        head = (-0.25 * k, 0, 0)
-        mouth = 3.0
+        k = min(1.0, t / 0.22)
+        k = k * k * (3 - 2 * k)
+        both(p, "arm", -0.55 * k, 0.45 * k)
+        p["elbowL"], p["elbowR"] = (-2.0 * k, 0, -0.6 * k), (-2.0 * k, 0, 0.6 * k)
+        p["head"], p["lean"] = (-0.14 * k, 0, 0.02 * math.sin(w * 6)), (-0.10 * k, 0, 0)
+        if not sitting:
+            p["lift"] = 0.22 * math.sin(min(t / 0.35, 1) * math.pi)
     if "sad" in acts:
-        head = (0.35, 0, 0)
-        armL, armR = (0, 0.02, 0), (0, -0.02, 0)
-        bob = -0.05
-        mouth = 0.6
+        p["head"], p["lean"] = (0.3, 0.05, 0), (0.09, 0, 0)
     if "laugh" in acts:
-        bob = 0.08 * abs(math.sin(w * 3))
-        head = (-0.3 + 0.08 * math.sin(w * 3), 0, 0)
-        mouth = 3.0
+        h = abs(math.sin(w * 1.9))
+        p["head"], p["lean"] = (-0.2 + 0.08 * h, 0, 0), (-0.05 + 0.04 * h, 0, 0)
+        p["armL"], p["elbowL"] = (-0.45, 0.02, 0.2), (-1.5, -0.85, 0)
+        p["armR"], p["elbowR"] = (-0.45, -0.02, -0.2), (-1.4, 0.85, 0)
+        if not sitting:
+            p["lift"] = 0.03 * h
     if "smirk" in acts:
-        head = (-0.08, 0.12, 0.1)
-        mouth = 0.7
+        p["head"] = (-0.04, 0.09, 0.08)
     if "think" in acts:
-        armR = (-2.2, 0, -0.4)
-        head = (0, 0.15, 0.2)
+        p["armL"], p["elbowL"] = (-0.5, 0.02, 0.2), (-1.5, -0.9, 0)
+        p["armR"], p["elbowR"] = (-0.85, -0.02, -0.2), (-2.05, 0.28, 0.3)
+        p["head"] = (0.04, 0.1, 0.14)
     if "wave" in acts:
-        armR = (0, -2.6, 0.4 * math.sin(w * 2.0))
+        p["armR"], p["elbowR"] = (-0.2, -1.0, 0), (-0.2, 0, 1.5, -1.85 - 0.32 * math.sin(w * 1.5))
+    if "dance" in acts:   # bounces from foot to foot, arms up in turns
+        g = w * 1.05 + phase
+        s, c = math.sin(g), math.cos(g)
+        p["lift"] = 0.10 * abs(s) - 0.06
+        p["lean"] = (0.03, 0.07 * s, 0.12 * s)
+        p["head"] = (0.05 * abs(c), -0.08 * s, 0.05 * s)
+        p["armL"], p["elbowL"] = (-0.75 - 0.45 * s, 0.75, 0), (-1.45 + 0.25 * c, -0.25, -0.5)
+        p["armR"], p["elbowR"] = (-0.75 + 0.45 * s, -0.75, 0), (-1.45 - 0.25 * c, 0.25, 0.5)
+        p["legL"], p["kneeL"] = (-0.38 * max(0, s), 0.06, 0), (0.75 * max(0, s), 0, 0)
+        p["legR"], p["kneeR"] = (-0.38 * max(0, -s), -0.06, 0), (0.75 * max(0, -s), 0, 0)
+    if "clap" in acts:
+        c = max(0.0, math.sin(w * 1.9 + phase))
+        p["armL"], p["elbowL"] = (-0.72, 0.12 * c, 0.1), (-1.25, -0.62 + 0.45 * c, -1.2)
+        p["armR"], p["elbowR"] = (-0.72, -0.12 * c, -0.1), (-1.25, 0.62 - 0.45 * c, 1.2)
+        p["head"] = (0.04 * c, 0, 0.05 * math.sin(w * 0.4 + phase))
+    if "eat" in acts:   # right hand to the mouth and back
+        k = 0.5 + 0.5 * math.sin(w * 0.8 + phase)
+        p["armR"], p["elbowR"] = (-0.75 - 0.35 * k, -0.04, -0.12), (-1.55 - 0.55 * k, 0.42 * k + 0.1, 0.3)
+        p["head"] = (0.10 * k, 0, 0)
+    if "hold" in acts:   # carries something in front of the belly with both hands (prop)
+        p["armL"], p["elbowL"] = (-0.45, 0.04, 0.12), (-1.15, -0.12, -0.2)
+        p["armR"], p["elbowR"] = (-0.45, -0.04, -0.12), (-1.15, 0.12, 0.2)
+    if "reach" in acts:   # hand forward at chest height: door handle, button, shelf
+        p["armR"], p["elbowR"] = (-1.05, 0, 0), (-0.45, 0, 0)
+        p["lean"] = (0.06, 0, 0)
     if "look_down" in acts:
-        head = (0.45, 0, 0)
+        p["head"] = (0.36, 0, 0)
     if "look_up" in acts:
-        head = (-0.25, 0, 0)
+        p["head"] = (-0.3, 0, 0)
+    if speaking and talkfree:   # talks with the hands
+        g1, g2 = math.sin(w * 0.55 + phase), math.sin(w * 0.83 + phase * 2)
+        p["armR"], p["elbowR"] = (-0.32 - 0.12 * g1, -0.12, -0.05), (-1.15 - 0.3 * g2, -0.12, 0.8)
+        if g1 > 0:
+            p["armL"], p["elbowL"] = (-0.3 * g1, 0.12, 0), (-0.14 - 1.0 * g1, 0.1, -0.7 * g1)
+        h = p["head"]
+        p["head"] = (h[0] + 0.05 * math.sin(w * 0.9), h[1] + 0.04 * g2, h[2] + 0.06 * g1)
+    if "tremble" in acts:   # tries to hold still and cannot
+        for j, q in (("elbowL", 1), ("elbowR", 1.3)):
+            e = p[j]
+            p[j] = (e[0] + 0.045 * math.sin(real * 58 * q), e[1] + 0.03 * math.sin(real * 47 * q)) + tuple(e[2:])
+        p["head"] = (p["head"][0], p["head"][1] + 0.012 * math.sin(real * 51), p["head"][2])
+    return p
+
+
+def mix_pose(a, b, k):
+    return {j: (a[j] + (b[j] - a[j]) * k if j == "lift" else tuple(x + (y - x) * k for x, y in zip(tuple(a[j]) + (0,), tuple(b[j]) + (0,) * (4 - len(b[j]))))[:max(3, len(b[j]))]) for j in b}
+
+
+def key_pose(parts, f, p):
+    key(parts["body"], "location", (0, 0, p["lift"]), f)
+    key(parts["body"], "rotation_euler", p["lean"], f)
+    for j in ("head", "armL", "armR", "legL", "legR", "kneeL", "kneeR"):
+        key(parts[j], "rotation_euler", p[j], f)
+    for s in "LR":   # elbow = (bend, swing of the bent forearm, twist of the hand[, sideways bend])
+        bend, swing, twist, side = (tuple(p["elbow" + s]) + (0,))[:4]
+        key(parts["elbow" + s], "rotation_euler", (bend, side, -swing), f)
+        key(parts["twist" + s], "rotation_euler", (0, 0, twist), f)
+
+
+def mouth_state(t, expr, speaking, phase):
+    """Mouth shape / blink at time t."""
     if speaking:
-        mouth = max(mouth, 1.0 + 2.4 * abs(math.sin(w * 2.4 + phase)) * (0.55 + 0.45 * math.sin(w * 0.7)))
-        if acts <= {"idle", "talk"}:
-            armR = (-0.5 - 0.25 * math.sin(w * 0.9), -0.15, 0)
-            head = (0.05 * math.sin(w * 1.1), 0, 0.1 * math.sin(w * 0.5))
-    key(parts["body"], "location", (0, 0, bob + lift), f)
-    key(parts["body"], "rotation_euler", lean, f)
-    key(parts["armL"], "rotation_euler", armL, f)
-    key(parts["armR"], "rotation_euler", armR, f)
-    key(parts["legL"], "rotation_euler", legL, f)
-    key(parts["legR"], "rotation_euler", legR, f)
-    key(parts["head"], "rotation_euler", head, f)
-    key(parts["mouth"], "scale", (1, 1, mouth), f)
-    if parts.get("faces"):
-        expr = faces.face_for(acts, emotion)
-        open_ = speaking and mouth > 1.8 or expr in ("shock", "laugh")
-        if (expr, open_) not in parts["faces"]:
-            open_ = False
-        for k, o in parts["faces"].items():
-            v = 1.0 if k == (expr, open_) else 0.0
-            key(o, "scale", (v, v, v), f)
-    on = 1.0 if acts & PHONE_ACTIONS else 0.0
-    for p in parts["phone"]:
-        key(p, "scale", (on, on, on), f)
+        v = math.sin(t * 27 + phase) + 0.6 * math.sin(t * 17.3 + 1.7)
+        return "open" if v > 0.75 else "half" if v > -0.5 else "closed"
+    if expr != "shock" and (t + phase) % 3.4 < 0.13:
+        return "blink"
+    return "closed"
+
+
+def key_face(parts, f, expr, state):
+    parts["face"]["face"] = figure.face_cell(parts["exprs"], expr, state)
+    parts["face"].keyframe_insert('["face"]', frame=f)
 
 
 def all_fcurves(action):
@@ -175,7 +247,7 @@ def setup_render(out, fps):
     s.cycles.max_bounces = 3
     s.cycles.diffuse_bounces = 2
     s.cycles.glossy_bounces = 1
-    s.cycles.transparent_max_bounces = 2
+    s.cycles.transparent_max_bounces = 6
     s.render.use_persistent_data = True
     s.render.resolution_x = 720
     s.render.resolution_y = 1280
@@ -199,12 +271,14 @@ def setup_render(out, fps):
 def head_pos(actors, who, ox, end=False):
     a = actors.get(who, {})
     x = a.get("to", a.get("x", 0)) if end else a.get("x", 0)
-    return (x + ox, a.get("y", 0.0), a.get("z", 0.0) + 4.6 - (0.35 if "sit" in a.get("action", "") else 0))
+    return (x + ox, a.get("y", 0.0), a.get("z", 0.0) + 4.7 * characters.CHARACTERS.get(who, {}).get("height", 1.0)
+            + (a.get("seat", SEAT) - 1.64 if {"sit", "type"} & set(a.get("action", "").split("+")) else 0))
 
 
-def camera_path(spec, actors, ox):
+def camera_path(spec, actors, ox, path=None):
     """Return [(t_fraction, cam_location, aim_point, lens)] for one shot."""
-    xs = [a.get("x", 0) for a in actors.values()] or [0]
+    # "extra": true = side figure that is in the picture but does not pull the camera towards it
+    xs = [a.get("x", 0) for a in actors.values() if not a.get("extra")] or [0]
     cx = sum(xs) / len(xs) + ox
     dramatic = spec.endswith("!")
     spec = spec.rstrip("!")
@@ -222,6 +296,8 @@ def camera_path(spec, actors, ox):
         if dramatic:
             return [(0, start, aim, lens), (0.6, end, aim, lens * 1.35), (1, end, aim, lens * 1.4)]
         return [(0, start, aim, lens), (1, end, aim, lens)]
+    if kind == "path":  # own camera move: "path": [[time 0..1, [x, y, z], [aim x, y, z], lens], ...]
+        return [(k[0], (k[1][0] + ox,) + tuple(k[1][1:]), (k[2][0] + ox,) + tuple(k[2][1:]), k[3] if len(k) > 3 else 32) for k in path]
     if kind == "orbit":  # slow cinematic arc around a character
         hx, hy, hz = head_pos(actors, arg, ox)
         pts = []
@@ -237,7 +313,7 @@ def camera_path(spec, actors, ox):
         return [(0, (cx, -150, 118), (cx, 50, 0), 22), (1, (cx, -158, 124), (cx, 50, 0), 22)]
     if kind == "establish":  # opening shot: the whole town from far away, slowly flying in toward the scene
         return [(0, (cx, -70, 58), (cx, 40, 0), 24), (0.55, (cx, -52, 36), (cx, 25, 1), 25),
-                (1, (cx, -36, 18), (cx, 6, 3), 27)]
+                (1, (cx, -32, 15), (cx, 10, 7), 27)]
     if kind == "drone":  # establishing shot: flies in from high above the set
         return [(0, (cx, -34, 24), (cx, 6, 3), 26), (1, (cx, -21, 9), (cx, 2, 3.6), 28)]
     if kind == "dolly":  # sideways tracking shot along the scene; follows the walkers when someone walks ("to")
@@ -291,8 +367,8 @@ def camera_path(spec, actors, ox):
     if kind == "hall":  # long corridor view
         return [(0, (cx, -15, 5.4), (cx, 10, 3.8), 30), (1, (cx, -13.5, 5.2), (cx, 10, 3.8), 30)]
     if kind == "two":
-        return [(0, (cx, -12.5, 4.6), (cx, 0, 3.6), 35), (1, (cx, -11.6, 4.6), (cx, 0, 3.6), 35)]
-    return [(0, (cx, -19, 5.2), (cx, 0, 3.6), 30), (1, (cx, -17.5, 5.0), (cx, 0, 3.6), 30)]  # wide
+        return [(0, (cx, -12.5, 4.7), (cx, 0, 4.3), 35), (1, (cx, -11.6, 4.7), (cx, 0, 4.3), 35)]
+    return [(0, (cx, -17, 5.0), (cx, 0, 4.9), 30), (1, (cx, -15.5, 4.9), (cx, 0, 4.8), 30)]  # wide
 
 
 def main():
@@ -322,8 +398,17 @@ def main():
         used.setdefault(nm, set()).add(sets.shot_time(nm, sh.get("time"), ep_time))
     sets.build(used, ep_time, seed=ep.get("seed", ep.get("id", "")))
     sky = sets.setup_sky()
+    sets.check_places(timing["shots"], all_shots, default_set, SEAT, fps)
     cast = sorted({n for s in all_shots for n in s["actors"]})
-    parts = {n: characters.build(n) for n in cast}
+    looks = {n: {"neutral"} for n in cast}   # only draw the expressions this episode uses
+    for ln in ep["lines"]:
+        for sh in ln["shots"]:
+            for n, a in sh["actors"].items():
+                looks[n].add(faces.face_for(set(a.get("action", "idle").split("+")),
+                                            a.get("emotion") or (ln.get("emotion") if ln.get("speaker") == n else None)))
+    parts = {n: characters.build(n, sorted(looks[n])) for n in cast}
+    figure_lights = sets.figure_lights([m for p in list(parts.values()) + [c[0] for c in sets.CROWD] for m in p["meshes"]])
+    hands = {(n, a["holds"]): sets.held(n, parts[n], a["holds"]) for sh in all_shots for n, a in sh["actors"].items() if a.get("holds")}
     prop_names = sorted({n for s in all_shots for n in s["props"]})
     props = {n: sets.build_prop(n.split("#")[0]) for n in prop_names}
 
@@ -343,7 +428,8 @@ def main():
     tc.up_axis = "UP_Y"
 
     total = 0
-    prev_set = None
+    prev_set, prev_actors = None, {}
+    last_pose = {}
     for s, shot in zip(timing["shots"], all_shots):
         f0 = int(round(s["start"] * fps)) + 1
         f1 = int(round(s["end"] * fps)) + 1
@@ -355,10 +441,12 @@ def main():
         actors = shot["actors"]
         if set_name in sets.OUTDOOR or f0 == 1:
             sets.key_look(sky, sets.shot_time(set_name, shot.get("time"), ep_time), f0)
+        sets.key_figure_lights(figure_lights, set_name, sets.shot_time(set_name, shot.get("time"), ep_time), f0)
         for n in cast:
             p = parts[n]
             a = actors.get(n)
             if a is None:
+                last_pose.pop(n, None)
                 key(p["root"], "location", (0, 0, -200), f0)
                 continue
             x0, x1, y = a.get("x", 0.0) + ox, a.get("to", a.get("x", 0.0)) + ox, a.get("y", 0.0)
@@ -368,16 +456,45 @@ def main():
                 face = math.radians(90 if x1 > x0 else -90)
             shadow = a.get("shadow", n not in ep.get("no_shadow", []))
             for m in p["meshes"]:
-                key(m, "visible_shadow", shadow, f0)
+                if m is not p["face"]:
+                    key(m, "visible_shadow", shadow, f0)
             phase = (sum(map(ord, n)) % 100) / 10
             speech_end = int(round(line["speech_end"] * fps)) + 1
+            action = a.get("action", "idle")
+            acts = set(action.split("+"))
+            says = line["speaker"] == n
+            emo = a.get("emotion") or (ep_line.get("emotion") if says else None)
+            expr = faces.face_for(acts, emo)
+            z, dist, h = a.get("z", 0.0), abs(x1 - x0), p["height"]
+            y1 = a.get("to_y", y)
+            if acts & {"walk", "run"} and y1 != y:   # walking in depth: turn into the direction of travel
+                face = math.atan2(x1 - x0, -(y1 - y))
+                dist = math.hypot(x1 - x0, y1 - y)
+            stride = (5.6 if "run" in acts else 3.6) * h
+            # pose at the end of the previous shot (same place): the body moves over instead of snapping
+            old = last_pose.get(n) if prev_set == set_name and not shot.get("cut") else None
+            on = 1.0 if acts & PHONE_ACTIONS else 0.0
+            for q in p["phone"]:
+                key(q, "scale", (on, on, on), f0)
+            for (who, what), ob in hands.items():
+                if who == n:
+                    key(ob, "scale", (1, 1, 1) if a.get("holds") == what else (0, 0, 0), f0)
             for f in range(f0, f1):
-                k = min(1.0, (f - f0) / max(1, (f1 - f0) * 0.85))
-                key(p["root"], "location", (x0 + (x1 - x0) * k, y, a.get("z", 0.0)), f)  # z: on a roof, tower, stage
+                t = (f - f0) / fps
+                k = min(1.0, (f - f0) / max(1, f1 - f0))
+                if dist and not acts & {"walk", "run"}:
+                    k = k * k * (3 - 2 * k)
+                key(p["root"], "location", (x0 + (x1 - x0) * k, y + (y1 - y) * k, z), f)  # z: on a roof, tower, stage
                 key(p["root"], "rotation_euler", (0, 0, face), f)
-                pose(p, f, (f - f0) / fps, a.get("action", "idle"), phase,
-                     speaking=(line["speaker"] == n and f < speech_end),
-                     emotion=a.get("emotion") or (ep_line.get("emotion") if line["speaker"] == n else None))
+                talking = says and f < speech_end
+                ps = pose(t, action, phase, talking, gait=dist * k / stride if dist else None,
+                          seat=a.get("seat", SEAT) , height=h)
+                if old and t < 0.35:
+                    m = t / 0.35
+                    ps = mix_pose(old, ps, m * m * (3 - 2 * m))
+                key_pose(p, f, ps)
+                key_face(p, f, expr, "closed" if "freeze" in acts else mouth_state(t, expr, talking, phase))
+            last_pose[n] = ps
         for n, root in props.items():
             pr = shot["props"].get(n)
             if pr is None:
@@ -386,7 +503,9 @@ def main():
             key(root, "location", (pr.get("x", 0) + ox, pr.get("y", 0), pr.get("z", 0)), f0)
             key(root, "rotation_euler", (0, 0, math.radians(pr.get("face", 0))), f0)
 
-        path = camera_path(shot.get("camera", "wide"), actors, ox)
+        if shot.get("camera") == "path" and not shot.get("path"):
+            raise SystemExit(f"line {s['line'] + 1}: camera 'path' needs a \"path\" list")
+        path = camera_path(shot.get("camera", "wide"), actors, ox, shot.get("path"))
         half = sets.ROOM_HALF_WIDTH.get(shot.get("set", default_set))
         if half:
             path = [(fr, (min(max(loc[0], ox - half), ox + half),) + tuple(loc[1:]), aim, lens)
@@ -407,7 +526,13 @@ def main():
         glide = 0
         if prev_set == set_name and kind not in ("whip", "establish", "corner") and not shot.get("cut"):
             glide = min(int(0.45 * fps), max(0, (f1 - f0) // 3))
-        prev_set = set_name
+        def stands(d, end):
+            return {q: (round(v.get("to" if end else "x", v.get("x", 0)), 1), round(v.get("to_y" if end else "y", v.get("y", 0)), 1))
+                    for q, v in d.items()}
+        before, now = stands(prev_actors, True), stands(actors, False)
+        if any(before[q] != now[q] for q in before.keys() & now.keys()) or before.keys() - now.keys():
+            glide = 0   # somebody stands elsewhere: a clean cut instead of a figure jumping during a camera move
+        prev_set, prev_actors = set_name, actors
         for frac, loc, aim, lens in path:
             f = f0 + int(round(frac * (f1 - 1 - f0)))
             if frac == 0 and glide:
@@ -419,7 +544,7 @@ def main():
 
     tl = timing["lines"]
     sets.animate(lambda i: tl[i]["start"], lambda i: tl[i].get("end", tl[i]["start"] + 2), fps, total)
-    sets.animate_crowd(fps, total)
+    sets.animate_crowd(fps, total, lambda i: tl[i]["start"], lambda i: tl[i].get("end", tl[i]["start"] + 2))
     for o in sets.ANIM:
         for ob in o[1]:
             set_interp(ob, "CONSTANT")
@@ -427,8 +552,12 @@ def main():
         set_interp(parts[n]["root"], "CONSTANT")
         for m in parts[n]["meshes"]:
             set_interp(m, "CONSTANT")
+    for ob in list(hands.values()) + [q for p in parts.values() for q in p["phone"]]:
+        set_interp(ob, "CONSTANT")
     for root in props.values():
         set_interp(root, "CONSTANT")
+    for d, _ in figure_lights:
+        set_interp(d, "CONSTANT")
     for o in (cam, target, cam_data):
         set_interp(o, "BEZIER")  # eased camera moves instead of robotic linear ones
     for o in (sky[2], sky[2].data, bpy.context.scene.world.node_tree):

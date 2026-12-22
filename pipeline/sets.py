@@ -7,6 +7,9 @@ import bpy
 import bmesh
 from mathutils import Matrix
 
+import figure
+import props3d as P
+import characters
 from characters import _new_mesh_object, box, material
 
 
@@ -33,78 +36,65 @@ def _sun(energy, color=(1, 0.96, 0.9), rot=(math.radians(50), 0, math.radians(-3
 
 
 def _house(x, y, w, h, wall, roof, rng, **kw):
-    """Old call sites: a house centred at (x, y). Now always the detailed house with a real gable roof."""
-    _suburb_house(f"h{int(x * 10)}_{int(y)}", x, y - 2, rng, wall=wall, roof=roof, **kw)
+    """Old call sites: a house centred at (x, y)."""
+    _suburb_house("h", x, y, rng, wall=wall, roof=roof, **kw)
 
 
 def _tree(x, y, s):
-    box(f"trunk_{x}_{y}", (0.6 * s, 0.6 * s, 2.5 * s), (x, y, 1.25 * s), (0.4, 0.26, 0.13, 1))
-    box(f"leaves_{x}_{y}", (2.6 * s, 2.6 * s, 2.4 * s), (x, y, 3.3 * s), (0.22, 0.62, 0.25, 1))
+    P.tree(x, y, random.Random(int(x * 31 + y)), s)
 
 
-def _clock_tower(x, y):
-    box("tower", (3.2, 3.2, 14), (x, y, 7), (0.70, 0.55, 0.42, 1))
-    top = box("tower_top", (3.0, 3.0, 3.0), (x, y, 15.2), (0.45, 0.2, 0.18, 1))
-    top.rotation_euler = (0, 0, math.radians(45))
-    bpy.ops.mesh.primitive_cylinder_add(radius=1.1, depth=0.2, location=(x, y - 1.65, 11.5),
-                                        rotation=(math.radians(90), 0, 0))
-    face = bpy.context.active_object
-    face.data.materials.append(material((0.97, 0.95, 0.88, 1)))
-    for ang, ln in ((0, 0.8), (110, 0.55)):
-        hnd = box(f"hand{ang}", (0.08, 0.05, ln), (x, y - 1.78, 11.5 + ln / 2), (0.05, 0.05, 0.05, 1), bevel=0)
-        hnd.rotation_euler = (0, math.radians(ang), 0)
+def _clock_tower(x, y, hour=11.9, s=1.0, snow=False):
+    """The landmark of Brickhollow (also a story piece, see "clock_tower")."""
+    return P.clock_tower(x, y, s, hour, snow)
 
 
-def _town_backdrop(ox, rng, y0=32, rows=2, snow=False, night=False, lights=None, tag="bk"):
+def _town_backdrop(ox, rng, y0=32, rows=2, snow=False, night=False, lights=None, tag="bk", tower=True):
     """Rows of houses, back streets, trees and a landmark behind a set, so wide and drone shots show a
     big, detailed town instead of a few houses on empty ground (Jeremy 17.12.2026)."""
-    snow_roof = (0.93, 0.95, 1.0, 1)
-    street = (0.78, 0.8, 0.86, 1) if snow else (0.32, 0.32, 0.35, 1)
+    street = (0.70, 0.74, 0.82, 1) if snow else (0.085, 0.085, 0.095, 1)
+    pool = {}
     for r in range(rows):
-        y = y0 + r * 24
-        box(f"{tag}road{r}", (150, 6, 0.06), (ox, y - 5.5, 0.03), street, bevel=0)
-        box(f"{tag}walk{r}", (150, 1.6, 0.18), (ox, y - 1.9, 0.09), (0.8, 0.8, 0.78, 1), bevel=0)
-        crowd(ox, rng, 10, (-60, 60), (y - 2.4, y - 1.4), tag=f"{tag}cr{r}")   # people on the back streets too
-        x, n = -72 + rng.uniform(0, 6), 0
-        while x < 66:
-            slot = rng.uniform(12.5, 15.5)
-            _suburb_house(f"{tag}{r}_{n}", ox + x + slot / 2, y, rng, roof=snow_roof if snow else None, detail=False,
-                          lights=lights if (lights and rng.random() < 0.7) else None,
-                          lit=night and rng.random() < 0.6)
-            tx = ox + x + slot - rng.uniform(0.2, 1.0)
+        y = y0 + r * 40
+        box(f"{tag}road{r}", (190, 11, 0.06), (ox, y - 16, 0.03), street, bevel=0)
+        box(f"{tag}walk{r}", (190, 5.2, 0.1), (ox, y - 8.7, 0.0), (0.55, 0.55, 0.53, 1), bevel=0)
+        crowd(ox, rng, 10, (-70, 70), (y - 9.8, y - 7.6), tag=f"{tag}cr{r}", stand_y=y - 6.2)   # people on the back streets too
+        x, n = -92 + rng.uniform(0, 6), 0
+        while x < 88:
+            k = rng.randrange(7)   # seven house designs per episode for the far rows
+            if k not in pool:
+                o, w = P.house(0, 0, rng, detail=False, snow=snow, lit=night, width=rng.uniform(16, 19),
+                               lights=XMAS if lights and k % 3 else None)
+                pool[k] = (o.data, w)
+                bpy.data.objects.remove(o)
+            me, w = pool[k]
+            P.put(me, f"{tag}h{r}_{n}", (ox + x + w / 2, y, 0))
+            tx = ox + x + w + 2.0
             if snow:
-                _pine(tx, y + rng.uniform(-1, 2), rng.uniform(1.0, 1.5), (0.1, 0.33, 0.2, 1))
-            elif rng.random() < 0.7:
-                _round_tree(f"{tag}t{r}_{n}", tx, y - 1 + rng.uniform(-0.5, 1.5), rng.uniform(0.9, 1.3), rng)
-            x += slot
+                P.pine(tx, y + rng.uniform(0, 5), rng, rng.uniform(0.9, 1.4), True)
+            elif rng.random() < 0.8:
+                P.tree(tx, y + rng.uniform(0, 5), rng, rng.uniform(0.9, 1.3))
+            x += w + rng.uniform(3.4, 5.0)
             n += 1
-        for k in range(4):  # lamps along the back street
-            lx = ox + rng.uniform(-60, 60)
-            box(f"{tag}lp{r}{k}", (0.25, 0.25, 6), (lx, y - 2.8, 3), (0.12, 0.12, 0.13, 1), bevel=0)
-            hd = box(f"{tag}lh{r}{k}", (0.7, 0.7, 0.3), (lx, y - 3.0, 6.1), (0.12, 0.12, 0.13, 1), bevel=0.05)
-            if night:
-                hd.data.materials[0] = _emissive((1.0, 0.85, 0.6, 1), 8)
-        for k in range(rng.randint(1, 3)):
-            _car(f"{tag}c{r}{k}", ox + rng.uniform(-55, 55), y - 4.2, rng)
-    # the near side of town (only seen from high cameras, which all stand in front of y = -22): park trees,
-    # hedges and parked cars, so establish/far shots do not start over an empty lawn
-    for k in range(18):
-        fx, fy = ox + rng.uniform(-62, 62), rng.uniform(-48, -26)
+        for k in range(5):  # lamps along the back street
+            P.lamp(ox - 72 + k * 36 + rng.uniform(-4, 4), y - 10, on=night)
+        for k in range(rng.randint(2, 4)):
+            P.car(ox + rng.uniform(-60, 60), y - 13.2, rng)
+    # the near side of town (only seen from high cameras, which all stand in front of y = -22)
+    for k in range(16):
+        fx, fy = ox + rng.uniform(-62, 62), rng.uniform(-52, -30)
         if snow:
-            _pine(fx, fy, rng.uniform(1.0, 1.6), (0.1, 0.33, 0.2, 1))
+            P.pine(fx, fy, rng, rng.uniform(0.8, 1.2), True)
         else:
-            _round_tree(f"{tag}f{k}", fx, fy, rng.uniform(0.9, 1.4), rng)
-    for k in range(6):
-        box(f"{tag}fh{k}", (rng.uniform(4, 9), 1.2, 1.2), (ox + rng.uniform(-60, 60), rng.uniform(-46, -27), 0.6),
-            (0.9, 0.93, 1.0, 1) if snow else (0.3, 0.58, 0.27, 1), bevel=0.4)
-    box(f"{tag}fpath", (150, 4, 0.05), (ox, -36, 0.03), (0.75, 0.72, 0.66, 1) if not snow else (0.8, 0.82, 0.88, 1), bevel=0)
-    # landmark (clock tower or church) and hills on the horizon
-    ly = y0 + rows * 24 + 6
-    _clock_tower(ox + rng.choice((-1, 1)) * rng.uniform(18, 32), ly)
-    for k in range(6):
-        hc = (0.9, 0.93, 1.0, 1) if snow else rng.choice([(0.3, 0.55, 0.25, 1), (0.35, 0.6, 0.3, 1)])
-        o = _sphere(f"{tag}hill{k}", rng.uniform(25, 40), (ox - 100 + k * 40 + rng.uniform(-8, 8), ly + 60, -12), hc, segs=20)
-        o.scale = (1.6, 1.0, 0.6)
+            P.tree(fx, fy, rng, rng.uniform(0.7, 1.0))
+    box(f"{tag}fpath", (190, 5, 0.05), (ox, -40, 0.03), (0.75, 0.72, 0.66, 1) if not snow else (0.72, 0.76, 0.84, 1), bevel=0)
+    ly = y0 + rows * 40 + 4
+    if tower:
+        _clock_tower(ox + rng.choice((-1, 1)) * rng.uniform(18, 32), ly, snow=snow)
+    for k in range(6):   # hills on the horizon
+        hc = (0.80, 0.85, 0.95, 1) if snow else rng.choice([(0.07, 0.20, 0.05, 1), (0.09, 0.24, 0.06, 1)])
+        o = _sphere(f"{tag}hill{k}", rng.uniform(32, 48), (ox - 120 + k * 48 + rng.uniform(-8, 8), ly + 70, -12), hc, segs=28)
+        o.scale = (1.6, 1.0, 0.7)
         for pl in o.data.polygons:
             pl.use_smooth = True
 
@@ -122,8 +112,8 @@ def build_town(name="town", time="day", seed=7, ox=0):
     roofs = [(0.75, 0.25, 0.2, 1), (0.3, 0.35, 0.55, 1), (0.4, 0.3, 0.25, 1), (0.2, 0.2, 0.22, 1)]
     if name == "town":
         _clock_tower(ox, 16)
-        for x in (-40, -27, -14, 14, 27, 40):
-            _house(ox + x, 11, 0, 0, rng.choice(walls), rng.choice(roofs), rng, lit=night)
+        for x in (-63, -41, -19, 19, 41, 63):
+            _house(ox + x, 14, 0, 0, rng.choice(walls), rng.choice(roofs), rng, lit=night)
         for k, (x, y) in enumerate(((-21, 8), (20, 8.5), (-6, 22), (6, 23), (-33, 8), (34, 8))):
             _round_tree(f"tt{k}", ox + x, y, rng.uniform(0.9, 1.2), rng)
         for k in range(3):
@@ -142,10 +132,8 @@ def build_town(name="town", time="day", seed=7, ox=0):
 
 
 def _street_lamp(x, y, color=(1.0, 0.8, 0.5)):
-    box(f"pole{x}_{y}", (0.25, 0.25, 6), (x, y, 3), (0.15, 0.15, 0.15, 1))
-    head = box(f"lamphead{x}_{y}", (0.9, 0.9, 0.3), (x, y - 0.3, 6.1), (1, 1, 1, 1), bevel=0)
-    head.data.materials[0] = _emissive(color + (1,), 6)
-    _point(f"lamp{x}_{y}", (x, y - 0.5, 5.8), 700, color)
+    P.lamp(x, y, on=True, color=(1.0, 0.70, 0.36))
+    _point(f"lamp{x}_{y}", (x, y - 1.2, 9.2), 1500, color)
 
 
 # ---------------------------------------------------------------- props
@@ -168,19 +156,20 @@ def _root(name):
 def build_prop(name):
     """Create a prop at the origin; returns its root empty. Props face along +X."""
     root = _root(name)
+    def take(o, at=(0, 0, 0)):
+        o.parent, o.location = root, at
     if name == "bike":
-        red, black, grey = (0.8, 0.12, 0.1, 1), (0.05, 0.05, 0.05, 1), (0.6, 0.6, 0.62, 1)
-        for x in (-1.1, 1.1):
-            _cylinder(f"wheel{x}", 0.8, 0.18, (x, 0, 0.8), (math.radians(90), 0, 0), black, root)
-            _cylinder(f"hub{x}", 0.25, 0.22, (x, 0, 0.8), (math.radians(90), 0, 0), grey, root)
-        for (sx, sz, x, z, ry) in ((2.0, 0.16, 0, 1.45, 0), (1.5, 0.16, -0.55, 1.1, 40), (1.5, 0.16, 0.6, 1.1, -45)):
-            b = box(f"frame{x}", (sx, 0.14, sz), (x, 0, z), red)
-            b.rotation_euler = (0, math.radians(ry), 0)
-            b.parent = root
-        box("seat", (0.6, 0.3, 0.14), (-0.75, 0, 1.95), black).parent = root
-        box("post", (0.12, 0.12, 0.5), (-0.75, 0, 1.7), grey).parent = root
-        box("stem", (0.12, 0.12, 0.8), (0.95, 0, 1.75), grey).parent = root
-        box("bars", (0.14, 1.0, 0.12), (0.95, 0, 2.15), black).parent = root
+        take(P.bike(0, 0, (0.6, 0.04, 0.05)))
+    elif name == "donut":   # held or lying: pink glaze with sprinkles
+        g = P.Geo()
+        P.donut(g, (0, 0, 0.12), 0)
+        take(P.put(g, "donut", (0, 0, 0), 0, 1.5))
+    elif name == "cup":
+        g = P.Geo()
+        P.cup(g, (0, 0, 0), (0.6, 0.03, 0.04), 1.3)
+        take(P.put(g, "cup", (0, 0, 0)))
+    elif name == "party_hat":
+        take(P.party_hat(0, 0, 0))
     elif name == "rack":
         grey = (0.55, 0.57, 0.6, 1)
         box("rack_base", (3.6, 0.3, 0.15), (0, 0, 0.08), grey).parent = root
@@ -204,12 +193,9 @@ def build_prop(name):
         glow.data.materials[0] = _emissive((0.7, 0.85, 1.0, 1), 3)
         glow.parent = root
     elif name == "desk":
-        box("pdesk", (3.0, 1.8, 0.2), (0, 0, 2.6), (0.75, 0.6, 0.4, 1)).parent = root
-        for dx in (-1.3, 1.3):
-            box(f"pdeskleg{dx}", (0.2, 1.6, 2.5), (dx, 0, 1.25), (0.3, 0.3, 0.32, 1), bevel=0).parent = root
+        take(P.table(0, 0, size=(3.4, 2.0)))
     elif name == "chair":
-        box("pchair", (1.6, 1.4, 0.2), (0, 0, 1.6), (0.25, 0.35, 0.6, 1)).parent = root
-        box("pchairback", (1.6, 0.2, 1.6), (0, 0.7, 2.5), (0.25, 0.35, 0.6, 1)).parent = root
+        take(P.chair(0, 0))
     elif name == "scarf":  # knitted scarf held up by both ends, stripes, fringe
         yel, red = (1.0, 0.82, 0.12, 1), (0.85, 0.2, 0.15, 1)
         for k in range(7):
@@ -224,10 +210,10 @@ def build_prop(name):
 
 # ---------------------------------------------------------------- interiors
 # keep cameras inside rooms (half the usable room width)
-ROOM_HALF_WIDTH = {"hallway": 4.2, "classroom": 12.0, "bedroom": 7.0, "cafeteria": 11.5, "gym": 13.0,
+ROOM_HALF_WIDTH = {"hallway": 4.6, "classroom": 12.0, "bedroom": 9.5, "cafeteria": 11.5, "gym": 13.0,
                    "basement": 5.5, "train": 3.6}
 # indoor sets: ceiling height and front wall (y); cameras stay inside
-ROOM_CEIL = {"hallway": 10, "classroom": 11, "bedroom": 9, "cafeteria": 11, "gym": 14, "basement": 8, "train": 7.5}
+ROOM_CEIL = {"hallway": 11, "classroom": 11, "bedroom": 11, "cafeteria": 11, "gym": 14, "basement": 8, "train": 7.5}
 ROOM_FRONT = -24
 # Every set lives at its own x offset, so one episode can cut between many of them.
 SET_OFFSET = {"town": 0, "park": 150, "hallway": 300, "classroom": 600, "bedroom": 900, "rooftop": 1200,
@@ -296,32 +282,36 @@ LOCKERS = [[(0.20, 0.35, 0.65, 1), (0.65, 0.20, 0.20, 1)], [(0.15, 0.50, 0.35, 1
 
 
 def _desk(x, y, rgba=(0.75, 0.6, 0.4, 1), chair=True):
-    box(f"desk{x}_{y}", (3.0, 1.8, 0.2), (x, y, 2.6), rgba)
-    for dx in (-1.3, 1.3):
-        box(f"deskleg{x}_{y}_{dx}", (0.2, 1.6, 2.5), (x + dx, y, 1.25), (0.3, 0.3, 0.32, 1), bevel=0)
+    P.table(x, y, size=(3.6, 2.0), col=tuple(c * 0.55 for c in rgba[:3]))
     if chair:
-        box(f"chair{x}_{y}", (1.6, 1.4, 0.2), (x, y + 1.6, 1.6), (0.25, 0.35, 0.6, 1))
-        box(f"chairback{x}_{y}", (1.6, 0.2, 1.6), (x, y + 2.3, 2.5), (0.25, 0.35, 0.6, 1))
+        P.chair(x, y + 1.9)
 
 
 def build_hallway(ox, rng=None):
+    """School corridor: lockers with vents and dials, noticeboards, doors, trophy case, fountain, ceiling grid."""
     rng = rng or random.Random(0)
-    _room(ox, 12, 34, 10, rng.choice(WALLS), (0.55, 0.52, 0.48, 1))
-    colours = rng.choice(LOCKERS)
+    _room(ox, 13, 38, 11, rng.choice(WALLS), (0.42, 0.41, 0.38, 1))
+    _pattern_last_floor((0.42, 0.41, 0.38, 1), {"floor_pattern": "tiles"})
+    P.trim(ox, 13, 38, 11, side_only=True)
+    cols = [c[:3] for c in rng.choice([[(0.03, 0.12, 0.42), (0.45, 0.04, 0.05)], [(0.03, 0.24, 0.14), (0.62, 0.36, 0.03)],
+                                       [(0.14, 0.05, 0.30), (0.05, 0.05, 0.06)]])]
     for sx in (-1, 1):
-        for i, y in enumerate(range(-6, 34, 2)):
-            c = colours[(i // 6) % 2]
-            box(f"locker{sx}_{y}", (1.0, 1.9, 6.0), (ox + sx * 5.45, y, 3.0), c, bevel=0.03)
-            box(f"vent{sx}_{y}", (0.05, 1.0, 0.3), (ox + sx * 4.93, y, 5.3), (0.1, 0.1, 0.12, 1), bevel=0)
-            box(f"handle{sx}_{y}", (0.08, 0.15, 0.5), (ox + sx * 4.92, y + 0.6, 3.2), (0.8, 0.8, 0.8, 1), bevel=0)
-    for y in (2, 12, 22):
-        box(f"poster{y}", (0.05, 2.0, 1.4), (ox - 5.93, y + 1, 7.6), (0.95, 0.75, 0.2, 1), bevel=0)
-    for y in range(-14, 34, 7):
-        lamp = box(f"lamp{y}", (3.0, 0.8, 0.1), (ox, y, 9.95), (1, 1, 1, 1), bevel=0)
-        lamp.data.materials[0] = _emissive((1, 0.97, 0.9, 1), 6)
+        for a, b in ((-12, 5), (10, 22), (27, 37)):
+            P.lockers(ox + sx * 5.85, a, b, sx, cols)
+        for y in (7.5, 24.5):
+            P.side_door(ox + sx * 6.45, y, sx, rng)
+        for y in (0, 16):
+            P.noticeboard(ox + sx * 6.45, y, 9.4, sx, rng)
+    P.banner(ox, 12, 10.6, "GO HOLLOWS!")
+    P.exit_doors(ox, 37.9)
+    for k in range(5):   # paper on the floor, a lost glove, a ball
+        o = box(f"paper{k}", (0.7, 0.9, 0.02), (ox + rng.uniform(-3, 3), rng.uniform(4, 30), 0.02), (0.8, 0.8, 0.78, 1), bevel=0)
+        o.rotation_euler = (0, 0, rng.uniform(0, 3))
+    for y in range(-14, 36, 7):
+        P.ceiling_lamp(ox, y, 10.95)
     # few big lights render much faster on CPU than one light per ceiling lamp
-    for y in (-10, 4, 20):
-        _area(f"hall_light{y}", (ox, y, 9.6), 6.0, 1050)
+    for y in (-10, 6, 24):
+        _area(f"hall_light{y}", (ox, y, 10.4), 6.0, 1000)
 
 
 def _text(name, body, loc, size, rgba, emit=0.6, rot=(math.radians(90), 0, 0)):
@@ -338,19 +328,8 @@ def _text(name, body, loc, size, rgba, emit=0.6, rot=(math.radians(90), 0, 0)):
     return o
 
 
-def _clock(name, x, y, z, r=0.9):
-    _cylinder(f"{name}_rim", r, 0.25, (x, y, z), (math.radians(90), 0, 0), (0.1, 0.1, 0.1, 1), None)
-    _cylinder(f"{name}_face", r * 0.88, 0.27, (x, y - 0.01, z), (math.radians(90), 0, 0), (0.97, 0.97, 0.95, 1), None)
-    for k in range(12):
-        a = k * math.pi / 6
-        box(f"{name}_tick{k}", (0.06, 0.05, 0.16 if k % 3 else 0.26),
-            (x + math.sin(a) * r * 0.72, y - 0.16, z + math.cos(a) * r * 0.72), (0.1, 0.1, 0.1, 1), bevel=0
-            ).rotation_euler = (0, a, 0)
-    for ang, ln in ((300, 0.5), (60, 0.68)):
-        h = box(f"{name}_hand{ang}", (0.07, 0.05, ln), (x, y - 0.18, z), (0.08, 0.08, 0.08, 1), bevel=0)
-        a = math.radians(ang)
-        h.location = (x + math.sin(a) * ln / 2, y - 0.18, z + math.cos(a) * ln / 2)
-        h.rotation_euler = (0, a, 0)
+def _clock(name, x, y, z, r=0.9, hour=10.2):
+    P.clock(x, y - 0.1, z, r, hour)
 
 
 BOARD_TEXT = ["A B C\n1 + 1 = ?", "2x + 3 = 11\nx = ?", "TEST FRIDAY!\nch. 4-6", "H2O + CO2\n= ?",
@@ -358,21 +337,7 @@ BOARD_TEXT = ["A B C\n1 + 1 = ?", "2x + 3 = 11\nx = ?", "TEST FRIDAY!\nch. 4-6",
 
 
 def _school_desk(n, x, y, rng):
-    box(f"sdtop{n}", (2.6, 1.8, 0.16), (x, y, 2.5), (0.93, 0.80, 0.55, 1), bevel=0.05)
-    box(f"sdbox{n}", (2.3, 1.5, 0.35), (x, y + 0.05, 2.25), (0.55, 0.58, 0.62, 1), bevel=0.03)
-    for dx in (-1.1, 1.1):
-        for dy in (-0.7, 0.7):
-            box(f"sdleg{n}{dx}{dy}", (0.12, 0.12, 2.2), (x + dx, y + dy, 1.1), (0.6, 0.62, 0.66, 1), bevel=0)
-    paper = box(f"sdpaper{n}", (1.0, 1.25, 0.02), (x + rng.uniform(-0.5, 0.5), y, 2.59), (0.98, 0.98, 0.96, 1),
-                bevel=0)
-    paper.rotation_euler = (0, 0, math.radians(rng.uniform(-12, 12)))
-    pen = box(f"sdpen{n}", (1.0, 0.09, 0.09), (x + 0.5, y + 0.4, 2.62), (0.98, 0.82, 0.15, 1), bevel=0.02)
-    pen.rotation_euler = (0, 0, math.radians(rng.uniform(-40, 40)))
-    seat = rng.choice([(0.25, 0.50, 0.85, 1), (0.25, 0.45, 0.80, 1)])
-    box(f"chseat{n}", (1.6, 1.5, 0.2), (x, y + 1.7, 1.55), seat, bevel=0.08)
-    box(f"chback{n}", (1.6, 0.2, 1.3), (x, y + 2.45, 2.4), seat, bevel=0.08)
-    for dx in (-0.65, 0.65):
-        box(f"chleg{n}{dx}", (0.1, 1.3, 1.45), (x + dx, y + 1.7, 0.72), (0.6, 0.62, 0.66, 1), bevel=0)
+    P.school_desk(x, y, rng)
 
 
 def build_classroom(ox, rng=None):
@@ -416,37 +381,46 @@ def build_classroom(ox, rng=None):
             _school_desk(n, ox + x, y, rng)
             n += 1
     # teacher desk
-    box("tdesk", (5, 2.4, 2.6), (ox + 8, 8.5, 1.3), (0.62, 0.42, 0.25, 1), bevel=0.05)
-    for k in range(3):
-        box(f"book{k}", (1.0, 0.7, 0.22), (ox + 6.5, 8.5, 2.72 + k * 0.23), NEON[k], bevel=0.02)
-    _sphere("apple", 0.28, (ox + 9.5, 8.3, 2.9), (0.85, 0.1, 0.1, 1))
+    P.table(ox + 8, 8.0, size=(5.4, 2.4), h=2.8)
+    P.chair(ox + 8, 10.0)
+    P.desk_stuff(ox + 7.4, 8.0, 2.8, rng).rotation_euler = (0, 0, math.pi)
+    P.trim(ox, 26, 12, 11)
+    P.plant(ox + 11.6, 10.6, rng)
+    P.shelf(ox - 11.6, 11.2, rng, w=2.6, h=6.5)
+    _sphere("apple", 0.28, (ox + 9.9, 7.6, 3.05), (0.85, 0.1, 0.1, 1))
     for k, x in enumerate((-6, 0, 6)):
-        _glow_box(f"panel{k}", (3.5, 2.0, 0.1), (ox + x, 1, 10.95), (1, 1, 0.97, 1), 4)
+        P.ceiling_lamp(ox + x, 1, 10.95)
     _area("class_light1", (ox - 4, 0, 10.6), 8.0, 520)
     _area("class_light2", (ox + 6, 4, 10.6), 8.0, 420)
     _area("class_fill", (ox, -14, 6), 10.0, 380, (1.0, 0.97, 0.92)).rotation_euler = (math.radians(80), 0, 0)
 
 
 def build_bedroom(ox, rng=None):
+    """A teenager's room: bed, desk with laptop, shelves, posters, string lights, window with a street view."""
     rng = rng or random.Random(0)
-    _room(ox, 16, 9, 9, rng.choice([(0.32, 0.35, 0.52, 1), (0.45, 0.30, 0.40, 1), (0.25, 0.40, 0.38, 1),
-                                    (0.20, 0.20, 0.25, 1)]), (0.42, 0.30, 0.24, 1))
-    box("bed", (6.0, 3.6, 1.4), (ox + 4, 6.5, 0.7), (0.4, 0.3, 0.25, 1))
-    box("blanket", (4.4, 3.7, 0.4), (ox + 4.8, 6.5, 1.55), (0.25, 0.35, 0.7, 1))
-    box("pillow", (1.4, 2.4, 0.5), (ox + 1.7, 6.5, 1.65), (0.9, 0.9, 0.92, 1))
-    box("nightstand", (1.6, 1.6, 1.8), (ox - 0.5, 7.8, 0.9), (0.5, 0.35, 0.25, 1))
-    lamp = box("lamp_shade", (0.8, 0.8, 0.8), (ox - 0.5, 7.8, 2.4), (1, 0.8, 0.5, 1))
-    lamp.data.materials[0] = _emissive((1.0, 0.75, 0.45, 1), 8)
-    _point("bed_lamp", (ox - 0.5, 7.4, 2.6), 320, (1.0, 0.7, 0.4))
-    win = box("window", (4.0, 0.1, 3.0), (ox - 4.5, 8.95, 5.5), (0.3, 0.45, 0.9, 1), bevel=0)
-    win.data.materials[0] = _emissive((0.35, 0.5, 1.0, 1), 2.5)
-    _area("moon", (ox - 4.5, 7.5, 5.5), 3.5, 450, (0.55, 0.65, 1.0)).rotation_euler = (math.radians(-90), 0, 0)
-    box("poster_a", (2.0, 0.05, 2.8), (ox + 2.5, 8.95, 5.8), (0.85, 0.25, 0.3, 1), bevel=0)
-    box("desk_b", (3.5, 1.8, 0.2), (ox - 5.5, 3, 2.6), (0.6, 0.45, 0.3, 1))
-    _area("fill", (ox, -6, 7), 6.0, 550, (0.6, 0.65, 1.0))
-    _area("face_fill", (ox + 3, -2, 5), 4.0, 600, (1.0, 0.95, 0.9))  # keeps faces readable in close-ups
-
-
+    wall = rng.choice([(0.10, 0.15, 0.30, 1), (0.20, 0.10, 0.22, 1), (0.06, 0.20, 0.19, 1), (0.24, 0.17, 0.11, 1)])
+    _room(ox, 22, 10, 11, wall, (0.30, 0.17, 0.09, 1))
+    _pattern_last_floor((0.30, 0.17, 0.09, 1), {"floor_pattern": "planks"})
+    P.trim(ox, 22, 10, 11)
+    P.bed(ox + 5.6, 7.2, rng, col=rng.choice([(0.04, 0.12, 0.42), (0.30, 0.05, 0.08), (0.05, 0.22, 0.20)]))
+    P.nightstand(ox + 0.4, 8.6, rng)
+    _point("bed_lamp", (ox + 0.1, 7.4, 4.6), 420, (1.0, 0.66, 0.36))
+    P.night_window(ox - 5.2, 9.9, 6.0, 4.6, 4.4, rng)
+    _area("moon", (ox - 5.2, 8.4, 6.0), 4, 420, (0.55, 0.65, 1.0)).rotation_euler = (math.radians(-90), 0, 0)
+    P.shelf(ox - 9.6, 8.9, rng, w=2.6, h=8.4)
+    P.table(ox - 8.4, 3.0, size=(5.0, 2.4), rot=math.radians(90))
+    P.desk_stuff(ox - 8.4, 3.0, 2.7, rng)
+    P.chair(ox - 6.4, 3.0, math.radians(-100), (0.45, 0.05, 0.05))
+    P.rug(ox + 0.2, 1.6, 9.5, 5.5, rng.choice([(0.45, 0.08, 0.06), (0.06, 0.16, 0.38), (0.45, 0.27, 0.07)]))
+    P.frame(ox + 3.4, 9.93, 7.0, 2.5, 3.4, rng, kind="rocket")
+    P.frame(ox + 6.6, 9.93, 7.4, 2.6, 2.0, rng, kind="planet")
+    P.frame(ox + 9.2, 9.93, 6.8, 1.7, 2.3, rng, kind="stripes")
+    P.wire((ox - 10.9, 9.8, 10.2), (ox + 0.3, 9.8, 10.2), 0.9, bulbs=[(1, .6, .25)], glow=6)
+    P.wire((ox + 0.3, 9.8, 10.2), (ox + 10.9, 9.8, 10.2), 0.9, bulbs=[(1, .6, .25)], glow=6)
+    P.floor_clutter(ox, rng)
+    P.plant(ox + 10.0, 3.6, rng)
+    _area("fill", (ox, -6, 8.5), 7.0, 620, (0.75, 0.78, 1.0))
+    _area("face_fill", (ox + 2, -5, 6.5), 5.0, 420, (1.0, 0.92, 0.82))  # keeps faces readable in close-ups
 
 
 # ---------------------------------------------------------------- set library (v2)
@@ -640,10 +614,8 @@ def build_gym(ox, rng):
     _area("gym_light2", (ox + 7, 4, 13.4), 9, 1800)
 
 
-def _pine(x, y, s, rgba):
-    box(f"ptrunk{x:.1f}{y:.1f}", (0.6 * s, 0.6 * s, 2 * s), (x, y, s), (0.35, 0.22, 0.12, 1))
-    for k, w in enumerate((3.4, 2.6, 1.7)):
-        box(f"pleaf{x:.1f}{y:.1f}{k}", (w * s, w * s, 1.6 * s), (x, y, (2.3 + k * 1.4) * s), rgba)
+def _pine(x, y, s, rgba, snow=False):
+    P.pine(x, y, random.Random(int(x * 17 + y * 5)), s, snow)
 
 
 def build_forest(ox, rng):
@@ -751,34 +723,23 @@ def build_basement(ox, rng):
 
 def build_snow_town(ox, rng):
     snow = (0.92, 0.95, 1.0, 1)
-    box("snow_ground", (130, 200, 1), (ox, 40, -0.5), snow, bevel=0)
+    box("snow_ground", (420, 420, 1), (ox, 40, -0.5), snow, bevel=0)
+    _set_pattern(bpy.data.objects["snow_ground"], snow, "snow")
     box("snow_path", (130, 5, 0.06), (ox, 0.5, 0.02), (0.75, 0.78, 0.85, 1), bevel=0)
     walls = [(0.75, 0.25, 0.2, 1), (0.35, 0.5, 0.7, 1), (0.9, 0.8, 0.6, 1), (0.3, 0.55, 0.35, 1)]
     cols = [NEON[0], NEON[4], NEON[3], NEON[1]]
-    for i, x in enumerate((-40, -27, -14, 14, 27, 40)):
-        _house(ox + x, 12, 0, 0, rng.choice(walls), snow, rng, lights=cols, lit=True)
-    _town_backdrop(ox, rng, y0=36, rows=2, snow=True, night=True, lights=cols, tag="sb")
-    # christmas tree on the square
-    tx = ox + rng.choice((-3, 3))
-    box("xtrunk", (0.8, 0.8, 1.2), (tx, 16, 0.6), (0.35, 0.22, 0.12, 1))
-    for k, w in enumerate((6, 4.6, 3.2, 1.8)):
-        box(f"xtree{k}", (w, w, 2.2), (tx, 16, 1.8 + k * 2.0), (0.08, 0.35, 0.15, 1))
-    for k in range(26):
-        lvl = rng.randint(0, 3)
-        w = (6, 4.6, 3.2, 1.8)[lvl] / 2 + 0.1
-        ang = rng.uniform(0, math.pi)  # front half, facing the camera
-        _sphere(f"orn{k}", 0.2, (tx + math.cos(ang) * w, 16 - math.sin(ang) * w, 1.2 + lvl * 2.0 + rng.uniform(0, 1.6)),
-                rng.choice(NEON), emit=10, segs=6)
-    star = _glow_box("xstar", (0.9, 0.3, 0.9), (tx, 16, 10.3), (1.0, 0.85, 0.2, 1), 15)
-    star.rotation_euler = (0, math.radians(45), 0)
-    _point("tree_glow", (tx, 11, 3), 500, (1.0, 0.7, 0.4))
-    # snowman
-    sx = ox + rng.choice((-7, 7))
-    _sphere("sm1", 1.2, (sx, 5, 1.1), snow)
-    _sphere("sm2", 0.85, (sx, 5, 2.85), snow)
-    _sphere("sm3", 0.6, (sx, 5, 4.1), snow)
-    box("sm_nose", (0.15, 0.6, 0.15), (sx, 4.3, 4.1), (1.0, 0.45, 0.05, 1), bevel=0)
-    box("sm_hat", (0.8, 0.8, 0.7), (sx, 5, 4.9), (0.05, 0.05, 0.05, 1))
+    for i, x in enumerate((-66, -44, -22, 0, 22, 44, 66)):
+        _house(ox + x, 21, 0, 0, rng.choice(walls), snow, rng, lights=cols, lit=True)
+    _town_backdrop(ox, rng, y0=58, rows=2, snow=True, night=True, lights=cols, tag="sb")
+    street_dressing(ox, rng, "snowdr", road_y=-8.5, night=True, snow=True)
+    P.fir(ox + rng.choice((-1, 1)) * 5.5, 12, 0.9)
+    _point("tree_glow", (ox, 6, 5), 700, (1.0, 0.7, 0.4))
+    P.snowman(ox + rng.choice((-1, 1)) * 8.5, 5, rng)
+    for k in range(5):
+        P.heap(ox + rng.choice((-1, 1)) * rng.uniform(7, 40), rng.uniform(4.5, 6.5), rng, rng.uniform(0.8, 1.4))
+    for k, x in enumerate((-15, 16)):
+        P.stall(ox + x, 9.5, rng, ("cocoa", "donuts")[k])
+        _point(f"stall{k}", (ox + x, 7.6, 6.6), 380, (1.0, 0.72, 0.42))
     for x in (-5, 6):
         _street_lamp(ox + x, 4.5, (1.0, 0.8, 0.55))
     _snow(ox, rng)
@@ -867,6 +828,38 @@ def setup_sky():
     return mix, bg, sun
 
 
+def figure_lights(meshes):
+    """A soft key from the camera side and a rim from behind that light ONLY the figures (light linking), so faces
+    stay readable at night and in dark rooms while the place around them stays dark."""
+    col = bpy.data.collections.new("figures")
+    for o in meshes:
+        col.objects.link(o)
+    out = []
+    for name, rot, rgb, share in (("fig_key", (58, 0, -28), (1.0, 0.90, 0.80), 1.0), ("fig_rim", (-52, 0, 32), (0.70, 0.82, 1.0), 1.5)):
+        d = bpy.data.lights.new(name, "SUN")
+        d.color, d.angle, d.use_shadow = rgb, math.radians(20), False
+        o = bpy.data.objects.new(name, d)
+        o.rotation_euler = tuple(math.radians(v) for v in rot)
+        bpy.context.collection.objects.link(o)
+        o.light_linking.receiver_collection = col
+        out.append((d, share))
+    return out
+
+
+FIGURE_LIGHT = {"day": 0.25, "sunset": 0.5, "dusk": 0.8, "night": 1.15, "underwater": 0.4,   # outdoors
+                "bright": 0.2, "dim": 0.75, "dark": 0.85}                                      # rooms
+
+
+def key_figure_lights(lights, set_name, look, frame):
+    k = FIGURE_LIGHT.get(look if set_name in OUTDOOR else ROOM_LIGHT.get(set_name, "bright"), 0.3)
+    for d, share in lights:
+        d.energy = k * share
+        d.keyframe_insert("energy", frame=frame)
+
+
+ROOM_LIGHT = {"bedroom": "dim", "basement": "dark", "train": "dim", "cafeteria": "bright"}
+
+
 def key_look(sky, look, frame):
     mix, bg, sun = sky
     hor, zen, strength, energy, color, rot = LOOKS[look]
@@ -931,123 +924,23 @@ SIDING = [(0.96, 0.95, 0.90, 1), (0.98, 0.90, 0.65, 1), (0.70, 0.82, 0.92, 1), (
 BRICK = [(0.72, 0.36, 0.22, 1), (0.80, 0.45, 0.30, 1), (0.66, 0.40, 0.32, 1)]
 ROOFS = [(0.28, 0.30, 0.34, 1), (0.55, 0.25, 0.20, 1), (0.35, 0.28, 0.24, 1), (0.30, 0.38, 0.48, 1)]
 TRIM = (0.98, 0.98, 0.96, 1)
+XMAS = [(.9, .04, .04), (.03, .55, .08), (.95, .5, .03), (.05, .25, .9)]
 
 
-def _window(x, y, z, w, h, n):
-    box(f"wf{n}", (w + 0.3, 0.2, h + 0.3), (x, y - 0.06, z), TRIM, bevel=0.03)
-    g = box(f"wg{n}", (w, 0.22, h), (x, y - 0.08, z), (0.62, 0.80, 0.95, 1), bevel=0)
-    g.data.materials[0] = material((0.55, 0.75, 0.95, 1), 0.15)
-    box(f"wmv{n}", (0.1, 0.26, h), (x, y - 0.1, z), TRIM, bevel=0)
-    box(f"wmh{n}", (w, 0.26, 0.1), (x, y - 0.1, z), TRIM, bevel=0)
-    box(f"wsill{n}", (w + 0.6, 0.45, 0.14), (x, y - 0.2, z - h / 2 - 0.18), TRIM, bevel=0.02)
+def _window(x, y, z, w, h, n, lit=False):
+    g = P.Geo()
+    P.window(g, 0, 0, 0, w, h, lit=lit, cols=2 if w < 3 else 3)
+    return P.put(g, f"win{n}", (x, y, z))
 
 
-def _suburb_house(n, x, y, rng, wall=None, roof=None, detail=True, lights=None, lit=False):
-    """A detailed house whose front wall is at y (faces -Y). detail=False skips the small parts for far rows.
-    lights: list of colours for christmas lights along the eaves; lit: warm glowing windows (night)."""
-    w = rng.uniform(9, 11.5)
-    d = 8.0
-    floors = rng.choice((1, 2, 2))
-    h = 3.6 * floors + 0.6
-    brick = rng.random() < 0.35
-    wall = wall or rng.choice(BRICK if brick else SIDING)
-    roof = roof or rng.choice(ROOFS)
-    cy = y + d / 2
-    box(f"found{n}", (w + 0.2, d + 0.2, 0.6), (x, cy, 0.3), (0.62, 0.62, 0.64, 1), bevel=0.02)
-    box(f"body{n}", (w, d, h), (x, cy, 0.6 + h / 2), wall, bevel=0.02)
-    # siding boards (front only) or brick rows
-    step = 0.42 if not brick else 0.32
-    darker = tuple(c * 0.9 for c in wall[:3]) + (1,)
-    z = 0.9 if detail else h + 9
-    k = 0
-    while z < h + 0.4:
-        box(f"sid{n}_{k}", (w - 0.1, 0.06, 0.05), (x, y - 0.02, z), darker, bevel=0)
-        z += step
-        k += 1
-    for sx in (-1, 1):  # corner boards
-        box(f"corner{n}{sx}", (0.3, 0.3, h), (x + sx * (w / 2 - 0.1), y + 0.05, 0.6 + h / 2), TRIM, bevel=0)
-    # roof: two shingled slabs with thickness and overhang, ridge cap, gable triangles in wall colour
-    rise = rng.uniform(3.0, 4.2)
-    top = 0.6 + h
-    half = d / 2 + 0.8                      # horizontal run incl. overhang
-    ang = math.atan2(rise, d / 2)
-    slope = half / math.cos(ang)
-    shingle = pattern_material(roof, "planks", 0.6)
-    for sy in (-1, 1):
-        sl = box(f"roof{n}{sy}", (w + 1.0, slope, 0.32),
-                 (x, cy + sy * half / 2, top + rise - half / 2 * math.tan(ang) + 0.1), roof, bevel=0.03)
-        sl.rotation_euler = (-sy * ang, 0, 0)
-        sl.data.materials[0] = shingle
-    box(f"ridge{n}", (w + 1.1, 0.45, 0.3), (x, cy, top + rise + 0.05), tuple(c * 0.7 for c in roof[:3]) + (1,), bevel=0.05)
-    _prism(f"gable{n}", w - 0.02, d, rise, (x, cy, top), wall)
-    for sy in (-1, 1):  # gutters along the eaves
-        box(f"gutter{n}{sy}", (w + 1.1, 0.22, 0.22), (x, cy + sy * (half - 0.05), top - 0.15 + (d / 2 - half) * math.tan(ang)),
-            TRIM, bevel=0)
-    if floors == 2 or rng.random() < 0.5:  # dormer: a little box with its own roof and a window, sitting on the slope
-        dx = x + rng.uniform(-w * 0.2, w * 0.2)
-        dy = cy - d * 0.22
-        dz = top + (d / 2 - (cy - dy)) * math.tan(ang)
-        box(f"dormer{n}", (1.9, 1.6, 1.7), (dx, dy, dz + 0.55), wall, bevel=0.02)
-        _prism(f"dormroof{n}", 2.3, 2.0, 0.9, (dx, dy + 0.05, dz + 1.4), tuple(c * 0.9 for c in roof[:3]) + (1,))
-        _window(dx, dy - 0.82, dz + 0.6, 1.0, 0.9, f"{n}d")
-    if rng.random() < 0.7:  # chimney
-        cx = x + rng.choice((-1, 1)) * w * 0.3
-        box(f"chim{n}", (0.9, 0.9, rise + 1.6), (cx, cy + d * 0.18, top + (rise + 1.6) / 2), rng.choice(BRICK),
-            bevel=0.03)
-        box(f"chimcap{n}", (1.1, 1.1, 0.2), (cx, cy + d * 0.18, top + rise + 1.7), (0.4, 0.4, 0.42, 1), bevel=0)
-    # door + windows
-    door_x = x + rng.choice((-1, 1)) * w * 0.22
-    box(f"doorframe{n}", (1.7, 0.2, 2.9), (door_x, y - 0.06, 0.6 + 1.45), TRIM, bevel=0.02)
-    box(f"door{n}", (1.3, 0.24, 2.6), (door_x, y - 0.08, 0.6 + 1.3), rng.choice(
-        [(0.55, 0.15, 0.15, 1), (0.15, 0.25, 0.45, 1), (0.25, 0.4, 0.3, 1), (0.95, 0.95, 0.95, 1)]), bevel=0.02)
-    box(f"knob{n}", (0.12, 0.3, 0.12), (door_x + 0.45, y - 0.25, 0.6 + 1.25), (0.9, 0.75, 0.2, 1), bevel=0)
-    wx = x - (door_x - x)
-    _window(wx, y, 0.6 + 1.8, 1.6, 1.5, f"{n}a")
-    if floors == 2:
-        for k, xx in enumerate((x - w * 0.25, x + w * 0.25)):
-            _window(xx, y, 0.6 + 3.6 + 1.8, 1.4, 1.4, f"{n}u{k}")
-    # porch
-    if rng.random() < 0.65:
-        pw = w * 0.62
-        px = door_x if abs(door_x - x) < 1 else (x + (door_x - x) * 0.6)
-        box(f"porch{n}", (pw, 2.6, 0.5), (px, y - 1.3, 0.35), (0.75, 0.72, 0.68, 1), bevel=0.02)
-        box(f"porchroof{n}", (pw + 0.4, 3.0, 0.25), (px, y - 1.4, 0.6 + 3.3), roof, bevel=0.02)
-        box(f"porchtrim{n}", (pw + 0.45, 0.2, 0.4), (px, y - 2.9, 0.6 + 3.1), TRIM, bevel=0)
-        for k in range(4):
-            cxp = px - pw / 2 + 0.25 + k * (pw - 0.5) / 3
-            box(f"col{n}{k}", (0.28, 0.28, 3.2), (cxp, y - 2.55, 0.6 + 1.6), TRIM, bevel=0.04)
-        for sx in (-1, 1):  # railings left/right of the steps
-            box(f"rail{n}{sx}", (pw * 0.3, 0.12, 0.12), (px + sx * pw * 0.33, y - 2.55, 0.6 + 1.0), TRIM, bevel=0)
-            for k in range(5 if detail else 0):
-                box(f"bal{n}{sx}{k}", (0.08, 0.08, 0.9), (px + sx * (pw * 0.2 + k * pw * 0.05), y - 2.55, 0.6 + 0.5),
-                    TRIM, bevel=0)
-        box(f"step{n}", (1.8, 0.8, 0.25), (door_x, y - 2.9, 0.12), (0.7, 0.7, 0.7, 1), bevel=0.02)
-    if lights:  # christmas lights along the front eave
-        ez = top - 0.35 + (d / 2 - half) * math.tan(ang)
-        for k in range(int(w * 1.4)):
-            _sphere(f"xl{n}_{k}", 0.15, (x - w / 2 + 0.3 + k * (w - 0.6) / max(1, int(w * 1.4) - 1), cy - half - 0.1, ez),
-                    lights[k % len(lights)], emit=12, segs=6)
-    if lit:  # warm light behind the ground-floor window
-        _glow_box(f"litwin{n}", (1.4, 0.05, 1.3), (wx, y - 0.13, 0.6 + 1.8), (1.0, 0.78, 0.45, 1), 4)
-    # garden: hedge, flowers, mailbox
-    if not detail:
-        return
-    if rng.random() < 0.7:
-        box(f"hedge{n}", (rng.uniform(2.5, 4), 1.1, 1.1), (wx, y - 1.2, 0.55), (0.30, 0.62, 0.28, 1), bevel=0.4)
-    if rng.random() < 0.6:
-        box(f"mailpost{n}", (0.15, 0.15, 1.3), (x + w / 2 - 0.8, 2.9, 0.65), (0.4, 0.3, 0.2, 1), bevel=0)
-        box(f"mailbox{n}", (0.5, 0.9, 0.45), (x + w / 2 - 0.8, 2.9, 1.45), rng.choice(
-            [(0.2, 0.25, 0.3, 1), (0.8, 0.15, 0.15, 1), (0.95, 0.95, 0.95, 1)]), bevel=0.15)
+def _suburb_house(n, x, y, rng, wall=None, roof=None, detail=True, lights=None, lit=False, snow=False, width=None):
+    """A detailed house whose front wall is at y (faces -Y); 17-21 wide, 14 deep, door height 6.4 (figure scale)."""
+    snow = snow or (roof is not None and min(roof[:3]) > 0.85)
+    return P.house(x, y, rng, detail=detail, lights=lights and [c[:3] for c in lights], lit=lit, snow=snow, wall=wall, roof=roof, width=width)
 
 
 def _round_tree(n, x, y, s, rng):
-    box(f"rtrunk{n}", (0.55 * s, 0.55 * s, 3.2 * s), (x, y, 1.6 * s), (0.45, 0.30, 0.18, 1), bevel=0.08)
-    g = rng.choice([(0.35, 0.68, 0.25, 1), (0.30, 0.60, 0.25, 1), (0.42, 0.72, 0.30, 1)])
-    for k, (dx, dy, dz, r) in enumerate(((0, 0, 4.2, 1.9), (-1.1, 0.3, 3.6, 1.3), (1.1, -0.2, 3.7, 1.4),
-                                         (0.2, 0.4, 5.2, 1.3))):
-        o = _sphere(f"rleaf{n}_{k}", r * s, (x + dx * s, y + dy * s, dz * s), g, segs=14)
-        for p in o.data.polygons:
-            p.use_smooth = True
+    P.tree(x, y, rng, s)
 
 
 def _cloud(n, x, y, z, s, rng):
@@ -1062,64 +955,45 @@ def _cloud(n, x, y, z, s, rng):
             p.use_smooth = True
 
 
-def _car(n, x, y, rng, face=0):
-    c = rng.choice([(0.85, 0.15, 0.15, 1), (0.15, 0.35, 0.75, 1), (0.95, 0.95, 0.95, 1), (0.2, 0.2, 0.22, 1),
-                    (0.95, 0.75, 0.2, 1)])
-    box(f"carb{n}", (5.6, 2.4, 1.2), (x, y, 1.0), c, bevel=0.35)
-    box(f"cart{n}", (3.2, 2.2, 1.1), (x - 0.3, y, 2.1), c, bevel=0.3)
-    g = box(f"carg{n}", (3.0, 2.25, 0.8), (x - 0.3, y, 2.15), (0.3, 0.4, 0.5, 1), bevel=0.2)
-    g.data.materials[0] = material((0.25, 0.35, 0.45, 1), 0.1)
-    for dx in (-1.8, 1.8):
-        for dy in (-1.15, 1.15):
-            _cylinder(f"tire{n}{dx}{dy}", 0.55, 0.4, (x + dx, y + dy, 0.55), (math.radians(90), 0, 0),
-                      (0.08, 0.08, 0.08, 1), None)
-    box(f"hl{n}", (0.1, 1.8, 0.25), (x + 2.82, y, 1.2), (1, 1, 0.85, 1), bevel=0)
+def _car(n, x, y, rng, face=0, color=None):
+    P.car(x, y, rng, face, color=color)
 
 
 def build_suburb(ox, rng, night=False):
-    """Bright suburban street: characters stand on the sidewalk (y≈0), houses behind, road in front."""
-    g = box("sub_ground", (160, 220, 1), (ox, 60, -0.5), (0.33, 0.64, 0.24, 1), bevel=0)
-    _set_pattern(g, (0.33, 0.64, 0.24, 1), "grass")
-    # sidewalk tiles + curb
-    for k in range(-40, 41):
-        box(f"tile{k}", (1.9, 3.6, 0.2), (ox + k * 2, 0.4, 0.1), (0.84, 0.84, 0.82, 1), bevel=0.02)
-    box("curb", (160, 0.5, 0.3), (ox, -1.65, 0.15), (0.9, 0.9, 0.88, 1), bevel=0.03)
-    road = box("sub_road", (160, 10, 0.06), (ox, -7, 0.0), (0.30, 0.30, 0.33, 1), bevel=0)
-    road.data.materials[0] = material((0.3, 0.3, 0.33, 1), 0.85)
-    box("edge_line", (160, 0.2, 0.08), (ox, -2.3, 0.02), (0.95, 0.95, 0.95, 1), bevel=0)
+    """Suburban street: characters stand on the sidewalk (y≈0), houses behind, road in front."""
+    g = box("sub_ground", (240, 260, 1), (ox, 70, -0.5), (0.33, 0.64, 0.24, 1), bevel=0)
+    _set_pattern(g, (0.12, 0.30, 0.07, 1), "grass")
+    walk = P.Geo()
+    for k in range(-48, 49):   # paving slabs with real joints
+        for j in range(4):
+            v = 0.42 + 0.05 * ((k * 7 + j * 3) % 5) / 4
+            walk.rbox((1.94, 1.74, 0.2), (k * 2, -0.5 + j * 1.8, 0.05), P.mat((v, v, v * 0.97)), 0.04, seg=1)
+    for k in range(-24, 25):
+        walk.rbox((3.94, 0.5, 0.36), (k * 4, -1.75, 0.08), P.mat((0.5, 0.5, 0.49)), 0.06, seg=2)
+    P.put(walk, "sidewalk", (ox, 0, 0))
+    road = box("sub_road", (190, 13, 0.06), (ox, -8.5, 0.0), (0.075, 0.075, 0.085, 1), bevel=0)
+    road.data.materials[0] = material((0.075, 0.075, 0.085, 1), 0.85)
     for k in range(-20, 21):
-        box(f"dash{k}", (2.4, 0.22, 0.08), (ox + k * 4.5, -7, 0.02), (0.95, 0.95, 0.95, 1), bevel=0)
-    # houses on both sides along the street
-    x = -64
-    n = 0
-    while x < 64:
-        w_slot = rng.uniform(13, 16)
-        _suburb_house(n, ox + x + w_slot / 2, rng.uniform(6.2, 7.0), rng)
-        # picket fence segment between houses
-        if rng.random() < 0.5:
-            fx = ox + x + w_slot - 0.5
-            for k in range(6):
-                box(f"picket{n}_{k}", (0.15, 0.1, 1.2), (fx - k * 0.5, 2.6, 0.6), TRIM, bevel=0)
-            box(f"fencerail{n}", (2.8, 0.08, 0.12), (fx - 1.25, 2.58, 0.85), TRIM, bevel=0)
-        if rng.random() < 0.6:
-            _round_tree(n, ox + x + w_slot - rng.uniform(0.3, 1.2), rng.uniform(4.0, 5.0), rng.uniform(0.9, 1.2), rng)
-        x += w_slot
+        box(f"dash{k}", (2.6, 0.26, 0.08), (ox + k * 4.8, -8.5, 0.02), (0.8, 0.8, 0.78, 1), bevel=0)
+    x, n = -84, 0
+    while x < 80:
+        o, w = _suburb_house(n, ox + x + 10, rng.uniform(13.5, 15), rng, lit=night)
+        if rng.random() < 0.8:
+            P.fence(ox + x + 10 + rng.choice((-1, 1)) * w * 0.3, 8.0, w * 0.36)
+        P.tree(ox + x + 22, rng.uniform(7.0, 10.0), rng, rng.uniform(0.9, 1.15))
+        x += 24
         n += 1
-    # street lamps with an arm over the road
-    for k, lx in enumerate((-55, -33, -11, 11, 33, 55)):
-        px = ox + lx
-        box(f"slpole{k}", (0.28, 0.28, 7.5), (px, 2.7, 3.75), (0.12, 0.12, 0.13, 1), bevel=0.03)
-        box(f"slarm{k}", (0.2, 2.4, 0.2), (px, 1.6, 7.4), (0.12, 0.12, 0.13, 1), bevel=0)
-        head = box(f"slhead{k}", (0.9, 1.0, 0.3), (px, 0.5, 7.3), (0.12, 0.12, 0.13, 1), bevel=0.08)
+    for k, lx in enumerate((-66, -42, -18, 18, 42, 66)):
+        P.lamp(ox + lx, 6.2, on=night)
+        TAKEN.append((ox + lx, 6.2, 0.6))
         if night:
-            head.data.materials[0] = _emissive((1.0, 0.85, 0.6, 1), 8)
-            _point(f"sllight{k}", (px, 0.5, 6.8), 900, (1.0, 0.8, 0.55))
-    for k in range(5):  # parked cars
-        _car(k, ox + rng.choice((-1, 1)) * rng.uniform(14, 55), -4.6, rng)
+            _point(f"sllight{k}", (ox + lx, 4.9, 9.0), 1800, (1.0, 0.8, 0.55))
+    for k in range(5):  # parked cars at the kerb
+        P.car(ox + rng.choice((-1, 1)) * (16 + k * 11 + rng.uniform(-2, 2)), -4.6, rng)
     for k in range(9):
-        _cloud(k, ox + rng.uniform(-110, 110), rng.uniform(140, 190), rng.uniform(35, 70), rng.uniform(1.2, 2.2), rng)
-    _town_backdrop(ox, rng, y0=34, rows=2, night=night, tag="subbd")
-    street_dressing(ox, rng, "subdr", road_y=-7, curb_y=-1.9)
+        _cloud(k, ox + rng.uniform(-110, 110), rng.uniform(170, 210), rng.uniform(55, 95), rng.uniform(1.4, 2.4), rng)
+    _town_backdrop(ox, rng, y0=52, rows=2, night=night, tag="subbd")
+    street_dressing(ox, rng, "subdr", road_y=-8.5, curb_y=-1.9, night=night)
 
 
 # ---------------------------------------------------------------- custom sets (built from the episode JSON)
@@ -1152,13 +1026,19 @@ PIECE_TYPES = ["box", "glow", "cylinder", "sphere", "text", "point_light", "hous
                # surreal "In this town" worlds (giant everyday objects, underwater, liquids)
                "fish_school", "coral", "seaweed", "bubbles", "bucket", "faucet", "puddle", "drip", "pancake_stack",
                "mini_town", "plate", "giant_cup", "flower", "balloon", "mushroom", "well", "bench", "sign",
-               "group", "snowman"]
+               "group", "snowman",
+               # look v5 (22.12.2026): furniture, street and fair, all modelled in figure scale (props3d.py)
+               "chair", "stool", "nightstand", "grandfather_clock", "workbench", "desk_stuff", "plant", "rug", "frame", "cup", "donut",
+               "hydrant", "bike", "bin", "power_pole", "bus_stop", "string_lights", "banner", "snow_heap",
+               "stall", "stage", "xmas_tree", "cocoa_urn", "cocoa_spill", "party_hat", "tower_hole", "clock_wall", "clock_tower", "tower_walker", "footprint",
+               # a real figure with its own face, clothes and action (named character or townsperson number)
+               "person"]
 
 HOUSE_COLS = [(0.95, 0.85, 0.6, 1), (0.6, 0.8, 0.95, 1), (0.95, 0.6, 0.6, 1), (0.7, 0.9, 0.6, 1), (1, 1, 1, 1),
               (0.95, 0.7, 0.9, 1)]
 ROOF_COLS = [(0.8, 0.2, 0.15, 1), (0.2, 0.35, 0.7, 1), (0.25, 0.25, 0.3, 1), (0.9, 0.5, 0.15, 1)]
 
-PATTERNS = ("tiles", "planks", "checker", "stone", "grass")
+PATTERNS = ("tiles", "planks", "checker", "stone", "grass", "snow")
 
 
 def pattern_material(rgba, kind, scale=1.0):
@@ -1181,6 +1061,25 @@ def pattern_material(rgba, kind, scale=1.0):
         t.inputs["Scale"].default_value = 0.25 / scale
         t.inputs["Color1"].default_value = rgba
         t.inputs["Color2"].default_value = (0.95, 0.95, 0.95, 1)
+    elif kind == "snow":   # soft drifts, trampled patches, a faint cold glow so it stays snow at night
+        t = nt.nodes.new("ShaderNodeTexNoise")
+        t.inputs["Scale"].default_value = 0.55 / scale
+        t.inputs["Detail"].default_value = 8
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[1].position = 0.32, 0.62
+        ramp.color_ramp.elements[0].color = tuple(c * 0.80 for c in rgba[:3]) + (1,)
+        ramp.color_ramp.elements[1].color = rgba
+        bump = nt.nodes.new("ShaderNodeBump")
+        bump.inputs["Strength"].default_value, bump.inputs["Distance"].default_value = 0.55, 0.5
+        nt.links.new(mp.outputs["Vector"], t.inputs["Vector"])
+        nt.links.new(t.outputs["Fac"], ramp.inputs["Fac"])
+        nt.links.new(t.outputs["Fac"], bump.inputs["Height"])
+        nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+        nt.links.new(ramp.outputs["Color"], bsdf.inputs["Emission Color"])
+        nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+        bsdf.inputs["Emission Strength"].default_value = 0.05
+        bsdf.inputs["Roughness"].default_value = 0.9
+        return m
     elif kind == "grass":  # lawn with lighter/darker patches instead of one flat green
         t = nt.nodes.new("ShaderNodeTexNoise")
         t.inputs["Scale"].default_value = 0.09 / scale
@@ -1209,19 +1108,19 @@ def pattern_material(rgba, kind, scale=1.0):
     else:
         t = nt.nodes.new("ShaderNodeTexBrick")
         t.inputs["Color1"].default_value = rgba
-        t.inputs["Color2"].default_value = tuple(min(1, c * 1.08) for c in rgba[:3]) + (1,)
+        t.inputs["Color2"].default_value = tuple(min(1, c * (1.25 if kind == "planks" else 1.08)) for c in rgba[:3]) + (1,)
         t.inputs["Mortar"].default_value = dark
         if kind == "tiles":
             t.offset = 0.0
-            t.inputs["Scale"].default_value = 0.22 / scale
+            t.inputs["Scale"].default_value = 0.4 / scale
             t.inputs["Brick Width"].default_value = 1.0
             t.inputs["Row Height"].default_value = 1.0
             t.inputs["Mortar Size"].default_value = 0.03
         else:  # planks
             t.inputs["Scale"].default_value = 0.2 / scale
-            t.inputs["Brick Width"].default_value = 6.0
-            t.inputs["Row Height"].default_value = 0.9
-            t.inputs["Mortar Size"].default_value = 0.012
+            t.inputs["Brick Width"].default_value = 1.9
+            t.inputs["Row Height"].default_value = 0.24
+            t.inputs["Mortar Size"].default_value = 0.004
     nt.links.new(mp.outputs["Vector"], t.inputs["Vector"])
     nt.links.new(t.outputs["Color"], bsdf.inputs["Base Color"])
     return m
@@ -1256,6 +1155,12 @@ def _c(p, default=(0.7, 0.7, 0.7)):
     return tuple(c[:3]) + (1,)
 
 
+# furniture that stands on the floor by itself: "at" z lifts it (onto a stage, a roof, a table)
+ON_TOP = {"house", "tree", "pine", "car", "school_desk", "desk", "bed", "lamp_post", "fence", "bush", "rock", "crate", "table", "sofa",
+          "fireplace", "grave", "pumpkin", "clock_tower", "stall", "stage", "xmas_tree", "grandfather_clock", "workbench", "stool",
+          "chair", "plant", "rug", "nightstand", "hydrant", "bike", "bin", "bench", "sign", "well", "bus_stop", "snow_heap", "footprint"}
+
+
 def _piece(i, p, ox, rng):
     t = p["type"]
     x, y, z = (list(p.get("at", [0, 0, 0])) + [0, 0, 0])[:3]
@@ -1269,7 +1174,9 @@ def _piece(i, p, ox, rng):
         made.append(o)
         return o
 
-    if t == "box":
+    if t == "_snowman":
+        made.append(P.snowman(X, y, rng, p.get("scale", 1.0)))
+    elif t == "box":
         b(n, p.get("size", [1, 1, 1]), (X, y, z), _c(p), bevel=p.get("bevel", 0.04))
     elif t == "glow":
         made.append(_glow_box(n, p.get("size", [2, 0.1, 1.5]), (X, y, z), _c(p, (1, 0.95, 0.8)), p.get("strength", 4)))
@@ -1292,91 +1199,136 @@ def _piece(i, p, ox, rng):
     elif t == "point_light":
         _point(n, (X, y, z), p.get("power", 500), _c(p, (1, 0.8, 0.55))[:3])
     elif t == "house":
-        _suburb_house(f"c{i}", X, y, rng, detail=p.get("detail", True), lit=p.get("lit", False),
-                      wall=tuple(p["color"])[:3] + (1,) if p.get("color") else None)
+        made.append(_suburb_house(f"c{i}", X, y, rng, detail=p.get("detail", True), lit=p.get("lit", False), snow=p.get("snow", False),
+                                  wall=tuple(p["color"])[:3] if p.get("color") else None)[0])
     elif t == "tree":
-        _round_tree(f"c{i}", X, y, p.get("scale", 1.0), rng)
+        made.append(P.tree(X, y, rng, p.get("scale", 1.0)))
     elif t == "pine":
-        _pine(X, y, p.get("scale", 1.6), _c(p, (0.08, 0.32, 0.16)))
+        made.append(P.pine(X, y, rng, p.get("scale", 1.2), p.get("snow", False)))
     elif t == "palm":
         _palm(X, y, p.get("scale", 1.0), rng)
     elif t == "car":
-        _car(f"c{i}", X, y, rng)
+        made.append(P.car(X, y, rng, color=p["color"][:3] if p.get("color") else None))
     elif t == "school_desk":
         _school_desk(f"c{i}", X, y, rng)
     elif t == "desk":
         _desk(X, y, _c(p, (0.75, 0.6, 0.4)), chair=p.get("chair", True))
     elif t == "bed":
-        col = _c(p, (0.3, 0.4, 0.75))
-        b(n + "f", (6, 3.6, 1.2), (X, y, 0.6), (0.45, 0.32, 0.22, 1), bevel=0.08)
-        b(n + "b", (4.6, 3.7, 0.45), (X + 0.6, y, 1.4), col, bevel=0.15)
-        b(n + "p", (1.3, 2.4, 0.5), (X - 2.2, y, 1.5), (0.95, 0.95, 0.95, 1), bevel=0.2)
-        b(n + "h", (0.3, 3.6, 2.6), (X - 3.0, y, 1.3), (0.45, 0.32, 0.22, 1), bevel=0.05)
+        made.append(P.bed(X, y, rng, col=p.get("color", (0.05, 0.13, 0.42))[:3], pillows=p.get("pillows", 1)))
     elif t == "shelf":
-        b(n, (3.2, 1.2, 6), (X, y, 3), _c(p, (0.45, 0.32, 0.22)), bevel=0.04)
-        for k in range(4):
-            for j in range(rng.randint(3, 6)):
-                b(f"{n}bk{k}{j}", (0.3, 0.8, rng.uniform(0.7, 1.1)), (X - 1.2 + j * 0.45, y - 0.15, 0.9 + k * 1.4),
-                  rng.choice(NEON[:4] + [(0.6, 0.2, 0.2, 1), (0.2, 0.3, 0.6, 1)]), bevel=0.02)
+        made.append(P.shelf(X, y, rng, z, w=p.get("w", 4.0), h=p.get("h", 8.0), col=p.get("color", P.WOOD)[:3]))
     elif t == "lamp_post":
-        _street_lamp(X, y, _c(p, (1.0, 0.8, 0.5))[:3])
+        made.append(P.lamp(X, y, on=p.get("on", True)))
+        if p.get("on", True):
+            _point(n + "l", (X, y - 1.2, 9.2), p.get("power", 1300), _c(p, (1.0, 0.8, 0.5))[:3])
     elif t == "clock":
-        _clock(n, X, y, z or 7, p.get("r", 0.9))
+        made.append(P.clock(X, y, z or 7, p.get("r", 0.9), p.get("hour", 10.2), glow=p.get("strength", 0)))
     elif t == "window":
-        w, h = p.get("w", 2.0), p.get("h", 2.0)
-        _window(X, y, z or 5, w, h, n)
+        w, h = p.get("w", 3.4), p.get("h", 3.4)
+        if p.get("view") == "night":   # seen from inside a room: night sky, roofs, curtains
+            made.append(P.night_window(X, y, z or 5.5, w, h, rng, snow=p.get("snow", False)))
+        else:
+            made.append(_window(X, y, z or 5.5, w, h, n, lit=p.get("lit", False)))
     elif t == "door":
-        b(n + "fr", (2.2, 0.25, 4.4), (X, y, 2.2), TRIM, bevel=0.03)
-        b(n, (1.8, 0.3, 4.0), (X, y - 0.05, 2.0), _c(p, (0.45, 0.28, 0.16)), bevel=0.03)
-        b(n + "k", (0.15, 0.35, 0.15), (X + 0.6, y - 0.25, 2.0), (0.9, 0.75, 0.2, 1), bevel=0)
+        g = P.Geo()
+        P.door(g, 0, 0, 0, p.get("color", (0.30, 0.13, 0.05))[:3], lit=p.get("lit", False), wreath=p.get("wreath", False), lamp=p.get("lamp", False))
+        made.append(P.put(g, n, (X, y, z)))
     elif t == "fence":
-        ln = p.get("length", 6)
-        for k in range(int(ln / 0.5)):
-            b(f"{n}_{k}", (0.15, 0.1, 1.2), (X - ln / 2 + k * 0.5, y, 0.6), _c(p, TRIM[:3]), bevel=0)
-        b(n + "r", (ln, 0.08, 0.12), (X, y - 0.02, 0.85), _c(p, TRIM[:3]), bevel=0)
+        made.append(P.fence(X, y, p.get("length", 6), col=p.get("color", P.WHITE)[:3], snow=p.get("snow", False)))
     elif t == "bush":
-        s = p.get("size", 1.5)
-        b(n, (s * 1.6, s, s), (X, y, s / 2), _c(p, (0.3, 0.6, 0.28)), bevel=s * 0.35)
+        made.append(P.bush(X, y, rng, p.get("size", 1.5), p.get("color", (0.05, 0.20, 0.05))[:3], p.get("snow", False)))
     elif t == "rock":
-        s = p.get("size", 1.0)
-        o = b(n, (s * 1.3, s, s * 0.8), (X, y, s * 0.35), _c(p, (0.5, 0.5, 0.52)), bevel=s * 0.25)
-        o.rotation_euler = (0.1, 0.05, rng.uniform(0, 3))
+        made.append(P.rock(X, y, rng, p.get("size", 1.0), p.get("color", (0.24, 0.24, 0.25))[:3]))
     elif t == "crate":
-        b(n, (1.4, 1.4, 1.4), (X, y, z + 0.7), _c(p, (0.6, 0.45, 0.25)), bevel=0.05)
+        made.append(P.crate(X, y, p.get("size", 1.6), p.get("color", (0.36, 0.20, 0.08))[:3]))
     elif t == "table":
-        b(n, (4, 2.4, 0.2), (X, y, 2.4), _c(p, (0.6, 0.42, 0.25)), bevel=0.05)
-        for dx in (-1.7, 1.7):
-            for dy in (-0.9, 0.9):
-                b(f"{n}l{dx}{dy}", (0.2, 0.2, 2.3), (X + dx, y + dy, 1.15), (0.35, 0.25, 0.15, 1), bevel=0)
+        made.append(P.table(X, y, size=p.get("size", (4.4, 2.6)), h=p.get("h", 2.7), col=p.get("color", P.WOOD)[:3]))
     elif t == "sofa":
-        col = _c(p, (0.55, 0.25, 0.3))
-        b(n, (5, 2.2, 1.2), (X, y, 0.9), col, bevel=0.2)
-        b(n + "b", (5, 0.7, 2.0), (X, y + 1.0, 1.6), col, bevel=0.25)
-        for sx in (-1, 1):
-            b(f"{n}a{sx}", (0.7, 2.2, 1.7), (X + sx * 2.6, y, 1.1), col, bevel=0.25)
+        made.append(P.sofa(X, y, col=p.get("color", (0.24, 0.045, 0.07))[:3]))
     elif t == "tv":
-        b(n, (4.2, 0.3, 2.5), (X, y, z or 3.5), (0.05, 0.05, 0.06, 1), bevel=0.05)
-        made.append(_glow_box(n + "s", (3.9, 0.32, 2.2), (X, y - 0.02, z or 3.5), _c(p, (0.5, 0.7, 1.0)),
-                              p.get("strength", 2.5)))
+        made.append(P.tv(X, y, z or 4.2, col=p.get("color", (0.3, 0.5, 0.9))[:3], glow=p.get("strength", 2.2)))
     elif t == "fireplace":
-        b(n, (5, 1.6, 4.5), (X, y, 2.25), _c(p, (0.65, 0.35, 0.25)), bevel=0.05)
-        b(n + "h", (2.6, 1.7, 2.2), (X, y - 0.05, 1.3), (0.08, 0.06, 0.05, 1), bevel=0)
-        made.append(_glow_box(n + "f", (1.6, 0.5, 0.9), (X, y - 0.3, 0.7), (1.0, 0.45, 0.1, 1), 10))
-        _point(n + "l", (X, y - 1.5, 1.5), 900, (1.0, 0.5, 0.2))
+        made.append(P.fireplace(X, y, p.get("color", (0.32, 0.10, 0.06))[:3]))
+        _point(n + "l", (X, y - 2.2, 1.8), 900, (1.0, 0.5, 0.2))
     elif t == "grave":
-        o = b(n, (1.6, 0.5, 2.2), (X, y, 1.1), _c(p, (0.55, 0.55, 0.58)), bevel=0.3)
-        o.rotation_euler = (math.radians(rng.uniform(-8, 8)), 0, rot)
+        made.append(P.grave(X, y, rng, p.get("color", (0.27, 0.28, 0.29))[:3], body=str(p.get("text", "R.I.P."))))
     elif t == "candle":
-        b(n, (0.25, 0.25, 0.7), (X, y, z + 0.35), (0.95, 0.92, 0.85, 1), bevel=0.03)
-        made.append(_glow_box(n + "f", (0.12, 0.12, 0.25), (X, y, z + 0.85), (1.0, 0.7, 0.2, 1), 15))
-        _point(n + "l", (X, y - 0.3, z + 1.1), p.get("power", 60), (1.0, 0.65, 0.3))
+        made.append(P.candle(X, y, z))
+        _point(n + "l", (X, y - 0.3, z + 1.3), p.get("power", 60), (1.0, 0.65, 0.3))
     elif t == "pumpkin":
-        made.append(_sphere(n, 0.7, (X, y, 0.6), (1.0, 0.5, 0.05, 1), segs=12))
-        made.append(_glow_box(n + "e", (0.7, 0.1, 0.25), (X, y - 0.68, 0.75), (1.0, 0.8, 0.2, 1), 8))
+        made.append(P.pumpkin(X, y, p.get("scale", 1.2)))
     elif t == "cobweb":
-        for k in range(5):
-            o = b(f"{n}{k}", (2.4, 0.02, 0.02), (X, y, z or 8), (0.9, 0.9, 0.92, 1), bevel=0)
-            o.rotation_euler = (0, math.radians(k * 36), 0)
+        made.append(P.cobweb(X, y, z or 8, p.get("r", 1.8)))
+    elif t == "clock_tower":   # the landmark; "hour" sets its hands (11.98 = almost midnight)
+        made.append(P.clock_tower(X, y, p.get("scale", 1.0), p.get("hour", 11.9), p.get("snow", False)))
+    elif t == "footprint":
+        made.append(P.footprint(X, y, 0, p.get("scale", 1.0)))
+    elif t == "stall":   # market stall; "goods": cocoa | donuts | toys
+        made.append(P.stall(X, y, rng, p.get("goods", "cocoa")))
+        _point(n + "l", (X, y - 1.6, 6.6), p.get("power", 420), (1.0, 0.72, 0.42))
+    elif t == "stage":
+        made.append(P.stage(X, y, p.get("w", 16.0), title=str(p.get("text", ""))))
+        _point(n + "l", (X, y - 2.0, 9.5), p.get("power", 900), (1.0, 0.75, 0.5))
+    elif t == "xmas_tree":
+        made += P.fir(X, y, p.get("scale", 1.0))
+        _point(n + "l", (X, y - 6.5, 5), p.get("power", 600), (1.0, 0.7, 0.4))
+    elif t == "string_lights":
+        q = list(p.get("to", [x + 8, y, z])) + [z]
+        made.append(P.lights((0, 0, 0), (q[0] - x, q[1] - y, q[2] - z), p.get("sag", 1.2)))
+        made[-1].location = (X, y, z)
+    elif t == "grandfather_clock":
+        made.append(P.grandfather_clock(X, y, p.get("hour", 8.4)))
+    elif t == "workbench":
+        made.append(P.workbench(X, y, rng))
+    elif t == "cocoa_urn":   # table with a cocoa urn and a cup; "pour": [from_line, to_line] is made of a second piece "cocoa_spill"
+        made.append(P.cocoa_urn(X, y))
+    elif t == "cocoa_spill":
+        made.append(P.cocoa_spill(X, y))
+    elif t == "party_hat":
+        made.append(P.party_hat(X, y, z))
+    elif t == "tower_hole":
+        made.append(P.tower_hole(X, y))
+    elif t == "clock_wall":   # a wall full of ticking clocks, "size" [w, h]
+        made += P.clock_wall(X, y, z, p.get("size", [8, 5]), rng)
+    elif t == "stool":
+        made.append(P.stool(X, y))
+    elif t == "chair":
+        made.append(P.chair(X, y, col=p.get("color", (0.05, 0.18, 0.55))[:3]))
+    elif t == "plant":
+        made.append(P.plant(X, y, rng, s=p.get("scale", 1.0)))
+    elif t == "rug":
+        w, d = p.get("size", [8, 5])[:2]
+        made.append(P.rug(X, y, w, d, p.get("color", (0.45, 0.08, 0.06))[:3]))
+    elif t == "frame":
+        made.append(P.frame(X, y, z or 6.5, p.get("w", 2.6), p.get("h", 2.0), rng, kind=p.get("kind")))
+    elif t == "nightstand":
+        made.append(P.nightstand(X, y, rng))
+        _point(n + "l", (X - 0.3, y - 1.2, 4.4), p.get("power", 300), (1.0, 0.66, 0.36))
+    elif t == "desk_stuff":   # laptop, mug with pens, books; "at" z = height of the table top
+        made.append(P.desk_stuff(X, y, z, rng))
+        made[-1].rotation_euler = (0, 0, 0)
+    elif t == "hydrant":
+        made.append(P.hydrant(X, y))
+    elif t == "bike":
+        made.append(P.bike(X, y, p.get("color", (0.6, 0.04, 0.05))[:3]))
+    elif t == "bin":
+        made.append(P.bin_(X, y, p.get("color", (0.05, 0.17, 0.07))[:3]))
+    elif t == "power_pole":
+        made.append(P.power_pole(X, y))
+    elif t == "bus_stop":
+        made.append(P.bus_stop(X, y, p.get("snow", False), p.get("on", True)))
+    elif t == "banner":
+        made.append(P.banner(X, y, z or 9, str(p.get("text", "")), p.get("w", 8.0), p.get("color", (0.45, 0.03, 0.04))[:3]))
+    elif t == "snow_heap":
+        made.append(P.heap(X, y, rng, p.get("size", 1.0)))
+    elif t == "cup":
+        g = P.Geo()
+        P.cup(g, (0, 0, 0), p.get("color", (0.6, 0.03, 0.04))[:3], p.get("scale", 1.0))
+        made.append(P.put(g, n, (X, y, z)))
+    elif t == "donut":
+        g = P.Geo()
+        P.donut(g, (0, 0, 0.12), i if isinstance(i, int) else len(n))
+        made.append(P.put(g, n, (X, y, z), 0, p.get("scale", 1.0)))
     elif t == "fish_school":  # a swarm of small fish, all facing one way
         col = _c(p, (0.75, 0.85, 0.95))
         cnt, rad = int(p.get("count", 40)), p.get("size", 4.0)
@@ -1518,24 +1470,17 @@ def _piece(i, p, ox, rng):
             made.append(_sphere(f"{n}_d{k}", 0.15 * sc, (X + math.cos(a) * 0.7 * sc, y + math.sin(a) * 0.7 * sc,
                                 1.95 * sc), (1, 1, 1, 1), segs=6))
     elif t == "well":
-        made.append(_cylinder(n, 1.8, 1.6, (X, y, 0.8), (0, 0, 0), _c(p, (0.92, 0.88, 0.78)), None))
-        _set_pattern(made[-1], _c(p, (0.92, 0.88, 0.78)), "stone")
-        made.append(_cylinder(n + "w", 1.5, 0.05, (X, y, 1.45), (0, 0, 0), (0.2, 0.5, 0.8, 1), None))
-        made[-1].data.materials[0] = _glossy((0.2, 0.5, 0.8), 0.03)
+        made.append(P.well(X, y))
     elif t == "bench":
-        col = _c(p, (0.6, 0.4, 0.22))
-        b(n, (4, 1.2, 0.2), (X, y, 1.2), col, bevel=0.04)
-        b(n + "b", (4, 0.2, 1.0), (X, y + 0.55, 1.9), col, bevel=0.04)
-        for dx in (-1.7, 1.7):
-            b(f"{n}l{dx}", (0.2, 1.1, 1.2), (X + dx, y, 0.6), (0.2, 0.2, 0.22, 1), bevel=0)
+        made.append(P.bench(X, y, snow=p.get("snow", False)))
     elif t == "sign":
-        b(n + "p", (0.2, 0.2, 3.2), (X, y, 1.6), (0.45, 0.3, 0.2, 1), bevel=0)
-        b(n, (3.2, 0.2, 1.4), (X, y - 0.05, 3.2), _c(p, (0.95, 0.9, 0.75)), bevel=0.06)
-        if p.get("text"):
-            made.append(_text(n + "t", str(p["text"])[:18], (X, y - 0.2, 3.2), 0.45, (0.15, 0.1, 0.08, 1), emit=0))
-    if rot and t not in ("grave", "fish_school"):
+        made.append(P.sign(X, y, str(p.get("text", ""))[:18], p.get("color", (0.75, 0.70, 0.55))[:3]))
+    if rot and t != "fish_school":
         for o in made:
             o.rotation_euler.z += rot
+    if z and t in ON_TOP:
+        for o in made:
+            o.location.z += z
 
 
 def _pattern_last_floor(fcol, spec):
@@ -1559,9 +1504,9 @@ def build_custom(name, spec, ox, rng):
         gcol = tuple(spec.get("floor", [0.33, 0.6, 0.25]))[:3] + (1,)
         if spec.get("time") == "underwater":  # everything under water reads blue-green
             gcol = tuple(c * 0.55 + w for c, w in zip(gcol[:3], (0.0, 0.18, 0.3))) + (1,)
-        g = box(f"{name}_ground", (130, 220, 1), (ox, 60, -0.5), gcol, bevel=0)
+        g = box(f"{name}_ground", (420, 420, 1), (ox, 60, -0.5), gcol, bevel=0)
         greenish = gcol[1] > gcol[0] * 1.15 and gcol[1] > gcol[2] * 1.15
-        _set_pattern(g, gcol, spec.get("floor_pattern", "grass" if greenish else ""))
+        _set_pattern(g, gcol, spec.get("floor_pattern", "grass" if greenish else "snow" if spec.get("backdrop") == "snow" else ""))
         if spec.get("time", "night") == "night":
             if spec.get("moon", True):  # "moon": false when the story builds its own moon
                 _moon(ox)
@@ -1573,6 +1518,9 @@ def build_custom(name, spec, ox, rng):
         elif spec.get("time") == "day":
             for k in range(6):
                 _cloud(f"{name}{k}", ox + rng.uniform(-100, 100), rng.uniform(140, 190), rng.uniform(35, 65), 1.6, rng)
+    if spec.get("freeze"):   # [from_line, to_line] or a list of such ranges: everybody in this place stands still like statues
+        fz = spec["freeze"]
+        FREEZE[ox] = [(list(r) + [None])[:2] for r in (fz if isinstance(fz[0], list) else [fz])]
     for i, p in enumerate(spec.get("pieces", [])):
         _build_piece(f"{name}_{i}", p, ox, rng)
     if spec.get("kind", "room") != "room" and spec.get("dressing", True):
@@ -1581,17 +1529,18 @@ def build_custom(name, spec, ox, rng):
     if spec.get("kind", "room") != "room":
         c = spec.get("crowd", 24)   # passers-by on the sidewalk behind the actors; "crowd": 0 for empty places
         if isinstance(c, dict):
-            crowd(ox, rng, c.get("count", 24), tuple(c.get("x", (-48, 48))), tuple(c.get("y", (2.6, 3.9))), f"{name}cr")
+            crowd(ox, rng, c.get("count", 24), tuple(c.get("x", (-60, 60))), tuple(c.get("y", (2.4, 4.6))), f"{name}cr")
             for k, ry in enumerate(c.get("rows", [])):   # more people on back streets (seen from above)
-                crowd(ox, rng, c.get("row_count", 10), tuple(c.get("x", (-48, 48))), (ry - 1, ry + 1), f"{name}cr{k}")
+                crowd(ox, rng, c.get("row_count", 10), tuple(c.get("x", (-60, 60))), (ry - 1.1, ry + 1.1), f"{name}cr{k}")
         elif c:
             crowd(ox, rng, int(c), tag=f"{name}cr")
     # outdoor story sets sit in a big town: rows of houses behind them (Jeremy 17.12.2026: "grössere Stadt").
     # "backdrop": false for places outside any town (open sea, space, the edge of a globe), "snow" for winter.
     bd = spec.get("backdrop", True)
     if spec.get("kind", "room") != "room" and bd:
+        own_tower = any(p.get("type") in ("clock_tower", "tower_walker") for p in spec.get("pieces", []))   # there is only one
         far = max([float((p.get("at") or [0, 0])[1]) for p in spec.get("pieces", []) if p.get("type") != "group"] + [10])
-        _town_backdrop(ox, rng, y0=min(far, 40) + 14, rows=2, snow=(bd == "snow"),
+        _town_backdrop(ox, rng, y0=min(far, 40) + 14, rows=2, snow=(bd == "snow"), tower=not own_tower,
                        night=spec.get("time", "night") == "night", tag=f"{name}_bd",
                        lights=[NEON[0], NEON[4], NEON[3], NEON[1]] if bd == "snow" else None)
 
@@ -1604,6 +1553,7 @@ def build_custom(name, spec, ox, rng):
 #                                      over dur seconds (0 = jump). "at" is relative to the set like "at".
 # "group" pieces combine parts that move together: {"type": "group", "at": [x,y,z], "rot": deg,
 #   "parts": [pieces with "at" relative to the group]}; "snowman" (scale, hat, scarf, face: false) is built in.
+WALKERS = []  # (parts, spec, set x offset) of walking clock towers
 ANIM = []  # (pivot empty, objects, spec, set x offset)
 
 
@@ -1613,40 +1563,30 @@ def _new_objects(fn):
     return [o for o in bpy.data.objects if o not in before]
 
 
-def _snowman_parts(p):
-    s = p.get("scale", 1.0)
-    W = [0.96, 0.97, 1.0]
-    parts = [{"type": "sphere", "r": 1.1 * s, "at": [0, 0, 1.0 * s], "color": W},
-             {"type": "sphere", "r": 0.8 * s, "at": [0, 0, 2.55 * s], "color": W},
-             {"type": "sphere", "r": 0.58 * s, "at": [0, 0, 3.65 * s], "color": W}]
-    if p.get("face", True):
-        parts += [{"type": "sphere", "r": 0.09 * s, "at": [sx * 0.2 * s, -0.52 * s, 3.8 * s], "color": [0.03, 0.03, 0.03]}
-                  for sx in (-1, 1)]
-        parts += [{"type": "box", "size": [0.14 * s, 0.6 * s, 0.14 * s], "at": [0, -0.75 * s, 3.62 * s],
-                   "color": [1.0, 0.5, 0.05]}]
-        parts += [{"type": "sphere", "r": 0.07 * s, "at": [0, -0.78 * s, z * s], "color": [0.03, 0.03, 0.03]}
-                  for z in (2.3, 2.6, 2.9)]
-    if p.get("scarf", True):
-        parts += [{"type": "box", "size": [1.4 * s, 1.3 * s, 0.25 * s], "at": [0, 0, 3.1 * s],
-                   "color": p.get("scarf") if isinstance(p.get("scarf"), list) else [0.85, 0.15, 0.15]}]
-    if p.get("hat"):
-        parts += [{"type": "cylinder", "r": 0.45 * s, "h": 0.7 * s, "at": [0, 0, 4.45 * s], "color": [0.05, 0.05, 0.06]},
-                  {"type": "cylinder", "r": 0.7 * s, "h": 0.08 * s, "at": [0, 0, 4.12 * s], "color": [0.05, 0.05, 0.06]}]
-    for sx in (-1, 1):  # stick arms
-        parts += [{"type": "box", "size": [1.3 * s, 0.1 * s, 0.1 * s], "at": [sx * 1.3 * s, 0, 2.8 * s],
-                   "color": [0.4, 0.25, 0.12], "rot": 0}]
-    return parts
-
-
 def _build_piece(name, p, ox, rng):
     t = p.get("type")
     if t not in PIECE_TYPES:
         return []
     x, y, z = (list(p.get("at", [0, 0, 0])) + [0, 0, 0])[:3]
-    if t in ("group", "snowman"):
-        parts = p.get("parts", []) if t == "group" else _snowman_parts(p)
+    if t == "person":
+        return _person(name, p, ox, rng)
+    if t == "tower_walker":
+        q = P.tower_walker(ox + x, y, p.get("hour", 0.0), p.get("snow", True), name=name)
+        q["root"].rotation_euler.z = math.radians(p.get("rot", 0))
+        s_ = p.get("scale", 1.0)
+        q["root"].scale = (s_, s_, s_)
+        WALKERS.append((q, p, ox))
+        objs = [o for o in bpy.data.objects if o.name.startswith(name + "_") and o.type == "MESH"]
+        if p.get("show"):
+            ANIM.append((q["root"], objs, {"show": p["show"]}, ox))
+        return objs
+    if t == "snowman":
+        p = dict(p, type="group", parts=[dict(p, type="_snowman", at=[0, 0, 0], rot=0, show=None, keys=None)])
+        t = "group"
+    if t == "group":
+        parts = p.get("parts", [])
         objs = _new_objects(lambda: [_piece(f"{name}_{k}", q, 0, rng) for k, q in enumerate(parts)
-                                     if q.get("type") in PIECE_TYPES and q.get("type") not in ("group", "snowman")])
+                                     if q.get("type") in PIECE_TYPES + ["_snowman"] and q.get("type") not in ("group", "snowman", "person", "tower_walker")])
         pivot = bpy.data.objects.new(f"{name}_pivot", None)
         bpy.context.collection.objects.link(pivot)
         pivot.location = (ox + x, y, z)
@@ -1720,6 +1660,7 @@ def register_custom(custom):
             w, back, h = (list(spec.get("size", [20, 12, 10])) + [20, 12, 10])[:3]
             ROOM_HALF_WIDTH[name] = w / 2 - 1.0
             ROOM_CEIL[name] = h
+            ROOM_LIGHT[name] = spec.get("light", "bright")
         else:
             OUTDOOR.add(name)
             SET_TIME[name] = spec.get("time", "night")
@@ -1729,93 +1670,396 @@ def register_custom(custom):
 # ---------------------------------------------------------------- crowd: townspeople walking around in the background
 # Jeremy 18.12.2026: "viel mehr Figuren als Statisten ... wenn der Town von oben gezeigt wird, sollen ganz viele
 # andere Personen rumlaufen". Simple blocky passers-by (no lines, no faces at distance), auto-added to outdoor sets.
-CROWD = []  # (root, [leg pivots], [arm pivots], spec)
+# 22.12.2026 Jeremy: "Nebendarsteller sind echte Figuren": they come out of the same figure builder as the cast,
+# each with an own face, hairstyle, outfit and something to do (walking somewhere, chatting in pairs, on the phone).
+CROWD = []  # (parts, spec)
 _SHIRTS = [(0.85, 0.25, 0.2, 1), (0.2, 0.45, 0.85, 1), (0.95, 0.75, 0.2, 1), (0.3, 0.65, 0.35, 1), (0.6, 0.35, 0.7, 1),
            (0.95, 0.55, 0.65, 1), (0.25, 0.25, 0.28, 1), (0.95, 0.95, 0.92, 1), (0.15, 0.6, 0.65, 1), (0.8, 0.45, 0.15, 1)]
-_PANTS = [(0.2, 0.25, 0.45, 1), (0.15, 0.15, 0.17, 1), (0.45, 0.35, 0.25, 1), (0.35, 0.4, 0.45, 1), (0.6, 0.55, 0.45, 1)]
-_SKIN = [(0.96, 0.78, 0.62, 1), (0.85, 0.62, 0.45, 1), (0.62, 0.42, 0.28, 1), (0.42, 0.28, 0.18, 1), (0.98, 0.84, 0.7, 1)]
-_HAIR = [(0.1, 0.07, 0.05, 1), (0.35, 0.2, 0.1, 1), (0.85, 0.7, 0.35, 1), (0.6, 0.6, 0.6, 1), (0.55, 0.15, 0.1, 1)]
+TOWNSPEOPLE = 18   # different people per episode; far away streets reuse them
+CROWD_FACES = ["neutral", "smile", "shock", "nervous"]
 
 
-def _pedestrian(n, x, y, rng, scale=1.0):
-    root = bpy.data.objects.new(f"ped{n}", None)
-    bpy.context.collection.objects.link(root)
-    root.location = (x, y, 0)
-    root.scale = (scale, scale, scale)
-    shirt, pants, skin, hair = rng.choice(_SHIRTS), rng.choice(_PANTS), rng.choice(_SKIN), rng.choice(_HAIR)
-    legs, arms = [], []
-    for sx in (-1, 1):
-        hip = bpy.data.objects.new(f"ped{n}hip{sx}", None)
-        bpy.context.collection.objects.link(hip)
-        hip.parent = root
-        hip.location = (sx * 0.42, 0, 2.0)
-        box(f"ped{n}leg{sx}", (0.78, 0.8, 2.0), (0, 0, -1.0), pants, hip, bevel=0.04)
-        box(f"ped{n}shoe{sx}", (0.8, 1.0, 0.3), (0, -0.1, -1.9), (0.12, 0.12, 0.12, 1), hip, bevel=0.04)
-        legs.append(hip)
-        sh = bpy.data.objects.new(f"ped{n}sh{sx}", None)
-        bpy.context.collection.objects.link(sh)
-        sh.parent = root
-        sh.location = (sx * 1.25, 0, 3.85)
-        box(f"ped{n}arm{sx}", (0.66, 0.7, 1.9), (0, 0, -0.85), shirt, sh, bevel=0.04)
-        box(f"ped{n}hand{sx}", (0.6, 0.62, 0.45), (0, 0, -1.95), skin, sh, bevel=0.05)
-        arms.append(sh)
-    box(f"ped{n}torso", (1.85, 0.95, 2.0), (0, 0, 3.0), shirt, root, bevel=0.05)
-    box(f"ped{n}head", (1.15, 1.1, 1.15), (0, 0, 4.6), skin, root, bevel=0.12)
-    box(f"ped{n}hair", (1.25, 1.2, 0.4), (0, 0.05, 5.2), hair, root, bevel=0.08)
-    for sx in (-1, 1):
-        box(f"ped{n}eye{sx}", (0.14, 0.05, 0.2), (sx * 0.25, -0.56, 4.68), (0.05, 0.05, 0.05, 1), root, bevel=0)
-    extra = rng.random()
-    if extra < 0.25:   # cap
-        box(f"ped{n}cap", (1.3, 1.25, 0.3), (0, 0, 5.3), rng.choice(_SHIRTS), root, bevel=0.06)
-        box(f"ped{n}visor", (1.0, 0.6, 0.1), (0, -0.85, 5.2), rng.choice(_SHIRTS), root, bevel=0.02)
-    elif extra < 0.45:  # backpack
-        box(f"ped{n}bag", (1.3, 0.6, 1.5), (0, 0.75, 3.1), rng.choice(_SHIRTS), root, bevel=0.1)
-    elif extra < 0.55:  # long hair
-        box(f"ped{n}long", (1.25, 0.4, 1.3), (0, 0.55, 4.5), hair, root, bevel=0.08)
-    return root, legs, arms
+def townsperson(name, k):
+    """Townsperson number k (0..TOWNSPEOPLE-1): always the same person for the same number."""
+    spec = figure.random_person(random.Random(f"brickhollow-{k}"))
+    return figure.figure(name, spec, exprs=CROWD_FACES, cell=256, key=f"town{k}")
 
 
-def crowd(ox, rng, count=24, x_range=(-48, 48), y_range=(2.6, 3.9), tag="cr", scale=1.0):
-    """Passers-by that walk back and forth along x for the whole episode (animated in animate())."""
-    for k in range(count):
-        x = rng.uniform(*x_range)
-        y = rng.uniform(*y_range)
-        root, legs, arms = _pedestrian(f"{tag}{k}", ox + x, y, rng, scale)
-        CROWD.append((root, legs, arms, {"x0": ox + x_range[0], "x1": ox + x_range[1], "x": ox + x, "y": y,
-                                         "v": rng.uniform(1.1, 2.0) * rng.choice((-1, 1)), "ph": rng.uniform(0, 6.3),
-                                         "stop": rng.random() < 0.2}))
+LANE = 2.2          # distance between the two walking lanes of a pavement (nobody walks through anybody)
+WALK_V = 2.5        # everybody in a lane walks at the same speed
+TAKEN = []          # (x, y, radius) of things standing on the pavement, so nobody stands inside them
+FREEZE = {}         # set x offset -> [(first line, last line)] during which everybody there stands still
 
 
-def animate_crowd(fps, last_frame, step=3):
-    for root, legs, arms, sp in CROWD:
-        x, v = sp["x"], sp["v"]
-        if sp["stop"]:  # some just stand around (chatting, waiting), turned a little
-            root.rotation_euler = (0, 0, math.radians(rng_angle(sp)))
+def _free(x, y, r=1.4):
+    return all(math.hypot(x - a, y - b) > r + q for a, b, q in TAKEN)
+
+
+def crowd(ox, rng, count=24, x_range=(-60, 60), y_range=(2.4, 4.6), tag="cr", scale=1.0, stand_y=None):
+    """Townspeople along a street: most walk (one lane per direction), some chat in pairs or look at their phone."""
+    order = list(range(TOWNSPEOPLE))
+    rng.shuffle(order)
+    x0, x1 = ox + x_range[0], ox + x_range[1]
+    y0, y1 = y_range[0], max(y_range[1], y_range[0] + LANE)
+    k, stand_y = 0, stand_y or y1 + 1.9
+    while k < count // 3:   # standing people, off the lanes and clear of lamps, bins and bikes
+        pair = rng.random() < 0.7 and k + 1 < count
+        for _ in range(30):
+            x = rng.uniform(x0, x1)
+            if _free(x, stand_y, 3.0 if pair else 1.5):
+                break
+        else:
+            break
+        TAKEN.append((x, stand_y, 3.0 if pair else 1.5))
+        for side in ((-1, 1) if pair else (0,)):
+            p = townsperson(f"{tag}{k}", order[k % TOWNSPEOPLE])
+            CROWD.append((p, {"do": "chat" if pair else "phone", "x": x + side * 1.7, "y": stand_y, "ox": ox,
+                              "face": 62 * -side if pair else rng.uniform(-40, 40), "ph": rng.uniform(0, 6.3), "lead": side > 0}))
+            k += 1
+    loop, n = 2 * (x1 - x0), count - k
+    for i in range(n):   # walkers share one loop: down one lane, back up the other, always a gap between them
+        p = townsperson(f"{tag}{k}", order[k % TOWNSPEOPLE])
+        s0 = loop * (i + rng.uniform(0, 0.55)) / n
+        CROWD.append((p, {"do": "walk", "x0": x0, "x1": x1, "y0": y0, "y1": y1, "s": s0, "ox": ox, "ph": rng.uniform(0, 6.3)}))
+        k += 1
+
+
+HOLDS = ("cup", "donut", "phone")
+
+
+def held(name, parts, what, k=0):
+    """Put a thing into the right hand of a figure (actor or person field "holds")."""
+    if what == "phone":
+        return figure.phone(name, parts["twistR"])
+    g = P.Geo()
+    if what == "cup":
+        P.cup(g, (0, 0, -0.2), P.FAIR[k % len(P.FAIR)], 1.15)
+    else:
+        P.donut(g, (0, 0, 0), k)
+    o = g.obj(name + "_held", parts["twistR"], (0, -0.30, -1.12))
+    o.rotation_euler = (math.radians(90), 0, 0)
+    return o
+
+
+def _person(name, p, ox, rng):
+    """Side figure with a job in the story. {"type": "person", "who": "Mom" | 7, "at": [x, y, z], "rot": 0 (faces the
+    camera, 90 = right), "action": "wave", "face": "smile", "talk": true, "holds": "cup" | "donut" | "phone",
+    "acts": [{"line": 5, "t": 0.5, "action": ..., "face": ..., "rot": ..., "to": [x, y]}], "freeze": [from, to], "show": [from, to]}"""
+    who = p.get("who", rng.randrange(TOWNSPEOPLE))
+    import faces
+    ex = {"neutral"}
+    for a in [p] + list(p.get("acts", [])):
+        ex |= {a.get("face") or "neutral", faces.face_for(set(a.get("action", p.get("action", "idle")).split("+")))}
+    ex = sorted(ex)
+    if isinstance(who, str):
+        parts = characters.build_extra(name, who, ex)
+    else:
+        parts = figure.figure(name, figure.random_person(random.Random(f"brickhollow-{who % TOWNSPEOPLE}")), exprs=ex, cell=320, key=(who % TOWNSPEOPLE, tuple(ex)))
+    x, y, z = (list(p.get("at", [0, 0, 0])) + [0, 0, 0])[:3]
+    h = p.get("holds")
+    if h:
+        held(name, parts, h, rng.randrange(9))
+    TAKEN.append((ox + x, y, 1.2))
+    CROWD.append((parts, {"do": "act", "p": p, "ox": ox, "at": (ox + x, y, z), "ph": rng.uniform(0, 6.3), "name": name}))
+    return []
+
+
+def _cycle(obj):
+    """Repeat the keyed limb motion for the whole episode (a dozen keys instead of thousands)."""
+    from render import all_fcurves
+    for fc in all_fcurves(obj.animation_data.action):
+        fc.modifiers.new("CYCLES")
+
+
+def _lane(sp, s):
+    """Position and heading on the walkers' loop at distance s."""
+    ln = sp["x1"] - sp["x0"]
+    s %= 2 * ln
+    out = s < ln
+    x = sp["x0"] + s if out else sp["x1"] - (s - ln)
+    turn = min(1.0, (s if out else s - ln) / 2.0)   # the first two units after an end: over to the other lane
+    turn = turn * turn * (3 - 2 * turn)
+    a, b = (sp["y1"], sp["y0"]) if out else (sp["y0"], sp["y1"])
+    return x, a + (b - a) * turn, (90 if out else -90) + (0 if out else 0), s
+
+
+def _show_keys(objs, spans, last_frame):
+    """objs are only visible during spans [(frame, frame)]."""
+    for o in objs:
+        o.hide_render = True
+        o.keyframe_insert("hide_render", frame=0)
+        for a, b in spans:
+            o.hide_render = False
+            o.keyframe_insert("hide_render", frame=a)
+            if b <= last_frame:
+                o.hide_render = True
+                o.keyframe_insert("hide_render", frame=b)
+
+
+def animate_crowd(fps, last_frame, line_start, line_end, step=3):
+    import faces
+    import render
+
+    def fr(sec):
+        return int(round(sec * fps)) + 1
+    for p, sp in CROWD:
+        root, h = p["root"], p["height"]
+        joints = [p["body"], p["head"]] + [p[j + s] for j in ("arm", "elbow", "twist", "leg", "knee") for s in "LR"]
+        if sp["do"] == "act":
+            _act(p, sp, fps, last_frame, line_start, line_end, step)
             continue
-        for f in range(1, last_frame + step, step):
-            t = (f - 1) / fps
-            # bounce between the ends of the street
-            span = sp["x1"] - sp["x0"]
-            pos = (x - sp["x0"] + v * t) % (2 * span)
-            going = 1 if pos < span else -1
-            px = sp["x0"] + (pos if pos < span else 2 * span - pos)
-            dirn = going * (1 if v > 0 else -1)
-            root.location = (px, sp["y"], 0)
-            root.rotation_euler = (0, 0, math.radians(90 if dirn > 0 else -90))
+        fz = [(fr(line_start(a)), fr(line_end(b)) if b is not None else last_frame + 9) for a, b in FREEZE.get(sp["ox"], [])]
+
+        def own(f):
+            """The person's own time in seconds: it stands still while the town is frozen."""
+            return (f - sum(min(f, b) - a for a, b in fz if f > a)) / fps
+        frames = [f for f in range(1, last_frame + step, step) if not any(a < f < b for a, b in fz)]
+        if fz:
+            frames = sorted(set(frames) | {min(q, last_frame + step) for ab in fz for q in ab})
+        if sp["do"] == "walk":
+            stride = 3.6 * h
+            root.rotation_mode = "XYZ"
+            prev = None
+            for f in frames if fz else sorted({1, last_frame + 1} | {fr(((k * (sp["x1"] - sp["x0"]) + d) - sp["s"]) / WALK_V) for k in range(12)
+                                                                      for d in (0.0, 0.5, 1.0, 1.5, 2.0)} & set(range(1, last_frame + 1))):
+                x, y, rz, s_ = _lane(sp, sp["s"] + own(f) * WALK_V)
+                if prev is not None:
+                    while rz < prev - 1:
+                        rz += 360
+                prev = rz
+                root.location = (x, y, 0)
+                root.keyframe_insert("location", frame=f)
+                root.rotation_euler = (0, 0, math.radians(rz))
+                root.keyframe_insert("rotation_euler", frame=f)
+            for fc in render.all_fcurves(root.animation_data.action):
+                for kp in fc.keyframe_points:
+                    kp.interpolation = "LINEAR"
+            if fz:
+                for f in frames:
+                    render.key_pose(p, f, render.pose(0.0, "walk", 0.0, gait=(sp["ph"] + own(f) * WALK_V) / stride))
+            else:
+                for i in range(13):
+                    render.key_pose(p, 1 + stride / WALK_V * fps * i / 12, render.pose(0.0, "walk", 0.0, gait=i / 12))
+        else:
+            root.location = (sp["x"], sp["y"], 0)
+            root.rotation_euler = (0, 0, math.radians(sp["face"]))
+            loop = 6.0   # seconds
+            act, talk = ("phone", False) if sp["do"] == "phone" else ("idle", True)
+            if fz:
+                for f in frames:
+                    t = own(f)
+                    render.key_pose(p, f, render.pose(t, act, sp["ph"], talk and (sp["lead"] == (t % loop < loop / 2))))
+            else:
+                for i in range(25):
+                    t = loop * i / 24
+                    a = render.pose(t, act, sp["ph"], talk and (sp["lead"] == (t < loop / 2)))
+                    if i == 24:
+                        a = first
+                    first = a if i == 0 else first
+                    render.key_pose(p, 1 + t * fps, a)
+        if not fz:
+            for o in joints:
+                _cycle(o)
+        # blinking, and moving lips while chatting
+        t, mood = sp["ph"] % 3, "smile" if sp["do"] == "chat" or sp["ph"] > 3 else "neutral"
+        render.key_face(p, 1, mood, "closed")
+        f = 1 + t * fps
+        while f < last_frame:
+            if not any(a - 40 < f < b for a, b in fz):
+                render.key_face(p, f, mood, "blink")
+                render.key_face(p, f + 3, mood, "closed")
+                if sp["do"] == "chat" and sp["lead"] == (((f - 1) / fps) % 6 < 3):
+                    for i in range(8):
+                        render.key_face(p, f + 8 + i * 4, mood, ("half", "open", "closed")[i % 3])
+            f += (2.6 + sp["ph"] * 0.3) * fps
+        render.set_interp(p["face"], "CONSTANT")
+        if sp["do"] == "phone":
+            figure.phone("cr", p["twistR"])
+    for q, p, ox in WALKERS:
+        _walk_tower(q, p, ox, fps, last_frame, line_start, line_end)
+
+
+def _act(p, sp, fps, last_frame, line_start, line_end, step):
+    """Animate a "person" piece: follows its list of acts, blends between them, walks to "to" points."""
+    import faces
+    import render
+    d, h, ph = sp["p"], p["height"], sp["ph"]
+    end = last_frame / fps + 0.2
+    acts = [dict(d, line=None)] + sorted(d.get("acts", []), key=lambda a: (a["line"], a.get("t", 0)))
+    cues, cur = [], {"action": "idle", "face": None, "rot": 0, "talk": False}
+    for a in acts:
+        t0 = 0.0 if a["line"] is None else line_start(a["line"]) + a.get("t", 0) * (line_end(a["line"]) - line_start(a["line"]))
+        cur = dict(cur, **{k: a[k] for k in ("action", "face", "rot", "talk", "seat") if k in a}, to=None if a["line"] is None else a.get("to"), t0=t0,
+                   dur=a.get("dur"))
+        if "action" in a and "face" not in a and a["line"] is not None:
+            cur["face"] = None
+        cues.append(cur)
+    fz = [(line_start(a), line_end(b) if b is not None else 1e9) for a, b in ([d["freeze"]] if d.get("freeze") else FREEZE.get(sp["ox"], []))]
+    sh = d.get("show")
+    va = line_start(sh[0]) if sh and sh[0] is not None else 0.0
+    vb = line_end(sh[1]) if sh and len(sh) > 1 and sh[1] is not None else end
+    pos, rz0, prev, last_key = sp["at"], math.radians(d.get("rot", 0)), None, None
+    root = p["root"]
+    f0, f1 = max(1, int(va * fps) - 1), min(last_frame, int(vb * fps) + 2)
+    state, face_keys = {}, None
+    for i, c in enumerate(cues):   # where each cue starts and ends (walks)
+        c["from"] = pos
+        if c["to"]:
+            c["goal"] = (sp["ox"] + c["to"][0], c["to"][1], pos[2])
+            c["dist"] = math.dist(pos, c["goal"])
+            c["dur"] = c["dur"] or c["dist"] / 3.0
+            c["dir"] = math.atan2(c["goal"][0] - pos[0], -(c["goal"][1] - pos[1]))
+            pos = c["goal"]
+    f = f0
+    while f <= f1:
+        t = (f - 1) / fps
+        i = max(k for k, c in enumerate(cues) if c["t0"] <= t + 1e-6)
+        c = cues[i]
+        fa = next((a for a, b in fz if a <= t < b), None)
+        hold = fa is not None
+        action = c["action"]
+        alive = not hold or "acts" in d and c["t0"] > fa   # an own cue during the freeze breaks the statue
+        tt = (t if alive else fa) - c["t0"] if c["t0"] > 0 else (t if alive else fa) + ph
+        rz, at, gait = math.radians(c["rot"]), c["from"], None
+        if c["to"]:
+            k = min(1.0, max(0.0, tt / c["dur"]))
+            at = tuple(a + (b - a) * k for a, b in zip(c["from"], c["goal"]))
+            if k < 1:
+                rz, gait = c["dir"], c["dist"] * k / (3.6 * h)
+                action = action if {"walk", "run"} & set(action.split("+")) else "walk"
+            elif {"walk", "run"} & set(action.split("+")):
+                action = "idle"
+        frozen = not alive or "freeze" in action.split("+")
+        ps = render.pose(tt, action, ph, bool(c["talk"]) and not frozen, gait=gait, seat=c.get("seat", render.SEAT), height=h)
+        if prev and i and t - c["t0"] < 0.3 and alive:
+            m = (t - c["t0"]) / 0.3
+            ps = render.mix_pose(prev, ps, m * m * (3 - 2 * m))
+        elif alive or prev is None:
+            prev = ps
+        sig = (repr(ps), at, rz)
+        if sig != last_key or f + step > f1:
+            render.key_pose(p, f, ps)
+            root.location, root.rotation_euler = at, (0, 0, rz)
             root.keyframe_insert("location", frame=f)
             root.keyframe_insert("rotation_euler", frame=f)
-            sw = 0.55 * math.sin(2 * math.pi * 1.7 * t + sp["ph"])
-            for k, leg in enumerate(legs):
-                leg.rotation_euler = (sw if k == 0 else -sw, 0, 0)
-                leg.keyframe_insert("rotation_euler", frame=f)
-            for k, arm in enumerate(arms):
-                arm.rotation_euler = (-sw * 0.8 if k == 0 else sw * 0.8, 0, 0)
-                arm.keyframe_insert("rotation_euler", frame=f)
+            held = False
+        last_key = sig
+        expr = c["face"] or faces.face_for(set(c["action"].split("+")))
+        st = "closed" if frozen else render.mouth_state(t, expr, bool(c["talk"]), ph)
+        if (expr, st) != face_keys:
+            render.key_face(p, f, expr, st)
+            face_keys = (expr, st)
+        f += step
+    for o in [root] + [p["body"], p["head"]] + [p[j + s] for j in ("arm", "elbow", "twist", "leg", "knee") for s in "LR"]:
+        render.set_interp(o, "LINEAR")
+    render.set_interp(p["face"], "CONSTANT")
+    if sh:
+        objs = [o for o in bpy.data.objects if o.name.startswith(sp["name"] + "_") and o.type == "MESH"]
+        _show_keys(objs, [(f0 + 1, f1)], last_frame)
+        for o in objs:
+            render.set_interp(o, "CONSTANT") if o is not p["face"] else None
 
 
-def rng_angle(sp):
-    return (sp["ph"] * 57) % 360
+def _walk_tower(q, p, ox, fps, last_frame, line_start, line_end):
+    """keys: [{"line", "t", "at", "rot", "lean" (degrees towards its front), "crouch" 0..1, "dur"}]; it takes real
+    steps whenever "at" changes. Moves in ticks like a second hand when "ticks" is true."""
+    x, y = (list(p.get("at", [0, 0])) + [0, 0])[:2]
+    now = {"x": ox + x, "y": y, "rot": p.get("rot", 0), "lean": p.get("lean", 0), "crouch": p.get("crouch", 0)}
+    segs, scale = [], p.get("scale", 1.0)
+    for k in sorted(p.get("keys", []), key=lambda k: (k["line"], k.get("t", 0))):
+        t0 = line_start(k["line"]) + k.get("t", 0) * (line_end(k["line"]) - line_start(k["line"]))
+        goal = dict(now, **{a: k[a] for a in ("rot", "lean", "crouch") if a in k})
+        if "at" in k:
+            goal.update(x=ox + k["at"][0], y=k["at"][1])
+        segs.append((t0, max(k.get("dur", 1.5), 0.04), now, goal))
+        now = goal
+    first = dict(segs[0][2]) if segs else now
+    root, parts = q["root"], [q["body"]] + [q[a + s] for a in ("thigh", "shin", "foot") for s in "LR"]
+    phase, last = 0.0, None
+    for f in range(1, last_frame + 2, 2):
+        t, st, moving = (f - 1) / fps, first, None
+        for t0, dur, a, b in segs:
+            if t >= t0:
+                m = min(1.0, (t - t0) / dur)
+                if p.get("ticks"):   # half a second per tick: quick move, then rest
+                    n = max(1, round(dur / 0.5))
+                    m = min(1.0, (math.floor(m * n) + min(1.0, (m * n % 1) * 3)) / n)
+                dist = math.hypot(b["x"] - a["x"], b["y"] - a["y"])
+                if not dist:
+                    m = m * m * (3 - 2 * m)
+                st = {k: a[k] + (b[k] - a[k]) * m for k in a}
+                moving = dist * m / (20 * scale) if dist and m < 1 else None
+        if st == last and moving is None:
+            continue
+        last = st
+        pose = P.pose_walker(q, moving, math.radians(st["lean"]), st["crouch"])
+        root.location = (st["x"], st["y"], 0)
+        root.rotation_euler = (0, 0, math.radians(st["rot"]))
+        for o in [root] + parts:
+            o.keyframe_insert("location", frame=f)
+            o.keyframe_insert("rotation_euler", frame=f)
+    import render
+    for o in [root] + parts:
+        render.set_interp(o, "LINEAR")
 
+
+def check_places(shots, specs, default_set, seat, fps):
+    """Nobody floats, sits on air or stands inside furniture. Runs before the cast exists, so rays only hit the set.
+
+    A sitting actor without "seat" gets the height of the furniture below; if there is none, a chair is put there."""
+    parked = [(r, r.location.copy()) for r in [p["root"] for p, _ in CROWD] + [q["root"] for q, *_ in WALKERS]]
+    for r, _ in parked:   # they only move to their places later; until then they stand at the origin
+        r.location.z = -500
+    bpy.context.view_layer.update()
+    dg, scene, chairs = bpy.context.evaluated_depsgraph_get(), bpy.context.scene, {}
+
+    def blocked(cam, head):
+        """Something solid between the camera and a face?"""
+        d = [b - a for a, b in zip(cam, head)]
+        ln = math.sqrt(sum(v * v for v in d))
+        hit, loc, _, _, ob, _ = scene.ray_cast(dg, cam, [v / ln for v in d], distance=max(0.1, ln - 1.4))
+        return ob.name if hit else None
+
+    def down(x, y, z):
+        hit, loc, *_ = scene.ray_cast(dg, (x, y, z), (0, 0, -1))
+        return loc.z if hit else None
+    for s, shot in zip(shots, specs):
+        ox = SET_OFFSET[shot.get("set", default_set)]
+        import render
+        cam = shot.get("camera", "wide")
+        focus = cam.rstrip("!").partition(":")[2].split(">")[-1]
+        if focus in shot["actors"]:   # close-ups: the face must not be hidden by furniture, poles or walls
+            fr_, loc, aim, _ = render.camera_path(cam, shot["actors"], ox, shot.get("path"))[-1]
+            half, ceil = ROOM_HALF_WIDTH.get(shot.get("set", default_set)), ROOM_CEIL.get(shot.get("set", default_set))
+            if half:
+                loc = (min(max(loc[0], ox - half), ox + half),) + tuple(loc[1:])
+            if ceil:
+                loc = (loc[0], max(loc[1], ROOM_FRONT + 1.5), min(loc[2], ceil - 0.6))
+            what = blocked(loc, render.head_pos(shot["actors"], focus, ox, end=True))
+            if what:
+                print(f"WARN line {s['line'] + 1} shot {s['shot'] + 1}: {what} stands between the camera and {focus}'s face")
+        for who, a in shot["actors"].items():
+            acts, x, y, z = set(a.get("action", "idle").split("+")), a.get("x", 0) + ox, a.get("y", 0), a.get("z", 0)
+            tag = f"line {s['line'] + 1} shot {s['shot'] + 1} {who}"
+            if acts & {"sit", "type"}:
+                if "seat" in a:
+                    continue
+                top = down(x, y, z + 2.4)
+                if top is not None and 0.7 < top - z < 2.2:
+                    a["seat"] = top - z
+                else:
+                    fc = a.get("face", "front")
+                    rz = math.radians({"front": 0, "back": 180, "left": -90, "right": 90}.get(fc, 0) if isinstance(fc, str) else fc)
+                    chairs.setdefault((round(x, 2), round(y, 2), z, round(rz, 2)), []).append(
+                        (int(round(s["start"] * fps)) + 1, int(round(s["end"] * fps)) + 1))
+            else:
+                top = down(x, y, z + 4.6)
+                if top is not None and abs(top - z) > 0.35:
+                    print(f"WARN {tag}: " + (f"stands inside something {top - z:.1f} high" if top > z else f"floats {z - top:.1f} above the ground"))
+    for r, loc in parked:
+        r.location = loc
+    for (x, y, z, rz), spans in chairs.items():
+        _show_keys([P.chair(x, y, rz, z=z, name="autochair")], spans, 10 ** 9)
 
 
 # ---------------------------------------------------------------- street dressing: the small things that make a street real
@@ -1824,86 +2068,59 @@ def rng_angle(sp):
 def street_dressing(ox, rng, tag, road_y=-5.5, curb_y=-2.2, night=False, snow=False):
     dark = (0.16, 0.16, 0.18, 1)
     wood = (0.42, 0.3, 0.2, 1)
-    # power poles along the lawns with three wires and a few birds
-    poles = list(range(-60, 61, 20))
-    for k, px in enumerate(poles):
-        x = ox + px + rng.uniform(-1.5, 1.5)
-        box(f"{tag}pole{k}", (0.35, 0.35, 11), (x, 4.6, 5.5), wood, bevel=0.03)
-        box(f"{tag}bar{k}", (3.2, 0.2, 0.25), (x, 4.6, 10.3), wood, bevel=0.02)
-        for sx in (-1.3, 0, 1.3):
-            box(f"{tag}ins{k}{sx}", (0.15, 0.15, 0.3), (x + sx, 4.6, 10.6), (0.85, 0.9, 0.95, 1), bevel=0)
-        if k % 3 == 1:
-            box(f"{tag}trafo{k}", (0.9, 0.9, 1.3), (x, 5.0, 8.4), (0.55, 0.57, 0.6, 1), bevel=0.08)
-    for k in range(len(poles) - 1):
-        x0, x1 = ox + poles[k], ox + poles[k + 1]
-        for sx in (-1.3, 0, 1.3):
-            for seg in range(4):  # sagging wire from 4 pieces
-                a, b = seg / 4, (seg + 1) / 4
-                z = lambda f: 10.7 - 0.9 * 4 * f * (1 - f)
-                box(f"{tag}w{k}{sx}{seg}", ((x1 - x0) / 4 + 0.05, 0.04, 0.04),
-                    (x0 + (a + b) / 2 * (x1 - x0) + sx * 0.0, 4.6 + sx * 0.08, (z(a) + z(b)) / 2), dark, bevel=0)
-        if rng.random() < 0.6:  # birds on the middle wire
-            for j in range(rng.randint(2, 4)):
-                f = rng.uniform(0.2, 0.8)
-                bx = x0 + f * (x1 - x0)
-                bz = 10.7 - 0.9 * 4 * f * (1 - f) + 0.2
-                box(f"{tag}bird{k}{j}", (0.35, 0.22, 0.3), (bx, 4.6, bz), (0.12, 0.12, 0.14, 1), bevel=0.08)
-                box(f"{tag}birdh{k}{j}", (0.18, 0.18, 0.18), (bx + 0.18, 4.6, bz + 0.2), (0.12, 0.12, 0.14, 1), bevel=0.05)
-    # road: manholes, crosswalks, a puddle or two, drain grates at the curb
-    for k, mx in enumerate((-45, -12, 21, 50)):
+    poles = [ox + px + rng.uniform(-1.5, 1.5) for px in range(-84, 85, 24)]   # power line along the front gardens
+    for k, x in enumerate(poles):
+        P.power_pole(x, 7.0)
+        TAKEN.append((x, 7.0, 0.5))
+        if k:
+            for sx in (-0.12, 0, 0.12):
+                P.wire((poles[k - 1], 6.75 + sx, 17.5), (x, 6.75 + sx, 17.5), 1.5)
+            for j in range(rng.randint(0, 3)):
+                f = rng.uniform(0.15, 0.85)
+                P.bird(poles[k - 1] + f * (x - poles[k - 1]), 6.75, 17.5 - 6 * f * (1 - f))
+    # road: manholes, crosswalks, a puddle or two, drain grates at the curb (all under the snow in winter)
+    for k, mx in enumerate(() if snow else (-45, -12, 21, 50)):
         _cylinder(f"{tag}mh{k}", 0.75, 0.04, (ox + mx + rng.uniform(-3, 3), road_y + rng.uniform(-1.5, 1.5), 0.08),
                   (0, 0, 0), (0.2, 0.2, 0.22, 1), None)
-    for cx in (-36, 36):
+    for cx in () if snow else (-36, 36):
         for j in range(6):
             box(f"{tag}zebra{cx}{j}", (0.7, 5.6, 0.05), (ox + cx - 2.5 + j * 1.0, road_y, 0.07), (0.95, 0.95, 0.95, 1), bevel=0)
-    for k in range(6):
+    for k in range(0 if snow else 6):
         box(f"{tag}grate{k}", (1.0, 0.45, 0.04), (ox + rng.uniform(-55, 55), curb_y - 0.4, 0.07), (0.1, 0.1, 0.1, 1), bevel=0)
     # sidewalk / lawn edge props (kept out of the middle x -10..10 where the actors usually stand)
-    def spot(lo=12, hi=58):
-        return ox + rng.choice((-1, 1)) * rng.uniform(lo, hi)
-    for k in range(3):  # hydrants
-        x = spot()
-        _cylinder(f"{tag}hyd{k}", 0.32, 1.0, (x, 1.2, 0.5), (0, 0, 0), (0.85, 0.15, 0.12, 1), None)
-        _cylinder(f"{tag}hydt{k}", 0.22, 0.3, (x, 1.2, 1.1), (0, 0, 0), (0.85, 0.15, 0.12, 1), None)
-        box(f"{tag}hydn{k}", (0.8, 0.2, 0.2), (x, 1.2, 0.7), (0.75, 0.12, 0.1, 1), bevel=0.04)
-    for k in range(5):  # trash bins in pairs
-        x = spot()
-        for j, col in enumerate(((0.2, 0.45, 0.25, 1), (0.2, 0.3, 0.6, 1))):
-            box(f"{tag}bin{k}{j}", (0.9, 0.9, 1.4), (x + j * 1.05, 2.6, 0.7), col, bevel=0.06)
-            box(f"{tag}lid{k}{j}", (1.0, 1.0, 0.12), (x + j * 1.05, 2.6, 1.46), tuple(c * 0.8 for c in col[:3]) + (1,), bevel=0.04)
-    for k in range(4):  # bikes leaning on fences / lawns
-        x = spot()
-        col = rng.choice(_SHIRTS)
-        for sx in (-0.9, 0.9):
-            _cylinder(f"{tag}wheel{k}{sx}", 0.6, 0.12, (x + sx, 3.2, 0.6), (math.radians(90), 0, 0), (0.08, 0.08, 0.08, 1), None)
-        box(f"{tag}frame{k}", (1.9, 0.12, 0.14), (x, 3.2, 1.0), col, bevel=0)
-        box(f"{tag}seat{k}", (0.5, 0.25, 0.12), (x - 0.5, 3.2, 1.45), dark, bevel=0.03)
-        box(f"{tag}bars{k}", (0.12, 0.8, 0.12), (x + 0.8, 3.2, 1.55), dark, bevel=0)
-    for k in range(10):  # flower beds along the lawns
+    def spot(lo=12, hi=58, r=1.5):
+        for _ in range(40):
+            x = ox + rng.choice((-1, 1)) * rng.uniform(lo, hi)
+            if _free(x, 6.2, r):
+                break
+        TAKEN.append((x, 6.2, r))
+        return x
+    for k in range(3):
+        P.hydrant(spot(), 6.0)
+    for k in range(5):  # bins in pairs
+        x = spot(r=2.8)
+        for j, col in enumerate(((0.05, 0.17, 0.07), (0.04, 0.10, 0.30))):
+            P.bin_(x - 1 + j * 1.95, 6.4, col)
+    for k in range(4):
+        P.bike(spot(r=2.6), 6.2, rng.choice([(.6, .04, .05), (.04, .2, .5), (.05, .3, .15)]), rng.uniform(-0.2, 0.2))
+    for k in range(0 if snow else 10):  # flower beds along the lawns
         x = spot(6, 60)
         for j in range(rng.randint(4, 7)):
             c = rng.choice(((1.0, 0.35, 0.4, 1), (1.0, 0.85, 0.2, 1), (0.95, 0.95, 1.0, 1), (0.7, 0.4, 0.9, 1), (1.0, 0.55, 0.15, 1)))
-            fx, fy = x + rng.uniform(-1.2, 1.2), 3.6 + rng.uniform(-0.4, 0.4)
+            fx, fy = x + rng.uniform(-1.2, 1.2), 7.8 + rng.uniform(-0.4, 0.4)
             box(f"{tag}stem{k}{j}", (0.06, 0.06, 0.5), (fx, fy, 0.25), (0.2, 0.5, 0.2, 1), bevel=0)
             box(f"{tag}fl{k}{j}", (0.3, 0.3, 0.2), (fx, fy, 0.55), c, bevel=0.06)
     for k in range(4):  # garden gnomes and balls: tiny bits of life
         x = spot(6, 55)
         if k % 2:
-            box(f"{tag}gn{k}", (0.4, 0.35, 0.6), (x, 4.2, 0.3), (0.2, 0.35, 0.7, 1), bevel=0.06)
-            box(f"{tag}gnh{k}", (0.3, 0.3, 0.3), (x, 4.2, 0.75), (0.96, 0.8, 0.65, 1), bevel=0.05)
-            box(f"{tag}gnc{k}", (0.32, 0.32, 0.4), (x, 4.2, 1.05), (0.85, 0.15, 0.15, 1), bevel=0.04)
+            box(f"{tag}gn{k}", (0.4, 0.35, 0.6), (x, 8.6, 0.3), (0.2, 0.35, 0.7, 1), bevel=0.06)
+            box(f"{tag}gnh{k}", (0.3, 0.3, 0.3), (x, 8.6, 0.75), (0.96, 0.8, 0.65, 1), bevel=0.05)
+            box(f"{tag}gnc{k}", (0.32, 0.32, 0.4), (x, 8.6, 1.05), (0.85, 0.15, 0.15, 1), bevel=0.04)
         else:
-            _cylinder(f"{tag}ball{k}", 0.35, 0.7, (x, 3.9, 0.35), (0, 0, 0), rng.choice(_SHIRTS), None)
+            _cylinder(f"{tag}ball{k}", 0.35, 0.7, (x, 8.4, 0.35), (0, 0, 0), rng.choice(_SHIRTS), None)
     # bus stop with a bench and timetable
     bx = ox + rng.choice((-1, 1)) * rng.uniform(25, 45)
-    box(f"{tag}bsroof", (5, 2.2, 0.2), (bx, 2.2, 3.6), (0.3, 0.32, 0.36, 1), bevel=0.03)
-    for sx in (-2.3, 2.3):
-        box(f"{tag}bspost{sx}", (0.15, 0.15, 3.6), (bx + sx, 2.9, 1.8), (0.3, 0.32, 0.36, 1), bevel=0)
-    box(f"{tag}bsglass", (4.6, 0.08, 2.6), (bx, 3.2, 1.9), (0.75, 0.85, 0.95, 1), bevel=0)
-    box(f"{tag}bsbench", (3.4, 0.8, 0.2), (bx, 2.6, 1.0), wood, bevel=0.03)
-    box(f"{tag}bssign", (0.9, 0.1, 0.9), (bx + 2.9, 1.8, 3.4), (0.2, 0.4, 0.8, 1), bevel=0.02)
-    box(f"{tag}bssp", (0.12, 0.12, 3.0), (bx + 2.9, 1.85, 1.5), (0.5, 0.5, 0.52, 1), bevel=0)
+    P.bus_stop(bx, 7.2, snow, night)
+    TAKEN.append((bx, 6.4, 5.0))
     if night:
-        _point(f"{tag}bslight", (bx, 2.2, 3.3), 250, (0.9, 0.95, 1.0))
-    if snow:  # snow caps on bins and the bus stop
-        box(f"{tag}bssnow", (5.1, 2.3, 0.25), (bx, 2.2, 3.8), (0.95, 0.96, 1.0, 1), bevel=0.1)
+        _point(f"{tag}bslight", (bx, 6.6, 6.6), 500, (0.9, 0.95, 1.0))

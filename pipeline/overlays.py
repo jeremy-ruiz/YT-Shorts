@@ -99,7 +99,7 @@ def chat(sender, messages, path="chat.png"):
     av = (110, 110, 120, 255) if unknown else (20, 140, 140, 255)
     d.ellipse((cx - 36, y0 + 26, cx + 36, y0 + 98), fill=av)
     d.text((cx, y0 + 62), "?" if unknown else sender[0].upper(), font=font(40, True), fill="white", anchor="mm")
-    d.text((cx, y0 + 132), "Unknown number" if unknown else sender, font=font(32, True), fill="white", anchor="mm")
+    d.text((cx, y0 + 132), "Unknown number" if unknown else plain(sender), font=font(32, True), fill="white", anchor="mm")
     d.line((x0 + 6, y0 + 172, x0 + pw - 6, y0 + 172), fill=(60, 60, 70, 255), width=2)
     y = y0 + 200
     for who, lines, bw, bh in rendered:

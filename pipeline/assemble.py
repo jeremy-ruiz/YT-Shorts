@@ -58,7 +58,8 @@ CAPTION_FONT = os.environ.get("BH_CAPTION_FONT", "Fredoka One")  # downloaded in
 FONTS_DIR = os.path.join(os.path.dirname(__file__), "..", "fonts")
 
 
-def captions(timing, mode="word"):
+def captions(timing, mode="word", low=()):
+    """low = [(start, end)] while a chat window fills the middle: words move below it."""
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -74,7 +75,6 @@ Style: Cap,{{FONT}},112,&H0040F2E8,&H0040F2E8,&H00000000,&H64000000,-1,0,0,0,100
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     out = [head]
-    pos = "{\\an5\\pos(" + f"{W // 2 - 20},{int(H * 0.57)}" + ")}"
     for line in timing["lines"]:
         if not line.get("speaker") or not line.get("text"):
             continue
@@ -98,6 +98,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 else:
                     parts.append(txt)
             pop = "{\\fscx70\\fscy70\\t(0,70,\\fscx108\\fscy108)\\t(70,140,\\fscx100\\fscy100)}"
+            y = 0.86 if any(a < t + d and t < b for a, b in low) else 0.57
+            pos = "{\\an5\\pos(" + f"{W // 2 - 20},{int(H * y)}" + ")}"
             out.append(f"Dialogue: 0,{ts(t)},{ts(t + d - 0.02)},Cap,,0,0,0,,{pos}{pop}{' '.join(parts)}\n")
             t += d
     font = "DejaVu Sans"
@@ -283,6 +285,16 @@ GRADES = {
 }
 
 
+def chat_times(ep, timing):
+    out = []
+    for s in timing["shots"]:
+        spec = ep["lines"][s["line"]]["shots"][s["shot"]].get("overlay") or {}
+        if spec.get("type") == "chat":
+            t0 = s["start"] + spec.get("at", 0.0)
+            out.append((t0, max(s["end"], t0 + episode.overlay_hold(spec)) if spec.get("flow") else s["end"]))
+    return out
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     build, ep_path = args[0], args[1]
@@ -297,7 +309,7 @@ def main():
     dur, fps = timing["duration"], timing["fps"]
 
     ass = os.path.join(build, "captions.ass")
-    open(ass, "w").write(captions(timing, ep.get("captions", "word")))
+    open(ass, "w").write(captions(timing, ep.get("captions", "word"), chat_times(ep, timing)))
     audio = mix_audio(ep, timing, build)
 
     ov_dir = os.path.join(build, "overlays")
@@ -385,7 +397,8 @@ def main():
         "-map", "[outv]", "-map", f"{k + 1}:a",
         "-t", f"{dur:.3f}",
         "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "5M", "-bufsize", "10M",
-        # 2-minute episodes at crf 20 reached 116 MB; the renders branch (git) refuses files over 100 MB "-pix_fmt", "yuv420p", "-r", str(fps),
+        # 2-minute episodes at crf 20 reached 116 MB; the renders branch (git) refuses files over 100 MB
+        "-pix_fmt", "yuv420p", "-r", str(fps),
         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out]
     subprocess.run(cmd, check=True)
     print("wrote", out)
