@@ -176,6 +176,41 @@ def _level_cap(x, cap, win=0.05, release=0.25):
     return x * np.interp(t, np.arange(nb), gs).astype(np.float32)
 
 
+MUSIC_PAUSE = 2.5   # seconds of silence for "music": "stop" (a shot can set its own "music_pause")
+LOOP_FROM = 4.0     # a repeated track starts again here, after its intro
+
+
+def music_bed(m, n):
+    """The track, repeated with a soft crossfade until it is n samples long."""
+    fade, out = int(1.0 * SR), m[:n].copy()
+    body = m[int(LOOP_FROM * SR):] if len(m) > int(3 * LOOP_FROM * SR) else m
+    if len(body) <= 2 * fade:
+        return np.tile(m, n // max(len(m), 1) + 1)[:n].copy()
+    up = np.sqrt(np.linspace(0, 1, fade, dtype=np.float32))
+    while len(out) < n:
+        out = np.concatenate([out[:-fade], out[-fade:] * up[::-1] + body[:fade] * up, body[fade:]])
+    return out[:n].copy()
+
+
+def music_gain(n, stops):
+    """Volume curve: a pause at every stop, then the music comes back and plays to the end of the video.
+
+    Jeremy 22.12.2026: the music must not just stop before the end; a short pause for the drama is fine.
+    A stop too close to the end for the music to come back is left out.
+    """
+    g = np.ones(n, dtype=np.float32)
+    down, up = int(0.25 * SR), int(1.2 * SR)
+    for t, pause in stops:
+        a = int(t * SR)
+        b = a + int(pause * SR)
+        if b + up + 2 * SR > n:
+            continue
+        g[a:a + down] *= np.linspace(1, 0, down)
+        g[a + down:b] = 0
+        g[b:b + up] *= np.linspace(0, 1, up)
+    return g
+
+
 def mix_audio(ep, timing, build):
     dur = timing["duration"]
     n = int(dur * SR)
@@ -184,7 +219,7 @@ def mix_audio(ep, timing, build):
     voice[: min(n, len(v))] = v[:n]
 
     fx = np.zeros(n, dtype=np.float32)
-    music_stop = None
+    music_stops = []
     for s in timing["shots"]:
         shot = ep["lines"][s["line"]]["shots"][s["shot"]]
         amb = shot.get("amb")  # ambience bed under the whole shot (wind, night, rain, room tone...)
@@ -209,8 +244,8 @@ def mix_audio(ep, timing, build):
                     t += 0.5
             else:
                 place(fx, _even(sfx.make(name)) * vol, s["start"] + off)
-        if shot.get("music") == "stop" and music_stop is None:
-            music_stop = s["start"]
+        if shot.get("music") == "stop":
+            music_stops.append((s["start"], min(4.0, float(shot.get("music_pause", MUSIC_PAUSE)))))
 
     music = np.zeros(n, dtype=np.float32)
     if ep.get("music"):
@@ -219,9 +254,7 @@ def mix_audio(ep, timing, build):
             m = load_mono(track)
             start = int(ep.get("music_start", 0.0) * SR)
             m = m[start:]
-            if len(m) < n:  # loop short tracks
-                m = np.tile(m, n // max(len(m), 1) + 1)
-            m = m[:n].copy()
+            m = music_bed(m, n)
             fade_in = int(0.3 * SR)
             m[:fade_in] *= np.linspace(0, 1, fade_in)
             if credit:
@@ -244,11 +277,7 @@ def mix_audio(ep, timing, build):
         talking = (env > 0.02).astype(np.float32)
         talking = moving_avg(talking, int(0.25 * SR))
         music *= 1.0 - 0.5 * np.clip(talking, 0, 1)
-        if music_stop is not None:
-            i = int(music_stop * SR)
-            fade = int(0.08 * SR)
-            music[i:i + fade] *= np.linspace(1, 0, len(music[i:i + fade]))
-            music[i + fade:] = 0
+        music *= music_gain(n, music_stops)
 
     # effects sit under the voice: duck while someone talks, and never louder than ~ -9 dB below the voice level
     venv = envelope(voice, int(0.05 * SR))
