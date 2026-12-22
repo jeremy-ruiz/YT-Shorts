@@ -5,12 +5,15 @@ on:
   workflow_dispatch:
     inputs:
       mode: {description: "JSON list of engines", default: '["now","chatterbox","qwen_custom","qwen_design","voxcpm"]'}
+      from_run: {description: "Only collect the finished takes of this earlier run", default: ""}
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   speak:
+    if: ${{ inputs.from_run == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy:
@@ -51,6 +54,8 @@ jobs:
           pattern: take-*
           merge-multiple: true
           path: out
+          run-id: ${{ inputs.from_run || github.run_id }}
+          github-token: ${{ github.token }}
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install faster-whisper soundfile numpy
       - run: python tools/voice_natural.py report out
