@@ -6,8 +6,9 @@ name: TikTok test upload
 on:
   workflow_dispatch:
     inputs:
+      ids: {description: "check mode: publish ids to look up (space separated)", default: ""}
       episode: {description: "Episode id (must exist on the renders branch)", default: "ep09"}
-      mode: {description: "inbox (draft in the app) or direct (only visible to you)", type: choice, options: [inbox, direct], default: inbox}
+      mode: {description: "inbox (draft in the app) or direct (only visible to you)", type: choice, options: [inbox, direct, check], default: inbox}
 
 permissions:
   contents: read
@@ -37,6 +38,7 @@ jobs:
           TIKTOK_MODE: ${{ inputs.mode }}
           GH_ADMIN_TOKEN: ${{ secrets.GH_ADMIN_TOKEN }}
         run: |
+          if [ "$TIKTOK_MODE" = check ]; then python -m tools.tiktok_check ${{ inputs.ids }}; exit 0; fi
           status=0
           out=$(python -m agents.publish.run episodes/${{ inputs.episode }}.json /tmp/final.mp4 tiktok) || status=$?
           echo "$out"
