@@ -608,6 +608,12 @@ def build_torso(spec):
     if "apron" in acc:
         lo = [(1.3, 1.17, .82), (1.6, 1.08, .72), (2.06, .97, .57), (2.2, .93, .52)] if spec.get("bottom") == "skirt" else [(1.3, .96, .6), (2.0, .9, .505)]
         g.shell(lo + [(3.3, .94, .51)], mat(spec.get("apron", (.6, .1, .08)), "cloth"), .07, keep=lambda d, z: abs(d + 90) < (62 if z < 2.4 else 34), e=e, seg=90)
+    if "backtape" in acc:   # strips of old tape where something was stuck on
+        tp, ed = mat((.80, .74, .55), "cloth"), mat((.62, .55, .38), "cloth")
+        for a, dx, dz in ((.62, 0, 0), (-.55, .03, .02), (.05, -.02, -.24)):
+            g.rbox((1.12, .035, .26), (dx, .535, 2.78 + dz), tp, .012, r=(0, a, 0))
+            for s in (-1, 1):
+                g.box((.03, .04, .26), (dx + s * .55 * math.cos(a), .536, 2.78 + dz - s * .55 * math.sin(a)), ed, r=(0, a, 0))
     if "sash" in acc:
         rd, go = mat((.6, .02, .04), "cloth"), mat(GOLD, "metal")
         P = [(-.72, .3, 3.98), (-.74, -.2, 3.98), chest(-.6, 3.72, .17), chest(-.25, 3.2, .19), chest(.15, 2.7, .17), chest(.55, 2.25, .14), (.98, -.2, 1.98)]
@@ -626,7 +632,7 @@ def build_head(spec, rng):
     for sx in (-1, 1):  # ears with an inner shell
         g.ball(.17, (sx * .69, .06, HZ - .04), sk, scale=(.45, .8, 1.15), seg=14)
         g.ball(.1, (sx * .745, .03, HZ - .04), mat(dark(spec["skin"], .72), "skin"), scale=(.3, .7, 1.1), seg=10)
-    if "mask" not in acc:
+    if "mask" not in acc and "noface" not in acc:
         g.ball(.075, (0, -.645, HZ - .11), sk, scale=(1, .7, .8), seg=12)  # nose
     hat = next((a for a in ("cap", "beanie", "top_hat", "hood", "helmet") if a in acc), None)
     style = spec.get("hair_style", "crop")
@@ -819,11 +825,31 @@ def look_of(spec):
     look.update({k: True for k in ("freckles", "bandaid") if k in acc})
     if "mask" in acc:
         look["masked"] = True
+    if "noface" in acc:
+        look["blank"] = True
     return look
+
+
+def back_key(g, at=(0, 0, 0), s=1.0, shaft=True):
+    """Wind-up key like on a tin toy, shaft along y (towards -y), wings across x."""
+    m, d = mat((.86, .55, .13), "metal"), mat((.55, .32, .07), "metal")
+    x, y, z = at
+    if shaft:
+        g.cyl(.10 * s, .55 * s, (x, y + .22 * s, z), m, r=(1.5708, 0, 0), seg=14)
+        g.cyl(.24 * s, .08 * s, (x, y + .02 * s, z), d, r=(1.5708, 0, 0), seg=20)
+    g.ball(.17 * s, (x, y + .52 * s, z), m, seg=14)
+    for sx in (-1, 1):
+        g.torus(.36 * s, .11 * s, (x + sx * .47 * s, y + .52 * s, z), m, r=(1.5708, 0, 0), sc=(1.0, .82), seg=26)
+        g.tube([(x, y + .52 * s, z), (x + sx * .18 * s, y + .52 * s, z)], .13 * s, m, seg=8)
+
+
+EXTRA_ACC = []   # "all_acc" of the episode: something everybody in this town wears (ep25: a wind-up key)
 
 
 def figure(name, spec, exprs=None, cell=faces.CELL, key=None):
     """Build a figure. Figures with the same key share their meshes. Returns the animatable parts."""
+    if EXTRA_ACC and not spec.get("plain"):
+        spec = dict(spec, acc=[a for a in spec.get("acc", []) if a != "backpack"] + [a for a in EXTRA_ACC if a not in spec.get("acc", [])])
     if key is None or key not in _meshes:
         rng = random.Random(repr(sorted((k, str(v)) for k, v in spec.items())))
         data = {"torso": build_torso(spec).mesh("torso"), "head": build_head(spec, rng).mesh("head")}
@@ -867,7 +893,29 @@ def figure(name, spec, exprs=None, cell=faces.CELL, key=None):
         parts["elbow" + s] = empty(f"{name}_elbow{s}", (0, 0, -ELBOW), parts["arm" + s])
         parts["twist" + s] = empty(f"{name}_twist{s}", (0, 0, 0), parts["elbow" + s])   # turns the hand, elbow only bends
         put("fore" + s, parts["twist" + s])
+    if "backkey" in spec.get("acc", ()):   # turns while its owner runs (render.py, sets.py)
+        def make():
+            g = Geo()
+            back_key(g)
+            return g
+        if "backkey" not in _meshes:
+            _meshes["backkey"] = make().mesh("backkey")
+        o = bpy.data.objects.new(f"{name}_key", _meshes["backkey"])
+        bpy.context.collection.objects.link(o)
+        o.parent, o.location = body, (0, .50 if spec.get("top") not in ("coat", "blazer", "cardigan", "jacket", "varsity") else .60, 2.75)
+        parts["key"], parts["key_rate"], parts["key_angle"] = o, spec.get("key_rate", 1.0), 0.0
+        parts["meshes"].append(o)
     return parts
+
+
+def turn_key(parts, f, frames, fps, rate=1.0):
+    """Wind-up key: turned on by `frames` at rate x 70 degrees per second."""
+    k = parts.get("key")
+    if k is None:
+        return
+    parts["key_angle"] += math.radians(70) * rate * parts["key_rate"] * frames / fps
+    k.rotation_euler = (0, parts["key_angle"], 0)
+    k.keyframe_insert("rotation_euler", frame=f)
 
 
 def phone(name, parent):

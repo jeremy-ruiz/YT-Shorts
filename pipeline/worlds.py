@@ -891,7 +891,7 @@ def window_wall(x, y, z, p, rng):
         g.box((.2, 7.5, h), (cx + sx * (ww / 2 + 2.4), 4, h / 2), rm)
     g.box((ww + 5, 7.5, .2), (cx, 4, -.05), mat(WOOD, "wood"))
     g.box((ww + 5, 7.5, .2), (cx, 4, h - .2), rm)
-    return [put(g, "wwall", (x, y, z), math.radians(p.get("rot", 0)))]
+    return [put(g, "wwall", (x, y, z))]   # sets.py turns it ("rot")
 
 
 def roof_walk(x, y, z, p, rng):

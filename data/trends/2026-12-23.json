@@ -1,0 +1,92 @@
+{
+ "summary": "No YouTube API data today, so this is web research (virlo.ai trackers read on 22/23 Dec 2026: 'Roblox Storytelling', 'In this town Roblox story', 'monster dances first', 'everybody goes out partying'). 'In this town/world' rule stories still lead the tracker (82 videos) ahead of emotional drama (31), mystery/horror (28) and supernatural abilities (24). The dance-meme versions are cooling (monster dance: 4 new posts in a week after 70) while the partying one is called peaking, so the lasting part is the rule itself: one impossible law, visible in one picture, with a personal price. The biggest hook listed is emotional ('Thank you, Mom', 72.5M), which speaks for rules that cut into family and friendship.",
+ "themes": [
+  {
+   "theme": "Impossible law you can see without sound",
+   "why": "The premise is clear in the first second",
+   "examples": [
+    "in this town everyone can build anything out of thin air but only 100 blocks a day (9.9M)",
+    "Inescapable dancing town rule (5M, page's description)"
+   ]
+  },
+  {
+   "theme": "Family and love under a cruel rule",
+   "why": "Emotion carries comments and shares",
+   "examples": [
+    "Thank you, Mom (72.5M)",
+    "In this town, the day before you die, your shadow disappears. (7.8M)"
+   ]
+  },
+  {
+   "theme": "A town split into places people fight over",
+   "why": "Instant sides and stakes",
+   "examples": [
+    "In this town, there's a giant wall between the rich side and the poor side. (5.6M)",
+    "Seasonal street division (4.5M, page's description)"
+   ]
+  }
+ ],
+ "hook_patterns": [
+  "'In this town' + rule + consequence in one breath",
+  "Born-with ability: 'Ever since Asher was a kid, he could phase through anything.' (21.2M)",
+  "A family word in the first line"
+ ],
+ "twist_patterns": [
+  "The narrator caused the disaster by trying to save someone",
+  "The cruel rule was kindness",
+  "The narrator is not who he thinks he is"
+ ],
+ "title_patterns": [
+  "'In this town, ...' under 70 characters + one emoji",
+  "Rule first, 'I broke it' second"
+ ],
+ "avoid": [
+  "Dance-meme formats (monster dances first is fading)",
+  "Shadow/death-day rule and rich/poor wall (copied everywhere)",
+  "Our own recent worlds: walking houses, red threads, town under water, snow and Christmas, giants, miniature reveals"
+ ],
+ "ideas": [
+  {
+   "title": "In this town, everyone has a key in their back 🗝️",
+   "hook": "In this town, everyone has a KEY in their back. And tonight, nobody wound mine.",
+   "premise": "People are wound up every evening, and nobody can reach their own key. When Milo's mom stops in the middle of dinner, he has one night left and nobody to wind him.",
+   "twist": "Milo's key is glued on: he is the only real person, and the whole town was built to raise him.",
+   "cliffhanger": "The ticking gets quieter and he has only two hands.",
+   "based_on": "Family under a cruel rule + narrator is not who he thinks"
+  },
+  {
+   "title": "Our town is a train. Every night they drop the last house 🚂",
+   "hook": "Every night at nine, they cut off the LAST house. Tonight it's ours.",
+   "premise": "The whole town rides on a train that never stops, and each night the last wagon is uncoupled. Milo chains his family's wagon on.",
+   "twist": "The brakes are gone and the bridge ahead is broken: uncoupling was the rescue, and Milo has just chained everyone to the engine.",
+   "cliffhanger": "He threw the only key off the train.",
+   "based_on": "The cruel rule was kindness + narrator caused it"
+  },
+  {
+   "title": "In this town, your face washes off in the rain ☔",
+   "hook": "In this town, your face washes off in the RAIN.",
+   "premise": "Faces are paint. A kid without a face stands across the street in every storm, and Milo wants to know whose face is missing.",
+   "twist": "Milo is wearing it: he is the blank one who took the real Milo's face in last year's storm.",
+   "cliffhanger": "Mom opens the door and has to choose which one to let in.",
+   "based_on": "Narrator is not who he thinks he is"
+  },
+  {
+   "title": "In this town, we pull the sun up on a rope ☀️",
+   "hook": "Every morning somebody has to PULL the sun up. This week it's me.",
+   "premise": "A tower at the edge of a cliff holds the rope, and nobody talks about the ones who pulled before.",
+   "twist": "The sun burns memories of the puller; every empty chair in town belonged to one.",
+   "cliffhanger": "Mom sets the table for one.",
+   "based_on": "Family under a cruel rule"
+  },
+  {
+   "title": "In this hotel, you check out one birthday at a time 🛎️",
+   "hook": "Room 14 is where I turn fourteen. There is no room 15.",
+   "premise": "A hotel in the desert where every guest moves one door further each birthday, and Milo's corridor ends early.",
+   "twist": "The corridor ends because he is the one who gets to leave; the others were never real guests.",
+   "cliffhanger": "The bell rings and the desk calls his name with tomorrow's date.",
+   "based_on": "Impossible law you can see"
+  }
+ ],
+ "date": "2026-12-23",
+ "top_videos": []
+}

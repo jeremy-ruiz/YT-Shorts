@@ -17,7 +17,8 @@ MOUTH = (122, 28, 40, 255)
 TONGUE = (232, 98, 108, 255)
 WHITE = (255, 255, 255, 255)
 
-EXPRESSIONS = ["neutral", "smile", "smirk", "shock", "sad", "angry", "nervous", "laugh", "look_left", "look_right", "tear", "sleep"]
+EXPRESSIONS = ["neutral", "smile", "smirk", "shock", "sad", "angry", "nervous", "laugh", "look_left", "look_right", "tear", "sleep",
+               "drip", "wash", "half", "blank"]
 STATES = ["closed", "half", "open", "blink"]
 
 # which expression an action shows (first match wins)
@@ -30,7 +31,7 @@ EMOTION_FACE = {"excited": "smile", "angry": "angry", "sad": "sad", "shocked": "
 
 
 def face_for(acts, emotion=None):
-    if emotion in ("look_left", "look_right", "tear", "sleep"):   # the eyes tell the story, whatever the body does
+    if emotion in ("look_left", "look_right", "tear", "sleep", "drip", "wash", "half", "blank"):   # the eyes tell the story, whatever the body does
         return emotion
     for act, face in ACTION_FACE:
         if act in acts:
@@ -53,6 +54,11 @@ SPEC = {
     "look_right": ((1.08, 0.8, 38, 0), (-10, 4, -14), "line"),
     "sleep": ((1.0, 1.0, 0, 0), (0, 4, 0), "line"),   # eyes stay shut
     "tear": ((1.12, 0.78, 0, 0), (-26, 12, -20), "smile"),   # a frozen smile while a tear runs down
+    # ep27 painted faces in the rain: first streak, running all over, one half gone, nothing left
+    "drip": ((1.2, 0.7, 0, 0), (-24, 12, -30), "wavy"),
+    "wash": ((1.2, 0.7, 0, 0), (-24, 12, -30), "o"),
+    "half": ((1.2, 0.68, 0, 0), (-24, 12, -30), "wavy"),
+    "blank": ((1.0, 1.0, 0, 0), (0, 4, 0), "line"),
 }
 
 
@@ -186,7 +192,56 @@ def _mouth(img, look, expr, state):
     _line(d, _curve(cx - 26, cy + 44, cx + 26, cy + 44, 8), 9, lip[:3] + (110,))
 
 
+def _run(img, amount, where=lambda u: 1.0):
+    """The paint runs: columns of the drawing are pulled down by different lengths. where(x 0..1) = how much of it."""
+    import numpy as np
+    a = np.asarray(img).astype(np.float32)
+    n = a.shape[0]
+    x = np.arange(n) / n
+    ln = (0.5 + 0.5 * np.sin(x * 61 + 1.3)) * (0.5 + 0.5 * np.sin(x * 23 + .4)) ** .5 * amount * n
+    ln *= np.array([where(u) for u in x])
+    out, rgb, al = a.copy(), a[..., :3], a[..., 3:4] / 255
+    acc_rgb, acc_a = rgb * al, al.copy()
+    step = max(1, n // 256)
+    for k in range(step, int(ln.max()) + step, step):   # smear downwards, thinner towards the end
+        on = np.clip((ln - k) / (0.35 * ln + 1e-3), 0, 1)[None, :, None] * .85
+        sh = np.zeros_like(al)
+        sh[k:] = al[:-k]
+        sr = np.zeros_like(rgb)
+        sr[k:] = rgb[:-k]
+        w = sh * on * (1 - acc_a)
+        acc_rgb += sr * w
+        acc_a += w
+    out[..., :3] = np.where(acc_a > 1e-3, acc_rgb / np.maximum(acc_a, 1e-3), rgb)
+    out[..., 3:4] = acc_a * 255
+    return Image.fromarray(out.clip(0, 255).astype(np.uint8), "RGBA")
+
+
+def _half(img):
+    """Everything on the right side of a dripping edge is gone."""
+    import numpy as np
+    a = np.asarray(img).copy()
+    n = a.shape[0]
+    y, x = np.arange(n)[:, None] / n, np.arange(n)[None, :] / n
+    edge = .50 + .035 * np.sin(y * 17) + .02 * np.sin(y * 41 + 1)
+    a[..., 3] = (a[..., 3] * np.clip((edge - x) / .012 + .5, 0, 1)).astype(np.uint8)
+    return Image.fromarray(a, "RGBA")
+
+
 def draw(look, expr, state):
+    if look.get("blank") or expr == "blank":   # a head without a face
+        return Image.new("RGBA", (S, S), _rgb(look["skin"]) + (0,))
+    if expr in ("drip", "wash", "half"):
+        img = _draw(look, expr, state)
+        if expr == "drip":
+            return _run(img, .30, lambda u: 1.0 if .60 < u < .86 else 0.0)
+        if expr == "wash":
+            return _run(img, .55)
+        return _half(_run(img, .42, lambda u: 1.0 if u > .36 else .1))
+    return _draw(look, expr, state)
+
+
+def _draw(look, expr, state):
     base = _rgb(look["skin"])
     img = Image.new("RGBA", (S, S), base + (0,))
     # cheeks, nose shadow, wrinkles: soft layer under the ink

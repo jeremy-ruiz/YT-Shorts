@@ -1,0 +1,338 @@
+{
+ "title": "In this town, your face washes off in the rain ☔",
+ "logline": "Faces are only paint in Milo's town. A kid with no face stands outside his house in every storm, and Milo finds out whose face is missing.",
+ "rule": "Rain washes faces off; Miss Dot paints them back if somebody says your name. True reason for the faceless kid: his face and his name are already being worn by someone else.",
+ "twists_considered": [
+  "Miss Dot sells the faces",
+  "The faceless kid is Milo's brother",
+  "It never rains, somebody pours water",
+  "Mom is blank and paints herself every morning",
+  "The narrator is the blank one and wears the real Milo's face (chosen)",
+  "Everybody has the same face underneath"
+ ],
+ "lines": [
+  {
+   "speaker": "Milo",
+   "text": "In this town, your face washes off in the RAIN.",
+   "emotion": "creepy",
+   "place": "Umbrella street",
+   "see": "From above: a night street roofed with hundreds of coloured umbrellas, rain; below a man without umbrella, his face runs and is gone"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Eyes, mouth, freckles. It's just paint. One storm, and it's in the gutter.",
+   "emotion": "story",
+   "place": "Umbrella street",
+   "see": "The man's smooth blank head, coloured streaks run into the gutter"
+  },
+  {
+   "speaker": "Milo",
+   "text": "So everybody here lives under umbrellas. Even the dog's got one.",
+   "emotion": "laugh",
+   "place": "Umbrella street",
+   "see": "People with umbrellas, a dog with a small umbrella on its back"
+  },
+  {
+   "speaker": "Milo",
+   "text": "If it gets you, Miss Dot paints you back on. But somebody has to say your name for you.",
+   "emotion": "story",
+   "place": "Umbrella street",
+   "see": "Miss Dot in front of her shop with brush and palette, a woman brings the blank man by the hand"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Because with no mouth… you can't.",
+   "emotion": "creepy",
+   "place": "Umbrella street",
+   "see": "Close on the smooth blank head turning to us"
+  },
+  {
+   "speaker": "Milo",
+   "text": "I'm super careful. I wear a hood in the shower. Mom says I never used to be like that.",
+   "emotion": "story",
+   "place": "Milo's room",
+   "see": "Milo in his attic room with hood and umbrella indoors, raincoats on hooks, buckets under a leaking roof"
+  },
+  {
+   "speaker": "Milo",
+   "text": "And every time it rains, HE shows up. We call him the Blank.",
+   "emotion": "mysterious",
+   "place": "Milo's room",
+   "see": "Through the wet window: a kid without a face under a street lamp"
+  },
+  {
+   "speaker": "Milo",
+   "text": "No face. No umbrella. Just yellow boots, right across from my window.",
+   "emotion": "creepy",
+   "place": "Milo's room",
+   "see": "The Blank in the rain, yellow boots in a puddle"
+  },
+  {
+   "speaker": "Milo",
+   "text": "I've got the same boots. Mine pinch.",
+   "emotion": "laugh",
+   "place": "Milo's room",
+   "see": "Milo pulls on his yellow boots, his face twisted"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Rook says the Blank steals faces. He touches you, and yours is his.",
+   "emotion": "story",
+   "place": "Milo's room",
+   "see": "Rook under his umbrella tells it with big gestures, Milo listens"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Last night, he was on OUR side of the street.",
+   "emotion": "nervous",
+   "place": "Milo's room",
+   "see": "The Blank now directly below the window, looking up"
+  },
+  {
+   "speaker": "Milo",
+   "text": "And this morning, there was a drawing on my window. From the outside.",
+   "emotion": "whisper",
+   "place": "Milo's room",
+   "see": "Fogged window pane in grey morning light with a finger drawing"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Two eyes. A crooked smile. It was my face.",
+   "emotion": "creepy",
+   "place": "Milo's room",
+   "see": "The drawn face lines up with Milo's face behind the glass"
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I went to Miss Dot. I wanted to know whose face he'd lost.",
+   "emotion": "story",
+   "place": "Face shop",
+   "see": "Milo enters the small shop full of brushes and paint jars"
+  },
+  {
+   "speaker": "Milo",
+   "text": "She's got everyone in town on her wall. One name, one face.",
+   "emotion": "mysterious",
+   "place": "Face shop",
+   "see": "A wall of painted face plates with name tags in lamp light"
+  },
+  {
+   "speaker": "Milo",
+   "text": "And nobody was missing. Every face was taken.",
+   "emotion": "story",
+   "place": "Face shop",
+   "see": "Camera along the plates, a full row"
+  },
+  {
+   "speaker": "Milo",
+   "text": "She said, that boy came in once. All alone. Nobody there to say his name.",
+   "emotion": "creepy",
+   "place": "Face shop",
+   "see": "The Blank alone in the shop door at night, dripping, Miss Dot shakes her head"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then she lifted my chin into the light. And she stopped smiling.",
+   "emotion": "whisper",
+   "place": "Face shop",
+   "see": "Miss Dot lifts Milo's chin with her brush, looks closely"
+  },
+  {
+   "speaker": "Milo",
+   "text": "She said, that's my paint. But that's not the boy I painted.",
+   "emotion": "shocked",
+   "place": "Face shop",
+   "see": "Miss Dot steps back, the Milo plate on the wall between them"
+  },
+  {
+   "speaker": "Milo",
+   "text": "I ran. And the wind took my umbrella.",
+   "emotion": "nervous",
+   "place": "Umbrella street",
+   "see": "Milo runs through the storm, his red umbrella flies away over the roofs"
+  },
+  {
+   "speaker": "Milo",
+   "text": "The first drop hit my cheek. And my cheek started to run.",
+   "emotion": "creepy",
+   "place": "Umbrella street",
+   "see": "Close on Milo: a coloured streak runs down his cheek"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then a hand grabbed my arm. It was him.",
+   "emotion": "shocked",
+   "place": "Umbrella street",
+   "see": "The Blank stands next to Milo and holds his arm"
+  },
+  {
+   "speaker": "Milo",
+   "text": "But he didn't take my face. He pulled me out of the rain.",
+   "emotion": "mysterious",
+   "place": "Umbrella street",
+   "see": "The Blank pulls Milo under an awning"
+  },
+  {
+   "speaker": "Milo",
+   "text": "He wiped my cheek with his sleeve. Really careful. Like it was HIS.",
+   "emotion": "story",
+   "place": "Umbrella street",
+   "see": "The Blank dabs Milo's cheek with his sleeve"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then he pointed at the shop window.",
+   "emotion": "whisper",
+   "place": "Umbrella street",
+   "see": "The Blank points at a dark shop window beside them"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Half my face was gone. And under it, there was… nothing.",
+   "emotion": "shocked",
+   "place": "Mirror window",
+   "see": "Reflection in the shop window: half of Milo's face is there, the other half smooth and blank, next to it the Blank"
+  },
+  {
+   "speaker": "Milo",
+   "text": "And I remembered. Last year's storm. A boy asleep on a porch, his face still wet from Miss Dot's brush.",
+   "emotion": "sad",
+   "place": "Mirror window",
+   "see": "A sleeping boy on a porch at night, freshly painted, beside him a blank kid in the rain without shoes"
+  },
+  {
+   "speaker": "Milo",
+   "text": "I never had a face. So I took his. Then I took his boots. And I went home to his mom.",
+   "emotion": "creepy",
+   "place": "Mirror window",
+   "see": "The blank kid puts on the yellow boots and walks towards the lit door, now with Milo's face"
+  },
+  {
+   "speaker": "Milo",
+   "text": "He wasn't haunting me. He was making sure I stayed dry.",
+   "emotion": "story",
+   "place": "Front door",
+   "see": "Two boys of the same size with the same yellow boots walk hand in hand through the rain to the lit house"
+  },
+  {
+   "speaker": "Milo",
+   "text": "By the time we got to the door, the rain had taken the rest.",
+   "emotion": "whisper",
+   "place": "Front door",
+   "see": "Both stand on the step from behind, then from the front: two smooth blank faces"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Mom opened. She only had one towel.",
+   "emotion": "mysterious",
+   "place": "Front door",
+   "see": "Mom in the warm door light with a single towel, looks from one to the other"
+  },
+  {
+   "speaker": "Milo",
+   "text": "She said, Milo? And we BOTH nodded.",
+   "emotion": "creepy",
+   "place": "Front door",
+   "see": "From behind Mom: two identical faceless boys in the rain nod at the same moment"
+  }
+ ],
+ "needs": {
+  "places": [
+   {
+    "name": "Umbrella street",
+    "look": "narrow old street at night roofed by hundreds of hanging coloured umbrellas, wet cobbles with puddles, shop lights, rain, coloured water in the gutter"
+   },
+   {
+    "name": "Milo's room",
+    "look": "attic room with slanted roof, drip buckets, raincoats on hooks, umbrellas everywhere, round window to the street, grey light"
+   },
+   {
+    "name": "Face shop",
+    "look": "small old paint shop, wall of round painted face plates with name tags, jars of brushes, high chair, warm lamp"
+   },
+   {
+    "name": "Mirror window",
+    "look": "dark shop front under a striped awning with a large window that mirrors the two boys, rain behind"
+   },
+   {
+    "name": "Front door",
+    "look": "lone house front with steps, porch lamp, warm open door, garden path in the rain at night"
+   }
+  ],
+  "people": [
+   {
+    "name": "The Blank",
+    "look": "boy exactly Milo's size, same hair but soaked grey clothes, smooth head without face, yellow boots",
+    "role": "the real Milo",
+    "detail": "comes only when it rains, looks at Milo's window"
+   },
+   {
+    "name": "Miss Dot",
+    "look": "old woman with white curls, paint-stained smock, big round glasses, brush behind her ear",
+    "role": "paints everyone's face",
+    "detail": "knows every line she ever painted"
+   },
+   {
+    "name": "Mom",
+    "look": "about forty, brown bun, apron over a green dress",
+    "role": "has to choose at the end",
+    "detail": "noticed that Milo changed"
+   },
+   {
+    "name": "Rook",
+    "look": "classmate with a black umbrella and raincoat, loves scary stories",
+    "role": "tells that the Blank steals faces",
+    "detail": "never lets go of his umbrella"
+   },
+   {
+    "name": "Washed man",
+    "look": "office man with hat and suit but no umbrella, face running down in streaks",
+    "role": "shows the rule in the hook",
+    "detail": "holds his briefcase over his head too late"
+   }
+  ],
+  "things": [
+   {
+    "name": "Hanging umbrellas",
+    "look": "hundreds of open umbrellas in many colours hung on wires over the street",
+    "does": "protect the faces, make the rule visible"
+   },
+   {
+    "name": "Dog with umbrella",
+    "look": "small brown dog with a tiny yellow umbrella strapped to its back",
+    "does": "joke that shows how serious the rule is"
+   },
+   {
+    "name": "Yellow boots",
+    "look": "bright yellow rubber boots, the same pair on both boys",
+    "does": "clue: Milo's pinch because they are not his"
+   },
+   {
+    "name": "Window drawing",
+    "look": "finger drawing on the fogged pane, two eyes and a crooked smile",
+    "does": "the Blank asks for his face"
+   },
+   {
+    "name": "Face plates",
+    "look": "round white plates with painted faces and small name tags",
+    "does": "one name, one face"
+   },
+   {
+    "name": "Running face",
+    "look": "Milo's face with coloured streaks, half of it gone and smooth",
+    "does": "the reveal"
+   }
+  ]
+ },
+ "twist": {
+  "believed": "A faceless creature is after Milo's face.",
+  "truth": "The narrator is the faceless one. In last year's storm he took the face, the boots and the home of the real Milo, who has been standing outside in the rain ever since.",
+  "reveal_line": 27,
+  "clue_lines": [
+   5,
+   8
+  ],
+  "image": "Half of the narrator's face is washed away with nothing under it, next to the faceless boy; then two identical faceless boys at Mom's door",
+  "camera_idea": "In the first third the drawn face on the fogged pane slides exactly over Milo's face; at the reveal the same framing in the mirror window shows the face sliding off, so we see it never belonged to him."
+ }
+}

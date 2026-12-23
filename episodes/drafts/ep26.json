@@ -1,0 +1,8649 @@
+{
+ "id": "ep26",
+ "title": "Our town is a train. Every night it drops the last house 🚂",
+ "thumbnail_text": "DON'T BE LAST",
+ "description": "My town is a train. Every night at nine, it drops the last house. Tonight that was us.\n\nNew Brickhollow story every day. Would YOU have locked the chain?",
+ "tags": [
+  "brickhollow",
+  "story",
+  "animation",
+  "my town",
+  "train",
+  "creepy",
+  "plot twist",
+  "scary story",
+  "mystery"
+ ],
+ "set": "house_train",
+ "time": "dusk",
+ "music": "tense",
+ "tail": 1.8,
+ "kit_check": [
+  {
+   "need": "House train",
+   "answer": "new",
+   "how": "house_train: new steam engine, six house wagons, drifting desert"
+  },
+  {
+   "need": "Milo's wagon",
+   "answer": "new",
+   "how": "milos_wagon with porch table, chain, padlock"
+  },
+  {
+   "need": "Rolling school",
+   "answer": "new",
+   "how": "school_car with 14 named desks"
+  },
+  {
+   "need": "Engine cab",
+   "answer": "new",
+   "how": "engine_cab with fire, gauges, empty seat"
+  },
+  {
+   "need": "Quiet prairie",
+   "answer": "new",
+   "how": "dropped houses with families in the grass"
+  },
+  {
+   "need": "Broken bridge",
+   "answer": "new",
+   "how": "canyon and broken trestle, moving train"
+  },
+  {
+   "need": "Conductor",
+   "answer": "new",
+   "how": "custom character Conductor"
+  },
+  {
+   "need": "Mom",
+   "answer": "adapt",
+   "how": "Mom with bun, green dress, apron"
+  },
+  {
+   "need": "Rook",
+   "answer": "reuse",
+   "how": "Rook as always"
+  },
+  {
+   "need": "Henderson family",
+   "answer": "new",
+   "how": "custom characters HenDad, HenMom, HenGirl"
+  },
+  {
+   "need": "Coupling pin",
+   "answer": "new",
+   "how": "coupling_pin moved with keys"
+  },
+  {
+   "need": "Chain and padlock",
+   "answer": "new",
+   "how": "train_chain, chain_heap, padlock"
+  },
+  {
+   "need": "Key",
+   "answer": "new",
+   "how": "small_key on a red ribbon, flies"
+  },
+  {
+   "need": "Route map",
+   "answer": "new",
+   "how": "route_map with 34 green check marks"
+  },
+  {
+   "need": "Broken brake lever",
+   "answer": "new",
+   "how": "stump in engine_cab, loose_lever on the floor"
+  }
+ ],
+ "custom_characters": {
+  "Mama": {
+   "skin": [
+    0.84,
+    0.52,
+    0.36
+   ],
+   "hair": [
+    0.19,
+    0.075,
+    0.03
+   ],
+   "hair_style": "bun",
+   "eyes": [
+    0.1,
+    0.3,
+    0.12
+   ],
+   "lashes": true,
+   "top": "sweater",
+   "shirt": [
+    0.07,
+    0.33,
+    0.13
+   ],
+   "color2": [
+    0.1,
+    0.42,
+    0.18
+   ],
+   "bottom": "skirt",
+   "pants": [
+    0.05,
+    0.25,
+    0.1
+   ],
+   "socks": [
+    0.55,
+    0.36,
+    0.25
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.16,
+    0.07,
+    0.03
+   ],
+   "apron": [
+    0.86,
+    0.82,
+    0.72
+   ],
+   "acc": [
+    "apron",
+    "necklace"
+   ],
+   "height": 1.05
+  },
+  "Conductor": {
+   "skin": [
+    0.8,
+    0.52,
+    0.4
+   ],
+   "hair": [
+    0.52,
+    0.52,
+    0.52
+   ],
+   "hair_style": "braids",
+   "hair_tips": [
+    0.52,
+    0.52,
+    0.52
+   ],
+   "eyes": [
+    0.1,
+    0.22,
+    0.42
+   ],
+   "old": true,
+   "lashes": true,
+   "top": "blazer",
+   "shirt": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "jacket": [
+    0.02,
+    0.05,
+    0.17
+   ],
+   "collar": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "bottom": "pants",
+   "pants": [
+    0.02,
+    0.04,
+    0.13
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.03,
+    0.025,
+    0.02
+   ],
+   "hat": [
+    0.02,
+    0.05,
+    0.17
+   ],
+   "tie": [
+    0.5,
+    0.03,
+    0.04
+   ],
+   "acc": [
+    "cap",
+    "tie",
+    "badge"
+   ],
+   "height": 1.06
+  },
+  "ConductorBare": {
+   "skin": [
+    0.8,
+    0.52,
+    0.4
+   ],
+   "hair": [
+    0.52,
+    0.52,
+    0.52
+   ],
+   "hair_style": "long",
+   "hair_tips": [
+    0.52,
+    0.52,
+    0.52
+   ],
+   "eyes": [
+    0.1,
+    0.22,
+    0.42
+   ],
+   "old": true,
+   "lashes": true,
+   "top": "blazer",
+   "shirt": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "jacket": [
+    0.02,
+    0.05,
+    0.17
+   ],
+   "collar": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "bottom": "pants",
+   "pants": [
+    0.02,
+    0.04,
+    0.13
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.03,
+    0.025,
+    0.02
+   ],
+   "hat": [
+    0.02,
+    0.05,
+    0.17
+   ],
+   "tie": [
+    0.5,
+    0.03,
+    0.04
+   ],
+   "acc": [
+    "tie",
+    "badge"
+   ],
+   "height": 1.06
+  },
+  "HenDad": {
+   "skin": [
+    0.5,
+    0.28,
+    0.16
+   ],
+   "hair": [
+    0.03,
+    0.02,
+    0.015
+   ],
+   "hair_style": "afro",
+   "eyes": [
+    0.12,
+    0.06,
+    0.03
+   ],
+   "top": "shirt",
+   "shirt": [
+    0.9,
+    0.6,
+    0.05
+   ],
+   "fabric": "plaid",
+   "color2": [
+    0.7,
+    0.2,
+    0.05
+   ],
+   "bottom": "jeans",
+   "pants": [
+    0.07,
+    0.13,
+    0.32
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.2,
+    0.1,
+    0.04
+   ],
+   "acc": [
+    "mustache"
+   ],
+   "height": 1.08
+  },
+  "HenMom": {
+   "skin": [
+    0.56,
+    0.32,
+    0.19
+   ],
+   "hair": [
+    0.05,
+    0.025,
+    0.015
+   ],
+   "hair_style": "ponytail",
+   "eyes": [
+    0.14,
+    0.07,
+    0.03
+   ],
+   "lashes": true,
+   "top": "sweater",
+   "shirt": [
+    0.8,
+    0.1,
+    0.3
+   ],
+   "color2": [
+    0.92,
+    0.7,
+    0.75
+   ],
+   "bottom": "skirt",
+   "pants": [
+    0.1,
+    0.1,
+    0.3
+   ],
+   "shoes": "sneaker",
+   "shoe_color": [
+    0.82,
+    0.82,
+    0.8
+   ],
+   "acc": [
+    "necklace"
+   ],
+   "height": 1.0
+  },
+  "HenGirl": {
+   "skin": [
+    0.53,
+    0.3,
+    0.17
+   ],
+   "hair": [
+    0.03,
+    0.02,
+    0.015
+   ],
+   "hair_style": "braids",
+   "hair_tips": [
+    0.95,
+    0.75,
+    0.05
+   ],
+   "eyes": [
+    0.14,
+    0.07,
+    0.03
+   ],
+   "lashes": true,
+   "top": "tee",
+   "shirt": [
+    0.05,
+    0.55,
+    0.62
+   ],
+   "fabric": "stripes",
+   "color2": [
+    0.9,
+    0.9,
+    0.85
+   ],
+   "bottom": "shorts",
+   "pants": [
+    0.9,
+    0.45,
+    0.05
+   ],
+   "shoes": "sneaker",
+   "shoe_color": [
+    0.8,
+    0.1,
+    0.1
+   ],
+   "acc": [
+    "bow"
+   ],
+   "height": 0.68
+  }
+ },
+ "custom_sets": {
+  "house_train": {
+   "kind": "outdoor",
+   "time": "dusk",
+   "floor": [
+    0.56,
+    0.29,
+    0.15
+   ],
+   "backdrop": false,
+   "crowd": 0,
+   "dressing": false,
+   "moon": false,
+   "establish": [
+    [
+     0,
+     [
+      165,
+      -120,
+      62
+     ],
+     [
+      0,
+      60,
+      8
+     ],
+     26
+    ],
+    [
+     0.45,
+     [
+      104,
+      -108,
+      38
+     ],
+     [
+      0,
+      5,
+      7
+     ],
+     26
+    ],
+    [
+     1,
+     [
+      44,
+      -104,
+      18
+     ],
+     [
+      0,
+      -14,
+      8
+     ],
+     25
+    ]
+   ],
+   "pieces": [
+    {
+     "type": "cactus",
+     "at": [
+      -59.675,
+      -147.582,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      -33.916,
+      -133.883,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 1.9191857036619808,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      77.675,
+      -120.941,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 1.022677981217605,
+     "color": [
+      0.3,
+      0.32,
+      0.12
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      48.487,
+      -99.44,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "cactus",
+     "at": [
+      -70.058,
+      -87.254,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      -61.475,
+      -72.413,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 1.7078874114822147,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      -15.087,
+      -52.746,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 1.7513193302228085,
+     "color": [
+      0.3,
+      0.32,
+      0.12
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      69.292,
+      -33.171,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "cactus",
+     "at": [
+      -56.266,
+      -18.66,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      58.334,
+      -5.85,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 2.2829576637599587,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      91.084,
+      14.951,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 1.3329439511154768,
+     "color": [
+      0.3,
+      0.32,
+      0.12
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      -28.244,
+      31.633,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "cactus",
+     "at": [
+      22.913,
+      42.508,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      54.633,
+      63.281,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 1.503759566585642,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      61.182,
+      79.214,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 1.6769579347426502,
+     "color": [
+      0.3,
+      0.32,
+      0.12
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      61.298,
+      88.584,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "cactus",
+     "at": [
+      -73.986,
+      107.696,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      -43.104,
+      127.677,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 2.4413402399359443,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      20.09,
+      142.079,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 1.0863450096752798,
+     "color": [
+      0.3,
+      0.32,
+      0.12
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      -55.717,
+      156.069,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "cactus",
+     "at": [
+      73.087,
+      172.831,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      70.677,
+      193.096,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 2.149093968608092,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      66.067,
+      202.733,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 1.1815498768214978,
+     "color": [
+      0.3,
+      0.32,
+      0.12
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      -76.183,
+      221.855,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "cactus",
+     "at": [
+      -46.165,
+      236.443,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      50.649,
+      252.0,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 2.076794095145998,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "mesa",
+     "at": [
+      -135,
+      40,
+      0
+     ],
+     "r": 30,
+     "h": 34,
+     "k": 0
+    },
+    {
+     "type": "mesa",
+     "at": [
+      120,
+      110,
+      0
+     ],
+     "r": 26,
+     "h": 30,
+     "k": 1
+    },
+    {
+     "type": "mesa",
+     "at": [
+      -120,
+      190,
+      0
+     ],
+     "r": 34,
+     "h": 42,
+     "k": 2
+    },
+    {
+     "type": "mesa",
+     "at": [
+      140,
+      -10,
+      0
+     ],
+     "r": 28,
+     "h": 36,
+     "k": 3
+    },
+    {
+     "type": "mesa",
+     "at": [
+      -70,
+      265,
+      0
+     ],
+     "r": 30,
+     "h": 34,
+     "k": 0
+    },
+    {
+     "type": "mesa",
+     "at": [
+      80,
+      255,
+      0
+     ],
+     "r": 34,
+     "h": 44,
+     "k": 1
+    },
+    {
+     "type": "mesa",
+     "at": [
+      -140,
+      -90,
+      0
+     ],
+     "r": 26,
+     "h": 26,
+     "k": 2
+    },
+    {
+     "type": "mesa",
+     "at": [
+      125,
+      -120,
+      0
+     ],
+     "r": 30,
+     "h": 30,
+     "k": 3
+    },
+    {
+     "type": "rails",
+     "at": [
+      0,
+      60,
+      0
+     ],
+     "part": "bed",
+     "length": 419
+    },
+    {
+     "type": "rails",
+     "at": [
+      0,
+      60,
+      0
+     ],
+     "part": "ties",
+     "length": 416,
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": 58.5,
+      "span": 3
+     }
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      0,
+      0.7
+     ],
+     "k": 1,
+     "kind": "home"
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      28,
+      0.7
+     ],
+     "k": 0,
+     "kind": "bakery"
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      56,
+      0.7
+     ],
+     "k": 4,
+     "kind": "home"
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      84,
+      0.7
+     ],
+     "k": 2,
+     "kind": "school"
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      112,
+      0.7
+     ],
+     "k": 5,
+     "kind": "home"
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      140,
+      0.7
+     ],
+     "k": 3,
+     "kind": "rich"
+    },
+    {
+     "type": "steam_engine",
+     "at": [
+      0,
+      172,
+      0.7
+     ]
+    },
+    {
+     "type": "smoke_trail",
+     "at": [
+      0,
+      184,
+      13
+     ],
+     "dy": -90,
+     "count": 15
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      -28,
+      0.7
+     ],
+     "k": 7,
+     "rot": 180,
+     "show": [
+      0,
+      0
+     ],
+     "keys": [
+      {
+       "line": 0,
+       "t": 0.5,
+       "at": [
+        0,
+        -74,
+        0.7
+       ],
+       "dur": 1.5
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "HenDad",
+     "at": [
+      -2.3,
+      -19.6,
+      3.7
+     ],
+     "rot": 180,
+     "action": "dance",
+     "face": "laugh",
+     "show": [
+      0,
+      0
+     ],
+     "acts": [
+      {
+       "line": 0,
+       "t": 0.5,
+       "to": [
+        -2.3,
+        -65.6,
+        3.7
+       ],
+       "dur": 1.5,
+       "action": "dance",
+       "face": "laugh",
+       "rot": 180
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "HenMom",
+     "at": [
+      2.3,
+      -19.6,
+      3.7
+     ],
+     "rot": 180,
+     "action": "dance",
+     "face": "laugh",
+     "show": [
+      0,
+      0
+     ],
+     "acts": [
+      {
+       "line": 0,
+       "t": 0.5,
+       "to": [
+        2.3,
+        -65.6,
+        3.7
+       ],
+       "dur": 1.5,
+       "action": "dance",
+       "face": "laugh",
+       "rot": 180
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "HenGirl",
+     "at": [
+      0,
+      -18.200000000000003,
+      3.7
+     ],
+     "rot": 180,
+     "action": "dance",
+     "face": "laugh",
+     "show": [
+      0,
+      0
+     ],
+     "acts": [
+      {
+       "line": 0,
+       "t": 0.5,
+       "to": [
+        0,
+        -64.2,
+        3.7
+       ],
+       "dur": 1.5,
+       "action": "dance",
+       "face": "laugh",
+       "rot": 180
+      }
+     ]
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      -28,
+      0.7
+     ],
+     "k": 7,
+     "rot": 180,
+     "show": [
+      3,
+      6
+     ],
+     "keys": [
+      {
+       "line": 4,
+       "t": 0.5,
+       "at": [
+        0,
+        -66,
+        0.7
+       ],
+       "dur": 1.7
+      },
+      {
+       "line": 5,
+       "t": 0,
+       "at": [
+        0,
+        -62,
+        0.7
+       ]
+      },
+      {
+       "line": 5,
+       "t": 0.02,
+       "at": [
+        0,
+        -74,
+        0.7
+       ],
+       "dur": 2.2
+      },
+      {
+       "line": 6,
+       "t": 0,
+       "at": [
+        0,
+        -130,
+        0.7
+       ]
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "HenDad",
+     "at": [
+      -2.3,
+      -19.6,
+      3.7
+     ],
+     "rot": 180,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      4,
+      5
+     ],
+     "acts": [
+      {
+       "line": 4,
+       "t": 0.5,
+       "to": [
+        -2.3,
+        -57.6,
+        3.7
+       ],
+       "dur": 1.7,
+       "action": "dance",
+       "face": "laugh",
+       "rot": 180
+      },
+      {
+       "line": 5,
+       "t": 0,
+       "to": [
+        -2.3,
+        -53.6,
+        3.7
+       ],
+       "dur": 0.02,
+       "action": "dance",
+       "face": "laugh",
+       "rot": 180
+      },
+      {
+       "line": 5,
+       "t": 0.02,
+       "to": [
+        -2.3,
+        -65.6,
+        3.7
+       ],
+       "dur": 2.2,
+       "action": "dance",
+       "face": "laugh",
+       "rot": 180
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "HenMom",
+     "at": [
+      2.3,
+      -19.6,
+      3.7
+     ],
+     "rot": 180,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      4,
+      5
+     ],
+     "acts": [
+      {
+       "line": 4,
+       "t": 0.5,
+       "to": [
+        2.3,
+        -57.6,
+        3.7
+       ],
+       "dur": 1.7,
+       "action": "dance",
+       "face": "laugh",
+       "rot": 180
+      },
+      {
+       "line": 5,
+       "t": 0,
+       "to": [
+        2.3,
+        -53.6,
+        3.7
+       ],
+       "dur": 0.02,
+       "action": "dance",
+       "face": "laugh",
+       "rot": 180
+      },
+      {
+       "line": 5,
+       "t": 0.02,
+       "to": [
+        2.3,
+        -65.6,
+        3.7
+       ],
+       "dur": 2.2,
+       "action": "dance",
+       "face": "laugh",
+       "rot": 180
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "HenGirl",
+     "at": [
+      0,
+      -18.200000000000003,
+      3.7
+     ],
+     "rot": 180,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      4,
+      5
+     ],
+     "acts": [
+      {
+       "line": 4,
+       "t": 0.5,
+       "to": [
+        0,
+        -56.2,
+        3.7
+       ],
+       "dur": 1.7,
+       "action": "dance",
+       "face": "laugh",
+       "rot": 180
+      },
+      {
+       "line": 5,
+       "t": 0,
+       "to": [
+        0,
+        -52.2,
+        3.7
+       ],
+       "dur": 0.02,
+       "action": "dance",
+       "face": "laugh",
+       "rot": 180
+      },
+      {
+       "line": 5,
+       "t": 0.02,
+       "to": [
+        0,
+        -64.2,
+        3.7
+       ],
+       "dur": 2.2,
+       "action": "dance",
+       "face": "laugh",
+       "rot": 180
+      }
+     ]
+    },
+    {
+     "type": "coupling_pin",
+     "at": [
+      0,
+      -14.1,
+      3.9
+     ],
+     "show": [
+      3,
+      4
+     ],
+     "keys": [
+      {
+       "line": 4,
+       "t": 0.14,
+       "at": [
+        0,
+        -13.5,
+        6.0
+       ],
+       "dur": 0.6
+      }
+     ]
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      9.6,
+      4.15
+     ],
+     "to": [
+      1.0,
+      18.4,
+      4.15
+     ],
+     "sag": 0.9,
+     "s": 1.0,
+     "show": [
+      14,
+      14
+     ]
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      37.6,
+      4.15
+     ],
+     "to": [
+      1.0,
+      46.4,
+      4.15
+     ],
+     "sag": 0.9,
+     "s": 1.0,
+     "show": [
+      14,
+      14
+     ]
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      65.6,
+      4.15
+     ],
+     "to": [
+      1.0,
+      74.4,
+      4.15
+     ],
+     "sag": 0.9,
+     "s": 1.0,
+     "show": [
+      14,
+      14
+     ]
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      93.6,
+      4.15
+     ],
+     "to": [
+      1.0,
+      102.4,
+      4.15
+     ],
+     "sag": 0.9,
+     "s": 1.0,
+     "show": [
+      14,
+      14
+     ]
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      121.6,
+      4.15
+     ],
+     "to": [
+      1.0,
+      130.4,
+      4.15
+     ],
+     "sag": 0.9,
+     "s": 1.0,
+     "show": [
+      14,
+      14
+     ]
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      149.6,
+      4.15
+     ],
+     "to": [
+      1.0,
+      158.4,
+      4.15
+     ],
+     "sag": 0.9,
+     "s": 1.0,
+     "show": [
+      14,
+      14
+     ]
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      9.6,
+      4.15
+     ],
+     "to": [
+      1.0,
+      18.4,
+      4.15
+     ],
+     "sag": 0.05,
+     "s": 1.0,
+     "show": [
+      15,
+      17
+     ]
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      37.6,
+      4.15
+     ],
+     "to": [
+      1.0,
+      46.4,
+      4.15
+     ],
+     "sag": 0.05,
+     "s": 1.0,
+     "show": [
+      15,
+      17
+     ]
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      65.6,
+      4.15
+     ],
+     "to": [
+      1.0,
+      74.4,
+      4.15
+     ],
+     "sag": 0.05,
+     "s": 1.0,
+     "show": [
+      15,
+      17
+     ]
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      93.6,
+      4.15
+     ],
+     "to": [
+      1.0,
+      102.4,
+      4.15
+     ],
+     "sag": 0.05,
+     "s": 1.0,
+     "show": [
+      15,
+      17
+     ]
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      121.6,
+      4.15
+     ],
+     "to": [
+      1.0,
+      130.4,
+      4.15
+     ],
+     "sag": 0.05,
+     "s": 1.0,
+     "show": [
+      15,
+      17
+     ]
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      149.6,
+      4.15
+     ],
+     "to": [
+      1.0,
+      158.4,
+      4.15
+     ],
+     "sag": 0.05,
+     "s": 1.0,
+     "show": [
+      15,
+      17
+     ]
+    },
+    {
+     "type": "coupling_pin",
+     "at": [
+      0,
+      14,
+      3.9
+     ],
+     "show": [
+      14,
+      15
+     ],
+     "keys": [
+      {
+       "line": 15,
+       "t": 0.15,
+       "at": [
+        -0.1,
+        14.9,
+        6.4
+       ],
+       "dur": 0.7
+      }
+     ]
+    },
+    {
+     "type": "lantern",
+     "at": [
+      -4.6,
+      -11.6,
+      3.7
+     ],
+     "scale": 1.1,
+     "power": 160,
+     "show": [
+      14,
+      17
+     ]
+    },
+    {
+     "type": "lantern",
+     "at": [
+      4.9,
+      -11.6,
+      3.7
+     ],
+     "scale": 1.1,
+     "power": 160,
+     "show": [
+      14,
+      17
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      0,
+      -16.5,
+      9.5
+     ],
+     "power": 420,
+     "color": [
+      1,
+      0.72,
+      0.42
+     ],
+     "show": [
+      14,
+      17
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      0,
+      9,
+      10
+     ],
+     "power": 420,
+     "color": [
+      1,
+      0.72,
+      0.42
+     ],
+     "show": [
+      14,
+      15
+     ]
+    }
+   ]
+  },
+  "milos_wagon": {
+   "kind": "outdoor",
+   "time": "sunset",
+   "floor": [
+    0.56,
+    0.29,
+    0.15
+   ],
+   "backdrop": false,
+   "crowd": 0,
+   "dressing": false,
+   "moon": false,
+   "pieces": [
+    {
+     "type": "cactus",
+     "at": [
+      -20.51,
+      -151.112,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      -73.35,
+      -132.488,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 1.6930183321426306,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      -62.758,
+      -117.043,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 1.1267062962038445,
+     "color": [
+      0.3,
+      0.32,
+      0.12
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      65.355,
+      -99.109,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "cactus",
+     "at": [
+      57.623,
+      -85.826,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      86.899,
+      -66.263,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 1.782423084555791,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      87.436,
+      -53.688,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 1.7072516532287167,
+     "color": [
+      0.3,
+      0.32,
+      0.12
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      -58.962,
+      -39.034,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "cactus",
+     "at": [
+      -27.491,
+      -23.381,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      94.892,
+      -3.22,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 1.4909495949170308,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      78.334,
+      13.414,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 1.7252749199180488,
+     "color": [
+      0.3,
+      0.32,
+      0.12
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      77.759,
+      26.523,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "cactus",
+     "at": [
+      26.217,
+      45.878,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      66.703,
+      57.999,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 1.6465635886768348,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      54.069,
+      78.806,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 1.2831393638949726,
+     "color": [
+      0.3,
+      0.32,
+      0.12
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      86.775,
+      91.996,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "cactus",
+     "at": [
+      52.902,
+      106.236,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      79.804,
+      127.296,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 2.602713881825691,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      76.385,
+      140.607,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 1.2426373956046206,
+     "color": [
+      0.3,
+      0.32,
+      0.12
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      38.571,
+      154.586,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "cactus",
+     "at": [
+      89.601,
+      174.063,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      -77.311,
+      187.962,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 1.2134749163109495,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      -94.76,
+      202.234,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 1.4595319667631979,
+     "color": [
+      0.3,
+      0.32,
+      0.12
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      -35.394,
+      219.351,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "cactus",
+     "at": [
+      -74.858,
+      234.784,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      33.076,
+      251.53,
+      0
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": -150,
+      "span": 420
+     },
+     "size": 2.6089308149860475,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "mesa",
+     "at": [
+      -135,
+      40,
+      0
+     ],
+     "r": 30,
+     "h": 34,
+     "k": 0
+    },
+    {
+     "type": "mesa",
+     "at": [
+      120,
+      110,
+      0
+     ],
+     "r": 26,
+     "h": 30,
+     "k": 1
+    },
+    {
+     "type": "mesa",
+     "at": [
+      -120,
+      190,
+      0
+     ],
+     "r": 34,
+     "h": 42,
+     "k": 2
+    },
+    {
+     "type": "mesa",
+     "at": [
+      140,
+      -10,
+      0
+     ],
+     "r": 28,
+     "h": 36,
+     "k": 3
+    },
+    {
+     "type": "mesa",
+     "at": [
+      -70,
+      265,
+      0
+     ],
+     "r": 30,
+     "h": 34,
+     "k": 0
+    },
+    {
+     "type": "mesa",
+     "at": [
+      80,
+      255,
+      0
+     ],
+     "r": 34,
+     "h": 44,
+     "k": 1
+    },
+    {
+     "type": "mesa",
+     "at": [
+      -140,
+      -90,
+      0
+     ],
+     "r": 26,
+     "h": 26,
+     "k": 2
+    },
+    {
+     "type": "mesa",
+     "at": [
+      125,
+      -120,
+      0
+     ],
+     "r": 30,
+     "h": 30,
+     "k": 3
+    },
+    {
+     "type": "rails",
+     "at": [
+      0,
+      60,
+      0
+     ],
+     "part": "bed",
+     "length": 419
+    },
+    {
+     "type": "rails",
+     "at": [
+      0,
+      60,
+      0
+     ],
+     "part": "ties",
+     "length": 416,
+     "drift": {
+      "axis": "y",
+      "v": -26,
+      "lo": 58.5,
+      "span": 3
+     }
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      0,
+      0.7
+     ],
+     "k": 1,
+     "kind": "home"
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      28,
+      0.7
+     ],
+     "k": 0,
+     "kind": "bakery"
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      56,
+      0.7
+     ],
+     "k": 4,
+     "kind": "home"
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      84,
+      0.7
+     ],
+     "k": 2,
+     "kind": "school"
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      112,
+      0.7
+     ],
+     "k": 5,
+     "kind": "home"
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      140,
+      0.7
+     ],
+     "k": 3,
+     "kind": "rich"
+    },
+    {
+     "type": "steam_engine",
+     "at": [
+      0,
+      172,
+      0.7
+     ]
+    },
+    {
+     "type": "smoke_trail",
+     "at": [
+      0,
+      184,
+      13
+     ],
+     "dy": -90,
+     "count": 15
+    },
+    {
+     "type": "table",
+     "at": [
+      3.7,
+      -10.3,
+      3.7
+     ],
+     "size": [
+      3.4,
+      1.7
+     ]
+    },
+    {
+     "type": "sandwiches",
+     "at": [
+      3.7,
+      -10.3,
+      6.4
+     ]
+    },
+    {
+     "type": "stool",
+     "at": [
+      -5.6,
+      -9.4,
+      3.7
+     ]
+    },
+    {
+     "type": "candle",
+     "at": [
+      5.0,
+      -10.0,
+      6.4
+     ],
+     "power": 50
+    },
+    {
+     "type": "coal_heap",
+     "at": [
+      4.4,
+      10.6,
+      3.7
+     ],
+     "scale": 1.0
+    },
+    {
+     "type": "chain_heap",
+     "at": [
+      -5.3,
+      11.2,
+      3.7
+     ],
+     "show": [
+      7,
+      10
+     ]
+    },
+    {
+     "type": "lantern",
+     "at": [
+      -6.2,
+      -11.4,
+      3.7
+     ],
+     "power": 120
+    },
+    {
+     "type": "tin_bucket",
+     "at": [
+      -6.2,
+      8.6,
+      3.7
+     ]
+    },
+    {
+     "type": "crate",
+     "at": [
+      6.0,
+      11.6,
+      3.7
+     ],
+     "size": 1.5
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      9.6,
+      4.15
+     ],
+     "to": [
+      1.0,
+      18.4,
+      4.15
+     ],
+     "sag": 0.35,
+     "s": 1.0,
+     "show": [
+      11,
+      13
+     ]
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      37.6,
+      4.15
+     ],
+     "to": [
+      1.0,
+      46.4,
+      4.15
+     ],
+     "sag": 0.35,
+     "s": 1.0,
+     "show": [
+      11,
+      13
+     ]
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      65.6,
+      4.15
+     ],
+     "to": [
+      1.0,
+      74.4,
+      4.15
+     ],
+     "sag": 0.35,
+     "s": 1.0,
+     "show": [
+      11,
+      13
+     ]
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      93.6,
+      4.15
+     ],
+     "to": [
+      1.0,
+      102.4,
+      4.15
+     ],
+     "sag": 0.35,
+     "s": 1.0,
+     "show": [
+      11,
+      13
+     ]
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      121.6,
+      4.15
+     ],
+     "to": [
+      1.0,
+      130.4,
+      4.15
+     ],
+     "sag": 0.35,
+     "s": 1.0,
+     "show": [
+      11,
+      13
+     ]
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      149.6,
+      4.15
+     ],
+     "to": [
+      1.0,
+      158.4,
+      4.15
+     ],
+     "sag": 0.35,
+     "s": 1.0,
+     "show": [
+      11,
+      13
+     ]
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      14.5,
+      4.0
+     ],
+     "to": [
+      1.0,
+      16.0,
+      5.05
+     ],
+     "sag": 0.1,
+     "s": 0.9,
+     "show": [
+      12,
+      13
+     ]
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      16.0,
+      5.05
+     ],
+     "to": [
+      3.2,
+      18.6,
+      4.2
+     ],
+     "sag": 0.3,
+     "s": 0.9,
+     "show": [
+      12,
+      13
+     ]
+    },
+    {
+     "type": "padlock",
+     "at": [
+      1.0,
+      16.0,
+      4.3
+     ],
+     "scale": 1.1,
+     "open": true,
+     "show": [
+      11,
+      11
+     ]
+    },
+    {
+     "type": "padlock",
+     "at": [
+      1.0,
+      16.0,
+      4.3
+     ],
+     "scale": 1.1,
+     "open": true,
+     "show": [
+      12,
+      12
+     ],
+     "keys": [
+      {
+       "line": 12,
+       "t": 0.2,
+       "at": [
+        1.0,
+        16,
+        -60
+       ]
+      }
+     ]
+    },
+    {
+     "type": "padlock",
+     "at": [
+      1.0,
+      16.0,
+      -60
+     ],
+     "scale": 1.1,
+     "show": [
+      12,
+      13
+     ],
+     "keys": [
+      {
+       "line": 12,
+       "t": 0.2,
+       "at": [
+        1.0,
+        16.0,
+        4.3
+       ]
+      }
+     ]
+    },
+    {
+     "type": "small_key",
+     "at": [
+      -3.0,
+      -13.2,
+      9.4
+     ],
+     "scale": 1.5,
+     "show": [
+      12,
+      12
+     ],
+     "keys": [
+      {
+       "line": 12,
+       "t": 0.62,
+       "at": [
+        -8,
+        -20,
+        11.5
+       ],
+       "rot": 200,
+       "dur": 0.4
+      },
+      {
+       "line": 12,
+       "t": 0.82,
+       "at": [
+        -19,
+        -34,
+        5
+       ],
+       "rot": 520,
+       "dur": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  "rolling_school": {
+   "kind": "outdoor",
+   "time": "sunset",
+   "ground": false,
+   "floor": [
+    0.56,
+    0.29,
+    0.15
+   ],
+   "backdrop": false,
+   "crowd": 0,
+   "dressing": false,
+   "moon": false,
+   "pieces": [
+    {
+     "type": "school_car",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "school_desk",
+     "at": [
+      -4.0,
+      -9.0,
+      0
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -4.35,
+      -9.86,
+      3.12
+     ],
+     "size": [
+      1.8,
+      0.08,
+      0.66
+     ],
+     "color": [
+      0.9,
+      0.86,
+      0.74
+     ]
+    },
+    {
+     "type": "text",
+     "at": [
+      -4.35,
+      -9.93,
+      3.12
+     ],
+     "text": "ANNA",
+     "size": 0.52,
+     "color": [
+      0.15,
+      0.08,
+      0.05
+     ]
+    },
+    {
+     "type": "school_desk",
+     "at": [
+      4.0,
+      -9.0,
+      0
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      3.65,
+      -9.86,
+      3.12
+     ],
+     "size": [
+      1.8,
+      0.08,
+      0.66
+     ],
+     "color": [
+      0.9,
+      0.86,
+      0.74
+     ]
+    },
+    {
+     "type": "text",
+     "at": [
+      3.65,
+      -9.93,
+      3.12
+     ],
+     "text": "BEN",
+     "size": 0.52,
+     "color": [
+      0.15,
+      0.08,
+      0.05
+     ]
+    },
+    {
+     "type": "school_desk",
+     "at": [
+      -4.0,
+      -4.4,
+      0
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -4.35,
+      -5.26,
+      3.12
+     ],
+     "size": [
+      1.8,
+      0.08,
+      0.66
+     ],
+     "color": [
+      0.9,
+      0.86,
+      0.74
+     ]
+    },
+    {
+     "type": "text",
+     "at": [
+      -4.35,
+      -5.33,
+      3.12
+     ],
+     "text": "ZOE",
+     "size": 0.52,
+     "color": [
+      0.15,
+      0.08,
+      0.05
+     ]
+    },
+    {
+     "type": "school_desk",
+     "at": [
+      4.0,
+      -4.4,
+      0
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      3.65,
+      -5.26,
+      3.12
+     ],
+     "size": [
+      1.8,
+      0.08,
+      0.66
+     ],
+     "color": [
+      0.9,
+      0.86,
+      0.74
+     ]
+    },
+    {
+     "type": "text",
+     "at": [
+      3.65,
+      -5.33,
+      3.12
+     ],
+     "text": "LEO",
+     "size": 0.52,
+     "color": [
+      0.15,
+      0.08,
+      0.05
+     ]
+    },
+    {
+     "type": "school_desk",
+     "at": [
+      -4.0,
+      0.2,
+      0
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -4.35,
+      -0.66,
+      3.12
+     ],
+     "size": [
+      1.8,
+      0.08,
+      0.66
+     ],
+     "color": [
+      0.9,
+      0.86,
+      0.74
+     ]
+    },
+    {
+     "type": "text",
+     "at": [
+      -4.35,
+      -0.73,
+      3.12
+     ],
+     "text": "MAE",
+     "size": 0.52,
+     "color": [
+      0.15,
+      0.08,
+      0.05
+     ]
+    },
+    {
+     "type": "school_desk",
+     "at": [
+      4.0,
+      0.2,
+      0
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      3.65,
+      -0.66,
+      3.12
+     ],
+     "size": [
+      1.8,
+      0.08,
+      0.66
+     ],
+     "color": [
+      0.9,
+      0.86,
+      0.74
+     ]
+    },
+    {
+     "type": "text",
+     "at": [
+      3.65,
+      -0.73,
+      3.12
+     ],
+     "text": "SAM",
+     "size": 0.52,
+     "color": [
+      0.15,
+      0.08,
+      0.05
+     ]
+    },
+    {
+     "type": "school_desk",
+     "at": [
+      -4.0,
+      4.8,
+      0
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -4.35,
+      3.94,
+      3.12
+     ],
+     "size": [
+      1.8,
+      0.08,
+      0.66
+     ],
+     "color": [
+      0.9,
+      0.86,
+      0.74
+     ]
+    },
+    {
+     "type": "text",
+     "at": [
+      -4.35,
+      3.87,
+      3.12
+     ],
+     "text": "IVY",
+     "size": 0.52,
+     "color": [
+      0.15,
+      0.08,
+      0.05
+     ]
+    },
+    {
+     "type": "school_desk",
+     "at": [
+      4.0,
+      4.8,
+      0
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      3.65,
+      3.94,
+      3.12
+     ],
+     "size": [
+      1.8,
+      0.08,
+      0.66
+     ],
+     "color": [
+      0.9,
+      0.86,
+      0.74
+     ]
+    },
+    {
+     "type": "text",
+     "at": [
+      3.65,
+      3.87,
+      3.12
+     ],
+     "text": "KAI",
+     "size": 0.52,
+     "color": [
+      0.15,
+      0.08,
+      0.05
+     ]
+    },
+    {
+     "type": "school_desk",
+     "at": [
+      -4.0,
+      9.4,
+      0
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -4.35,
+      8.54,
+      3.12
+     ],
+     "size": [
+      1.8,
+      0.08,
+      0.66
+     ],
+     "color": [
+      0.9,
+      0.86,
+      0.74
+     ]
+    },
+    {
+     "type": "text",
+     "at": [
+      -4.35,
+      8.47,
+      3.12
+     ],
+     "text": "ELSA",
+     "size": 0.52,
+     "color": [
+      0.15,
+      0.08,
+      0.05
+     ]
+    },
+    {
+     "type": "school_desk",
+     "at": [
+      4.0,
+      9.4,
+      0
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      3.65,
+      8.54,
+      3.12
+     ],
+     "size": [
+      1.8,
+      0.08,
+      0.66
+     ],
+     "color": [
+      0.9,
+      0.86,
+      0.74
+     ]
+    },
+    {
+     "type": "text",
+     "at": [
+      3.65,
+      8.47,
+      3.12
+     ],
+     "text": "TOM",
+     "size": 0.52,
+     "color": [
+      0.15,
+      0.08,
+      0.05
+     ]
+    },
+    {
+     "type": "school_desk",
+     "at": [
+      -4.0,
+      14.0,
+      0
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -4.35,
+      13.14,
+      3.12
+     ],
+     "size": [
+      1.8,
+      0.08,
+      0.66
+     ],
+     "color": [
+      0.9,
+      0.86,
+      0.74
+     ]
+    },
+    {
+     "type": "text",
+     "at": [
+      -4.35,
+      13.07,
+      3.12
+     ],
+     "text": "ROSA",
+     "size": 0.52,
+     "color": [
+      0.15,
+      0.08,
+      0.05
+     ]
+    },
+    {
+     "type": "school_desk",
+     "at": [
+      4.0,
+      14.0,
+      0
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      3.65,
+      13.14,
+      3.12
+     ],
+     "size": [
+      1.8,
+      0.08,
+      0.66
+     ],
+     "color": [
+      0.9,
+      0.86,
+      0.74
+     ]
+    },
+    {
+     "type": "text",
+     "at": [
+      3.65,
+      13.07,
+      3.12
+     ],
+     "text": "MAX",
+     "size": 0.52,
+     "color": [
+      0.15,
+      0.08,
+      0.05
+     ]
+    },
+    {
+     "type": "school_desk",
+     "at": [
+      -4.0,
+      18.6,
+      0
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -4.35,
+      17.74,
+      3.12
+     ],
+     "size": [
+      1.8,
+      0.08,
+      0.66
+     ],
+     "color": [
+      0.9,
+      0.86,
+      0.74
+     ]
+    },
+    {
+     "type": "text",
+     "at": [
+      -4.35,
+      17.67,
+      3.12
+     ],
+     "text": "LILY",
+     "size": 0.52,
+     "color": [
+      0.15,
+      0.08,
+      0.05
+     ]
+    },
+    {
+     "type": "school_desk",
+     "at": [
+      4.0,
+      18.6,
+      0
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      3.65,
+      17.74,
+      3.12
+     ],
+     "size": [
+      1.8,
+      0.08,
+      0.66
+     ],
+     "color": [
+      0.9,
+      0.86,
+      0.74
+     ]
+    },
+    {
+     "type": "text",
+     "at": [
+      3.65,
+      17.67,
+      3.12
+     ],
+     "text": "JAY",
+     "size": 0.52,
+     "color": [
+      0.15,
+      0.08,
+      0.05
+     ]
+    },
+    {
+     "type": "pendant_lamp",
+     "at": [
+      0,
+      -8.0,
+      10.6
+     ],
+     "h": 2.0,
+     "power": 520
+    },
+    {
+     "type": "pendant_lamp",
+     "at": [
+      0,
+      0.5,
+      10.6
+     ],
+     "h": 2.0,
+     "power": 520
+    },
+    {
+     "type": "pendant_lamp",
+     "at": [
+      0,
+      9.0,
+      10.6
+     ],
+     "h": 2.0,
+     "power": 520
+    },
+    {
+     "type": "pendant_lamp",
+     "at": [
+      0,
+      17.5,
+      10.6
+     ],
+     "h": 2.0,
+     "power": 520
+    },
+    {
+     "type": "clock",
+     "at": [
+      0,
+      25.6,
+      9.0
+     ],
+     "r": 0.8,
+     "hour": 9.1
+    },
+    {
+     "type": "plant",
+     "at": [
+      5.9,
+      23.6,
+      0
+     ]
+    },
+    {
+     "type": "bin",
+     "at": [
+      -5.9,
+      23.4,
+      0
+     ]
+    },
+    {
+     "type": "rug",
+     "at": [
+      0,
+      20,
+      0.03
+     ],
+     "size": [
+      4,
+      5
+     ],
+     "color": [
+      0.35,
+      0.08,
+      0.06
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      0,
+      60,
+      -3.6
+     ],
+     "size": [
+      298,
+      298,
+      0.4
+     ],
+     "color": [
+      0.56,
+      0.29,
+      0.15
+     ],
+     "bevel": 0
+    },
+    {
+     "type": "cactus",
+     "at": [
+      -29.345,
+      -60,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -34,
+      "lo": -70,
+      "span": 200
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      37.071,
+      -48,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -34,
+      "lo": -70,
+      "span": 200
+     },
+     "size": 2.4,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      -18.927,
+      -36,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -34,
+      "lo": -70,
+      "span": 200
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      40.174,
+      -24,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -34,
+      "lo": -70,
+      "span": 200
+     },
+     "size": 2.4,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      51.22,
+      -12,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -34,
+      "lo": -70,
+      "span": 200
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      -25.765,
+      0,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -34,
+      "lo": -70,
+      "span": 200
+     },
+     "size": 2.4,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      28.174,
+      12,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -34,
+      "lo": -70,
+      "span": 200
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      -52.382,
+      24,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -34,
+      "lo": -70,
+      "span": 200
+     },
+     "size": 2.4,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      25.434,
+      36,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -34,
+      "lo": -70,
+      "span": 200
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      -52.472,
+      48,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -34,
+      "lo": -70,
+      "span": 200
+     },
+     "size": 2.4,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      51.22,
+      60,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -34,
+      "lo": -70,
+      "span": 200
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      -23.252,
+      72,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -34,
+      "lo": -70,
+      "span": 200
+     },
+     "size": 2.4,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      43.587,
+      84,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -34,
+      "lo": -70,
+      "span": 200
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      19.816,
+      96,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -34,
+      "lo": -70,
+      "span": 200
+     },
+     "size": 2.4,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      45.555,
+      108,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -34,
+      "lo": -70,
+      "span": 200
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      -23.823,
+      120,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -34,
+      "lo": -70,
+      "span": 200
+     },
+     "size": 2.4,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "mesa",
+     "at": [
+      -90,
+      10,
+      -4
+     ],
+     "r": 24,
+     "h": 30,
+     "k": 0
+    },
+    {
+     "type": "mesa",
+     "at": [
+      95,
+      40,
+      -4
+     ],
+     "r": 24,
+     "h": 30,
+     "k": 1
+    },
+    {
+     "type": "mesa",
+     "at": [
+      -100,
+      90,
+      -4
+     ],
+     "r": 24,
+     "h": 30,
+     "k": 2
+    },
+    {
+     "type": "mesa",
+     "at": [
+      90,
+      -40,
+      -4
+     ],
+     "r": 24,
+     "h": 30,
+     "k": 3
+    }
+   ]
+  },
+  "engine_cab_room": {
+   "kind": "outdoor",
+   "time": "dusk",
+   "ground": false,
+   "floor": [
+    0.56,
+    0.29,
+    0.15
+   ],
+   "backdrop": false,
+   "crowd": 0,
+   "dressing": false,
+   "moon": false,
+   "pieces": [
+    {
+     "type": "engine_cab",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "route_map",
+     "at": [
+      -4.8,
+      3.7,
+      7.7
+     ],
+     "w": 4.0,
+     "h": 5.4,
+     "rot": 22
+    },
+    {
+     "type": "loose_lever",
+     "at": [
+      -1.6,
+      0.6,
+      0.02
+     ],
+     "rot": 15
+    },
+    {
+     "type": "coal_heap",
+     "at": [
+      4.2,
+      -9.0,
+      0
+     ],
+     "scale": 0.9
+    },
+    {
+     "type": "tin_bucket",
+     "at": [
+      5.6,
+      -5.6,
+      0
+     ]
+    },
+    {
+     "type": "lantern",
+     "at": [
+      5.8,
+      2.8,
+      3.6
+     ],
+     "power": 140
+    },
+    {
+     "type": "cup",
+     "at": [
+      -5.9,
+      0.2,
+      3.6
+     ]
+    },
+    {
+     "type": "crate",
+     "at": [
+      -5.6,
+      -9,
+      0
+     ],
+     "size": 1.6
+    },
+    {
+     "type": "point_light",
+     "at": [
+      0,
+      2.2,
+      4.2
+     ],
+     "power": 520,
+     "color": [
+      1,
+      0.42,
+      0.12
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -1.5,
+      -3.5,
+      9.4
+     ],
+     "power": 420,
+     "color": [
+      1,
+      0.72,
+      0.42
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -3.4,
+      0.4,
+      8.8
+     ],
+     "power": 130,
+     "color": [
+      1,
+      0.8,
+      0.55
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -4.6,
+      -13.6,
+      5.6
+     ],
+     "size": [
+      4.8,
+      0.4,
+      17
+     ],
+     "color": [
+      0.3,
+      0.05,
+      0.03
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      4.6,
+      -13.6,
+      5.6
+     ],
+     "size": [
+      4.8,
+      0.4,
+      17
+     ],
+     "color": [
+      0.3,
+      0.05,
+      0.03
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      0,
+      -13.6,
+      11.0
+     ],
+     "size": [
+      4.5,
+      0.4,
+      6.2
+     ],
+     "color": [
+      0.3,
+      0.05,
+      0.03
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -2.15,
+      -13.3,
+      3.9
+     ],
+     "size": [
+      0.35,
+      0.4,
+      8
+     ],
+     "color": [
+      0.62,
+      0.42,
+      0.12
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      2.15,
+      -13.3,
+      3.9
+     ],
+     "size": [
+      0.35,
+      0.4,
+      8
+     ],
+     "color": [
+      0.62,
+      0.42,
+      0.12
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      0,
+      -19,
+      8
+     ],
+     "power": 900,
+     "color": [
+      1,
+      0.72,
+      0.42
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      0,
+      -13.32,
+      7.95
+     ],
+     "size": [
+      4.62,
+      0.46,
+      0.37
+     ],
+     "color": [
+      0.62,
+      0.42,
+      0.12
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      0,
+      -17,
+      -0.2
+     ],
+     "size": [
+      12,
+      7,
+      0.3
+     ],
+     "color": [
+      0.16,
+      0.1,
+      0.06
+     ]
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      -34,
+      -3
+     ],
+     "k": 3,
+     "kind": "rich"
+    },
+    {
+     "type": "box",
+     "at": [
+      0,
+      60,
+      -3.6
+     ],
+     "size": [
+      298,
+      298,
+      0.4
+     ],
+     "color": [
+      0.56,
+      0.29,
+      0.15
+     ],
+     "bevel": 0
+    },
+    {
+     "type": "sphere",
+     "at": [
+      -6.4,
+      -13.35,
+      1.0
+     ],
+     "r": 0.14,
+     "color": [
+      0.62,
+      0.42,
+      0.12
+     ],
+     "smooth": true
+    },
+    {
+     "type": "sphere",
+     "at": [
+      -5.3,
+      -13.35,
+      1.0
+     ],
+     "r": 0.14,
+     "color": [
+      0.62,
+      0.42,
+      0.12
+     ],
+     "smooth": true
+    },
+    {
+     "type": "sphere",
+     "at": [
+      -4.2,
+      -13.35,
+      1.0
+     ],
+     "r": 0.14,
+     "color": [
+      0.62,
+      0.42,
+      0.12
+     ],
+     "smooth": true
+    },
+    {
+     "type": "sphere",
+     "at": [
+      -3.1,
+      -13.35,
+      1.0
+     ],
+     "r": 0.14,
+     "color": [
+      0.62,
+      0.42,
+      0.12
+     ],
+     "smooth": true
+    },
+    {
+     "type": "sphere",
+     "at": [
+      2.6,
+      -13.35,
+      4.4
+     ],
+     "r": 0.14,
+     "color": [
+      0.62,
+      0.42,
+      0.12
+     ],
+     "smooth": true
+    },
+    {
+     "type": "sphere",
+     "at": [
+      3.7,
+      -13.35,
+      4.4
+     ],
+     "r": 0.14,
+     "color": [
+      0.62,
+      0.42,
+      0.12
+     ],
+     "smooth": true
+    },
+    {
+     "type": "sphere",
+     "at": [
+      4.8,
+      -13.35,
+      4.4
+     ],
+     "r": 0.14,
+     "color": [
+      0.62,
+      0.42,
+      0.12
+     ],
+     "smooth": true
+    },
+    {
+     "type": "sphere",
+     "at": [
+      5.9,
+      -13.35,
+      4.4
+     ],
+     "r": 0.14,
+     "color": [
+      0.62,
+      0.42,
+      0.12
+     ],
+     "smooth": true
+    },
+    {
+     "type": "sphere",
+     "at": [
+      2.6,
+      -13.35,
+      7.8
+     ],
+     "r": 0.14,
+     "color": [
+      0.62,
+      0.42,
+      0.12
+     ],
+     "smooth": true
+    },
+    {
+     "type": "sphere",
+     "at": [
+      3.7,
+      -13.35,
+      7.8
+     ],
+     "r": 0.14,
+     "color": [
+      0.62,
+      0.42,
+      0.12
+     ],
+     "smooth": true
+    },
+    {
+     "type": "sphere",
+     "at": [
+      4.8,
+      -13.35,
+      7.8
+     ],
+     "r": 0.14,
+     "color": [
+      0.62,
+      0.42,
+      0.12
+     ],
+     "smooth": true
+    },
+    {
+     "type": "sphere",
+     "at": [
+      5.9,
+      -13.35,
+      7.8
+     ],
+     "r": 0.14,
+     "color": [
+      0.62,
+      0.42,
+      0.12
+     ],
+     "smooth": true
+    },
+    {
+     "type": "cactus",
+     "at": [
+      26.2,
+      -60,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -40,
+      "lo": -70,
+      "span": 200
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      15.288,
+      -46,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -40,
+      "lo": -70,
+      "span": 200
+     },
+     "size": 2.4,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      37.895,
+      -32,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -40,
+      "lo": -70,
+      "span": 200
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      48.922,
+      -18,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -40,
+      "lo": -70,
+      "span": 200
+     },
+     "size": 2.4,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      -31.558,
+      -4,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -40,
+      "lo": -70,
+      "span": 200
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      32.242,
+      10,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -40,
+      "lo": -70,
+      "span": 200
+     },
+     "size": 2.4,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      -24.329,
+      24,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -40,
+      "lo": -70,
+      "span": 200
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      47.504,
+      38,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -40,
+      "lo": -70,
+      "span": 200
+     },
+     "size": 2.4,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      -18.243,
+      52,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -40,
+      "lo": -70,
+      "span": 200
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      40.054,
+      66,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -40,
+      "lo": -70,
+      "span": 200
+     },
+     "size": 2.4,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      35.755,
+      80,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -40,
+      "lo": -70,
+      "span": 200
+     }
+    },
+    {
+     "type": "rock",
+     "at": [
+      43.035,
+      94,
+      -3.4
+     ],
+     "drift": {
+      "axis": "y",
+      "v": -40,
+      "lo": -70,
+      "span": 200
+     },
+     "size": 2.4,
+     "color": [
+      0.45,
+      0.2,
+      0.1
+     ]
+    },
+    {
+     "type": "mesa",
+     "at": [
+      -90,
+      10,
+      -4
+     ],
+     "r": 24,
+     "h": 30,
+     "k": 0
+    },
+    {
+     "type": "mesa",
+     "at": [
+      95,
+      40,
+      -4
+     ],
+     "r": 24,
+     "h": 30,
+     "k": 1
+    },
+    {
+     "type": "mesa",
+     "at": [
+      -80,
+      -90,
+      -4
+     ],
+     "r": 24,
+     "h": 30,
+     "k": 2
+    },
+    {
+     "type": "mesa",
+     "at": [
+      70,
+      -110,
+      -4
+     ],
+     "r": 24,
+     "h": 30,
+     "k": 3
+    },
+    {
+     "type": "box",
+     "at": [
+      -6.7,
+      -3.0,
+      3.75
+     ],
+     "size": [
+      0.5,
+      0.9,
+      0.3
+     ],
+     "color": [
+      0.5,
+      0.1,
+      0.08
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -6.7,
+      -4.1,
+      3.75
+     ],
+     "size": [
+      0.5,
+      0.9,
+      0.3
+     ],
+     "color": [
+      0.1,
+      0.25,
+      0.2
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -6.7,
+      -5.2,
+      3.75
+     ],
+     "size": [
+      0.5,
+      0.9,
+      0.3
+     ],
+     "color": [
+      0.5,
+      0.4,
+      0.12
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -6.7,
+      -6.3,
+      3.75
+     ],
+     "size": [
+      0.5,
+      0.9,
+      0.3
+     ],
+     "color": [
+      0.5,
+      0.1,
+      0.08
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -6.7,
+      -7.4,
+      3.75
+     ],
+     "size": [
+      0.5,
+      0.9,
+      0.3
+     ],
+     "color": [
+      0.1,
+      0.25,
+      0.2
+     ]
+    }
+   ]
+  },
+  "quiet_prairie": {
+   "kind": "outdoor",
+   "time": "sunset",
+   "floor": [
+    0.34,
+    0.38,
+    0.13
+   ],
+   "backdrop": false,
+   "crowd": 0,
+   "dressing": false,
+   "moon": false,
+   "pieces": [
+    {
+     "type": "rails",
+     "at": [
+      0,
+      80,
+      0
+     ],
+     "part": "bed",
+     "length": 380
+    },
+    {
+     "type": "rails",
+     "at": [
+      0,
+      80,
+      0
+     ],
+     "part": "ties",
+     "length": 380
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      0,
+      0.7
+     ],
+     "k": 7,
+     "kind": "home",
+     "show": [
+      25,
+      25
+     ]
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      36,
+      0.7
+     ],
+     "k": 8,
+     "kind": "bakery",
+     "show": [
+      25,
+      25
+     ]
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      72,
+      0.7
+     ],
+     "k": 6,
+     "kind": "home",
+     "show": [
+      25,
+      25
+     ]
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      108,
+      0.7
+     ],
+     "k": 9,
+     "kind": "home",
+     "show": [
+      25,
+      25
+     ]
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      144,
+      0.7
+     ],
+     "k": 10,
+     "kind": "rich",
+     "show": [
+      25,
+      25
+     ]
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      180,
+      0.7
+     ],
+     "k": 5,
+     "kind": "home",
+     "show": [
+      25,
+      25
+     ]
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      60,
+      0.7
+     ],
+     "k": 7,
+     "show": [
+      23,
+      23
+     ],
+     "keys": [
+      {
+       "line": 23,
+       "t": 0.45,
+       "at": [
+        0,
+        4,
+        0.7
+       ],
+       "dur": 2.0
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "HenDad",
+     "at": [
+      -2.3,
+      -10.2,
+      3.7
+     ],
+     "rot": 0,
+     "action": "dance",
+     "face": "laugh",
+     "show": [
+      25,
+      25
+     ]
+    },
+    {
+     "type": "person",
+     "who": "HenMom",
+     "at": [
+      2.3,
+      -10.2,
+      3.7
+     ],
+     "rot": 0,
+     "action": "dance",
+     "face": "laugh",
+     "show": [
+      25,
+      25
+     ]
+    },
+    {
+     "type": "person",
+     "who": "HenGirl",
+     "at": [
+      0,
+      -11.4,
+      3.7
+     ],
+     "rot": 0,
+     "action": "dance",
+     "face": "laugh",
+     "show": [
+      25,
+      25
+     ]
+    },
+    {
+     "type": "person",
+     "who": 0,
+     "at": [
+      11,
+      20,
+      0
+     ],
+     "rot": -60,
+     "action": "wave",
+     "face": "smile",
+     "show": [
+      25,
+      25
+     ]
+    },
+    {
+     "type": "person",
+     "who": 1,
+     "at": [
+      13,
+      22,
+      0
+     ],
+     "rot": -100,
+     "action": "talk",
+     "face": "smile",
+     "show": [
+      25,
+      25
+     ]
+    },
+    {
+     "type": "person",
+     "who": 2,
+     "at": [
+      -12,
+      30,
+      0
+     ],
+     "rot": 60,
+     "action": "wave",
+     "face": "smile",
+     "show": [
+      25,
+      25
+     ]
+    },
+    {
+     "type": "person",
+     "who": 3,
+     "at": [
+      -13.4,
+      52,
+      0
+     ],
+     "rot": 40,
+     "action": "clap",
+     "face": "smile",
+     "show": [
+      25,
+      25
+     ]
+    },
+    {
+     "type": "person",
+     "who": 4,
+     "at": [
+      -11,
+      54,
+      0
+     ],
+     "rot": -60,
+     "action": "laugh",
+     "face": "smile",
+     "show": [
+      25,
+      25
+     ]
+    },
+    {
+     "type": "person",
+     "who": 5,
+     "at": [
+      12,
+      58,
+      0
+     ],
+     "rot": -30,
+     "action": "wave",
+     "face": "smile",
+     "show": [
+      25,
+      25
+     ]
+    },
+    {
+     "type": "person",
+     "who": 6,
+     "at": [
+      14,
+      60,
+      0
+     ],
+     "rot": -90,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      25,
+      25
+     ]
+    },
+    {
+     "type": "person",
+     "who": 7,
+     "at": [
+      -12,
+      88,
+      0
+     ],
+     "rot": 30,
+     "action": "dance",
+     "face": "smile",
+     "show": [
+      25,
+      25
+     ]
+    },
+    {
+     "type": "person",
+     "who": 8,
+     "at": [
+      12,
+      94,
+      0
+     ],
+     "rot": -20,
+     "action": "wave",
+     "face": "smile",
+     "show": [
+      25,
+      25
+     ]
+    },
+    {
+     "type": "person",
+     "who": 9,
+     "at": [
+      -14,
+      14,
+      0
+     ],
+     "rot": 40,
+     "action": "eat",
+     "face": "smile",
+     "show": [
+      25,
+      25
+     ]
+    },
+    {
+     "type": "person",
+     "who": 10,
+     "at": [
+      -15.8,
+      16,
+      0
+     ],
+     "rot": -60,
+     "action": "talk",
+     "face": "smile",
+     "show": [
+      25,
+      25
+     ]
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      28.396,
+      -8.889,
+      0
+     ],
+     "w": 5,
+     "d": 4,
+     "count": 90,
+     "h": 1.0
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      -35.997,
+      -33.395,
+      0
+     ],
+     "w": 5,
+     "d": 4,
+     "count": 90,
+     "h": 1.0
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      36.949,
+      -26.403,
+      0
+     ],
+     "w": 5,
+     "d": 4,
+     "count": 90,
+     "h": 1.0
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      -31.846,
+      -18.075,
+      0
+     ],
+     "w": 5,
+     "d": 4,
+     "count": 90,
+     "h": 1.0
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      38.538,
+      5.723,
+      0
+     ],
+     "w": 5,
+     "d": 4,
+     "count": 90,
+     "h": 1.0
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      -17.14,
+      -23.571,
+      0
+     ],
+     "w": 5,
+     "d": 4,
+     "count": 90,
+     "h": 1.0
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      -33.226,
+      2.064,
+      0
+     ],
+     "w": 5,
+     "d": 4,
+     "count": 90,
+     "h": 1.0
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      -37.569,
+      -14.734,
+      0
+     ],
+     "w": 5,
+     "d": 4,
+     "count": 90,
+     "h": 1.0
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      -31.771,
+      5.645,
+      0
+     ],
+     "w": 5,
+     "d": 4,
+     "count": 90,
+     "h": 1.0
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      -33.177,
+      51.67,
+      0
+     ],
+     "w": 5,
+     "d": 4,
+     "count": 90,
+     "h": 1.0
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      18.436,
+      42.094,
+      0
+     ],
+     "w": 5,
+     "d": 4,
+     "count": 90,
+     "h": 1.0
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      -31.264,
+      -33.504,
+      0
+     ],
+     "w": 5,
+     "d": 4,
+     "count": 90,
+     "h": 1.0
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      11.644,
+      1.609,
+      0
+     ],
+     "w": 5,
+     "d": 4,
+     "count": 90,
+     "h": 1.0
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      14.174,
+      -11.747,
+      0
+     ],
+     "w": 5,
+     "d": 4,
+     "count": 90,
+     "h": 1.0
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      -38.92,
+      -33.636,
+      0
+     ],
+     "w": 5,
+     "d": 4,
+     "count": 90,
+     "h": 1.0
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      -36.859,
+      -14.913,
+      0
+     ],
+     "w": 5,
+     "d": 4,
+     "count": 90,
+     "h": 1.0
+    },
+    {
+     "type": "flower",
+     "at": [
+      -24.226,
+      -22.009,
+      0
+     ],
+     "h": 1.4
+    },
+    {
+     "type": "flower",
+     "at": [
+      -17.763,
+      4.379,
+      0
+     ],
+     "h": 1.4
+    },
+    {
+     "type": "flower",
+     "at": [
+      -16.432,
+      -6.112,
+      0
+     ],
+     "h": 1.4
+    },
+    {
+     "type": "flower",
+     "at": [
+      -21.064,
+      -21.279,
+      0
+     ],
+     "h": 1.4
+    },
+    {
+     "type": "flower",
+     "at": [
+      -10.394,
+      3.304,
+      0
+     ],
+     "h": 1.4
+    },
+    {
+     "type": "flower",
+     "at": [
+      -21.795,
+      14.213,
+      0
+     ],
+     "h": 1.4
+    },
+    {
+     "type": "flower",
+     "at": [
+      -11.502,
+      12.328,
+      0
+     ],
+     "h": 1.4
+    },
+    {
+     "type": "flower",
+     "at": [
+      -12.169,
+      0.295,
+      0
+     ],
+     "h": 1.4
+    },
+    {
+     "type": "flower",
+     "at": [
+      23.453,
+      1.324,
+      0
+     ],
+     "h": 1.4
+    },
+    {
+     "type": "flower",
+     "at": [
+      -23.812,
+      -23.402,
+      0
+     ],
+     "h": 1.4
+    },
+    {
+     "type": "flower",
+     "at": [
+      16.946,
+      -5.87,
+      0
+     ],
+     "h": 1.4
+    },
+    {
+     "type": "flower",
+     "at": [
+      -15.753,
+      6.465,
+      0
+     ],
+     "h": 1.4
+    },
+    {
+     "type": "tree",
+     "at": [
+      -34,
+      40,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      30,
+      70,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      -50,
+      100,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      46,
+      20,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      -26,
+      -6,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      60,
+      110,
+      0
+     ]
+    },
+    {
+     "type": "table",
+     "at": [
+      -17,
+      20,
+      0
+     ]
+    },
+    {
+     "type": "sandwiches",
+     "at": [
+      -17,
+      20,
+      2.7
+     ]
+    },
+    {
+     "type": "bench",
+     "at": [
+      -17,
+      23,
+      0
+     ]
+    },
+    {
+     "type": "fence",
+     "at": [
+      24,
+      10,
+      0
+     ],
+     "length": 14
+    },
+    {
+     "type": "fence",
+     "at": [
+      -28,
+      2,
+      0
+     ],
+     "length": 14
+    },
+    {
+     "type": "mesa",
+     "at": [
+      -120,
+      200,
+      0
+     ],
+     "r": 30,
+     "h": 28,
+     "k": 0
+    },
+    {
+     "type": "mesa",
+     "at": [
+      110,
+      230,
+      0
+     ],
+     "r": 30,
+     "h": 28,
+     "k": 1
+    },
+    {
+     "type": "mesa",
+     "at": [
+      20,
+      300,
+      0
+     ],
+     "r": 30,
+     "h": 28,
+     "k": 2
+    }
+   ]
+  },
+  "broken_bridge": {
+   "kind": "outdoor",
+   "time": "night",
+   "ground": false,
+   "floor": [
+    0.56,
+    0.29,
+    0.15
+   ],
+   "backdrop": false,
+   "crowd": 0,
+   "dressing": false,
+   "moon": true,
+   "pieces": [
+    {
+     "type": "canyon",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "gap": [
+      -60,
+      30
+     ]
+    },
+    {
+     "type": "trestle",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "y0": 30,
+     "y1": -12
+    },
+    {
+     "type": "ground_patch",
+     "at": [
+      0,
+      262,
+      0
+     ],
+     "size": [
+      298,
+      130
+     ],
+     "color": [
+      0.58,
+      0.29,
+      0.14
+     ]
+    },
+    {
+     "type": "rails",
+     "at": [
+      0,
+      175,
+      0
+     ],
+     "part": "bed",
+     "length": 290
+    },
+    {
+     "type": "rails",
+     "at": [
+      0,
+      175,
+      0
+     ],
+     "part": "ties",
+     "length": 290
+    },
+    {
+     "type": "steam_engine",
+     "at": [
+      0,
+      114,
+      0.7
+     ],
+     "show": [
+      28,
+      29
+     ],
+     "keys": [
+      {
+       "line": 28,
+       "t": 0,
+       "at": [
+        0,
+        66,
+        0.7
+       ],
+       "dur": 2.3
+      },
+      {
+       "line": 29,
+       "t": 0,
+       "at": [
+        0,
+        65,
+        0.7
+       ],
+       "dur": 0.05
+      },
+      {
+       "line": 29,
+       "t": 0.05,
+       "at": [
+        0,
+        50,
+        0.7
+       ],
+       "dur": 2.0
+      }
+     ],
+     "rot": 180
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      146,
+      0.7
+     ],
+     "show": [
+      28,
+      29
+     ],
+     "keys": [
+      {
+       "line": 28,
+       "t": 0,
+       "at": [
+        0,
+        98,
+        0.7
+       ],
+       "dur": 2.3
+      },
+      {
+       "line": 29,
+       "t": 0,
+       "at": [
+        0,
+        97,
+        0.7
+       ],
+       "dur": 0.05
+      },
+      {
+       "line": 29,
+       "t": 0.05,
+       "at": [
+        0,
+        82,
+        0.7
+       ],
+       "dur": 2.0
+      }
+     ],
+     "k": 3,
+     "kind": "rich",
+     "rot": 180
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      174,
+      0.7
+     ],
+     "show": [
+      28,
+      29
+     ],
+     "keys": [
+      {
+       "line": 28,
+       "t": 0,
+       "at": [
+        0,
+        126,
+        0.7
+       ],
+       "dur": 2.3
+      },
+      {
+       "line": 29,
+       "t": 0,
+       "at": [
+        0,
+        125,
+        0.7
+       ],
+       "dur": 0.05
+      },
+      {
+       "line": 29,
+       "t": 0.05,
+       "at": [
+        0,
+        110,
+        0.7
+       ],
+       "dur": 2.0
+      }
+     ],
+     "k": 5,
+     "kind": "home",
+     "rot": 180
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      202,
+      0.7
+     ],
+     "show": [
+      28,
+      29
+     ],
+     "keys": [
+      {
+       "line": 28,
+       "t": 0,
+       "at": [
+        0,
+        154,
+        0.7
+       ],
+       "dur": 2.3
+      },
+      {
+       "line": 29,
+       "t": 0,
+       "at": [
+        0,
+        153,
+        0.7
+       ],
+       "dur": 0.05
+      },
+      {
+       "line": 29,
+       "t": 0.05,
+       "at": [
+        0,
+        138,
+        0.7
+       ],
+       "dur": 2.0
+      }
+     ],
+     "k": 2,
+     "kind": "school",
+     "rot": 180
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      230,
+      0.7
+     ],
+     "show": [
+      28,
+      29
+     ],
+     "keys": [
+      {
+       "line": 28,
+       "t": 0,
+       "at": [
+        0,
+        182,
+        0.7
+       ],
+       "dur": 2.3
+      },
+      {
+       "line": 29,
+       "t": 0,
+       "at": [
+        0,
+        181,
+        0.7
+       ],
+       "dur": 0.05
+      },
+      {
+       "line": 29,
+       "t": 0.05,
+       "at": [
+        0,
+        166,
+        0.7
+       ],
+       "dur": 2.0
+      }
+     ],
+     "k": 4,
+     "kind": "home",
+     "rot": 180
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      258,
+      0.7
+     ],
+     "show": [
+      28,
+      29
+     ],
+     "keys": [
+      {
+       "line": 28,
+       "t": 0,
+       "at": [
+        0,
+        210,
+        0.7
+       ],
+       "dur": 2.3
+      },
+      {
+       "line": 29,
+       "t": 0,
+       "at": [
+        0,
+        209,
+        0.7
+       ],
+       "dur": 0.05
+      },
+      {
+       "line": 29,
+       "t": 0.05,
+       "at": [
+        0,
+        194,
+        0.7
+       ],
+       "dur": 2.0
+      }
+     ],
+     "k": 0,
+     "kind": "bakery",
+     "rot": 180
+    },
+    {
+     "type": "house_wagon",
+     "at": [
+      0,
+      286,
+      0.7
+     ],
+     "show": [
+      28,
+      29
+     ],
+     "keys": [
+      {
+       "line": 28,
+       "t": 0,
+       "at": [
+        0,
+        238,
+        0.7
+       ],
+       "dur": 2.3
+      },
+      {
+       "line": 29,
+       "t": 0,
+       "at": [
+        0,
+        237,
+        0.7
+       ],
+       "dur": 0.05
+      },
+      {
+       "line": 29,
+       "t": 0.05,
+       "at": [
+        0,
+        222,
+        0.7
+       ],
+       "dur": 2.0
+      }
+     ],
+     "k": 1,
+     "kind": "home",
+     "rot": 180
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      127.6,
+      4.15
+     ],
+     "to": [
+      1.0,
+      136.4,
+      4.15
+     ],
+     "sag": 0.05,
+     "s": 1.0,
+     "show": [
+      28,
+      29
+     ],
+     "keys": [
+      {
+       "line": 28,
+       "t": 0,
+       "at": [
+        1.0,
+        79.6,
+        4.15
+       ],
+       "dur": 2.3
+      },
+      {
+       "line": 29,
+       "t": 0,
+       "at": [
+        1.0,
+        78.6,
+        4.15
+       ],
+       "dur": 0.05
+      },
+      {
+       "line": 29,
+       "t": 0.05,
+       "at": [
+        1.0,
+        63.6,
+        4.15
+       ],
+       "dur": 2.0
+      }
+     ]
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      155.6,
+      4.15
+     ],
+     "to": [
+      1.0,
+      164.4,
+      4.15
+     ],
+     "sag": 0.05,
+     "s": 1.0,
+     "show": [
+      28,
+      29
+     ],
+     "keys": [
+      {
+       "line": 28,
+       "t": 0,
+       "at": [
+        1.0,
+        107.6,
+        4.15
+       ],
+       "dur": 2.3
+      },
+      {
+       "line": 29,
+       "t": 0,
+       "at": [
+        1.0,
+        106.6,
+        4.15
+       ],
+       "dur": 0.05
+      },
+      {
+       "line": 29,
+       "t": 0.05,
+       "at": [
+        1.0,
+        91.6,
+        4.15
+       ],
+       "dur": 2.0
+      }
+     ]
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      183.6,
+      4.15
+     ],
+     "to": [
+      1.0,
+      192.4,
+      4.15
+     ],
+     "sag": 0.05,
+     "s": 1.0,
+     "show": [
+      28,
+      29
+     ],
+     "keys": [
+      {
+       "line": 28,
+       "t": 0,
+       "at": [
+        1.0,
+        135.6,
+        4.15
+       ],
+       "dur": 2.3
+      },
+      {
+       "line": 29,
+       "t": 0,
+       "at": [
+        1.0,
+        134.6,
+        4.15
+       ],
+       "dur": 0.05
+      },
+      {
+       "line": 29,
+       "t": 0.05,
+       "at": [
+        1.0,
+        119.6,
+        4.15
+       ],
+       "dur": 2.0
+      }
+     ]
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      211.6,
+      4.15
+     ],
+     "to": [
+      1.0,
+      220.4,
+      4.15
+     ],
+     "sag": 0.05,
+     "s": 1.0,
+     "show": [
+      28,
+      29
+     ],
+     "keys": [
+      {
+       "line": 28,
+       "t": 0,
+       "at": [
+        1.0,
+        163.6,
+        4.15
+       ],
+       "dur": 2.3
+      },
+      {
+       "line": 29,
+       "t": 0,
+       "at": [
+        1.0,
+        162.6,
+        4.15
+       ],
+       "dur": 0.05
+      },
+      {
+       "line": 29,
+       "t": 0.05,
+       "at": [
+        1.0,
+        147.6,
+        4.15
+       ],
+       "dur": 2.0
+      }
+     ]
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      239.6,
+      4.15
+     ],
+     "to": [
+      1.0,
+      248.4,
+      4.15
+     ],
+     "sag": 0.05,
+     "s": 1.0,
+     "show": [
+      28,
+      29
+     ],
+     "keys": [
+      {
+       "line": 28,
+       "t": 0,
+       "at": [
+        1.0,
+        191.6,
+        4.15
+       ],
+       "dur": 2.3
+      },
+      {
+       "line": 29,
+       "t": 0,
+       "at": [
+        1.0,
+        190.6,
+        4.15
+       ],
+       "dur": 0.05
+      },
+      {
+       "line": 29,
+       "t": 0.05,
+       "at": [
+        1.0,
+        175.6,
+        4.15
+       ],
+       "dur": 2.0
+      }
+     ]
+    },
+    {
+     "type": "train_chain",
+     "at": [
+      1.0,
+      267.6,
+      4.15
+     ],
+     "to": [
+      1.0,
+      276.4,
+      4.15
+     ],
+     "sag": 0.05,
+     "s": 1.0,
+     "show": [
+      28,
+      29
+     ],
+     "keys": [
+      {
+       "line": 28,
+       "t": 0,
+       "at": [
+        1.0,
+        219.6,
+        4.15
+       ],
+       "dur": 2.3
+      },
+      {
+       "line": 29,
+       "t": 0,
+       "at": [
+        1.0,
+        218.6,
+        4.15
+       ],
+       "dur": 0.05
+      },
+      {
+       "line": 29,
+       "t": 0.05,
+       "at": [
+        1.0,
+        203.6,
+        4.15
+       ],
+       "dur": 2.0
+      }
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      0,
+      96,
+      9
+     ],
+     "power": 5200,
+     "color": [
+      1,
+      0.86,
+      0.6
+     ],
+     "show": [
+      28,
+      29
+     ],
+     "keys": [
+      {
+       "line": 28,
+       "t": 0,
+       "at": [
+        0,
+        44,
+        9
+       ],
+       "dur": 2.3
+      },
+      {
+       "line": 29,
+       "t": 0.05,
+       "at": [
+        0,
+        28,
+        9
+       ],
+       "dur": 2.0
+      }
+     ]
+    },
+    {
+     "type": "mesa",
+     "at": [
+      -110,
+      120,
+      0
+     ],
+     "r": 28,
+     "h": 34,
+     "k": 0
+    },
+    {
+     "type": "mesa",
+     "at": [
+      120,
+      150,
+      0
+     ],
+     "r": 28,
+     "h": 34,
+     "k": 1
+    },
+    {
+     "type": "mesa",
+     "at": [
+      -150,
+      230,
+      0
+     ],
+     "r": 28,
+     "h": 34,
+     "k": 2
+    },
+    {
+     "type": "mesa",
+     "at": [
+      150,
+      60,
+      0
+     ],
+     "r": 28,
+     "h": 34,
+     "k": 3
+    },
+    {
+     "type": "mesa",
+     "at": [
+      -120,
+      -130,
+      0
+     ],
+     "r": 28,
+     "h": 34,
+     "k": 0
+    },
+    {
+     "type": "mesa",
+     "at": [
+      100,
+      -150,
+      0
+     ],
+     "r": 28,
+     "h": 34,
+     "k": 1
+    },
+    {
+     "type": "mesa",
+     "at": [
+      -40,
+      -170,
+      0
+     ],
+     "r": 28,
+     "h": 34,
+     "k": 2
+    },
+    {
+     "type": "cactus",
+     "at": [
+      29.064,
+      125.603,
+      0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      21.986,
+      43.716,
+      0
+     ],
+     "size": 2.2,
+     "color": [
+      0.42,
+      0.18,
+      0.1
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      41.022,
+      143.659,
+      0
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      52.673,
+      137.03,
+      0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      -51.034,
+      64.958,
+      0
+     ],
+     "size": 2.2,
+     "color": [
+      0.42,
+      0.18,
+      0.1
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      34.589,
+      95.669,
+      0
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      -17.294,
+      171.374,
+      0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      -42.757,
+      171.441,
+      0
+     ],
+     "size": 2.2,
+     "color": [
+      0.42,
+      0.18,
+      0.1
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      58.681,
+      55.801,
+      0
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      -59.901,
+      146.603,
+      0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      -19.095,
+      197.967,
+      0
+     ],
+     "size": 2.2,
+     "color": [
+      0.42,
+      0.18,
+      0.1
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      20.302,
+      108.867,
+      0
+     ]
+    },
+    {
+     "type": "cactus",
+     "at": [
+      -44.211,
+      181.361,
+      0
+     ]
+    },
+    {
+     "type": "rock",
+     "at": [
+      -68.665,
+      181.921,
+      0
+     ],
+     "size": 2.2,
+     "color": [
+      0.42,
+      0.18,
+      0.1
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      9,
+      34,
+      0
+     ],
+     "rot": 0,
+     "parts": [
+      {
+       "type": "cylinder",
+       "at": [
+        0,
+        0,
+        2.2
+       ],
+       "r": 0.14,
+       "h": 4.4,
+       "color": [
+        0.4,
+        0.25,
+        0.12
+       ]
+      },
+      {
+       "type": "box",
+       "at": [
+        0,
+        -0.2,
+        4.2
+       ],
+       "size": [
+        4.4,
+        0.2,
+        1.7
+       ],
+       "color": [
+        0.8,
+        0.7,
+        0.45
+       ]
+      },
+      {
+       "type": "text",
+       "at": [
+        0,
+        -0.33,
+        4.2
+       ],
+       "text": "BRIDGE OUT",
+       "size": 0.62,
+       "color": [
+        0.7,
+        0.04,
+        0.03
+       ]
+      }
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -60,
+      70,
+      70
+     ],
+     "power": 130000,
+     "color": [
+      0.55,
+      0.68,
+      1
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      70,
+      -40,
+      60
+     ],
+     "power": 110000,
+     "color": [
+      0.55,
+      0.68,
+      1
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      60,
+      190,
+      60
+     ],
+     "power": 90000,
+     "color": [
+      0.55,
+      0.68,
+      1
+     ]
+    }
+   ]
+  }
+ },
+ "beats": [
+  {
+   "line": 0,
+   "event": "last wagon comes loose",
+   "how": "house_wagon keys"
+  },
+  {
+   "line": 4,
+   "event": "she pulls the pin, the house falls behind",
+   "how": "coupling_pin and wagon keys"
+  },
+  {
+   "line": 5,
+   "event": "family jumps and waves",
+   "how": "persons on the porch"
+  },
+  {
+   "line": 12,
+   "event": "lock shuts, key flies",
+   "how": "padlock swap, small_key keys"
+  },
+  {
+   "line": 15,
+   "event": "pin out, chain holds",
+   "how": "pin keys, tight chain"
+  },
+  {
+   "line": 18,
+   "event": "they run through the school",
+   "how": "run towards us"
+  },
+  {
+   "line": 21,
+   "event": "brake stump and lever",
+   "how": "camera pans from stump to floor"
+  },
+  {
+   "line": 22,
+   "event": "map with check marks",
+   "how": "close on route_map"
+  },
+  {
+   "line": 25,
+   "event": "dropped houses safe, family cheers",
+   "how": "prairie"
+  },
+  {
+   "line": 28,
+   "event": "train races to the broken bridge",
+   "how": "camera passes the engine and turns"
+  },
+  {
+   "line": 29,
+   "event": "chain through all couplings",
+   "how": "pull back along the train"
+  },
+  {
+   "line": 31,
+   "event": "Rook with the chain",
+   "how": "lock_chain"
+  }
+ ],
+ "lines": [
+  {
+   "speaker": "Milo",
+   "text": "Every night at nine, my town drops its LAST house.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "camera": "establish",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "house_train",
+     "sfx": [
+      [
+       "train",
+       0.2
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "See, my town is a train. It never stops.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -44,
+        -6,
+        17
+       ],
+       [
+        0,
+        30,
+        8
+       ],
+       27
+      ],
+      [
+       1,
+       [
+        -38,
+        78,
+        13
+       ],
+       [
+        0,
+        118,
+        8
+       ],
+       27
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "house_train",
+     "sfx": [],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "We used to be forty houses. Now we're six.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        26,
+        -60,
+        58
+       ],
+       [
+        0,
+        40,
+        0
+       ],
+       27
+      ],
+      [
+       1,
+       [
+        18,
+        -104,
+        74
+       ],
+       [
+        0,
+        -4,
+        0
+       ],
+       27
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "house_train",
+     "sfx": [],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Always at nine. Always where the ground goes flat.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -6.0,
+        -24,
+        10.5
+       ],
+       [
+        0.6,
+        -11,
+        6.6
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        -3.4,
+        -20.4,
+        9.4
+       ],
+       [
+        0.8,
+        -11,
+        6.8
+       ],
+       30
+      ]
+     ],
+     "actors": {
+      "Conductor": {
+       "x": 1.8,
+       "y": -11.3,
+       "action": "hold",
+       "face": "front",
+       "z": 3.7,
+       "holds": "lantern"
+      }
+     },
+     "set": "house_train",
+     "sfx": [],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The conductor pulls the pin, and the last house rolls slower… and slower… and it's gone.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -5.4,
+        -17.6,
+        8.0
+       ],
+       [
+        0.4,
+        -12.6,
+        5.7
+       ],
+       28
+      ],
+      [
+       1,
+       [
+        -4.82,
+        -17.1,
+        7.77
+       ],
+       [
+        0.4,
+        -12.6,
+        5.7
+       ],
+       28
+      ]
+     ],
+     "actors": {
+      "Conductor": {
+       "x": 0.9,
+       "y": -11.3,
+       "action": "reach+lean",
+       "face": "front",
+       "z": 3.7
+      }
+     },
+     "set": "house_train",
+     "sfx": [
+      [
+       "lever",
+       0.2
+      ]
+     ],
+     "amb": "amb_wind",
+     "weight": 0.8
+    },
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -4.8,
+        -8.0,
+        10.6
+       ],
+       [
+        0,
+        -34,
+        4.5
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        -4.4,
+        -8.4,
+        10.2
+       ],
+       [
+        0,
+        -48,
+        4.5
+       ],
+       30
+      ]
+     ],
+     "actors": {
+      "Conductor": {
+       "x": 2.2,
+       "y": -11.4,
+       "action": "idle",
+       "face": "front",
+       "z": 3.7
+      }
+     },
+     "set": "house_train",
+     "sfx": [],
+     "amb": "amb_wind",
+     "weight": 1.1
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "You can see them on their porch. Jumping. Waving both arms.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        2.0,
+        -12.6,
+        8.6
+       ],
+       [
+        0,
+        -50,
+        6.6
+       ],
+       48
+      ],
+      [
+       1,
+       [
+        2.0,
+        -13.6,
+        8.4
+       ],
+       [
+        0,
+        -54,
+        6.4
+       ],
+       48
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "house_train",
+     "sfx": [],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I always figured they were begging us to come back.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        3.4,
+        -22.5,
+        7.4
+       ],
+       [
+        -0.4,
+        -11.4,
+        7.0
+       ],
+       38
+      ],
+      [
+       1,
+       [
+        3.012,
+        -21.365,
+        7.359
+       ],
+       [
+        -0.4,
+        -11.4,
+        7.0
+       ],
+       38
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": -1.2,
+       "y": -11.3,
+       "action": "idle",
+       "face": "front",
+       "z": 3.7,
+       "emotion": "look_left"
+      }
+     },
+     "set": "house_train",
+     "sfx": [],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Last night, they dropped the Hendersons. So now the last house is ours.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        22,
+        -54,
+        18
+       ],
+       [
+        0,
+        2,
+        7
+       ],
+       28
+      ],
+      [
+       1,
+       [
+        8,
+        -37,
+        10.5
+       ],
+       [
+        0,
+        -6,
+        8
+       ],
+       28
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": -1.6,
+       "y": -10.8,
+       "action": "idle",
+       "face": "front",
+       "z": 3.7,
+       "emotion": "sad"
+      }
+     },
+     "set": "milos_wagon",
+     "sfx": [],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "My mom was making sandwiches. Like it was a picnic.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -1.5,
+        -24,
+        9.4
+       ],
+       [
+        3,
+        -9,
+        7.0
+       ],
+       36
+      ],
+      [
+       1,
+       [
+        1.6,
+        -20,
+        8.8
+       ],
+       [
+        3.6,
+        -9,
+        6.9
+       ],
+       36
+      ]
+     ],
+     "actors": {
+      "Mama": {
+       "x": 3.8,
+       "y": -8.6,
+       "action": "hold",
+       "face": "front",
+       "z": 3.7,
+       "emotion": "smile"
+      }
+     },
+     "set": "milos_wagon",
+     "sfx": [
+      [
+       "cloth",
+       0.4
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Rook lives in wagon one. He told me, somebody's gotta be last.",
+   "emotion": "angry",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -3.4,
+        120.9,
+        8.8
+       ],
+       [
+        0,
+        131,
+        7.2
+       ],
+       29
+      ],
+      [
+       1,
+       [
+        -2.6,
+        121.4,
+        8.4
+       ],
+       [
+        0,
+        131,
+        7.3
+       ],
+       29
+      ]
+     ],
+     "actors": {
+      "Rook": {
+       "x": 0,
+       "y": 129.6,
+       "action": "shrug",
+       "face": "front",
+       "z": 3.7,
+       "emotion": "smirk"
+      }
+     },
+     "set": "milos_wagon",
+     "sfx": [],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Fine. Then nobody's last.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -16,
+        15,
+        10.5
+       ],
+       [
+        -1,
+        10.3,
+        6.0
+       ],
+       36
+      ],
+      [
+       1,
+       [
+        -13,
+        14.4,
+        9.4
+       ],
+       [
+        -1.2,
+        10.3,
+        6.0
+       ],
+       36
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": -1.6,
+       "y": 11.2,
+       "action": "think",
+       "face": "full_left",
+       "z": 3.7,
+       "emotion": "smirk"
+      }
+     },
+     "set": "milos_wagon",
+     "sfx": [],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I took the big chain from the coal car. I ran it through every coupling, all six houses.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -6.8,
+        9.6,
+        9.4
+       ],
+       [
+        0.3,
+        16.2,
+        5.4
+       ],
+       28
+      ],
+      [
+       1,
+       [
+        -6.4,
+        10.6,
+        8.2
+       ],
+       [
+        0.3,
+        16.2,
+        5.2
+       ],
+       28
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0.4,
+       "y": 17.6,
+       "action": "hold+look_down",
+       "face": "left",
+       "z": 3.7,
+       "holds": "chain",
+       "emotion": "nervous"
+      }
+     },
+     "set": "milos_wagon",
+     "sfx": [],
+     "amb": "amb_wind",
+     "weight": 1.1
+    },
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        26,
+        -22,
+        20
+       ],
+       [
+        0,
+        20,
+        6
+       ],
+       28
+      ],
+      [
+       1,
+       [
+        27,
+        70,
+        19
+       ],
+       [
+        0,
+        112,
+        6
+       ],
+       28
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "milos_wagon",
+     "sfx": [
+      [
+       "chains",
+       0.2
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "One lock. One key. And I threw the key off the train.",
+   "emotion": "excited",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -2.0,
+        10.8,
+        6.6
+       ],
+       [
+        1.0,
+        16,
+        4.3
+       ],
+       40
+      ],
+      [
+       1,
+       [
+        -1.627,
+        11.447,
+        6.314
+       ],
+       [
+        1.0,
+        16,
+        4.3
+       ],
+       40
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "milos_wagon",
+     "sfx": [
+      [
+       "door_lock",
+       0.2
+      ]
+     ],
+     "amb": "amb_wind",
+     "weight": 0.9
+    },
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        4.4,
+        -7.9,
+        10.4
+       ],
+       [
+        -5,
+        -22,
+        6.6
+       ],
+       25
+      ],
+      [
+       1,
+       [
+        4.4,
+        -7.9,
+        10.6
+       ],
+       [
+        -8,
+        -28,
+        6.8
+       ],
+       25
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0.2,
+       "y": -11.8,
+       "action": "hold_up",
+       "face": "front",
+       "z": 3.7
+      }
+     },
+     "set": "milos_wagon",
+     "sfx": [
+      [
+       "swoosh",
+       0.3
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I really thought I was a hero.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -2.4,
+        -22,
+        5.4
+       ],
+       [
+        -0.4,
+        -11.4,
+        7.0
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        -1.4,
+        -19.6,
+        5.2
+       ],
+       [
+        -0.4,
+        -11.4,
+        7.2
+       ],
+       34
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": -0.6,
+       "y": -11.3,
+       "action": "cross",
+       "face": "front",
+       "z": 3.7,
+       "emotion": "smirk"
+      }
+     },
+     "set": "milos_wagon",
+     "sfx": [],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Nine o'clock. The ground went flat. She came with her lantern.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        5.5,
+        -30,
+        10.5
+       ],
+       [
+        0,
+        -9,
+        7.2
+       ],
+       32
+      ],
+      [
+       1,
+       [
+        3.6,
+        -24,
+        9.2
+       ],
+       [
+        0,
+        -9,
+        7.2
+       ],
+       32
+      ]
+     ],
+     "actors": {
+      "Conductor": {
+       "x": 1.6,
+       "y": -8.2,
+       "action": "walk",
+       "face": "front",
+       "z": 3.7,
+       "holds": "lantern",
+       "to_y": -10.6,
+       "to": 0.4
+      }
+     },
+     "set": "house_train",
+     "sfx": [],
+     "amb": "amb_wind",
+     "time": "night"
+    },
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        1.6,
+        -17.4,
+        8.6
+       ],
+       [
+        0.4,
+        -10.6,
+        7.4
+       ],
+       44
+      ],
+      [
+       1,
+       [
+        1.463,
+        -16.624,
+        8.463
+       ],
+       [
+        0.4,
+        -10.6,
+        7.4
+       ],
+       44
+      ]
+     ],
+     "actors": {
+      "Conductor": {
+       "x": 0.4,
+       "y": -10.6,
+       "action": "hold+look_down",
+       "face": "front",
+       "z": 3.7,
+       "holds": "stopwatch"
+      }
+     },
+     "set": "house_train",
+     "sfx": [],
+     "amb": "amb_wind",
+     "time": "night",
+     "weight": 0.7
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "She pulled the pin. And nothing happened.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -6.8,
+        9.4,
+        9.4
+       ],
+       [
+        0.4,
+        15.6,
+        5.6
+       ],
+       27
+      ],
+      [
+       1,
+       [
+        -6.4,
+        10.4,
+        8.2
+       ],
+       [
+        0.4,
+        15.6,
+        5.4
+       ],
+       27
+      ]
+     ],
+     "actors": {
+      "Conductor": {
+       "x": 0.5,
+       "y": 17.7,
+       "action": "reach+lean",
+       "face": "front",
+       "z": 3.7,
+       "emotion": "nervous"
+      }
+     },
+     "set": "house_train",
+     "sfx": [
+      [
+       "chains",
+       0.8
+      ]
+     ],
+     "amb": "amb_wind",
+     "time": "night"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "She didn't yell. She just watched the flat ground go by.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -9.5,
+        -17.0,
+        8.6
+       ],
+       [
+        0.2,
+        -11.2,
+        7.6
+       ],
+       40
+      ],
+      [
+       1,
+       [
+        -8.0,
+        -16.4,
+        8.4
+       ],
+       [
+        0.2,
+        -11.2,
+        7.7
+       ],
+       40
+      ]
+     ],
+     "actors": {
+      "Conductor": {
+       "x": 0.2,
+       "y": -11.2,
+       "action": "idle",
+       "face": "left",
+       "z": 3.7,
+       "emotion": "sad"
+      }
+     },
+     "set": "house_train",
+     "sfx": [],
+     "amb": "amb_wind",
+     "time": "night"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then she asked me how many I'd chained. I said, all of them.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        0.6,
+        -25,
+        8.6
+       ],
+       [
+        0,
+        -10.8,
+        6.9
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        0.2,
+        -21.6,
+        8.2
+       ],
+       [
+        0,
+        -10.8,
+        7.0
+       ],
+       34
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": -2.4,
+       "y": -10.8,
+       "action": "idle",
+       "face": "full_right",
+       "z": 3.7,
+       "emotion": "nervous"
+      },
+      "Conductor": {
+       "x": 2.4,
+       "y": -10.8,
+       "action": "point",
+       "face": "full_left",
+       "z": 3.7,
+       "emotion": "shocked"
+      }
+     },
+     "set": "house_train",
+     "sfx": [],
+     "amb": "amb_wind",
+     "time": "night"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "She grabbed my hand and we ran. Over the porches. Through the school.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        1.4,
+        -14,
+        6.8
+       ],
+       [
+        0,
+        8,
+        4.2
+       ],
+       26
+      ],
+      [
+       1,
+       [
+        1.0,
+        -14.6,
+        5.6
+       ],
+       [
+        0,
+        4,
+        4.0
+       ],
+       26
+      ]
+     ],
+     "actors": {
+      "Conductor": {
+       "x": -0.9,
+       "y": 16,
+       "action": "run",
+       "face": "front",
+       "emotion": "nervous",
+       "to": -1.0,
+       "to_y": -3.5
+      },
+      "Milo": {
+       "x": 1.1,
+       "y": 18.4,
+       "action": "run",
+       "face": "front",
+       "emotion": "shocked",
+       "to": 1.2,
+       "to_y": -1.2
+      }
+     },
+     "set": "rolling_school",
+     "sfx": [
+      [
+       "run_wood",
+       0.2
+      ]
+     ],
+     "amb": "amb_hum",
+     "shake": 0.35
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "All those empty desks. I used to feel so sorry for them.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        0.4,
+        -15,
+        5.6
+       ],
+       [
+        3.2,
+        -3,
+        2.9
+       ],
+       31
+      ],
+      [
+       1,
+       [
+        0.2,
+        -6,
+        5.0
+       ],
+       [
+        3.6,
+        4,
+        2.9
+       ],
+       31
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "rolling_school",
+     "sfx": [],
+     "amb": "amb_hum",
+     "shake": 0.2
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I'd never been inside the engine. I thought there'd be a driver.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        1.0,
+        -13.0,
+        7.6
+       ],
+       [
+        0,
+        5,
+        5.4
+       ],
+       22
+      ],
+      [
+       1,
+       [
+        1.0,
+        -11.4,
+        7.2
+       ],
+       [
+        0.4,
+        5,
+        5.4
+       ],
+       22
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": -1.9,
+       "y": -6.4,
+       "action": "walk",
+       "face": "away",
+       "emotion": "shocked",
+       "to_y": -3.4
+      }
+     },
+     "set": "engine_cab_room",
+     "sfx": [
+      [
+       "door_open",
+       0.1
+      ]
+     ],
+     "amb": "amb_hum",
+     "shake": 0.35
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "There's no driver. And the brake lever is snapped clean off.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -2.0,
+        -5.6,
+        5.8
+       ],
+       [
+        -4.2,
+        1.2,
+        2.6
+       ],
+       34
+      ],
+      [
+       0.5,
+       [
+        -1.8,
+        -6.0,
+        5.8
+       ],
+       [
+        -3.8,
+        1.2,
+        2.2
+       ],
+       32
+      ],
+      [
+       1,
+       [
+        -1.0,
+        -6.8,
+        6.6
+       ],
+       [
+        -2.8,
+        1.0,
+        1.4
+       ],
+       31
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "engine_cab_room",
+     "sfx": [
+      [
+       "creak",
+       0.5
+      ]
+     ],
+     "amb": "amb_hum",
+     "shake": 0.3
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Next to it was a map. Forty houses. Thirty-four green check marks.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -2.4,
+        -5.4,
+        7.8
+       ],
+       [
+        -4.8,
+        3.7,
+        7.6
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        -2.808,
+        -3.853,
+        7.766
+       ],
+       [
+        -4.8,
+        3.7,
+        7.6
+       ],
+       34
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "engine_cab_room",
+     "sfx": [
+      [
+       "paper_crumple",
+       0.2
+      ]
+     ],
+     "amb": "amb_hum",
+     "shake": 0.2
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "An engine with no brakes can't stop. But a house you let go of… can.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        0.6,
+        -6.0,
+        7.4
+       ],
+       [
+        -3.6,
+        3.4,
+        6.6
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        0.2,
+        -5.2,
+        7.2
+       ],
+       [
+        -3.8,
+        3.4,
+        6.6
+       ],
+       34
+      ]
+     ],
+     "actors": {
+      "Conductor": {
+       "x": -2.5,
+       "y": 1.6,
+       "action": "hold_up",
+       "face": "left",
+       "emotion": "sad"
+      }
+     },
+     "set": "engine_cab_room",
+     "sfx": [],
+     "amb": "amb_hum",
+     "weight": 0.8,
+     "shake": 0.2
+    },
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        26,
+        -42,
+        12
+       ],
+       [
+        0,
+        22,
+        6
+       ],
+       28
+      ],
+      [
+       1,
+       [
+        22,
+        -38,
+        10.5
+       ],
+       [
+        0,
+        6,
+        6
+       ],
+       28
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "quiet_prairie",
+     "sfx": [],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "She wasn't throwing people away. She was getting them OFF.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        1.6,
+        -6.0,
+        5.4
+       ],
+       [
+        1.4,
+        2.2,
+        4.3
+       ],
+       42
+      ],
+      [
+       1,
+       [
+        1.576,
+        -5.009,
+        5.267
+       ],
+       [
+        1.4,
+        2.2,
+        4.3
+       ],
+       42
+      ]
+     ],
+     "actors": {
+      "Conductor": {
+       "x": 1.4,
+       "y": 2.2,
+       "action": "hold",
+       "face": "front",
+       "holds": "stopwatch",
+       "emotion": "sad"
+      }
+     },
+     "set": "engine_cab_room",
+     "sfx": [],
+     "amb": "amb_hum",
+     "shake": 0.2
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And those people on the porch? They weren't begging. They were CHEERING.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        14,
+        -46,
+        9
+       ],
+       [
+        0,
+        30,
+        7
+       ],
+       27
+      ],
+      [
+       1,
+       [
+        7,
+        -34,
+        7.6
+       ],
+       [
+        0,
+        8,
+        7
+       ],
+       27
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "quiet_prairie",
+     "sfx": [],
+     "amb": "amb_wind",
+     "music": "stop"
+    },
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        1.4,
+        -24.5,
+        7.2
+       ],
+       [
+        0,
+        -10.6,
+        6.6
+       ],
+       38
+      ],
+      [
+       1,
+       [
+        1.25,
+        -23.009,
+        7.136
+       ],
+       [
+        0,
+        -10.6,
+        6.6
+       ],
+       38
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "quiet_prairie",
+     "sfx": [],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "She never told us, because everyone would've fought to be last.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        0.2,
+        -8.4,
+        5.8
+       ],
+       [
+        0,
+        1.6,
+        4.6
+       ],
+       36
+      ],
+      [
+       1,
+       [
+        0,
+        -6.6,
+        5.4
+       ],
+       [
+        0,
+        1.6,
+        4.6
+       ],
+       36
+      ]
+     ],
+     "actors": {
+      "ConductorBare": {
+       "x": 2.1,
+       "y": 1.8,
+       "action": "sad",
+       "face": "front",
+       "emotion": "sad"
+      },
+      "Milo": {
+       "x": -2.1,
+       "y": 1.8,
+       "action": "idle",
+       "face": "right",
+       "emotion": "shocked"
+      }
+     },
+     "set": "engine_cab_room",
+     "sfx": [],
+     "amb": "amb_hum",
+     "shake": 0.2
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Tonight was the last flat ground. She was going to drop all six of us.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -2.6,
+        -4.4,
+        8.6
+       ],
+       [
+        -4.8,
+        3.7,
+        8.4
+       ],
+       32
+      ],
+      [
+       1,
+       [
+        -3.4,
+        -1.9,
+        9.2
+       ],
+       [
+        -4.8,
+        3.7,
+        9.0
+       ],
+       33
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "engine_cab_room",
+     "sfx": [],
+     "amb": "amb_hum",
+     "shake": 0.25
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Because after that comes the bridge. And the bridge is gone.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        34,
+        170,
+        26
+       ],
+       [
+        0,
+        110,
+        6
+       ],
+       26
+      ],
+      [
+       0.42,
+       [
+        36,
+        62,
+        16
+       ],
+       [
+        0,
+        36,
+        2
+       ],
+       26
+      ],
+      [
+       1,
+       [
+        40,
+        -74,
+        22
+       ],
+       [
+        0,
+        16,
+        -4
+       ],
+       26
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "broken_bridge",
+     "sfx": [
+      [
+       "train",
+       0.1
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And I'd chained every single house to the engine.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        14,
+        66,
+        12
+       ],
+       [
+        0,
+        78,
+        5
+       ],
+       28
+      ],
+      [
+       0.4,
+       [
+        28,
+        120,
+        24
+       ],
+       [
+        0,
+        84,
+        4
+       ],
+       27
+      ],
+      [
+       1,
+       [
+        34,
+        206,
+        50
+       ],
+       [
+        0,
+        58,
+        -2
+       ],
+       26
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "broken_bridge",
+     "sfx": [
+      [
+       "chains",
+       0.3
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then Mom came in with the sandwiches and asked if we were stopping soon.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        0.8,
+        2.6,
+        6.0
+       ],
+       [
+        0,
+        -9.6,
+        4.9
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        0.709,
+        1.209,
+        5.875
+       ],
+       [
+        0,
+        -9.6,
+        4.9
+       ],
+       34
+      ]
+     ],
+     "actors": {
+      "Mama": {
+       "x": 0,
+       "y": -10.4,
+       "action": "hold",
+       "face": "away",
+       "holds": "basket",
+       "emotion": "smile"
+      }
+     },
+     "set": "engine_cab_room",
+     "sfx": [],
+     "amb": "amb_hum",
+     "shake": 0.4
+    }
+   ]
+  },
+  {
+   "speaker": "Rook",
+   "text": "Milo… who's got the key?",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        0.4,
+        0.6,
+        5.8
+       ],
+       [
+        -0.2,
+        -9.4,
+        4.2
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        0.317,
+        -0.78,
+        5.579
+       ],
+       [
+        -0.2,
+        -9.4,
+        4.2
+       ],
+       34
+      ]
+     ],
+     "actors": {
+      "Rook": {
+       "x": 1.1,
+       "y": -8.4,
+       "action": "hold",
+       "face": "away",
+       "holds": "lock_chain",
+       "emotion": "shocked"
+      },
+      "Mama": {
+       "x": -2.0,
+       "y": -11.0,
+       "action": "hold",
+       "face": "away",
+       "holds": "basket",
+       "emotion": "neutral"
+      }
+     },
+     "set": "engine_cab_room",
+     "sfx": [
+      [
+       "chains",
+       0.2
+      ]
+     ],
+     "amb": "amb_hum",
+     "shake": 0.6
+    }
+   ]
+  }
+ ],
+ "twist": {
+  "believed": "The town throws away its last family every night and the conductor is cruel.",
+  "truth": "The engine has no brakes and the bridge is gone. Letting houses go was the only way to save them, and Milo has chained all six remaining families to the engine and thrown away the key.",
+  "reveal_line": 28,
+  "clue_lines": [
+   3,
+   5,
+   6
+  ],
+  "image": "The little train with all its lit houses races towards a bridge that ends in the air",
+  "camera_idea": "The camera looks back all episode, at what gets left behind; at the twist it flies past the engine to the front for the first time and turns round: broken bridge, then the whole chained train coming at us."
+ },
+ "review_warnings": [],
+ "sound_notes": "Train, chain and pin are the only effects; the music pauses when the cheering is understood."
+}

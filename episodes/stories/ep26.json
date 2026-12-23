@@ -1,0 +1,332 @@
+{
+ "title": "Our town is a train. Every night it drops the last house 🚂",
+ "logline": "Milo's town rides on a train that never stops, and every night the last house is cut loose. When it is his family's turn, he chains the wagons together.",
+ "rule": "Every night at nine the conductor uncouples the last house. True reason: the engine has no brakes and the bridge ahead is gone; only a wagon that is let go can stop.",
+ "twists_considered": [
+  "The conductor sells the houses",
+  "The train runs in a circle and picks up the same houses",
+  "The dropped people live better and laugh at the train",
+  "Rook bribed the conductor",
+  "The dropping is the rescue and Milo has chained everybody to an engine without brakes (chosen)",
+  "There is no engine, the houses fall forward"
+ ],
+ "lines": [
+  {
+   "speaker": "Milo",
+   "text": "Every night at nine, my town drops its LAST house.",
+   "emotion": "creepy",
+   "place": "House train",
+   "see": "From far away: a steam train with a whole house on every wagon crosses a red canyon land at dusk; the last wagon comes loose"
+  },
+  {
+   "speaker": "Milo",
+   "text": "See, my town is a train. It never stops.",
+   "emotion": "story",
+   "place": "House train",
+   "see": "Along the train: a house with a porch and garden on each wagon, laundry, lit windows, smoke"
+  },
+  {
+   "speaker": "Milo",
+   "text": "We used to be forty houses. Now we're six.",
+   "emotion": "mysterious",
+   "place": "House train",
+   "see": "The short train from above, a long empty track behind it"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Always at nine. Always where the ground goes flat.",
+   "emotion": "story",
+   "place": "House train",
+   "see": "The conductor with a lantern on the last platform, flat land around"
+  },
+  {
+   "speaker": "Milo",
+   "text": "The conductor pulls the pin, and the last house rolls slower… and slower… and it's gone.",
+   "emotion": "creepy",
+   "place": "House train",
+   "see": "Her hand pulls the coupling pin; the house wagon falls behind and gets small"
+  },
+  {
+   "speaker": "Milo",
+   "text": "You can see them on their porch. Jumping. Waving both arms.",
+   "emotion": "sad",
+   "place": "House train",
+   "see": "The family on the porch far behind jumps and waves both arms"
+  },
+  {
+   "speaker": "Milo",
+   "text": "I always figured they were begging us to come back.",
+   "emotion": "story",
+   "place": "House train",
+   "see": "Milo at the railing looks back, then looks away"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Last night, they dropped the Hendersons. So now the last house is ours.",
+   "emotion": "creepy",
+   "place": "Milo's wagon",
+   "see": "Milo's little house on the last wagon, behind it only track"
+  },
+  {
+   "speaker": "Milo",
+   "text": "My mom was making sandwiches. Like it was a picnic.",
+   "emotion": "story",
+   "place": "Milo's wagon",
+   "see": "Mom on the porch at a small table packing sandwiches"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Rook lives in wagon one. He told me, somebody's gotta be last.",
+   "emotion": "angry",
+   "place": "Milo's wagon",
+   "see": "Rook on his fancy porch right behind the engine, shrugging"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Fine. Then nobody's last.",
+   "emotion": "mysterious",
+   "place": "Milo's wagon",
+   "see": "Milo looks at a heap of heavy chain by the coal"
+  },
+  {
+   "speaker": "Milo",
+   "text": "I took the big chain from the coal car. I ran it through every coupling, all six houses.",
+   "emotion": "story",
+   "place": "Milo's wagon",
+   "see": "Milo between two wagons, pulling a thick chain through the coupling, track rushing below"
+  },
+  {
+   "speaker": "Milo",
+   "text": "One lock. One key. And I threw the key off the train.",
+   "emotion": "excited",
+   "place": "Milo's wagon",
+   "see": "A big padlock clicks shut; the key flies into the canyon"
+  },
+  {
+   "speaker": "Milo",
+   "text": "I really thought I was a hero.",
+   "emotion": "story",
+   "place": "Milo's wagon",
+   "see": "Milo stands proud on the platform, hair in the wind"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Nine o'clock. The ground went flat. She came with her lantern.",
+   "emotion": "creepy",
+   "place": "House train",
+   "see": "The conductor walks over the platforms towards the last wagon, stopwatch in hand"
+  },
+  {
+   "speaker": "Milo",
+   "text": "She pulled the pin. And nothing happened.",
+   "emotion": "mysterious",
+   "place": "House train",
+   "see": "The pin comes out, the chain goes tight and holds"
+  },
+  {
+   "speaker": "Milo",
+   "text": "She didn't yell. She just watched the flat ground go by.",
+   "emotion": "story",
+   "place": "House train",
+   "see": "The conductor in lantern light, her face falls, flat land sliding past"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then she asked me how many I'd chained. I said, all of them.",
+   "emotion": "whisper",
+   "place": "House train",
+   "see": "Milo and the conductor face to face, the chain between them"
+  },
+  {
+   "speaker": "Milo",
+   "text": "She grabbed my hand and we ran. Over the porches. Through the school.",
+   "emotion": "nervous",
+   "place": "Rolling school",
+   "see": "They run through a classroom inside a wagon, desks and lamps swaying, landscape rushing past the windows"
+  },
+  {
+   "speaker": "Milo",
+   "text": "All those empty desks. I used to feel so sorry for them.",
+   "emotion": "mysterious",
+   "place": "Rolling school",
+   "see": "Rows of empty desks with name cards, the lamp swings above"
+  },
+  {
+   "speaker": "Milo",
+   "text": "I'd never been inside the engine. I thought there'd be a driver.",
+   "emotion": "story",
+   "place": "Engine cab",
+   "see": "The cab door opens: glowing firebox, gauges, an empty driver's seat"
+  },
+  {
+   "speaker": "Milo",
+   "text": "There's no driver. And the brake lever is snapped clean off.",
+   "emotion": "creepy",
+   "place": "Engine cab",
+   "see": "Close on the brake stump, the broken lever lies on the floor"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Next to it was a map. Forty houses. Thirty-four green check marks.",
+   "emotion": "mysterious",
+   "place": "Engine cab",
+   "see": "A map on the wall with the track, small houses and green check marks"
+  },
+  {
+   "speaker": "Milo",
+   "text": "An engine with no brakes can't stop. But a house you let go of… can.",
+   "emotion": "whisper",
+   "place": "Engine cab",
+   "see": "The conductor's finger moves along the check marks, then a tiny model wagon rolls to a halt"
+  },
+  {
+   "speaker": "Milo",
+   "text": "She wasn't throwing people away. She was getting them OFF.",
+   "emotion": "story",
+   "place": "Engine cab",
+   "see": "The conductor's tired face, stopwatch in her hand"
+  },
+  {
+   "speaker": "Milo",
+   "text": "And those people on the porch? They weren't begging. They were CHEERING.",
+   "emotion": "shocked",
+   "place": "Quiet prairie",
+   "see": "The dropped house stands safe in the grass, the family jumps and waves with laughing faces, further houses with lit windows behind"
+  },
+  {
+   "speaker": "Milo",
+   "text": "She never told us, because everyone would've fought to be last.",
+   "emotion": "story",
+   "place": "Engine cab",
+   "see": "The conductor takes off her cap, Milo beside her"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Tonight was the last flat ground. She was going to drop all six of us.",
+   "emotion": "mysterious",
+   "place": "Engine cab",
+   "see": "On the map the last flat stretch, behind it a red cross"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Because after that comes the bridge. And the bridge is gone.",
+   "emotion": "shocked",
+   "place": "Broken bridge",
+   "see": "From in front: the whole little train races with its lamp towards a canyon where the bridge ends in the air"
+  },
+  {
+   "speaker": "Milo",
+   "text": "And I'd chained every single house to the engine.",
+   "emotion": "creepy",
+   "place": "Broken bridge",
+   "see": "The camera pulls back along the chain through all six couplings, the gap in front"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then Mom came in with the sandwiches and asked if we were stopping soon.",
+   "emotion": "story",
+   "place": "Engine cab",
+   "see": "Mom in the cab door with a basket, smiling, firelight on her face"
+  },
+  {
+   "speaker": "Rook",
+   "text": "Milo… who's got the key?",
+   "emotion": "nervous",
+   "place": "Engine cab",
+   "see": "Rook behind her holding the padlock chain, staring at Milo"
+  }
+ ],
+ "needs": {
+  "places": [
+   {
+    "name": "House train",
+    "look": "steam engine and six flat wagons, each with its own small house, porch, garden or laundry line, red canyon land at dusk, long rails"
+   },
+   {
+    "name": "Milo's wagon",
+    "look": "last wagon with a small blue wooden house, porch with table, flower boxes, open platform at the end, rails running away behind"
+   },
+   {
+    "name": "Rolling school",
+    "look": "narrow classroom inside a wagon, rows of empty desks with name cards, swinging lamps, windows with landscape rushing past"
+   },
+   {
+    "name": "Engine cab",
+    "look": "tight iron cab, glowing firebox, gauges and pipes, empty driver seat, broken brake lever, big route map on the wall"
+   },
+   {
+    "name": "Quiet prairie",
+    "look": "flat evening grassland with rails, dropped house wagons standing safely one behind the other with lit windows and people outside"
+   },
+   {
+    "name": "Broken bridge",
+    "look": "deep red canyon at night, wooden trestle bridge that ends in the air, moonlight, rails bent over the edge"
+   }
+  ],
+  "people": [
+   {
+    "name": "Conductor",
+    "look": "woman about sixty, dark blue uniform with brass buttons, cap, grey braid, lantern",
+    "role": "uncouples the last house every night",
+    "detail": "always looks at her stopwatch"
+   },
+   {
+    "name": "Mom",
+    "look": "about forty, brown bun, apron over a green dress, kind and calm",
+    "role": "packs sandwiches for the drop",
+    "detail": "her sandwiches arrive at the worst moment"
+   },
+   {
+    "name": "Rook",
+    "look": "classmate with a smug grin from the rich house in wagon one",
+    "role": "says somebody has to be last",
+    "detail": "his wagon would be the last to be saved"
+   },
+   {
+    "name": "Henderson family",
+    "look": "father, mother and a small girl in bright colours on their porch",
+    "role": "dropped the night before",
+    "detail": "jump and wave both arms"
+   }
+  ],
+  "things": [
+   {
+    "name": "Coupling pin",
+    "look": "thick iron pin with a ring between two wagons, red painted grip",
+    "does": "lets a house go"
+   },
+   {
+    "name": "Chain and padlock",
+    "look": "heavy dark chain through all couplings with a fist-sized brass padlock",
+    "does": "keeps the houses together, the mistake"
+   },
+   {
+    "name": "Key",
+    "look": "small brass key on a red ribbon flying into the canyon",
+    "does": "is thrown away"
+   },
+   {
+    "name": "Route map",
+    "look": "large paper map with the track, forty tiny houses, green check marks and a red cross at the bridge",
+    "does": "tells the truth"
+   },
+   {
+    "name": "Broken brake lever",
+    "look": "iron stump in a slotted quadrant, the red handle lying on the floor",
+    "does": "shows why the train never stops"
+   }
+  ]
+ },
+ "twist": {
+  "believed": "The town throws away its last family every night and the conductor is cruel.",
+  "truth": "The engine has no brakes and the bridge is gone. Letting houses go was the only way to save them, and Milo has chained all six remaining families to the engine and thrown away the key.",
+  "reveal_line": 28,
+  "clue_lines": [
+   3,
+   5,
+   6
+  ],
+  "image": "The little train with all its lit houses races towards a bridge that ends in the air",
+  "camera_idea": "The camera looks back all episode, at what gets left behind; at the twist it flies past the engine to the front for the first time and turns round: broken bridge, then the whole chained train coming at us."
+ }
+}

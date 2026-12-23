@@ -421,6 +421,7 @@ def main():
     all_shots = [ep["lines"][s["line"]]["shots"][s["shot"]] for s in timing["shots"]]
     default_set = ep.get("set", "town")
     characters.register_custom(ep.get("custom_characters"))
+    figure.EXTRA_ACC[:] = ep.get("all_acc") or []
     sets.register_custom(ep.get("custom_sets"))
     ep_time = ep.get("time", "day")
     used = {}
@@ -529,6 +530,7 @@ def main():
                     m = t / 0.35
                     ps = mix_pose(old, ps, m * m * (3 - 2 * m))
                 key_pose(p, f, ps)
+                figure.turn_key(p, f, 1, fps, a.get("key", 0.0 if "freeze" in acts else 1.0))
                 key_face(p, f, expr, "closed" if "freeze" in acts else mouth_state(t, expr, talking, phase))
             last_pose[n] = ps
         for n, root in props.items():
@@ -587,6 +589,7 @@ def main():
                                              sh["actors"], s["line"]) for s, sh in zip(timing["shots"], all_shots)], fps, total)
     sets.W.animate_legs(fps, total, lambda i: tl[i]["start"], lambda i: tl[i].get("end", tl[i]["start"] + 2))
     sets.animate(lambda i: tl[i]["start"], lambda i: tl[i].get("end", tl[i]["start"] + 2), fps, total)
+    sets.animate_loops(fps, total)
     sets.animate_crowd(fps, total, lambda i: tl[i]["start"], lambda i: tl[i].get("end", tl[i]["start"] + 2))
     for o in sets.ANIM:
         for ob in o[1]:

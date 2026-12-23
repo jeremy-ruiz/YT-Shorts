@@ -1,92 +1,92 @@
 {
- "summary": "No YouTube API data today, so this is web research (virlo.ai 'Roblox Storytelling' tracker, stats of 3 Dec 2026, plus format write-ups by reelspun.com and townrule.com). 'In this town' rule stories lead clearly (82 tracked videos), then emotional drama (31), mystery/horror (28) and supernatural abilities (24). The biggest recent hits make the rule a physical, visible law with a personal price: the shadow that disappears the day before you die (8.4M), the dancing town nobody can leave (5M), the street split by season (4.5M). The rule is spoken in the first three seconds and the ending flips what the rule was for.",
+ "summary": "No YouTube API data today, so this is web research (virlo.ai trackers read on 22/23 Dec 2026: 'Roblox Storytelling', 'In this town Roblox story', 'monster dances first', 'everybody goes out partying'). 'In this town/world' rule stories still lead the tracker (82 videos) ahead of emotional drama (31), mystery/horror (28) and supernatural abilities (24). The dance-meme versions are cooling (monster dance: 4 new posts in a week after 70) while the partying one is called peaking, so the lasting part is the rule itself: one impossible law, visible in one picture, with a personal price. The biggest hook listed is emotional ('Thank you, Mom', 72.5M), which speaks for rules that cut into family and friendship.",
  "themes": [
   {
-   "theme": "Physical law you can see in one picture",
-   "why": "The whole premise is clear without sound in the first second",
+   "theme": "Impossible law you can see without sound",
+   "why": "The premise is clear in the first second",
    "examples": [
-    "in this town everyone can build anything out of thin air but only 100 blocks a day (9.9M, page's own figure)",
-    "Seasonal street division (4.5M, TikTok, 1 Dec)"
+    "in this town everyone can build anything out of thin air but only 100 blocks a day (9.9M)",
+    "Inescapable dancing town rule (5M, page's description)"
    ]
   },
   {
-   "theme": "Rule with an emotional price",
-   "why": "Love, betrayal and loss drive comments and shares",
+   "theme": "Family and love under a cruel rule",
+   "why": "Emotion carries comments and shares",
    "examples": [
-    "In this town, the day before you die, your shadow disappears. (7.8M-8.4M)",
-    "Old Souls (over 17M, 'In this world' format)"
+    "Thank you, Mom (72.5M)",
+    "In this town, the day before you die, your shadow disappears. (7.8M)"
    ]
   },
   {
-   "theme": "Surreal horror with a cute look",
-   "why": "Innocent blocky picture against dread",
+   "theme": "A town split into places people fight over",
+   "why": "Instant sides and stakes",
    "examples": [
-    "Inescapable dancing town rule (5M)",
-    "Sleepwalking horror rule (1.5M)"
+    "In this town, there's a giant wall between the rich side and the poor side. (5.6M)",
+    "Seasonal street division (4.5M, page's description)"
    ]
   }
  ],
  "hook_patterns": [
-  "'In this town' + the rule + the exception ('except mine')",
-  "Rule in line one, concrete consequence with a name in line two",
-  "Narrator admits to breaking the rule: 'Last night I stopped hiding'"
+  "'In this town' + rule + consequence in one breath",
+  "Born-with ability: 'Ever since Asher was a kid, he could phase through anything.' (21.2M)",
+  "A family word in the first line"
  ],
  "twist_patterns": [
-  "The rule protects someone else than we thought",
-  "The narrator is the problem",
-  "The feared thing is the rescue"
+  "The narrator caused the disaster by trying to save someone",
+  "The cruel rule was kindness",
+  "The narrator is not who he thinks he is"
  ],
  "title_patterns": [
   "'In this town, ...' under 70 characters + one emoji",
-  "The narrator as the exception"
+  "Rule first, 'I broke it' second"
  ],
  "avoid": [
+  "Dance-meme formats (monster dances first is fading)",
   "Shadow/death-day rule and rich/poor wall (copied everywhere)",
-  "Giants, doubles, loops, miniature reveals and plant people (all used in recent episodes)",
-  "Another winter or Christmas story (ep18-ep21 were all winter)"
+  "Our own recent worlds: walking houses, red threads, town under water, snow and Christmas, giants, miniature reveals"
  ],
  "ideas": [
   {
-   "title": "In this town, every house walks at night. Except mine 🏠",
-   "hook": "In this town, every house gets up at night and WALKS. Except mine.",
-   "premise": "At ten the houses unfold their legs and wander off. Only Milo's house never moves, and he follows the others one night to find out why.",
-   "twist": "The houses stand guard around Milo's house because it is a mouth, the mother's voice in the kitchen is its lure, and Milo brings it visitors.",
-   "cliffhanger": "Juno texts: I'm at your place, your mom let me in.",
-   "based_on": "Physical law + the narrator is the problem"
+   "title": "In this town, everyone has a key in their back 🗝️",
+   "hook": "In this town, everyone has a KEY in their back. And tonight, nobody wound mine.",
+   "premise": "People are wound up every evening, and nobody can reach their own key. When Milo's mom stops in the middle of dinner, he has one night left and nobody to wind him.",
+   "twist": "Milo's key is glued on: he is the only real person, and the whole town was built to raise him.",
+   "cliffhanger": "The ticking gets quieter and he has only two hands.",
+   "based_on": "Family under a cruel rule + narrator is not who he thinks"
   },
   {
-   "title": "In this town, if nobody loves you, you float away 🎈",
-   "hook": "In this town, if nobody loves you, you FLOAT away.",
-   "premise": "A red thread ties everyone to the person who loves them most. When threads are found cut, Milo catches his best friend with scissors.",
-   "twist": "Juno cut only dead ends and tied the unloved to her own arm; Milo's betrayal snapped the one thread that held her, so the whole town goes up with her.",
-   "cliffhanger": "Her shoes are not touching the floor anymore.",
-   "based_on": "Rule with an emotional price"
+   "title": "Our town is a train. Every night they drop the last house 🚂",
+   "hook": "Every night at nine, they cut off the LAST house. Tonight it's ours.",
+   "premise": "The whole town rides on a train that never stops, and each night the last wagon is uncoupled. Milo chains his family's wagon on.",
+   "twist": "The brakes are gone and the bridge ahead is broken: uncoupling was the rescue, and Milo has just chained everyone to the engine.",
+   "cliffhanger": "He threw the only key off the train.",
+   "based_on": "The cruel rule was kindness + narrator caused it"
   },
   {
-   "title": "In this town, when the light comes, everybody hides 🔦",
-   "hook": "In this town, when the big light comes, you HIDE. Or it takes you.",
-   "premise": "In a town of endless night a white light sweeps the roofs and a brass bell takes whoever it finds. When it takes Rook, Milo lets it find him.",
-   "twist": "The town lies on the sea floor in a bubble of air; the light and the bell are a rescue ship that has searched for fifty years.",
-   "cliffhanger": "The air is running out and the town has just switched off its lamps to hide.",
-   "based_on": "The feared thing is the rescue"
+   "title": "In this town, your face washes off in the rain ☔",
+   "hook": "In this town, your face washes off in the RAIN.",
+   "premise": "Faces are paint. A kid without a face stands across the street in every storm, and Milo wants to know whose face is missing.",
+   "twist": "Milo is wearing it: he is the blank one who took the real Milo's face in last year's storm.",
+   "cliffhanger": "Mom opens the door and has to choose which one to let in.",
+   "based_on": "Narrator is not who he thinks he is"
   },
   {
-   "title": "I sold my name at the night market. Now nobody can call me 🏮",
-   "hook": "I sold my NAME last night. For a pair of sneakers.",
-   "premise": "At the market under the bridge you can pay with anything you own, even things you can't hold.",
-   "twist": "The seller is every kid who sold a name before him, and he needs one more to go home.",
-   "cliffhanger": "Mom sets the table and calls the seller Milo.",
-   "based_on": "Rule with an emotional price"
+   "title": "In this town, we pull the sun up on a rope ☀️",
+   "hook": "Every morning somebody has to PULL the sun up. This week it's me.",
+   "premise": "A tower at the edge of a cliff holds the rope, and nobody talks about the ones who pulled before.",
+   "twist": "The sun burns memories of the puller; every empty chair in town belonged to one.",
+   "cliffhanger": "Mom sets the table for one.",
+   "based_on": "Family under a cruel rule"
   },
   {
-   "title": "In this town, the phone booth on the beach only rings for liars ☎️",
-   "hook": "The phone on the beach is ringing. And everybody's looking at me.",
-   "premise": "The booth rings once a year, and whoever it rings for has to answer in front of the town.",
-   "twist": "It rings for the one person who told the truth; the town has been lying together.",
-   "cliffhanger": "The voice says: they all know what is under the sand.",
-   "based_on": "Mystery and horror"
+   "title": "In this hotel, you check out one birthday at a time 🛎️",
+   "hook": "Room 14 is where I turn fourteen. There is no room 15.",
+   "premise": "A hotel in the desert where every guest moves one door further each birthday, and Milo's corridor ends early.",
+   "twist": "The corridor ends because he is the one who gets to leave; the others were never real guests.",
+   "cliffhanger": "The bell rings and the desk calls his name with tomorrow's date.",
+   "based_on": "Impossible law you can see"
   }
  ],
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "top_videos": []
 }

@@ -10,6 +10,7 @@ from mathutils import Matrix
 import figure
 import props3d as P
 import worlds as W
+import worlds2 as W2
 import characters
 from characters import _new_mesh_object, box, material
 
@@ -735,6 +736,17 @@ def build_suburb(ox, rng, night=False):
 #   street_lantern (lit) · street_clock (hour) · siren (z = top of its post) · drops (z -> to_z, count, w, d) · tin_bucket · barrel · fish_net (z = top) ·
 #   chest · photo_frame (w, h) · gull · anchor · starfish · big_fish / whale (nose to +x, spin) · bubble (r) · searchlight (dip) · lifebelt · crane (reach, h) ·
 #   ship_deck · ship_far · newspaper · sea_map · timber_wall (sign) · paint_patch (k 0-2). "time": "abyss" = no sky at all, "deepsea" = far down
+#   ep25 (worlds2.py): brass_plate (gear-wheel ground; r, teeth) · rim_key (scale) · kitchen_unit (w, sink) · stove · pendant_lamp (z = ceiling, h, power) ·
+#   soup_bowl (spoon) · milk_jug / milk_glass / milk_spill · mark_frame (pencil height lines) · bread_shop / paint_shop / awning_shop (w, h, text) ·
+#   gear (r, teeth, th) · gear_stairs (w, h) · clock_glass (r, hour, power) · drawer_wall (cols, rows, names, gap) · open_drawer (kind, text) · mannequin (arms) · photo_back (lines)
+#   ep26: suitcase · steam_engine · house_wagon (k, kind) · rails (part: bed/ties, length) · mesa (r, h, k) · cactus · coupling_pin · train_chain (to, sag, s) ·
+#   padlock (open) · small_key · sandwiches (basket) · coal_heap · chain_heap · school_car · engine_cab · route_map (w, h) · loose_lever · canyon (gap [y0, y1], h) ·
+#   trestle (y0, y1) · smoke_trail (count, dy, rise) · wisps (thin steam over food: h, count, w; use it instead of "steam" for small things)
+#   ep27: umbrella (closed, tilt, scale) · umbrella_roof (w, d, gap) · rain (w, d, h, count; needs "drift") · color_stream (length) · raincoat_hooks (count; z = board) ·
+#   window_frame (w, h, ww, hh, side in, bars) · fog_pane (w, h, fog, face, size, dx, dz) · face_wall (cols, rows, milo "row,col") · paint_jars (w, k) · high_chair ·
+#   paint_counter (w) · mirror_pane (w, h: a real mirror; add it last) · boots · open_house (door open, hallway, porch at y - 1.6, z 1)
+#   every piece: "drift": {"axis", "v", "lo", "span"} = endless movement, "spin": {"axis", "dps"} = turns (neither together with "keys")
+#   "rot" is applied here for every piece: a builder in worlds*.py must not turn itself. "all_acc": ["backkey"] in the episode = everybody wears it
 PIECE_TYPES = ["box", "glow", "cylinder", "sphere", "text", "point_light", "house", "tree", "pine", "palm",
                "car", "school_desk", "desk", "bed", "shelf", "lamp_post", "clock", "window", "door", "fence",
                "bush", "rock", "crate", "table", "sofa", "tv", "fireplace", "grave", "candle", "pumpkin", "cobweb",
@@ -764,6 +776,15 @@ PIECE_TYPES = ["box", "glow", "cylinder", "sphere", "text", "point_light", "hous
                "beam", "diving_bell", "bell_door", "bell_cabin", "lantern", "street_lantern", "street_clock", "siren", "drops", "tin_bucket", "barrel",
                "fish_net", "chest", "photo_frame", "gull", "anchor", "starfish", "big_fish", "whale", "bubble", "searchlight", "lifebelt", "crane",
                "ship_deck", "ship_far", "newspaper", "sea_map", "timber_wall", "paint_patch",
+               # ep25 the clockwork town (worlds2.py)
+               "brass_plate", "rim_key", "kitchen_unit", "stove", "pendant_lamp", "soup_bowl", "milk_jug", "milk_glass", "milk_spill", "mark_frame", "bread_shop", "gear", "gear_stairs",
+               "clock_glass", "drawer_wall", "open_drawer", "mannequin", "photo_back", "suitcase", "wisps",
+               # ep26 the town on a train
+               "steam_engine", "house_wagon", "rails", "mesa", "cactus", "coupling_pin", "train_chain", "padlock", "small_key", "sandwiches", "coal_heap", "chain_heap",
+               "school_car", "engine_cab", "route_map", "loose_lever", "canyon", "trestle", "smoke_trail",
+               # ep27 the town where faces are paint
+               "umbrella", "umbrella_roof", "rain", "color_stream", "raincoat_hooks", "window_frame", "fog_pane", "face_wall", "paint_jars", "high_chair", "paint_counter", "paint_shop",
+               "awning_shop", "mirror_pane", "boots", "open_house",
                # a real figure with its own face, clothes and action (named character or townsperson number)
                "person"]
 
@@ -910,6 +931,8 @@ def _piece(i, p, ox, rng):
 
     if t in W.PIECES:
         made += W.PIECES[t](X, y, z, p, rng)
+    elif t in W2.PIECES:
+        made += W2.PIECES[t](X, y, z, p, rng)
     elif t == "_snowman":
         made.append(P.snowman(X, y, rng, p.get("scale", 1.0)))
     elif t == "box":
@@ -1378,6 +1401,36 @@ def build_custom(name, spec, ox, rng):
 #   "parts": [pieces with "at" relative to the group]}; "snowman" (scale, hat, scarf, face: false) is built in.
 WALKERS = []  # (parts, spec, set x offset) of walking clock towers
 ANIM = []  # (pivot empty, objects, spec, set x offset)
+LOOPS = []  # (pivot empty, spec): "drift" and "spin", endless motion for the whole episode (not together with "keys")
+#   "drift": {"axis": "y", "v": -20, "lo": -60, "span": 300}   scenery rushing past: moves with v units/s and comes back
+#                                                              at the other end of lo .. lo + span
+#   "spin": {"axis": "y", "dps": 40}                           turning gear or wheel
+
+
+def animate_loops(fps, last_frame):
+    from render import all_fcurves
+    for pivot, p in LOOPS:
+        d, s = p.get("drift"), p.get("spin")
+        if d:
+            i = "xyz".index(d.get("axis", "y"))
+            at, v, lo, span = pivot.location[i], d["v"], d["lo"], d["span"]
+            t, q = 0.0, (at - lo) % span
+            end = last_frame / fps
+            while t < end:
+                dt = (span - q if v > 0 else q) / abs(v)
+                for tt, val in ((t, lo + q), (t + dt - .02 / fps, lo + (span if v > 0 else 0))):
+                    pivot.location[i] = val
+                    pivot.keyframe_insert("location", index=i, frame=1 + tt * fps)
+                t, q = t + dt, 0.0 if v > 0 else span
+        if s:
+            i = "xyz".index(s.get("axis", "y"))
+            r0 = pivot.rotation_euler[i]
+            for f in (1, last_frame + 1):
+                pivot.rotation_euler[i] = r0 + math.radians(s["dps"]) * (f - 1) / fps
+                pivot.keyframe_insert("rotation_euler", index=i, frame=f)
+        for fc in all_fcurves(pivot.animation_data.action):
+            for kp in fc.keyframe_points:
+                kp.interpolation = "LINEAR"
 
 
 def _new_objects(fn):
@@ -1427,7 +1480,7 @@ def _build_piece(name, p, ox, rng):
     else:
         objs = _new_objects(lambda: _piece(name, p, ox, rng))
         pivot = None
-        if p.get("keys") or p.get("show"):
+        if p.get("keys") or p.get("show") or p.get("drift") or p.get("spin"):
             pivot = bpy.data.objects.new(f"{name}_pivot", None)
             bpy.context.collection.objects.link(pivot)
             pivot.location = (ox + x, y, z)
@@ -1437,6 +1490,8 @@ def _build_piece(name, p, ox, rng):
                     o.location = (o.location.x - (ox + x), o.location.y - y, o.location.z - z)
     if pivot is not None and (p.get("keys") or p.get("show")):
         ANIM.append((pivot, objs, p, ox))
+    if pivot is not None and (p.get("drift") or p.get("spin")):
+        LOOPS.append((pivot, p))
     return objs
 
 
@@ -1727,7 +1782,7 @@ def _act(p, sp, fps, last_frame, line_start, line_end, step):
     cues, cur = [], {"action": "idle", "face": None, "rot": 0, "talk": False}
     for a in acts:
         t0 = 0.0 if a["line"] is None else line_start(a["line"]) + a.get("t", 0) * (line_end(a["line"]) - line_start(a["line"]))
-        cur = dict(cur, **{k: a[k] for k in ("action", "face", "rot", "talk", "seat") if k in a}, to=None if a["line"] is None else a.get("to"), t0=t0,
+        cur = dict(cur, **{k: a[k] for k in ("action", "face", "rot", "talk", "seat", "key") if k in a}, to=None if a["line"] is None else a.get("to"), t0=t0,
                    dur=a.get("dur"))
         if "action" in a and "face" not in a and a["line"] is not None:
             cur["face"] = None
@@ -1784,6 +1839,8 @@ def _act(p, sp, fps, last_frame, line_start, line_end, step):
             root.keyframe_insert("location", frame=f)
             root.keyframe_insert("rotation_euler", frame=f)
             held = False
+        if p.get("key"):
+            figure.turn_key(p, f, step, fps, 0.0 if frozen else c.get("key", 1.0))
         last_key = sig
         expr = c["face"] or faces.face_for(set(c["action"].split("+")))
         st = "closed" if frozen else render.mouth_state(t, expr, bool(c["talk"]), ph)

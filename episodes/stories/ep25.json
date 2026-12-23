@@ -1,0 +1,348 @@
+{
+ "title": "In this town, everyone has a key in their back 🗝️",
+ "logline": "Everyone in Milo's town runs on a key in their back. When his mom stops at dinner, he has one night left, until he finds out whose key is fake.",
+ "rule": "Everyone has a key and must be wound every night or they stop. True reason: they are clockwork. The clockmaker built the whole town to raise the one abandoned baby who is real.",
+ "twists_considered": [
+  "Mom stopped on purpose to test him",
+  "The keys wind the town's plate, not the people",
+  "Winding steals a day from whoever turns the key",
+  "Juno has been unwinding people",
+  "Milo is the only real person and the whole town was built to raise him (chosen)",
+  "Milo is the clockmaker who forgot himself"
+ ],
+ "lines": [
+  {
+   "speaker": "Milo",
+   "text": "In this town, everyone has a KEY in their back.",
+   "emotion": "creepy",
+   "place": "Brass town",
+   "see": "From far away: a round town on a huge brass plate with gear teeth, alone in an empty plain; then people in the square, a brass key slowly turning in every back"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Every night while you sleep, somebody winds you. Twenty turns. That's good for one day.",
+   "emotion": "story",
+   "place": "Brass town",
+   "see": "A sleeping street at night, a hand turns a brass key"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Miss it, and you stop. Mid-step. Mid-word.",
+   "emotion": "creepy",
+   "place": "Brass town",
+   "see": "A man in the square slows down and stands still with one foot in the air"
+  },
+  {
+   "speaker": "Milo",
+   "text": "My mom does mine at bedtime. She always says, no peeking, you're ticklish.",
+   "emotion": "story",
+   "place": "Kitchen",
+   "see": "Kitchen, Milo from the front, Mom behind him with her hand at his back, we never see his back"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Her right hand shakes. She says it's from carrying groceries.",
+   "emotion": "mysterious",
+   "place": "Kitchen",
+   "see": "Mom pours milk, the hand trembles, milk beside the glass"
+  },
+  {
+   "speaker": "Milo",
+   "text": "There's a pencil line on our door for every birthday. I turned fifteen on Friday.",
+   "emotion": "story",
+   "place": "Kitchen",
+   "see": "Door frame with rising pencil lines for Milo"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Juno's lines are on there too. Same height, every single year. She says she's just short.",
+   "emotion": "laugh",
+   "place": "Kitchen",
+   "see": "Next to them Juno's lines, all on one height, Juno standing against the frame"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then last night, at dinner… Mom stopped.",
+   "emotion": "nervous",
+   "place": "Kitchen",
+   "see": "Mom sits at the table, the spoon halfway to her mouth, still"
+  },
+  {
+   "speaker": "Milo",
+   "text": "The soup was still dripping off her spoon.",
+   "emotion": "whisper",
+   "place": "Kitchen",
+   "see": "Close on the spoon and Mom's still face, steam from the bowl"
+  },
+  {
+   "speaker": "Milo",
+   "text": "I turned her key a hundred times. It just spun. No click.",
+   "emotion": "story",
+   "place": "Kitchen",
+   "see": "Milo behind Mom turning the big key"
+  },
+  {
+   "speaker": "Milo",
+   "text": "I sat with her all night. And in the morning I noticed it. Nobody had wound me.",
+   "emotion": "creepy",
+   "place": "Kitchen",
+   "see": "Morning light, Milo beside still Mom, he looks over his own shoulder in fear"
+  },
+  {
+   "speaker": "Milo",
+   "text": "By sunset, the whole street was stopping.",
+   "emotion": "mysterious",
+   "place": "Lantern street",
+   "see": "Street at sunset, people standing still between lamps"
+  },
+  {
+   "speaker": "Milo",
+   "text": "The baker had a loaf in his hands. It was still warm.",
+   "emotion": "story",
+   "place": "Lantern street",
+   "see": "Baker frozen in front of his shop holding a steaming loaf"
+  },
+  {
+   "speaker": "Milo",
+   "text": "The crossing guard was holding up his sign. For nobody.",
+   "emotion": "creepy",
+   "place": "Lantern street",
+   "see": "Crossing guard frozen in the empty road with his sign up"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Rook was at his window, waving. I waved back. Then I got it.",
+   "emotion": "story",
+   "place": "Lantern street",
+   "see": "Rook behind a window, hand raised, still; Milo's wave dies"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Only Juno was still walking. Slow, like she was underwater.",
+   "emotion": "mysterious",
+   "place": "Lantern street",
+   "see": "Juno walks towards us in slow motion, her key barely turning"
+  },
+  {
+   "speaker": "Juno",
+   "text": "Milo… it was your mom. She winds ALL of us.",
+   "emotion": "whisper",
+   "place": "Lantern street",
+   "see": "Close on Juno, her voice running down"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Two hundred people. Twenty turns each. Every night, while I slept.",
+   "emotion": "sad",
+   "place": "Lantern street",
+   "see": "Mom at night with a lantern winding one sleeping neighbour after the other"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then Juno stopped too. Her finger was still pointing at the clock tower.",
+   "emotion": "story",
+   "place": "Lantern street",
+   "see": "Juno still, arm out, camera follows her finger to the clock tower"
+  },
+  {
+   "speaker": "Milo",
+   "text": "I should've stopped hours ago. So I ran.",
+   "emotion": "nervous",
+   "place": "Clock workshop",
+   "see": "Milo runs up the stair inside the tower between turning gears"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Behind the clock, there's a workshop. A wall of drawers. One for every person in town.",
+   "emotion": "mysterious",
+   "place": "Clock workshop",
+   "see": "Workshop behind the glowing clock face, hundreds of small drawers with name tags"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Spare springs. Spare hands. Rook. Juno. The baker.",
+   "emotion": "story",
+   "place": "Clock workshop",
+   "see": "Open drawers with springs and wooden hands, name tags"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Mom's drawer had the biggest spring. The tag said: good for fifteen years.",
+   "emotion": "creepy",
+   "place": "Clock workshop",
+   "see": "A drawer with a large golden spring and a tag"
+  },
+  {
+   "speaker": "Milo",
+   "text": "I looked for my drawer. There wasn't one.",
+   "emotion": "whisper",
+   "place": "Clock workshop",
+   "see": "Milo's hand along the tags, a gap at the end of the row"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Just a photo. An old man in an empty town, holding a baby.",
+   "emotion": "mysterious",
+   "place": "Clock workshop",
+   "see": "A framed photo: old clockmaker with a baby in a deserted town"
+  },
+  {
+   "speaker": "Milo",
+   "text": "And on the back: Everyone left. He needs a mother. So I'll build him one.",
+   "emotion": "sad",
+   "place": "Clock workshop",
+   "see": "The back of the photo with the handwriting"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Under that: He needs friends. He needs a town.",
+   "emotion": "story",
+   "place": "Clock workshop",
+   "see": "The writing goes on, behind it the unfinished figures on the bench"
+  },
+  {
+   "speaker": "Milo",
+   "text": "I reached behind me. And my key came OFF.",
+   "emotion": "shocked",
+   "place": "Clock workshop",
+   "see": "For the first time the camera goes round behind Milo: the key comes away in his hand, strips of tape on his shirt"
+  },
+  {
+   "speaker": "Milo",
+   "text": "It was tape. It was always just tape.",
+   "emotion": "whisper",
+   "place": "Clock workshop",
+   "see": "The key with no shaft in his palm, tape hanging from it"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Nobody ever had to wind me. I'm the only real person here.",
+   "emotion": "creepy",
+   "place": "Brass town",
+   "see": "From the clock tower balcony: Milo tiny above a whole town of still people, lamps going out"
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I carried that spring home. I put it in. Twenty turns.",
+   "emotion": "story",
+   "place": "Kitchen",
+   "see": "Milo behind Mom with the golden spring, turning the key"
+  },
+  {
+   "speaker": "Milo",
+   "text": "Mom opened her eyes. She smiled at me.",
+   "emotion": "sad",
+   "place": "Kitchen",
+   "see": "Mom's face wakes up, warm smile"
+  },
+  {
+   "speaker": "Milo",
+   "text": "And she asked me whose little boy I was.",
+   "emotion": "whisper",
+   "place": "Kitchen",
+   "see": "Milo's face, behind him the door frame with fifteen pencil lines"
+  }
+ ],
+ "needs": {
+  "places": [
+   {
+    "name": "Brass town",
+    "look": "round toy-like town on a giant brass plate with gear teeth at the rim, crooked houses around a square, clock tower in the middle, empty golden plain around, dusk"
+   },
+   {
+    "name": "Kitchen",
+    "look": "small warm kitchen at night, table with soup bowls, stove, lamp above the table, door frame with pencil height lines for Milo and Juno"
+   },
+   {
+    "name": "Lantern street",
+    "look": "narrow cobbled street at sunset with brass lamps, bakery with bread window, crossing, Rook's window, clock tower at the end"
+   },
+   {
+    "name": "Clock workshop",
+    "look": "attic behind a big glowing clock face, turning gears, wall of small drawers with name tags, workbench with unfinished wooden figures, warm lamp"
+   }
+  ],
+  "people": [
+   {
+    "name": "Mom",
+    "look": "about forty, brown bun, apron over a green dress, large brass key in her back",
+    "role": "winds the whole town every night",
+    "detail": "her right hand always shakes"
+   },
+   {
+    "name": "Juno",
+    "look": "Milo's best friend, his age, small brass key in her back",
+    "role": "tells him who winds everybody",
+    "detail": "never grows, same pencil line every year"
+   },
+   {
+    "name": "Rook",
+    "look": "classmate behind his window with a brass key in his back",
+    "role": "stopped while waving",
+    "detail": "the wave that never ends"
+   },
+   {
+    "name": "Baker",
+    "look": "round man with white hat and apron, moustache, brass key in his back",
+    "role": "stops with a warm loaf",
+    "detail": "the loaf still steams"
+   },
+   {
+    "name": "Crossing guard",
+    "look": "thin older man in an orange vest and cap, key in back",
+    "role": "stops in the road",
+    "detail": "holds his stop sign up for nobody"
+   },
+   {
+    "name": "Clockmaker",
+    "look": "very old man with white beard, leather apron and round glasses, only in the photo",
+    "role": "built the town",
+    "detail": "left a note on the photo"
+   }
+  ],
+  "things": [
+   {
+    "name": "Back keys",
+    "look": "brass butterfly keys as wide as the shoulders, slowly turning while the person runs",
+    "does": "show who runs and who stopped"
+   },
+   {
+    "name": "Pencil lines",
+    "look": "rows of short pencil lines on the white door frame, Milo's climbing, Juno's all at one height",
+    "does": "clue that only Milo grows"
+   },
+   {
+    "name": "Name drawers",
+    "look": "wall of small wooden drawers with brass knobs and paper name tags",
+    "does": "show everybody is built, except Milo"
+   },
+   {
+    "name": "Golden spring",
+    "look": "coiled golden spring as large as a fist with a paper tag",
+    "does": "can restart Mom, but she forgets"
+   },
+   {
+    "name": "Photo with note",
+    "look": "old framed photo of the clockmaker with a baby, handwriting on the back",
+    "does": "tells the truth"
+   },
+   {
+    "name": "Taped key",
+    "look": "the same brass key but with strips of tape and no shaft",
+    "does": "the reveal in Milo's hand"
+   }
+  ]
+ },
+ "twist": {
+  "believed": "Milo runs on a key like everybody and will stop any minute because nobody wound him.",
+  "truth": "Milo's key is only taped on: he is the one real person, and an old clockmaker built his mother, his friends and the whole town to raise him.",
+  "reveal_line": 27,
+  "clue_lines": [
+   3,
+   5,
+   6
+  ],
+  "image": "Milo's back for the first time, the key in his hand with tape on it; then him alone above a town of still people",
+  "camera_idea": "The camera never shows Milo's back all episode; at the reveal it circles round him for the first time and we see the key was taped on."
+ }
+}
