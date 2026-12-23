@@ -8,7 +8,7 @@ import sys
 import traceback
 
 from agents import common
-from agents.publish.common import SkipPlatform
+from agents.publish.common import RetryLater, SkipPlatform
 
 
 def main():
@@ -19,6 +19,10 @@ def main():
         try:
             url = importlib.import_module(f"agents.publish.{name}").publish(ep_path, video)
             lines.append(f"- ✅ **{name}**: {url}")
+        except RetryLater as e:
+            lines.append(f"- ⏳ **{name}**: {e} – wird automatisch stündlich nochmal versucht")
+            with open("/tmp/retry_platforms", "a") as f:
+                f.write(name + "\n")
         except SkipPlatform as e:
             lines.append(f"- ⏭️ **{name}**: nicht eingerichtet ({e})")
         except Exception as e:  # noqa: BLE001 - one platform failing must not stop the others

@@ -13,10 +13,13 @@ import time
 
 import requests
 
-from agents.publish.common import caption, load, need
+from agents.publish.common import RetryLater, caption, load, need
 
 API = "https://open.tiktokapis.com/v2"
 MB = 1024 * 1024
+# temporary refusals: at most 5 unposted inbox drafts per 24 h, daily caps, rate limit
+LIMITS = {"spam_risk_too_many_pending_share", "spam_risk_too_many_posts", "reached_active_user_cap",
+          "rate_limit_exceeded"}
 
 
 def access_token():
@@ -69,7 +72,10 @@ def publish(ep_path, video):
 
 def _upload(r, video, size, chunk, count):
     body = r.json()
-    if body.get("error", {}).get("code", "ok") != "ok":
+    code = body.get("error", {}).get("code", "ok")
+    if code in LIMITS:
+        raise RetryLater(f"TikTok-Limit ({code})")
+    if code != "ok":
         raise RuntimeError(f"TikTok init failed: {body['error']}")
     publish_id, upload_url = body["data"]["publish_id"], body["data"]["upload_url"]
     with open(video, "rb") as f:

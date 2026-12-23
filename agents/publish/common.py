@@ -21,6 +21,10 @@ def need(*names):
         raise SkipPlatform("missing secrets: " + ", ".join(missing))
 
 
+class RetryLater(Exception):
+    """The platform refused for now (daily limit); the TikTok queue retries later."""
+
+
 class SkipPlatform(Exception):
     """The platform is not set up (no secrets) – skipped, not failed."""
 

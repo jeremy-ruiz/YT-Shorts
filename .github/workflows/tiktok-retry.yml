@@ -1,0 +1,61 @@
+name: TikTok retry
+
+# TikTok allows at most 5 unposted inbox drafts per 24 h. When a publish hit that limit, tools/publish.sh
+# put "<episode> <issue>" into tiktok_queue.txt. This workflow tries the first entry again every hour.
+on:
+  schedule:
+    - cron: "37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: tiktok-retry
+
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Next queued episode
+        id: q
+        run: |
+          line=$(grep -m1 -v '^\s*$' tiktok_queue.txt 2>/dev/null || true)
+          echo "ep=${line%% *}" >> "$GITHUB_OUTPUT"
+          echo "issue=$(echo "$line" | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+          echo "Queue: ${line:-empty}"
+      - uses: actions/setup-python@v5
+        if: steps.q.outputs.ep != ''
+        with:
+          python-version: "3.13"
+      - name: Try TikTok again
+        if: steps.q.outputs.ep != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_PRIVACY: ${{ vars.TIKTOK_PRIVACY || 'SELF_ONLY' }}
+          TIKTOK_MODE: ${{ vars.TIKTOK_MODE || 'inbox' }}
+          GH_ADMIN_TOKEN: ${{ secrets.GH_ADMIN_TOKEN }}
+          EP: ${{ steps.q.outputs.ep }}
+          ISSUE: ${{ steps.q.outputs.issue }}
+        run: |
+          pip install -q requests
+          git fetch -q --depth=1 origin renders
+          git show "FETCH_HEAD:renders/$EP.mp4" > /tmp/$EP.mp4
+          rm -f /tmp/retry_platforms
+          python -m agents.publish.run "episodes/$EP.json" "/tmp/$EP.mp4" tiktok > /tmp/result.md || true
+          cat /tmp/result.md
+          if grep -qx tiktok /tmp/retry_platforms 2>/dev/null; then
+            echo "Still limited, next try in an hour"; exit 0
+          fi
+          line=$(grep '\*\*tiktok\*\*' /tmp/result.md)
+          [ -n "$ISSUE" ] && gh issue comment "$ISSUE" --body "TikTok nachgeholt ($EP):
+          $line"
+          git config user.name "brickhollow-bot"; git config user.email "brickhollow-bot@users.noreply.github.com"
+          git pull -q origin main
+          grep -v "^$EP\( \|$\)" tiktok_queue.txt > /tmp/q || true
+          mv /tmp/q tiktok_queue.txt
+          git add tiktok_queue.txt && git commit -q -m "TikTok retry done for $EP" && git push -q origin HEAD:main
