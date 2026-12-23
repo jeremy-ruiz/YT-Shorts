@@ -245,7 +245,7 @@ def main():
         placed.append((f, n, audio))
         prev_start, prev_speech_end = f, f + n
         # keep the line on screen long enough to read its phone overlay
-        gap = line.get("gap", 0.3 if narrators else GAP)  # the calmer narrator needs a breath after other voices
+        gap = line.get("gap", 0.22 if narrators else GAP)  # a short breath between the narrator and other voices
         if line.get("speaker") in narrators and os.path.exists(line_wav(out_dir, i)[:-4] + ".json"):
             gap = max(line.get("gap", 0), json.load(open(line_wav(out_dir, i)[:-4] + ".json"))["gap"])
         slot = max(n + frames(gap), frames(episode.overlay_need(line)))

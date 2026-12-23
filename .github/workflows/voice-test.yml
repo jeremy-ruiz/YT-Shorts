@@ -32,7 +32,7 @@ jobs:
         run: pip install chatterbox-tts faster-whisper soundfile numpy
       - if: matrix.part == 'narration'
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq sox
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox ffmpeg
           pip install torch==2.16.0 torchaudio==2.11.1 --index-url https://download.pytorch.org/whl/cpu
           pip install qwen-tts==0.1.1 faster-whisper soundfile numpy
       - uses: actions/cache@v4

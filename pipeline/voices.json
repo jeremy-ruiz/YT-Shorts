@@ -4,6 +4,7 @@
     "Milo": {
       "engine": "qwen",
       "speaker": "Aiden",
+      "tempo": 1.2,
       "style": "Tells a creepy story to a friend, casually and quietly confident, like a popular YouTube storyteller. Natural conversational rhythm, small pauses, understated emotion, never theatrical, no announcer voice."
     }
   },

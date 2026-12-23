@@ -7,9 +7,13 @@ times; the take is cut in the pauses between the lines and the natural pause aft
 The per-line "emotion" does not steer this voice, on purpose: it tells the whole passage in one mood.
 """
 import difflib
+import os
 import re
+import subprocess
+import tempfile
 
 import numpy as np
+import soundfile as sf
 
 import episode
 import voicecheck
@@ -172,6 +176,18 @@ def trim(audio, sr):
     return out, a / sr, (len(audio) - b) / sr
 
 
+def faster(audio, sr, tempo):
+    """Same voice and pitch, tempo times as fast (Rubber Band, which keeps speech natural up to about 1.3)."""
+    if abs(tempo - 1) < 0.01:
+        return audio
+    with tempfile.TemporaryDirectory() as d:
+        a, b = os.path.join(d, "a.wav"), os.path.join(d, "b.wav")
+        sf.write(a, audio, sr, subtype="FLOAT")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", a, "-af",
+                        f"rubberband=tempo={tempo}:formant=preserved:pitchq=quality", "-c:a", "pcm_f32le", b], check=True)
+        return sf.read(b, dtype="float32")[0]
+
+
 def speak(engine, voice, texts, tries=5):
     """[(audio, natural pause after the line)], sample rate, problems of the take that was kept."""
     text = " ".join(re.sub(r"\s+", " ", episode.spoken(t)).strip() for t in texts)
@@ -196,8 +212,9 @@ def speak(engine, voice, texts, tries=5):
     peak = np.abs(audio).max()
     audio = audio * min(1.0, 0.95 / peak)
     cuts = [trim(audio[a:b], sr) for a, b in pieces]
-    out = []
+    out, tempo = [], voice.get("tempo", 1.0)
     for k, (a, _, after) in enumerate(cuts):
         gap = min(MAX_GAP, max(MIN_GAP, after + cuts[k + 1][1])) if k + 1 < len(cuts) else BLOCK_GAP
-        out.append((a, round(gap, 3)))
+        # the pauses shrink a little more than the words, that is what makes a storyteller sound brisk
+        out.append((np.clip(faster(a, sr, tempo), -1, 1), round(float(gap / tempo ** 1.8), 3)))
     return out, sr, hard
