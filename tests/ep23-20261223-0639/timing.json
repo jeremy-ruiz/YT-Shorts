@@ -1,0 +1,465 @@
+{
+ "fps": 24,
+ "duration": 100.375,
+ "engine": "chatterbox",
+ "lines": [
+  {
+   "start": 0.0,
+   "end": 3.5,
+   "speech_end": 3.0,
+   "speaker": "Milo",
+   "text": "In this town, if nobody loves you, you FLOAT away."
+  },
+  {
+   "start": 3.5,
+   "end": 6.041666666666667,
+   "speech_end": 5.75,
+   "speaker": "Milo",
+   "text": "This morning, it was my math teacher."
+  },
+  {
+   "start": 6.041666666666667,
+   "end": 11.25,
+   "speech_end": 10.833333333333334,
+   "speaker": "Milo",
+   "text": "See, everybody here has a red thread on their wrist. It leads to the person who loves you most."
+  },
+  {
+   "start": 11.25,
+   "end": 14.708333333333334,
+   "speech_end": 14.416666666666666,
+   "speaker": "Milo",
+   "text": "The twins have each other. The baker has a very fat dog."
+  },
+  {
+   "start": 14.708333333333334,
+   "end": 19.125,
+   "speech_end": 18.708333333333332,
+   "speaker": "Milo",
+   "text": "Mine goes out my window and over the roofs. It's got this weird double knot."
+  },
+  {
+   "start": 19.125,
+   "end": 21.291666666666668,
+   "speech_end": 21.0,
+   "speaker": "Milo",
+   "text": "I always figured it was my mom."
+  },
+  {
+   "start": 21.291666666666668,
+   "end": 26.875,
+   "speech_end": 26.375,
+   "speaker": "Milo",
+   "text": "My best friend Juno never shows hers. Long sleeves, even in July."
+  },
+  {
+   "start": 26.875,
+   "end": 31.0,
+   "speech_end": 30.5,
+   "speaker": "Milo",
+   "text": "And if somebody stops loving you? Snap. Up you go."
+  },
+  {
+   "start": 31.0,
+   "end": 37.625,
+   "speech_end": 37.166666666666664,
+   "speaker": "Milo",
+   "text": "But Mr. Alder's thread didn't snap. The Mayor held up the end. It was cut. With scissors."
+  },
+  {
+   "start": 37.625,
+   "end": 39.833333333333336,
+   "speech_end": 39.375,
+   "speaker": "Milo",
+   "text": "Somebody was doing this on purpose."
+  },
+  {
+   "start": 39.833333333333336,
+   "end": 42.75,
+   "speech_end": 42.291666666666664,
+   "speaker": "Milo",
+   "text": "So that night, I hid on the roof and waited."
+  },
+  {
+   "start": 42.75,
+   "end": 47.166666666666664,
+   "speech_end": 46.875,
+   "speaker": "Milo",
+   "text": "Two a.m. A yellow raincoat, climbing over the roofs. Snip."
+  },
+  {
+   "start": 47.166666666666664,
+   "end": 49.416666666666664,
+   "speech_end": 49.125,
+   "speaker": "Milo",
+   "text": "The hood fell back. It was Juno."
+  },
+  {
+   "start": 49.416666666666664,
+   "end": 52.25,
+   "speech_end": 52.041666666666664,
+   "speaker": "Juno",
+   "text": "Milo, wait. It's not what you think."
+  },
+  {
+   "start": 52.25,
+   "end": 54.416666666666664,
+   "speech_end": 54.208333333333336,
+   "speaker": "Milo",
+   "text": "I didn't wait. I told everybody."
+  },
+  {
+   "start": 54.416666666666664,
+   "end": 58.916666666666664,
+   "speech_end": 58.666666666666664,
+   "speaker": "Milo",
+   "text": "They took her scissors and locked her in the bell tower. My best friend. And I was glad."
+  },
+  {
+   "start": 58.916666666666664,
+   "end": 60.25,
+   "speech_end": 60.0,
+   "speaker": "Milo",
+   "text": "That should've been the end of it."
+  },
+  {
+   "start": 60.25,
+   "end": 62.75,
+   "speech_end": 62.5,
+   "speaker": "Milo",
+   "text": "At noon, the baker's feet left the ground."
+  },
+  {
+   "start": 62.75,
+   "end": 65.16666666666667,
+   "speech_end": 64.875,
+   "speaker": "Milo",
+   "text": "Then the twins. Then half of Main Street."
+  },
+  {
+   "start": 65.16666666666667,
+   "end": 67.625,
+   "speech_end": 67.33333333333333,
+   "speaker": "Milo",
+   "text": "But Juno was locked up. So who was cutting?"
+  },
+  {
+   "start": 67.625,
+   "end": 71.16666666666667,
+   "speech_end": 70.91666666666667,
+   "speaker": "Milo",
+   "text": "I grabbed my own thread and followed it. Over the square. Up the tower."
+  },
+  {
+   "start": 71.16666666666667,
+   "end": 72.45833333333333,
+   "speech_end": 72.16666666666667,
+   "speaker": "Milo",
+   "text": "It never went to my mom."
+  },
+  {
+   "start": 72.45833333333333,
+   "end": 74.95833333333333,
+   "speech_end": 74.45833333333333,
+   "speaker": "Milo",
+   "text": "I opened the door, and Juno pulled up her sleeve."
+  },
+  {
+   "start": 74.95833333333333,
+   "end": 81.20833333333333,
+   "speech_end": 80.875,
+   "speaker": "Milo",
+   "text": "Dozens of threads. The baker. The twins. Me. All tied to HER, with a double knot."
+  },
+  {
+   "start": 81.20833333333333,
+   "end": 86.25,
+   "speech_end": 85.95833333333333,
+   "speaker": "Milo",
+   "text": "She only cut the dead ends. Then she tied those people to herself, so they'd never find out."
+  },
+  {
+   "start": 86.25,
+   "end": 88.66666666666667,
+   "speech_end": 88.5,
+   "speaker": "Milo",
+   "text": "With Mr. Alder, she was ten seconds too late."
+  },
+  {
+   "start": 88.66666666666667,
+   "end": 91.95833333333333,
+   "speech_end": 91.83333333333333,
+   "speaker": "Milo",
+   "text": "She was holding down half the town. And just one person was holding her."
+  },
+  {
+   "start": 91.95833333333333,
+   "end": 95.5,
+   "speech_end": 95.375,
+   "speaker": "Milo",
+   "text": "There was one more thread on her wrist. Fresh. Snapped yesterday."
+  },
+  {
+   "start": 95.5,
+   "end": 96.625,
+   "speech_end": 96.375,
+   "speaker": "Milo",
+   "text": "It used to go to me."
+  },
+  {
+   "start": 96.625,
+   "end": 100.375,
+   "speech_end": 98.79166666666667,
+   "speaker": "Milo",
+   "text": "Then I looked down. Her shoes weren't touching the floor."
+  }
+ ],
+ "shots": [
+  {
+   "start": 0.0,
+   "end": 3.5,
+   "line": 0,
+   "shot": 0
+  },
+  {
+   "start": 3.5,
+   "end": 6.041666666666667,
+   "line": 1,
+   "shot": 0
+  },
+  {
+   "start": 6.041666666666667,
+   "end": 8.625,
+   "line": 2,
+   "shot": 0
+  },
+  {
+   "start": 8.625,
+   "end": 11.25,
+   "line": 2,
+   "shot": 1
+  },
+  {
+   "start": 11.25,
+   "end": 13.0,
+   "line": 3,
+   "shot": 0
+  },
+  {
+   "start": 13.0,
+   "end": 14.708333333333334,
+   "line": 3,
+   "shot": 1
+  },
+  {
+   "start": 14.708333333333334,
+   "end": 16.916666666666668,
+   "line": 4,
+   "shot": 0
+  },
+  {
+   "start": 16.916666666666668,
+   "end": 19.125,
+   "line": 4,
+   "shot": 1
+  },
+  {
+   "start": 19.125,
+   "end": 21.291666666666668,
+   "line": 5,
+   "shot": 0
+  },
+  {
+   "start": 21.291666666666668,
+   "end": 26.875,
+   "line": 6,
+   "shot": 0
+  },
+  {
+   "start": 26.875,
+   "end": 29.041666666666668,
+   "line": 7,
+   "shot": 0
+  },
+  {
+   "start": 29.041666666666668,
+   "end": 31.0,
+   "line": 7,
+   "shot": 1
+  },
+  {
+   "start": 31.0,
+   "end": 34.333333333333336,
+   "line": 8,
+   "shot": 0
+  },
+  {
+   "start": 34.333333333333336,
+   "end": 37.625,
+   "line": 8,
+   "shot": 1
+  },
+  {
+   "start": 37.625,
+   "end": 38.708333333333336,
+   "line": 9,
+   "shot": 0
+  },
+  {
+   "start": 38.708333333333336,
+   "end": 39.833333333333336,
+   "line": 9,
+   "shot": 1
+  },
+  {
+   "start": 39.833333333333336,
+   "end": 42.75,
+   "line": 10,
+   "shot": 0
+  },
+  {
+   "start": 42.75,
+   "end": 44.958333333333336,
+   "line": 11,
+   "shot": 0
+  },
+  {
+   "start": 44.958333333333336,
+   "end": 47.166666666666664,
+   "line": 11,
+   "shot": 1
+  },
+  {
+   "start": 47.166666666666664,
+   "end": 49.416666666666664,
+   "line": 12,
+   "shot": 0
+  },
+  {
+   "start": 49.416666666666664,
+   "end": 52.25,
+   "line": 13,
+   "shot": 0
+  },
+  {
+   "start": 52.25,
+   "end": 54.416666666666664,
+   "line": 14,
+   "shot": 0
+  },
+  {
+   "start": 54.416666666666664,
+   "end": 56.666666666666664,
+   "line": 15,
+   "shot": 0
+  },
+  {
+   "start": 56.666666666666664,
+   "end": 58.916666666666664,
+   "line": 15,
+   "shot": 1
+  },
+  {
+   "start": 58.916666666666664,
+   "end": 60.25,
+   "line": 16,
+   "shot": 0
+  },
+  {
+   "start": 60.25,
+   "end": 62.75,
+   "line": 17,
+   "shot": 0
+  },
+  {
+   "start": 62.75,
+   "end": 65.16666666666667,
+   "line": 18,
+   "shot": 0
+  },
+  {
+   "start": 65.16666666666667,
+   "end": 67.625,
+   "line": 19,
+   "shot": 0
+  },
+  {
+   "start": 67.625,
+   "end": 69.375,
+   "line": 20,
+   "shot": 0
+  },
+  {
+   "start": 69.375,
+   "end": 71.16666666666667,
+   "line": 20,
+   "shot": 1
+  },
+  {
+   "start": 71.16666666666667,
+   "end": 72.45833333333333,
+   "line": 21,
+   "shot": 0
+  },
+  {
+   "start": 72.45833333333333,
+   "end": 74.95833333333333,
+   "line": 22,
+   "shot": 0
+  },
+  {
+   "start": 74.95833333333333,
+   "end": 78.08333333333333,
+   "line": 23,
+   "shot": 0
+  },
+  {
+   "start": 78.08333333333333,
+   "end": 81.20833333333333,
+   "line": 23,
+   "shot": 1
+  },
+  {
+   "start": 81.20833333333333,
+   "end": 86.25,
+   "line": 24,
+   "shot": 0
+  },
+  {
+   "start": 86.25,
+   "end": 88.66666666666667,
+   "line": 25,
+   "shot": 0
+  },
+  {
+   "start": 88.66666666666667,
+   "end": 91.95833333333333,
+   "line": 26,
+   "shot": 0
+  },
+  {
+   "start": 91.95833333333333,
+   "end": 95.5,
+   "line": 27,
+   "shot": 0
+  },
+  {
+   "start": 95.5,
+   "end": 96.625,
+   "line": 28,
+   "shot": 0
+  },
+  {
+   "start": 96.625,
+   "end": 98.5,
+   "line": 29,
+   "shot": 0
+  },
+  {
+   "start": 98.5,
+   "end": 100.375,
+   "line": 29,
+   "shot": 1
+  }
+ ]
+}
