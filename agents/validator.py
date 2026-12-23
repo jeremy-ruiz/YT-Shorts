@@ -9,7 +9,7 @@ import sys
 
 from agents import common
 
-WORDS_PER_SECOND = 2.65  # Milo with the Aiden voice, pauses included (22.12.: ep12 142.8 s, ep18 129.5 s as rendered)
+WORDS_PER_SECOND = 3.3  # Milo with the Aiden voice at tempo 1.2, pauses included (23.12.: ep23 100.4 s; was 2.65 at tempo 1.0)
 
 
 def camera_needs_path(shot):
