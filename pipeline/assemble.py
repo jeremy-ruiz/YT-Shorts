@@ -27,6 +27,7 @@ SPEAKER_COLOURS = {  # ASS colours are &HBBGGRR
 }
 YELLOW = "&H0000E5FF"
 EMPH = "&H003050FF"  # red-orange: emphasis on the yellow word captions
+FX_GAIN = 0.4  # all sound effects and ambience, after levelling: about -8 dB (Jeremy 24.12.2026: still too loud)
 END_BLACK = 0.25  # seconds of black at the very end
 
 
@@ -286,6 +287,7 @@ def mix_audio(ep, timing, build):
     talk = moving_avg((venv > 0.02).astype(np.float32), int(0.3 * SR))
     fx *= 1.0 - 0.6 * np.clip(talk, 0, 1)
     fx = _level_cap(fx, vlevel * 0.4)   # Jeremy 19.12.2026: effects quieter again (was 0.55)
+    fx *= FX_GAIN
     mix = voice + fx + music
     end_i = int(max(0, dur - END_BLACK) * SR)
     # loudness: aim around -14 LUFS (approximated by RMS of the active parts), peak <= -1 dBFS
