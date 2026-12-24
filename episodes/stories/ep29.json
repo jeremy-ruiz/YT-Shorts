@@ -1,0 +1,354 @@
+{
+ "title": "In this town, never answer when the fog calls your name 🌫️",
+ "logline": "Every night the harbor fog calls one name, and whoever answers is gone by morning. Milo locks his best friend up to save her, and finds out who has really been calling.",
+ "rule": "When the fog calls your name, never answer. The true reason nobody knew: the people here are the forty missing passengers of the ferry Marigold, without memories, and the voices are their families calling from the other shore. Odette handed out earmuffs because she was as scared as everybody else.",
+ "twists_considered": [
+  "The fog is made of everybody who answered",
+  "Milo is the voice in the fog",
+  "The lighthouse keeper calls the names herself",
+  "The fog only takes liars",
+  "The town are the missing ones and the fog is their families calling them home, so Milo locked Juno away from her own father (chosen)"
+ ],
+ "twist": {
+  "believed": "The fog is a creature that imitates loved ones and steals people",
+  "truth": "The people in town are the ones who are lost. Every voice is a real mother, father or friend calling from the other shore, and everyone who answered got home.",
+  "reveal_line": 28,
+  "clue_lines": [
+   5,
+   11
+  ],
+  "image": "A bright pier full of families with lanterns and megaphones, behind them a wall of missing posters with our faces",
+  "camera_idea": "The first picture looks from the sea at the lonely town with its lighthouse, and a second faint light blinks in the fog behind. At the reveal the camera travels the same way through the fog and comes out at that second light."
+ },
+ "lines": [
+  {
+   "speaker": "Milo",
+   "text": "In this town, when the fog calls your NAME, you never answer.",
+   "emotion": "creepy",
+   "place": "fog harbor",
+   "see": "From the sea: a small harbor town on a rock, a red and white lighthouse, a wall of white fog rolling toward it. Far behind, a second faint light blinks."
+  },
+  {
+   "speaker": "Milo",
+   "text": "It rolls in every night at nine. All the way up to the windows.",
+   "emotion": "story",
+   "place": "fog harbor",
+   "see": "Fog creeps over the pier and between the little houses, lamps glow in it."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then it calls one name. Over and over. Until morning.",
+   "emotion": "mysterious",
+   "place": "fog harbor",
+   "see": "The empty harbor street in thick fog, one window lit."
+  },
+  {
+   "speaker": "Milo",
+   "text": "If it's your name and you answer, your door's open the next day. And you're gone.",
+   "emotion": "whisper",
+   "place": "fog harbor",
+   "see": "Morning. One front door stands wide open, nobody inside."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So old Odette from the lighthouse gave us all earmuffs. Big red ones.",
+   "emotion": "story",
+   "place": "fog harbor",
+   "see": "Odette hands big red earmuffs from a basket to Milo, Juno and others in line."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Everybody here lives alone. One house, one bed, one cup. I never asked why.",
+   "emotion": "calm",
+   "place": "lonely kitchen",
+   "see": "Milo at a tiny kitchen table with one chair, one plate, one cup."
+  },
+  {
+   "speaker": "Milo",
+   "text": "First it took Benny from the bakery. Then Captain Moss. His coffee was still warm.",
+   "emotion": "sad",
+   "place": "lonely kitchen",
+   "see": "A captain's cap on an empty chair, a steaming cup next to it."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Forty lights in the harbor. Then twenty. Then two.",
+   "emotion": "creepy",
+   "place": "fog harbor",
+   "see": "The harbor at night, house after house is dark, only two windows left."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I painted every name on the lighthouse wall. So somebody would remember.",
+   "emotion": "sad",
+   "place": "lighthouse stairs",
+   "see": "Milo with a brush at the round wall, a long list of names: BENNY, MOSS and more."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then one night, my earmuffs slipped. And I heard it. JUNO.",
+   "emotion": "shocked",
+   "place": "fog harbor",
+   "see": "Milo in the foggy street, the red earmuffs around his neck, he turns around."
+  },
+  {
+   "speaker": "Milo",
+   "text": "She's my best friend. She was at her door already, one hand on the handle.",
+   "emotion": "nervous",
+   "place": "fog harbor",
+   "see": "Juno in her open doorway without earmuffs, staring into the fog."
+  },
+  {
+   "speaker": "Juno",
+   "text": "Milo. It sounds like my dad.",
+   "emotion": "sad",
+   "place": "fog harbor",
+   "see": "Close on Juno, tears in her eyes, half smiling."
+  },
+  {
+   "speaker": "Milo",
+   "text": "That's how it gets you, I yelled. It uses the voices you love!",
+   "emotion": "angry",
+   "place": "fog harbor",
+   "see": "Milo pulls Juno away from the door."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I dragged her up the lighthouse, and I locked her in.",
+   "emotion": "story",
+   "place": "lighthouse stairs",
+   "see": "Milo and Juno run up the spiral stairs; Milo turns a big iron key."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The fog called her for six hours. She banged on that door the whole time.",
+   "emotion": "sad",
+   "place": "lighthouse stairs",
+   "see": "Milo sits on the stairs with his back against the door, key in his fist, fog at the window."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I held the key, and I told myself, I'm saving her.",
+   "emotion": "whisper",
+   "place": "lighthouse stairs",
+   "see": "Close on Milo's face and the iron key."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And in the morning, she was still here. Nobody had ever beaten the fog before!",
+   "emotion": "excited",
+   "place": "lamp room",
+   "see": "Sunlight in the lamp room, Milo throws the door open, arms up. Juno sits on the floor."
+  },
+  {
+   "speaker": "Milo",
+   "text": "But Juno didn't look at me. She held up something she'd found behind the lamp.",
+   "emotion": "mysterious",
+   "place": "lamp room",
+   "see": "Juno holds out an old yellowed sheet of paper."
+  },
+  {
+   "speaker": "Milo",
+   "text": "A passenger list. The ferry Marigold. Forty names.",
+   "emotion": "story",
+   "place": "lamp room",
+   "see": "Close on the paper: FERRY MARIGOLD, a column of names."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Benny. Captain Moss. Juno. Everybody from my wall. And the last name was mine.",
+   "emotion": "shocked",
+   "place": "lamp room",
+   "see": "The end of the list: JUNO, MILO."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I didn't remember any ferry. I didn't remember ANYTHING before the fog.",
+   "emotion": "nervous",
+   "place": "lamp room",
+   "see": "Milo at the lamp room window, looking out at the water; below, a wreck's bow sticks out of the sea."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So that night I locked her in one more time. Just in case.",
+   "emotion": "whisper",
+   "place": "lighthouse stairs",
+   "see": "Milo turns the key again and puts it into his pocket."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then I took off my earmuffs, and I walked straight in.",
+   "emotion": "creepy",
+   "place": "in the fog",
+   "see": "Milo on the pier drops the red earmuffs and walks into a white wall."
+  },
+  {
+   "speaker": "Milo",
+   "text": "White. Everywhere. And then a light, blinking. Another lighthouse.",
+   "emotion": "mysterious",
+   "place": "in the fog",
+   "see": "Milo tiny in white, ahead a pulsing warm light."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Under it was a pier. Full of people. With lanterns, and megaphones.",
+   "emotion": "story",
+   "place": "the other pier",
+   "see": "The fog opens: a warm pier, dozens of people with lanterns, some with megaphones."
+  },
+  {
+   "speaker": "Milo",
+   "text": "They weren't hunting us. They were calling us HOME.",
+   "emotion": "shocked",
+   "place": "the other pier",
+   "see": "People call out toward the sea, hands at their mouths, hopeful faces."
+  },
+  {
+   "speaker": "Milo",
+   "text": "There was Benny, hugging his mom. And Captain Moss, with a grandkid on each arm.",
+   "emotion": "excited",
+   "place": "the other pier",
+   "see": "Benny with flour on his apron in his mom's arms, Captain Moss with two children."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Behind them, forty posters. MISSING. And almost every one said, found.",
+   "emotion": "story",
+   "place": "the other pier",
+   "see": "A wall of posters with faces, red FOUND stamps across them."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The fog never took anybody. WE were the ones who were lost.",
+   "emotion": "sad",
+   "place": "the other pier",
+   "see": "Milo in front of the wall; two posters have no stamp: JUNO and MILO."
+  },
+  {
+   "speaker": "Milo",
+   "text": "One man was still yelling for Juno. His voice was almost gone.",
+   "emotion": "whisper",
+   "place": "the other pier",
+   "see": "A man with Juno's dark hair and a purple scarf calls with a lantern."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And at the very end of the pier… stood my mom.",
+   "emotion": "sad",
+   "place": "the other pier",
+   "see": "Mom alone with a lantern, she sees Milo and lifts her hand."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Ten steps. That's all it was. But behind me, the fog was closing.",
+   "emotion": "nervous",
+   "place": "the other pier",
+   "see": "Milo from behind, Mom ahead, fog pulling together at the pier."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And in my pocket was the only key to Juno's door.",
+   "emotion": "creepy",
+   "place": "lamp room",
+   "see": "Close on the iron key in Milo's hand; then, far away, Juno behind the lamp room glass, hands on the pane."
+  }
+ ],
+ "needs": {
+  "places": [
+   {
+    "name": "fog harbor",
+    "look": "Tiny harbor town on a dark rock in the sea: small crooked wooden houses close together, pier with crates and nets, red and white lighthouse above, thick white ground fog, warm lamps, cold blue night"
+   },
+   {
+    "name": "lonely kitchen",
+    "look": "Very small kitchen, one table, one chair, one hook with one cup, fog at the window"
+   },
+   {
+    "name": "lighthouse stairs",
+    "look": "Inside the lighthouse, round white wall with painted names, spiral stairs, heavy wooden door with an iron lock, small window"
+   },
+   {
+    "name": "lamp room",
+    "look": "Round glass room at the top of the lighthouse with a huge lamp in the middle, view over the sea and a ferry's bow sticking out of the water"
+   },
+   {
+    "name": "in the fog",
+    "look": "Nothing but white, wet planks under the feet, a blurred light far ahead"
+   },
+   {
+    "name": "the other pier",
+    "look": "Long wooden pier at another lighthouse, warm lantern light everywhere, strings of lamps, crowd, wall full of missing posters with faces"
+   }
+  ],
+  "people": [
+   {
+    "name": "Juno",
+    "look": "Milo's best friend, about 14, dark hair in a bun, purple hoodie, sharp eyes",
+    "role": "The fog calls her, Milo locks her up",
+    "detail": "Hears her dad"
+   },
+   {
+    "name": "Odette",
+    "look": "Old lighthouse keeper, thin, long white braid, dark blue coat with brass buttons, red earmuffs",
+    "role": "Hands out the earmuffs",
+    "detail": "Never takes off her own earmuffs"
+   },
+   {
+    "name": "Benny",
+    "look": "Young round baker, white apron and baker's hat, flour on his cheeks",
+    "role": "First one gone, first one found",
+    "detail": "Flour"
+   },
+   {
+    "name": "Captain Moss",
+    "look": "Big old sailor, white beard, dark captain's cap and navy jacket",
+    "role": "Gone second, found with grandkids",
+    "detail": "His coffee"
+   },
+   {
+    "name": "Mom",
+    "look": "Milo's mom, around 40, brown hair, green coat, holding an old lantern",
+    "role": "Waits at the end of the pier",
+    "detail": "The last lantern"
+   },
+   {
+    "name": "Juno's dad",
+    "look": "Around 45, dark hair like Juno, purple scarf, grey coat, lantern in his hand",
+    "role": "Has been calling for Juno",
+    "detail": "Same purple as Juno's hoodie"
+   }
+  ],
+  "things": [
+   {
+    "name": "red earmuffs",
+    "look": "Big round bright red earmuffs with a black band over the head",
+    "does": "Everybody wears them, they kept people lost"
+   },
+   {
+    "name": "iron key",
+    "look": "Big old dark iron key with a round ring, long as a hand",
+    "does": "Locks Juno in, cliffhanger"
+   },
+   {
+    "name": "passenger list",
+    "look": "Yellowed sheet of paper, title FERRY MARIGOLD, a column of names",
+    "does": "First proof"
+   },
+   {
+    "name": "missing posters",
+    "look": "White posters with a face, the word MISSING, a red FOUND stamp on most",
+    "does": "Show the truth without sound"
+   },
+   {
+    "name": "lanterns and megaphones",
+    "look": "Warm brass lanterns and white and red megaphones in the hands of the crowd",
+    "does": "Show who has been calling"
+   },
+   {
+    "name": "ferry wreck",
+    "look": "Rusty white bow of a ferry sticking out of the sea at an angle, name MARIGOLD",
+    "does": "Clue in the background"
+   }
+  ]
+ }
+}

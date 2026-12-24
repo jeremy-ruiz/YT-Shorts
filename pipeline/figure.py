@@ -377,6 +377,11 @@ def build_arm(spec, sx):
         v += (0, 0, -0.70)
     merge(lo, h)
     acc = spec.get("acc", ())
+    if "floaties" in acc:   # orange swimming wings on both upper arms (ep30)
+        fl = mat((.98, .38, .03), "leather")
+        for q in (-.42, -.68):
+            up.torus(.40, .17, (0, 0, q), fl, seg=26)
+        up.rbox((.05, .3, .3), (sx * .58, 0, -.55), mat(WHITE), .02)
     if "watch" in acc and sx < 0:
         lo.torus(0.24, 0.045, (0, 0, -0.70), mat(BLACK, "leather"))
         lo.cyl(0.12, 0.05, (-0.26, 0, -0.70), mat(STEEL, "metal"), r=(0, math.pi / 2, 0))
@@ -614,6 +619,27 @@ def build_torso(spec):
             g.rbox((1.12, .035, .26), (dx, .535, 2.78 + dz), tp, .012, r=(0, a, 0))
             for s in (-1, 1):
                 g.box((.03, .04, .26), (dx + s * .55 * math.cos(a), .536, 2.78 + dz - s * .55 * math.sin(a)), ed, r=(0, a, 0))
+    if "belt_bell" in acc:   # small brass bell on a strap at the belt (ep28)
+        br = mat(GOLD, "metal")
+        g.tube([(.52, -.60, 2.12), (.54, -.76, 1.98), (.52, -.72, 1.86)], .035, mat((.20, .08, .03), "leather"), seg=6)
+        g.zloft([(0, .24, .24), (.05, .22, .22), (.22, .15, .15), (.33, .06, .06)], br, at=(.52, -.80, 1.50), e=2, seg=18)
+        g.ball(.06, (.52, -.80, 1.48), mat(STEEL, "metal"), seg=8)
+    if "medal" in acc:   # gold medal on a ribbon
+        for sx in (-1, 1):
+            g.tube([chest(sx * .40, 3.75, .08), chest(sx * .2, 3.3, .1), chest(0, 2.98, .1)], 1, mat((.62, .03, .05), "cloth"), flat=(.09, .02), ref=(1, 0, 0), seg=8)
+        g.cyl(.27, .07, chest(0, 2.78, .13), mat(GOLD, "metal"), r=(1.57, 0, 0), seg=26)
+        g.torus(.2, .025, chest(0, 2.78, .18), mat((.95, .72, .25), "metal"), r=(1.57, 0, 0), seg=22)
+    if "frost" in acc:   # snow on the shoulders
+        for sx in (-1, 1):
+            for k in range(5):
+                g.ball(.19 - .02 * (k % 3), (sx * (.45 + .13 * k), .10 * math.sin(k * 2.1), 3.99 - .035 * k), mat((.86, .92, 1.0), "cloth"), scale=(1.1, 1.2, .45), seg=8)
+    if "patches" in acc:   # an old hoodie: sewn-on patches and loose stitches
+        for x, z, a, col in ((-.5, 2.75, .1, (.45, .30, .16)), (.45, 3.25, -.15, (.30, .36, .42)), (.35, 2.35, .2, (.52, .42, .22))):
+            q = chest(x, z, .07)
+            g.rbox((.42, .04, .38), q, mat(col, "plaid"), .015, r=(0, a, 0))
+            for k in range(8):
+                b = k * math.pi / 4
+                g.box((.07, .05, .02), (q[0] + .24 * math.cos(b), q[1] - .01, q[2] + .22 * math.sin(b)), mat(WHITE), r=(0, -b, 0))
     if "sash" in acc:
         rd, go = mat((.6, .02, .04), "cloth"), mat(GOLD, "metal")
         P = [(-.72, .3, 3.98), (-.74, -.2, 3.98), chest(-.6, 3.72, .17), chest(-.25, 3.2, .19), chest(.15, 2.7, .17), chest(.55, 2.25, .14), (.98, -.2, 1.98)]
@@ -634,7 +660,7 @@ def build_head(spec, rng):
         g.ball(.1, (sx * .745, .03, HZ - .04), mat(dark(spec["skin"], .72), "skin"), scale=(.3, .7, 1.1), seg=10)
     if "mask" not in acc and "noface" not in acc:
         g.ball(.075, (0, -.645, HZ - .11), sk, scale=(1, .7, .8), seg=12)  # nose
-    hat = next((a for a in ("cap", "beanie", "top_hat", "hood", "helmet") if a in acc), None)
+    hat = next((a for a in ("cap", "captain", "beanie", "top_hat", "hood", "helmet") if a in acc), None)
     style = spec.get("hair_style", "crop")
     if hat in (None, "helmet"):
         hair(g, style, hc, rng, spec.get("hair_tips"))
@@ -672,6 +698,14 @@ def build_head(spec, rng):
             a = k * 2 * math.pi / 9
             g.ball(.40, (.52 * math.cos(a), .50 * math.sin(a), 1.92), wh, scale=(1, 1, .92), seg=14)
         g.ball(.72, (0, 0, 2.05), wh, scale=(1, 1, .62), seg=20)
+    if hat == "captain":   # white captain's cap: navy band, gold cord, black peak
+        nv = mat(hatc, "cloth")
+        g.zloft([(1.06, .86, .82), (1.40, .82, .78)], nv, e=2.6, seg=34)
+        g.zloft([(1.38, .82, .78), (1.62, 1.04, .98), (1.86, 1.00, .94), (1.96, .7, .66)], mat((.84, .84, .80), "cloth"), e=2.4, seg=34)
+        g.torus(.85, .045, (0, 0, 1.16), mat((.80, .52, .14), "metal"), sc=(1, .95), seg=34)
+        g.rings([((0, y, z), np.array([1., 0, 0]), np.array([0, .3, 1.]), w, .04) for y, z, w in ((-.66, 1.12, .66), (-.92, 1.04, .60), (-1.12, .96, .36))], mat((.02, .02, .025), "leather"), e=3, seg=20)
+        g.torus(.14, .05, (0, -.88, 1.42), mat((.80, .52, .14), "metal"), r=(1.5708, 0, 0), seg=16)
+        g.cyl(.05, .34, (0, -.90, 1.42), mat((.80, .52, .14), "metal"), seg=8)
     if hat == "beanie":
         kn = mat(hatc, "knit")
         cap(g, kn, lambda az: 28, .15, rows=10)
@@ -740,6 +774,15 @@ def build_head(spec, rng):
         for s in (-1, 1):
             g.rings([(p + (s * x, 0, z), np.array([0, 0, 1.]), np.array([0, 1., 0]), h, .09) for x, z, h in ((.03, 0, .07), (.16, .04, .16), (.33, .07, .22), (.4, .07, .17))][::s], bm, e=3)
         g.ball(.1, p, bm)
+    if "frost" in acc:   # snow in the hair, icicles at the fringe
+        for k in range(16):
+            p, _ = surf(direc(k * 137.5 % 360, 48 + (k * 23) % 42), .20)
+            g.ball(.17, p, mat((.86, .92, 1.0), "cloth"), scale=(1.2, 1.2, .5), seg=8)
+    if "earmuffs" in acc:   # big round red earmuffs (ep29)
+        g.tube([surf(direc(0 if a < 90 else 180, a if a < 90 else 180 - a), .19)[0] for a in range(5, 176, 10)], .055, mat(BLACK), seg=8)
+        for sx in (-1, 1):
+            g.cyl(.34, .20, (sx * .86, .03, HZ), mat(spec.get("muffs", (.80, .02, .03)), "knit"), r=(0, 1.57, 0), edge=.09, seg=24)
+            g.ball(.30, (sx * .95, .03, HZ), mat(spec.get("muffs", (.80, .02, .03)), "knit"), scale=(.5, 1, 1), seg=14)
     if "headset" in acc:
         g.tube([surf(direc(0 if a < 90 else 180, a if a < 90 else 180 - a), .16)[0] for a in range(5, 176, 10)], .05, mat(BLACK), seg=8)
         for sx in (-1, 1):

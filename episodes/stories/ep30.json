@@ -1,0 +1,346 @@
+{
+ "title": "In this town, you get ONE box. It will save your life 📦",
+ "logline": "On your thirteenth birthday a tube delivers the one thing that will save your life. Milo gets a key, and it opens the only door nobody has ever opened.",
+ "rule": "One box per person, on the thirteenth birthday, and never throw it away. The true reason: Milo himself, sixty years older, packs them and mails them back in time, because he remembers every accident and the night the dam broke.",
+ "twists_considered": [
+  "The boxes cause the accidents",
+  "The town is a test and the box is the reward",
+  "Whoever opens the door becomes the next packer",
+  "The boxes come from the people who died",
+  "The packer is Milo in sixty years, sending everything back to beat a flood, and only Juno's box never worked (chosen)"
+ ],
+ "twist": {
+  "believed": "Something magic in the post office knows the future and keeps everybody safe",
+  "truth": "The packer is old Milo. He doesn't know the future, he remembers the past. The dam breaks tomorrow, he has got everyone out except Juno.",
+  "reveal_line": 28,
+  "clue_lines": [
+   8,
+   10,
+   15
+  ],
+  "image": "The old man turns around: Milo's own face with wrinkles and a grey beard, the same hoodie, faded; behind him the window with the drowned town",
+  "camera_idea": "The first picture flies along the tubes from the town up to the post office with the dam behind it. Inside, the camera travels down the endless aisle to the round window and looks down on the same view, and the town at the bottom is a lake."
+ },
+ "lines": [
+  {
+   "speaker": "Milo",
+   "text": "In this town, you get ONE box in your life. And what's inside will save it.",
+   "emotion": "excited",
+   "place": "tube town",
+   "see": "From above: a sunny dry town with brass and glass tubes running over all the roofs, up to a post office on a hill, a tall dam behind it. A box shoots through a tube."
+  },
+  {
+   "speaker": "Milo",
+   "text": "It comes on your thirteenth birthday. Through the tubes, from the post office on the hill.",
+   "emotion": "story",
+   "place": "tube town",
+   "see": "The box races along a glass tube over the roofs toward a house."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Nobody knows who packs them. There's one door up there, and it never opens.",
+   "emotion": "mysterious",
+   "place": "post office door",
+   "see": "The old post office, one heavy door with a brass lock, cobwebs on the handle."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Rook got an umbrella. We laughed. It hadn't rained here in a year.",
+   "emotion": "laugh",
+   "place": "tube town",
+   "see": "Rook, annoyed, holds a yellow umbrella in blazing sun; Milo and Juno laugh."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Two weeks later, a flowerpot fell off a balcony. Right onto his open umbrella.",
+   "emotion": "shocked",
+   "place": "tube town",
+   "see": "A big flowerpot sits on Rook's open umbrella, Rook crouches underneath, eyes huge."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Gus, our bus driver, got a trombone. Then he got locked in the garage all weekend.",
+   "emotion": "story",
+   "place": "bus garage",
+   "see": "Gus in his cap alone in a dark bus garage, trombone in his hand, gate shut."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Guess how they found him.",
+   "emotion": "laugh",
+   "place": "bus garage",
+   "see": "Gus blows the trombone with all his might, light falls through the opening gate."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The boxes are never wrong. But this year, they got weird.",
+   "emotion": "creepy",
+   "place": "tube town",
+   "see": "Several boxes rush through the tubes at once."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The twins got an oar. One each. Pip got floaties. Mrs. Plum's grandson got a rubber boat.",
+   "emotion": "story",
+   "place": "tube town",
+   "see": "In the dry square: twins with one oar each, Pip with orange floaties, a boy sitting in a rubber boat on the cobblestones."
+  },
+  {
+   "speaker": "Milo",
+   "text": "We don't have a lake. We don't even have a pool.",
+   "emotion": "mysterious",
+   "place": "tube town",
+   "see": "Wide: the kids with their swimming things in the dusty square, the dam behind them."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then it was my birthday. My box had the same crooked handwriting as all the others.",
+   "emotion": "excited",
+   "place": "birthday kitchen",
+   "see": "Kitchen with a cake, a tube opening in the wall, the box drops out, label MILO in crooked letters."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Inside was a key. No note. Just an old brass key.",
+   "emotion": "story",
+   "place": "birthday kitchen",
+   "see": "Milo lifts a brass key out of the box."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I tried every door in town. My locker. The movies. Rook's fridge.",
+   "emotion": "laugh",
+   "place": "tube town",
+   "see": "Milo with the key at a door, Rook next to him shakes his head."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Juno came with me the whole time. She turns thirteen tomorrow.",
+   "emotion": "story",
+   "place": "tube town",
+   "see": "Milo and Juno sit on a curb, she counts one finger."
+  },
+  {
+   "speaker": "Juno",
+   "text": "Milo. What about the door that never opens?",
+   "emotion": "whisper",
+   "place": "tube town",
+   "see": "Close on Juno, looking up at the hill."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So that night, we climbed the hill, past the old dam. It was dripping. It always drips.",
+   "emotion": "nervous",
+   "place": "post office door",
+   "see": "Night. Milo and Juno walk with a flashlight in front of the huge dam wall, a wet line runs down it."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The key fit.",
+   "emotion": "whisper",
+   "place": "post office door",
+   "see": "The key turns in the brass lock, golden light comes out of the crack."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Juno held the flashlight. I went in. And the door clicked shut behind me.",
+   "emotion": "nervous",
+   "place": "endless shelves",
+   "see": "Milo inside, the door behind him closed."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Shelves. Higher than any ceiling. Thousands of boxes, and every label had a name.",
+   "emotion": "mysterious",
+   "place": "endless shelves",
+   "see": "Milo tiny between gigantic shelves full of boxes."
+  },
+  {
+   "speaker": "Milo",
+   "text": "At the very end was a window. I looked for my town.",
+   "emotion": "nervous",
+   "place": "lake window",
+   "see": "Milo walks up to a big round window at the end of the aisle."
+  },
+  {
+   "speaker": "Milo",
+   "text": "There was only a lake. And the tip of our clock tower.",
+   "emotion": "shocked",
+   "place": "lake window",
+   "see": "Through the window: a wide silent lake in the moonlight, the clock tower's tip sticks out of the water, the dam behind it is broken."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then I heard tape. Behind me, an old man was packing a box.",
+   "emotion": "creepy",
+   "place": "packing desk",
+   "see": "Under one lamp an old man at a desk, seen from behind, pulls tape over a box."
+  },
+  {
+   "speaker": "Milo",
+   "text": "He said, the dam breaks tomorrow night. I'm getting everybody out. One box at a time.",
+   "emotion": "story",
+   "place": "packing desk",
+   "see": "Milo a few steps behind the old man, who does not turn around."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The oars. The floaties. The boat. It all worked. Everybody made it.",
+   "emotion": "excited",
+   "place": "packing desk",
+   "see": "A wall of photos: the twins, Pip, the boy in the boat, each with a green check mark."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Everybody… except one.",
+   "emotion": "whisper",
+   "place": "packing desk",
+   "see": "One photo without a check mark: Juno."
+  },
+  {
+   "speaker": "Milo",
+   "text": "He'd sent her everything. A life vest. A ladder. A whistle. All crossed out.",
+   "emotion": "sad",
+   "place": "packing desk",
+   "see": "A shelf with a life vest, a ladder, a whistle, each with a red X."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I asked, how do you know all this? He said, I don't know, kid. I REMEMBER.",
+   "emotion": "creepy",
+   "place": "packing desk",
+   "see": "The old man's hand writes a label in crooked letters, Milo watches."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then I saw his hoodie. It was my hoodie. Just sixty years older.",
+   "emotion": "whisper",
+   "place": "packing desk",
+   "see": "The old man's faded, patched hoodie next to Milo's new one."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The crooked handwriting was mine. The old man was ME.",
+   "emotion": "shocked",
+   "place": "packing desk",
+   "see": "The old man turns around: Milo's face, wrinkles, grey beard."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The next box was already on the floor. The label said, Juno. Tomorrow.",
+   "emotion": "sad",
+   "place": "packing desk",
+   "see": "A big empty box on the floor, label JUNO in crooked letters."
+  },
+  {
+   "speaker": "Milo",
+   "text": "There's only one thing I never tried, he said.",
+   "emotion": "mysterious",
+   "place": "packing desk",
+   "see": "Old Milo looks from the box to Milo."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And he held the box open. It was exactly my size.",
+   "emotion": "whisper",
+   "place": "packing desk",
+   "see": "Old Milo holds the flaps open, Milo stands before the box, it is as big as he is."
+  }
+ ],
+ "needs": {
+  "places": [
+   {
+    "name": "tube town",
+    "look": "Sunny, dusty, dry little town square with clock tower; brass and glass tubes run over all roofs up to a post office on a hill, a tall concrete dam behind it"
+   },
+   {
+    "name": "birthday kitchen",
+    "look": "Bright kitchen with a birthday cake, balloons, a brass tube opening in the wall with a small flap"
+   },
+   {
+    "name": "bus garage",
+    "look": "Dark garage with a yellow bus, tools on the wall, a big roll gate"
+   },
+   {
+    "name": "post office door",
+    "look": "Old brick post office at night, one heavy door with a brass lock, the wall of the dam behind it with a wet line"
+   },
+   {
+    "name": "endless shelves",
+    "look": "Endless aisle between shelves as high as towers, thousands of brown boxes with labels, one lamp far away"
+   },
+   {
+    "name": "packing desk",
+    "look": "Old wooden packing desk with lamp, tape, tube opening, shelf with crossed-out things, wall of photos with check marks"
+   },
+   {
+    "name": "lake window",
+    "look": "Big round window, behind it a moonlit lake with the clock tower's tip and the broken dam"
+   }
+  ],
+  "people": [
+   {
+    "name": "Old Milo",
+    "look": "Around 73, Milo's face with wrinkles, grey hair and beard, the same hoodie as Milo but faded and patched",
+    "role": "Packs the boxes",
+    "detail": "Crooked handwriting"
+   },
+   {
+    "name": "Juno",
+    "look": "Milo's best friend, almost 13, dark hair in a bun, purple hoodie, sharp eyes",
+    "role": "The only one the boxes never saved",
+    "detail": "Birthday is tomorrow"
+   },
+   {
+    "name": "Rook",
+    "look": "Lanky sarcastic boy, about 14, dark hoodie, messy hair, always unimpressed",
+    "role": "First proof that the boxes work",
+    "detail": "Keeps the umbrella from then on"
+   },
+   {
+    "name": "Gus",
+    "look": "Chubby bus driver around 50, mustache, blue uniform and cap, golden trombone",
+    "role": "Second proof",
+    "detail": "Trombone"
+   },
+   {
+    "name": "Pip and the twins",
+    "look": "Pip about 7 with pigtails and orange floaties; twins with red hair and striped shirts, one oar each",
+    "role": "The clue",
+    "detail": "Swimming things in a dry town"
+   }
+  ],
+  "things": [
+   {
+    "name": "box",
+    "look": "Brown cardboard box with tape and a white label with a name in crooked letters",
+    "does": "Saves lives; the last one is as big as Milo"
+   },
+   {
+    "name": "tubes",
+    "look": "Glass tubes with brass rings on posts over the roofs, a box races through",
+    "does": "Deliver boxes, make the rule visible"
+   },
+   {
+    "name": "brass key",
+    "look": "Old shiny brass key with a round head, as long as a hand",
+    "does": "Opens the post office"
+   },
+   {
+    "name": "umbrella with flowerpot",
+    "look": "Open yellow umbrella with a big clay flowerpot and a plant sitting on top",
+    "does": "Proof and joke"
+   },
+   {
+    "name": "swimming things",
+    "look": "Two wooden oars, orange floaties and a red rubber boat in a dry square",
+    "does": "Clue for the flood"
+   },
+   {
+    "name": "photos with check marks",
+    "look": "Photos of townspeople pinned on a wall, green check marks, one photo without",
+    "does": "Shows who made it"
+   }
+  ]
+ }
+}

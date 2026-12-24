@@ -1,0 +1,7583 @@
+{
+ "id": "ep28",
+ "title": "In this town, we pull the sun up on a rope ☀️",
+ "thumbnail_text": "DON'T HOLD THE SUN",
+ "description": "Every morning we pull the sun up on a rope. I refused to let it go. Then the rope started tapping.\n\nNew Brickhollow story every day. Would YOU have let go at six?",
+ "tags": [
+  "brickhollow",
+  "in this town",
+  "story",
+  "animation",
+  "plot twist",
+  "scary story",
+  "creepy",
+  "roblox story",
+  "shorts"
+ ],
+ "set": "sun_edge",
+ "time": "sunset",
+ "music": "eerie",
+ "tail": 1.8,
+ "custom_characters": {
+  "Pip": {
+   "skin": [
+    0.84,
+    0.52,
+    0.35
+   ],
+   "hair": [
+    0.24,
+    0.1,
+    0.035
+   ],
+   "hair_style": "braids",
+   "eyes": [
+    0.1,
+    0.3,
+    0.12
+   ],
+   "lashes": true,
+   "top": "sweater",
+   "shirt": [
+    0.16,
+    0.14,
+    0.42
+   ],
+   "color2": [
+    0.95,
+    0.8,
+    0.25
+   ],
+   "bottom": "pants",
+   "pants": [
+    0.16,
+    0.14,
+    0.42
+   ],
+   "shoes": "sneaker",
+   "shoe_color": [
+    0.85,
+    0.35,
+    0.5
+   ],
+   "acc": [
+    "freckles"
+   ],
+   "height": 0.78
+  },
+  "PipNap": {
+   "skin": [
+    0.84,
+    0.52,
+    0.35
+   ],
+   "hair": [
+    0.24,
+    0.1,
+    0.035
+   ],
+   "hair_style": "braids",
+   "eyes": [
+    0.1,
+    0.3,
+    0.12
+   ],
+   "lashes": true,
+   "top": "sweater",
+   "shirt": [
+    0.16,
+    0.14,
+    0.42
+   ],
+   "color2": [
+    0.95,
+    0.8,
+    0.25
+   ],
+   "bottom": "pants",
+   "pants": [
+    0.16,
+    0.14,
+    0.42
+   ],
+   "shoes": "sneaker",
+   "shoe_color": [
+    0.85,
+    0.35,
+    0.5
+   ],
+   "acc": [
+    "freckles"
+   ],
+   "height": 0.78
+  },
+  "Dad": {
+   "skin": [
+    0.84,
+    0.55,
+    0.38
+   ],
+   "hair": [
+    0.19,
+    0.075,
+    0.028
+   ],
+   "hair_style": "sidepart",
+   "eyes": [
+    0.1,
+    0.3,
+    0.12
+   ],
+   "stubble": true,
+   "top": "coat",
+   "shirt": [
+    0.2,
+    0.25,
+    0.3
+   ],
+   "jacket": [
+    0.95,
+    0.62,
+    0.02
+   ],
+   "collar": [
+    0.95,
+    0.62,
+    0.02
+   ],
+   "bottom": "jeans",
+   "pants": [
+    0.05,
+    0.09,
+    0.2
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.55,
+    0.3,
+    0.02
+   ],
+   "acc": [
+    "belt_bell",
+    "mustache"
+   ],
+   "beard": [
+    0.19,
+    0.075,
+    0.028
+   ],
+   "height": 1.08,
+   "width": 1.05
+  },
+  "DadIce": {
+   "skin": [
+    0.84,
+    0.55,
+    0.38
+   ],
+   "hair": [
+    0.19,
+    0.075,
+    0.028
+   ],
+   "hair_style": "sidepart",
+   "eyes": [
+    0.1,
+    0.3,
+    0.12
+   ],
+   "stubble": true,
+   "top": "coat",
+   "shirt": [
+    0.2,
+    0.25,
+    0.3
+   ],
+   "jacket": [
+    0.95,
+    0.62,
+    0.02
+   ],
+   "collar": [
+    0.95,
+    0.62,
+    0.02
+   ],
+   "bottom": "jeans",
+   "pants": [
+    0.05,
+    0.09,
+    0.2
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.55,
+    0.3,
+    0.02
+   ],
+   "acc": [
+    "belt_bell",
+    "mustache",
+    "frost"
+   ],
+   "beard": [
+    0.19,
+    0.075,
+    0.028
+   ],
+   "height": 1.08,
+   "width": 1.05
+  },
+  "MiloMedal": {
+   "skin": [
+    0.84,
+    0.52,
+    0.35
+   ],
+   "hair": [
+    0.19,
+    0.075,
+    0.028
+   ],
+   "hair_style": "swoop",
+   "eyes": [
+    0.1,
+    0.3,
+    0.12
+   ],
+   "top": "hoodie",
+   "shirt": [
+    0.95,
+    0.27,
+    0.03
+   ],
+   "bottom": "jeans",
+   "pants": [
+    0.05,
+    0.11,
+    0.3
+   ],
+   "shoes": "sneaker",
+   "shoe_color": [
+    0.68,
+    0.04,
+    0.05
+   ],
+   "shoe_accent": [
+    0.85,
+    0.85,
+    0.83
+   ],
+   "bag": [
+    0.05,
+    0.19,
+    0.6
+   ],
+   "phones": [
+    0.02,
+    0.33,
+    0.85
+   ],
+   "acc": [
+    "bandaid",
+    "medal"
+   ],
+   "height": 0.97
+  },
+  "Sunny": {
+   "skin": [
+    0.88,
+    0.16,
+    0.1
+   ],
+   "hair": [
+    0.6,
+    0.45,
+    0.2
+   ],
+   "hair_style": "crop",
+   "eyes": [
+    0.1,
+    0.3,
+    0.5
+   ],
+   "top": "tee",
+   "shirt": [
+    0.9,
+    0.85,
+    0.7
+   ],
+   "bottom": "shorts",
+   "pants": [
+    0.1,
+    0.5,
+    0.55
+   ],
+   "shoes": "sneaker",
+   "shoe_color": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "acc": [
+    "round_glasses"
+   ],
+   "height": 1.02,
+   "width": 1.1
+  },
+  "Ilse": {
+   "skin": [
+    0.84,
+    0.55,
+    0.4
+   ],
+   "hair": [
+    0.6,
+    0.6,
+    0.62
+   ],
+   "hair_style": "bun",
+   "eyes": [
+    0.15,
+    0.3,
+    0.45
+   ],
+   "top": "sweater",
+   "shirt": [
+    0.2,
+    0.3,
+    0.45
+   ],
+   "blanket": [
+    0.35,
+    0.1,
+    0.12
+   ],
+   "bottom": "pants",
+   "pants": [
+    0.08,
+    0.09,
+    0.14
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.1,
+    0.06,
+    0.04
+   ],
+   "acc": [
+    "blanket",
+    "scarf",
+    "frost"
+   ],
+   "scarf": [
+    0.55,
+    0.12,
+    0.1
+   ],
+   "height": 1.0,
+   "old": true,
+   "lashes": true
+  },
+  "Oskar": {
+   "skin": [
+    0.5,
+    0.28,
+    0.16
+   ],
+   "hair": [
+    0.03,
+    0.02,
+    0.015
+   ],
+   "hair_style": "crop",
+   "eyes": [
+    0.15,
+    0.3,
+    0.45
+   ],
+   "top": "sweater",
+   "shirt": [
+    0.3,
+    0.25,
+    0.12
+   ],
+   "blanket": [
+    0.1,
+    0.22,
+    0.34
+   ],
+   "bottom": "pants",
+   "pants": [
+    0.08,
+    0.09,
+    0.14
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.1,
+    0.06,
+    0.04
+   ],
+   "acc": [
+    "blanket",
+    "scarf",
+    "frost",
+    "beanie"
+   ],
+   "scarf": [
+    0.55,
+    0.12,
+    0.1
+   ],
+   "height": 1.08,
+   "hat": [
+    0.5,
+    0.12,
+    0.08
+   ]
+  },
+  "Wen": {
+   "skin": [
+    0.88,
+    0.62,
+    0.48
+   ],
+   "hair": [
+    0.03,
+    0.02,
+    0.02
+   ],
+   "hair_style": "long",
+   "eyes": [
+    0.15,
+    0.3,
+    0.45
+   ],
+   "top": "sweater",
+   "shirt": [
+    0.4,
+    0.12,
+    0.25
+   ],
+   "blanket": [
+    0.42,
+    0.32,
+    0.12
+   ],
+   "bottom": "pants",
+   "pants": [
+    0.08,
+    0.09,
+    0.14
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.1,
+    0.06,
+    0.04
+   ],
+   "acc": [
+    "blanket",
+    "scarf",
+    "frost"
+   ],
+   "scarf": [
+    0.55,
+    0.12,
+    0.1
+   ],
+   "height": 1.0,
+   "lashes": true
+  },
+  "Nora": {
+   "skin": [
+    0.3,
+    0.16,
+    0.09
+   ],
+   "hair": [
+    0.02,
+    0.015,
+    0.012
+   ],
+   "hair_style": "afro",
+   "eyes": [
+    0.15,
+    0.3,
+    0.45
+   ],
+   "top": "sweater",
+   "shirt": [
+    0.12,
+    0.35,
+    0.3
+   ],
+   "blanket": [
+    0.3,
+    0.14,
+    0.36
+   ],
+   "bottom": "pants",
+   "pants": [
+    0.08,
+    0.09,
+    0.14
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.1,
+    0.06,
+    0.04
+   ],
+   "acc": [
+    "blanket",
+    "scarf",
+    "frost"
+   ],
+   "scarf": [
+    0.55,
+    0.12,
+    0.1
+   ],
+   "height": 1.0
+  },
+  "Tibo": {
+   "skin": [
+    0.72,
+    0.46,
+    0.32
+   ],
+   "hair": [
+    0.35,
+    0.14,
+    0.04
+   ],
+   "hair_style": "sidepart",
+   "eyes": [
+    0.15,
+    0.3,
+    0.45
+   ],
+   "top": "sweater",
+   "shirt": [
+    0.12,
+    0.14,
+    0.35
+   ],
+   "blanket": [
+    0.16,
+    0.3,
+    0.18
+   ],
+   "bottom": "pants",
+   "pants": [
+    0.08,
+    0.09,
+    0.14
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.1,
+    0.06,
+    0.04
+   ],
+   "acc": [
+    "blanket",
+    "scarf",
+    "frost",
+    "beanie"
+   ],
+   "scarf": [
+    0.55,
+    0.12,
+    0.1
+   ],
+   "height": 1.0,
+   "hat": [
+    0.1,
+    0.25,
+    0.45
+   ]
+  },
+  "FrostKid": {
+   "skin": [
+    0.88,
+    0.62,
+    0.48
+   ],
+   "hair": [
+    0.42,
+    0.2,
+    0.06
+   ],
+   "hair_style": "crop",
+   "eyes": [
+    0.15,
+    0.3,
+    0.45
+   ],
+   "top": "sweater",
+   "shirt": [
+    0.5,
+    0.2,
+    0.1
+   ],
+   "blanket": [
+    0.55,
+    0.3,
+    0.1
+   ],
+   "bottom": "pants",
+   "pants": [
+    0.08,
+    0.09,
+    0.14
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.1,
+    0.06,
+    0.04
+   ],
+   "acc": [
+    "blanket",
+    "scarf",
+    "frost"
+   ],
+   "scarf": [
+    0.55,
+    0.12,
+    0.1
+   ],
+   "height": 0.74
+  },
+  "FrostGirl": {
+   "skin": [
+    0.5,
+    0.28,
+    0.16
+   ],
+   "hair": [
+    0.03,
+    0.02,
+    0.015
+   ],
+   "hair_style": "braids",
+   "eyes": [
+    0.15,
+    0.3,
+    0.45
+   ],
+   "top": "sweater",
+   "shirt": [
+    0.2,
+    0.3,
+    0.5
+   ],
+   "blanket": [
+    0.45,
+    0.12,
+    0.25
+   ],
+   "bottom": "pants",
+   "pants": [
+    0.08,
+    0.09,
+    0.14
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.1,
+    0.06,
+    0.04
+   ],
+   "acc": [
+    "blanket",
+    "scarf",
+    "frost"
+   ],
+   "scarf": [
+    0.55,
+    0.12,
+    0.1
+   ],
+   "height": 0.8,
+   "lashes": true
+  }
+ },
+ "custom_sets": {
+  "sun_edge": {
+   "kind": "outdoor",
+   "time": "sunset",
+   "ground": false,
+   "backdrop": false,
+   "crowd": 0,
+   "dressing": false,
+   "moon": false,
+   "stars": false,
+   "pieces": [
+    {
+     "type": "earth_slab",
+     "at": [
+      0.0,
+      62.0,
+      0.0
+     ]
+    },
+    {
+     "type": "sun_tower",
+     "at": [
+      0.0,
+      4.0,
+      0.0
+     ]
+    },
+    {
+     "type": "star_field",
+     "at": [
+      0.0,
+      20.0,
+      0.0
+     ],
+     "r": 300,
+     "count": 220
+    },
+    {
+     "type": "under_town",
+     "at": [
+      0.0,
+      40.0,
+      -30.0
+     ],
+     "show": [
+      23,
+      32
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -18.0,
+      -22.0,
+      -58.0
+     ],
+     "power": 9000,
+     "color": [
+      0.55,
+      0.75,
+      1
+     ],
+     "show": [
+      23,
+      23
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      20.0,
+      -14.0,
+      -62.0
+     ],
+     "power": 9000,
+     "color": [
+      0.55,
+      0.75,
+      1
+     ],
+     "show": [
+      23,
+      23
+     ]
+    },
+    {
+     "type": "capstan",
+     "at": [
+      0.0,
+      4.0,
+      0.0
+     ],
+     "spin": {
+      "axis": "z",
+      "dps": 26
+     },
+     "show": [
+      1,
+      1
+     ]
+    },
+    {
+     "type": "capstan",
+     "at": [
+      0.0,
+      4.0,
+      0.0
+     ],
+     "show": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "capstan",
+     "at": [
+      0.0,
+      4.0,
+      0.0
+     ],
+     "rot": 8,
+     "show": [
+      2,
+      3
+     ]
+    },
+    {
+     "type": "capstan",
+     "at": [
+      0.0,
+      4.0,
+      0.0
+     ],
+     "spin": {
+      "axis": "z",
+      "dps": -330
+     },
+     "show": [
+      4,
+      4
+     ]
+    },
+    {
+     "type": "capstan",
+     "at": [
+      0.0,
+      4.0,
+      0.0
+     ],
+     "rot": 8,
+     "show": [
+      5,
+      31
+     ]
+    },
+    {
+     "type": "capstan",
+     "at": [
+      0.0,
+      4.0,
+      0.0
+     ],
+     "spin": {
+      "axis": "z",
+      "dps": 26
+     },
+     "show": [
+      32,
+      32
+     ]
+    },
+    {
+     "type": "sun_rope",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pts": [
+      [
+       0,
+       2.7,
+       2
+      ],
+      [
+       0,
+       4,
+       20.6
+      ]
+     ],
+     "r": 0.26
+    },
+    {
+     "type": "sun_rope",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pts": [
+      [
+       0,
+       4,
+       21.7
+      ],
+      [
+       0,
+       -29.4,
+       34.8
+      ],
+      [
+       0,
+       -30,
+       33.6
+      ],
+      [
+       0,
+       -30,
+       -64
+      ],
+      [
+       0,
+       -29.4,
+       -65
+      ]
+     ],
+     "r": 0.34
+    },
+    {
+     "type": "rope_knots",
+     "at": [
+      0.0,
+      -30.0,
+      -60.0
+     ],
+     "h": 95,
+     "drift": {
+      "axis": "z",
+      "v": -34,
+      "lo": -90,
+      "span": 40
+     },
+     "show": [
+      4,
+      4
+     ]
+    },
+    {
+     "type": "sun_ball",
+     "at": [
+      0.0,
+      -30.0,
+      -14.0
+     ],
+     "power": 20000,
+     "keys": [
+      {
+       "line": 0,
+       "t": 0.12,
+       "at": [
+        0,
+        -30,
+        22
+       ],
+       "dur": 2.6
+      },
+      {
+       "line": 2,
+       "t": 0.5,
+       "at": [
+        0,
+        -30,
+        -62
+       ],
+       "dur": 1.7
+      },
+      {
+       "line": 10,
+       "at": [
+        0,
+        -30,
+        20
+       ]
+      }
+     ]
+    },
+    {
+     "type": "pier",
+     "at": [
+      0.0,
+      -24.4,
+      0.0
+     ],
+     "length": 9,
+     "w": 4.4,
+     "h": 0.16
+    },
+    {
+     "type": "clock",
+     "at": [
+      0.0,
+      -2.7,
+      16.2
+     ],
+     "r": 2.3,
+     "hour": 5.98,
+     "strength": 0.5
+    },
+    {
+     "type": "text_board",
+     "at": [
+      12.6,
+      -9.6,
+      4.6
+     ],
+     "text": "LET GO\nAT SIX",
+     "w": 5.0,
+     "h": 3.2,
+     "size": 1.05
+    },
+    {
+     "type": "box",
+     "at": [
+      10.7,
+      -9.3,
+      2.2
+     ],
+     "size": [
+      0.35,
+      0.35,
+      4.4
+     ],
+     "color": [
+      0.3,
+      0.18,
+      0.09
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      14.5,
+      -9.3,
+      2.2
+     ],
+     "size": [
+      0.35,
+      0.35,
+      4.4
+     ],
+     "color": [
+      0.3,
+      0.18,
+      0.09
+     ]
+    },
+    {
+     "type": "iron_bar",
+     "at": [
+      1.3,
+      -1.9,
+      2.8
+     ],
+     "rot": 90,
+     "show": [
+      10,
+      31
+     ]
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -46.774,
+      23.893,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 0,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -32.805,
+      24.034,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 3,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -20.735,
+      24.892,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 6,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      19.835,
+      24.14,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 9,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      32.783,
+      26.027,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 0,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      45.262,
+      24.063,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 3,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -54.944,
+      46.22,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 5,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -41.81,
+      48.454,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 8,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -28.371,
+      48.467,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 11,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -15.741,
+      48.212,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 2,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      15.013,
+      47.572,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 5,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      28.324,
+      46.312,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 8,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      40.465,
+      47.538,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 11,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      53.263,
+      45.54,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 2,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -49.458,
+      70.399,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 10,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -36.48,
+      70.061,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 1,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -21.18,
+      69.337,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 4,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -8.752,
+      69.752,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 7,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      7.335,
+      69.604,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 10,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      21.065,
+      70.791,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 1,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      36.613,
+      69.621,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 4,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      49.755,
+      69.273,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 7,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -37.092,
+      95.133,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 3,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -23.675,
+      93.025,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 6,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -10.655,
+      94.802,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 9,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      9.38,
+      94.566,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 0,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      23.842,
+      92.593,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 3,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      37.395,
+      95.24,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 6,
+     "lit": false
+    },
+    {
+     "type": "tree",
+     "at": [
+      -26.0,
+      16.0,
+      0.0
+     ],
+     "scale": 1.0
+    },
+    {
+     "type": "tree",
+     "at": [
+      27.0,
+      15.0,
+      0.0
+     ],
+     "scale": 1.0
+    },
+    {
+     "type": "tree",
+     "at": [
+      -52.0,
+      14.0,
+      0.0
+     ],
+     "scale": 1.0
+    },
+    {
+     "type": "tree",
+     "at": [
+      52.0,
+      17.0,
+      0.0
+     ],
+     "scale": 1.0
+    },
+    {
+     "type": "tree",
+     "at": [
+      -14.0,
+      36.0,
+      0.0
+     ],
+     "scale": 1.0
+    },
+    {
+     "type": "tree",
+     "at": [
+      12.0,
+      60.0,
+      0.0
+     ],
+     "scale": 1.0
+    },
+    {
+     "type": "tree",
+     "at": [
+      0.0,
+      58.0,
+      0.0
+     ],
+     "scale": 1.0
+    },
+    {
+     "type": "clock_tower",
+     "at": [
+      0.0,
+      112.0,
+      0.0
+     ],
+     "hour": 6
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      -12.0,
+      14.0,
+      0.0
+     ],
+     "lit": false
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      12.0,
+      14.0,
+      0.0
+     ],
+     "lit": false
+    },
+    {
+     "type": "bench",
+     "at": [
+      -15.0,
+      8.0,
+      0.0
+     ],
+     "rot": 20
+    },
+    {
+     "type": "bench",
+     "at": [
+      16.0,
+      6.0,
+      0.0
+     ],
+     "rot": -25
+    },
+    {
+     "type": "barrel",
+     "at": [
+      9.4,
+      1.6,
+      0.0
+     ]
+    },
+    {
+     "type": "barrel",
+     "at": [
+      11.4,
+      2.4,
+      0.0
+     ]
+    },
+    {
+     "type": "crate",
+     "at": [
+      -10.5,
+      -1.0,
+      0.0
+     ],
+     "size": 1.9
+    },
+    {
+     "type": "crate",
+     "at": [
+      -10.2,
+      1.6,
+      0.0
+     ],
+     "size": 1.5
+    },
+    {
+     "type": "tin_bucket",
+     "at": [
+      8.6,
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "type": "fence",
+     "at": [
+      -18.0,
+      -12.0,
+      0.0
+     ],
+     "length": 16,
+     "rot": -10
+    },
+    {
+     "type": "fence",
+     "at": [
+      25.0,
+      -10.0,
+      0.0
+     ],
+     "length": 14,
+     "rot": 14
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      -8.0,
+      -15.0,
+      0.0
+     ],
+     "w": 5,
+     "d": 2,
+     "count": 50,
+     "h": 0.7
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      9.0,
+      -15.5,
+      0.0
+     ],
+     "w": 5,
+     "d": 2,
+     "count": 50,
+     "h": 0.7
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      -20.0,
+      -8.0,
+      0.0
+     ],
+     "w": 5,
+     "d": 2,
+     "count": 50,
+     "h": 0.7
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      21.0,
+      -7.0,
+      0.0
+     ],
+     "w": 5,
+     "d": 2,
+     "count": 50,
+     "h": 0.7
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      -30.0,
+      -2.0,
+      0.0
+     ],
+     "w": 5,
+     "d": 2,
+     "count": 50,
+     "h": 0.7
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      31.0,
+      -3.0,
+      0.0
+     ],
+     "w": 5,
+     "d": 2,
+     "count": 50,
+     "h": 0.7
+    },
+    {
+     "type": "flower",
+     "at": [
+      -8.526,
+      -12.627,
+      0.0
+     ],
+     "h": 1.2
+    },
+    {
+     "type": "flower",
+     "at": [
+      12.558,
+      -14.007,
+      0.0
+     ],
+     "h": 1.2
+    },
+    {
+     "type": "flower",
+     "at": [
+      10.897,
+      -13.395,
+      0.0
+     ],
+     "h": 1.2
+    },
+    {
+     "type": "flower",
+     "at": [
+      -12.307,
+      -11.672,
+      0.0
+     ],
+     "h": 1.2
+    },
+    {
+     "type": "flower",
+     "at": [
+      -9.871,
+      -14.843,
+      0.0
+     ],
+     "h": 1.2
+    },
+    {
+     "type": "flower",
+     "at": [
+      22.257,
+      -15.924,
+      0.0
+     ],
+     "h": 1.2
+    },
+    {
+     "type": "person",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "who": "Milo",
+     "rot": 0,
+     "action": "push+walk",
+     "face": "smile",
+     "orbit": {
+      "c": [
+       0,
+       4
+      ],
+      "r": 4.35,
+      "dps": 26,
+      "a0": -17
+     },
+     "show": [
+      1,
+      1
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "who": "Juno",
+     "rot": 0,
+     "action": "push+walk",
+     "face": "smile",
+     "orbit": {
+      "c": [
+       0,
+       4
+      ],
+      "r": 4.35,
+      "dps": 26,
+      "a0": 28
+     },
+     "show": [
+      1,
+      1
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "who": "Rook",
+     "rot": 0,
+     "action": "push+walk",
+     "face": "smile",
+     "orbit": {
+      "c": [
+       0,
+       4
+      ],
+      "r": 4.35,
+      "dps": 26,
+      "a0": 73
+     },
+     "show": [
+      1,
+      1
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "who": 3,
+     "rot": 0,
+     "action": "push+walk",
+     "face": "smile",
+     "orbit": {
+      "c": [
+       0,
+       4
+      ],
+      "r": 4.35,
+      "dps": 26,
+      "a0": 118
+     },
+     "show": [
+      1,
+      1
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "who": 8,
+     "rot": 0,
+     "action": "push+walk",
+     "face": "smile",
+     "orbit": {
+      "c": [
+       0,
+       4
+      ],
+      "r": 4.35,
+      "dps": 26,
+      "a0": 163
+     },
+     "show": [
+      1,
+      1
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "who": 12,
+     "rot": 0,
+     "action": "push+walk",
+     "face": "smile",
+     "orbit": {
+      "c": [
+       0,
+       4
+      ],
+      "r": 4.35,
+      "dps": 26,
+      "a0": 208
+     },
+     "show": [
+      1,
+      1
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "who": "Juno",
+     "rot": 0,
+     "action": "push+walk",
+     "face": "nervous",
+     "orbit": {
+      "c": [
+       0,
+       4
+      ],
+      "r": 4.35,
+      "dps": 26,
+      "a0": -17
+     },
+     "show": [
+      32,
+      32
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "who": "Rook",
+     "rot": 0,
+     "action": "push+walk",
+     "face": "nervous",
+     "orbit": {
+      "c": [
+       0,
+       4
+      ],
+      "r": 4.35,
+      "dps": 26,
+      "a0": 28
+     },
+     "show": [
+      32,
+      32
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "who": "Bix",
+     "rot": 0,
+     "action": "push+walk",
+     "face": "nervous",
+     "orbit": {
+      "c": [
+       0,
+       4
+      ],
+      "r": 4.35,
+      "dps": 26,
+      "a0": 73
+     },
+     "show": [
+      32,
+      32
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "who": 3,
+     "rot": 0,
+     "action": "push+walk",
+     "face": "nervous",
+     "orbit": {
+      "c": [
+       0,
+       4
+      ],
+      "r": 4.35,
+      "dps": 26,
+      "a0": 118
+     },
+     "show": [
+      32,
+      32
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "who": 8,
+     "rot": 0,
+     "action": "push+walk",
+     "face": "nervous",
+     "orbit": {
+      "c": [
+       0,
+       4
+      ],
+      "r": 4.35,
+      "dps": 26,
+      "a0": 163
+     },
+     "show": [
+      32,
+      32
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "who": 12,
+     "rot": 0,
+     "action": "push+walk",
+     "face": "nervous",
+     "orbit": {
+      "c": [
+       0,
+       4
+      ],
+      "r": 4.35,
+      "dps": 26,
+      "a0": 208
+     },
+     "show": [
+      32,
+      32
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "who": 15,
+     "rot": 0,
+     "action": "push+walk",
+     "face": "nervous",
+     "orbit": {
+      "c": [
+       0,
+       4
+      ],
+      "r": 4.35,
+      "dps": 26,
+      "a0": 253
+     },
+     "show": [
+      32,
+      32
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -7.0,
+      -15.5,
+      0.0
+     ],
+     "who": 5,
+     "rot": 0,
+     "action": "hold_up",
+     "face": "smile",
+     "show": [
+      12,
+      12
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      7.0,
+      -15.0,
+      0.0
+     ],
+     "who": 1,
+     "rot": 0,
+     "action": "clap",
+     "face": "smile",
+     "show": [
+      12,
+      12
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -10.5,
+      -13.0,
+      0.0
+     ],
+     "who": 14,
+     "rot": 0,
+     "action": "dance",
+     "face": "smile",
+     "show": [
+      12,
+      12
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      10.5,
+      -13.5,
+      0.0
+     ],
+     "who": 6,
+     "rot": 0,
+     "action": "hold_up",
+     "face": "smile",
+     "show": [
+      12,
+      12
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -4.0,
+      -12.0,
+      0.0
+     ],
+     "who": 9,
+     "rot": 0,
+     "action": "laugh",
+     "face": "smile",
+     "show": [
+      12,
+      12
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      3.6,
+      -12.0,
+      0.0
+     ],
+     "who": 2,
+     "rot": 0,
+     "action": "clap",
+     "face": "smile",
+     "show": [
+      12,
+      12
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -5.5,
+      -13.5,
+      0.0
+     ],
+     "who": 5,
+     "rot": 180,
+     "action": "idle",
+     "face": "neutral",
+     "show": [
+      2,
+      2
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      6.0,
+      -13.0,
+      0.0
+     ],
+     "who": 1,
+     "rot": 180,
+     "action": "idle",
+     "face": "neutral",
+     "show": [
+      2,
+      2
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -8.2,
+      -12.6,
+      0.0
+     ],
+     "who": 14,
+     "rot": 180,
+     "action": "idle",
+     "face": "neutral",
+     "show": [
+      2,
+      2
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      9.2,
+      -12.0,
+      0.0
+     ],
+     "who": 6,
+     "rot": 180,
+     "action": "idle",
+     "face": "neutral",
+     "show": [
+      2,
+      2
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -22.0,
+      18.0,
+      0.0
+     ],
+     "who": 4,
+     "rot": 70,
+     "action": "talk",
+     "face": "neutral",
+     "talk": true
+    },
+    {
+     "type": "person",
+     "at": [
+      -19.5,
+      18.4,
+      0.0
+     ],
+     "who": 7,
+     "rot": -70,
+     "action": "laugh",
+     "face": "neutral",
+     "talk": false
+    },
+    {
+     "type": "person",
+     "at": [
+      17.0,
+      20.0,
+      0.0
+     ],
+     "who": 10,
+     "rot": 20,
+     "action": "idle",
+     "face": "neutral",
+     "talk": false,
+     "holds": "cup"
+    },
+    {
+     "type": "person",
+     "at": [
+      30.0,
+      17.0,
+      0.0
+     ],
+     "who": 13,
+     "rot": -60,
+     "action": "wave",
+     "face": "neutral",
+     "talk": false
+    },
+    {
+     "type": "person",
+     "at": [
+      -34.0,
+      19.0,
+      0.0
+     ],
+     "who": 16,
+     "rot": 40,
+     "action": "phone",
+     "face": "neutral",
+     "talk": false,
+     "holds": "phone"
+    },
+    {
+     "type": "person",
+     "at": [
+      5.0,
+      18.5,
+      0.0
+     ],
+     "who": 17,
+     "rot": 10,
+     "action": "eat",
+     "face": "neutral",
+     "talk": false,
+     "holds": "donut"
+    },
+    {
+     "type": "person",
+     "at": [
+      -6.0,
+      19.0,
+      0.0
+     ],
+     "who": 11,
+     "rot": -20,
+     "action": "idle",
+     "face": "neutral",
+     "talk": false
+    }
+   ],
+   "establish": [
+    [
+     0,
+     [
+      105,
+      -225,
+      86
+     ],
+     [
+      0,
+      18,
+      0
+     ],
+     26
+    ],
+    [
+     0.5,
+     [
+      52,
+      -150,
+      44
+     ],
+     [
+      0,
+      2,
+      4
+     ],
+     26
+    ],
+    [
+     1,
+     [
+      12,
+      -82,
+      15
+     ],
+     [
+      0,
+      -14,
+      12
+     ],
+     27
+    ]
+   ]
+  },
+  "lamp_bedroom": {
+   "kind": "room",
+   "size": [
+    19,
+    10,
+    11.5
+   ],
+   "wall": [
+    0.34,
+    0.3,
+    0.5
+   ],
+   "floor": [
+    0.42,
+    0.26,
+    0.15
+   ],
+   "floor_pattern": "planks",
+   "light": "dim",
+   "pieces": [
+    {
+     "type": "bed",
+     "at": [
+      0.0,
+      5.2,
+      0.0
+     ],
+     "color": [
+      0.3,
+      0.12,
+      0.45
+     ]
+    },
+    {
+     "type": "window",
+     "at": [
+      -5.4,
+      9.7,
+      6.2
+     ],
+     "w": 3.4,
+     "h": 3.8,
+     "view": "night"
+    },
+    {
+     "type": "rug",
+     "at": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "size": [
+      10,
+      5
+     ],
+     "color": [
+      0.55,
+      0.2,
+      0.35
+     ]
+    },
+    {
+     "type": "shelf",
+     "at": [
+      6.8,
+      9.0,
+      0.0
+     ],
+     "w": 4,
+     "h": 8
+    },
+    {
+     "type": "nightstand",
+     "at": [
+      4.2,
+      8.2,
+      0.0
+     ],
+     "power": 160
+    },
+    {
+     "type": "frame",
+     "at": [
+      0.0,
+      9.7,
+      8.2
+     ],
+     "w": 2.8,
+     "h": 2.2,
+     "kind": "rocket"
+    },
+    {
+     "type": "frame",
+     "at": [
+      3.2,
+      9.7,
+      8.8
+     ],
+     "w": 1.8,
+     "h": 1.6,
+     "kind": "planet"
+    },
+    {
+     "type": "drawing",
+     "at": [
+      -2.9,
+      9.6,
+      7.2
+     ],
+     "scale": 0.8,
+     "text": "DAD"
+    },
+    {
+     "type": "string_lights",
+     "at": [
+      -8.8,
+      9.4,
+      10.2
+     ],
+     "to": [
+      8.8,
+      9.4,
+      10.2
+     ],
+     "sag": 1.3
+    },
+    {
+     "type": "string_lights",
+     "at": [
+      -8.9,
+      -3.0,
+      10.4
+     ],
+     "to": [
+      -8.9,
+      9.4,
+      10.4
+     ],
+     "sag": 1.2
+    },
+    {
+     "type": "star_light",
+     "at": [
+      -3.8,
+      9.5,
+      9.6
+     ]
+    },
+    {
+     "type": "star_light",
+     "at": [
+      1.6,
+      9.5,
+      10.2
+     ]
+    },
+    {
+     "type": "star_light",
+     "at": [
+      6.2,
+      9.5,
+      10.4
+     ]
+    },
+    {
+     "type": "closet",
+     "at": [
+      -8.2,
+      4.0,
+      0.0
+     ],
+     "rot": 90
+    },
+    {
+     "type": "chair",
+     "at": [
+      6.2,
+      -0.5,
+      0.0
+     ],
+     "rot": -60
+    },
+    {
+     "type": "crate",
+     "at": [
+      -6.6,
+      -1.2,
+      0.0
+     ],
+     "size": 1.5
+    },
+    {
+     "type": "table",
+     "at": [
+      6.9,
+      3.2,
+      0.0
+     ],
+     "size": [
+      2.6,
+      3.4
+     ],
+     "h": 2.5
+    },
+    {
+     "type": "table",
+     "at": [
+      -6.6,
+      1.4,
+      0.0
+     ],
+     "size": [
+      2.4,
+      3.0
+     ],
+     "h": 2.2
+    },
+    {
+     "type": "odd_lamp",
+     "at": [
+      -4.2,
+      7.9,
+      0.0
+     ],
+     "k": 0,
+     "scale": 1.5
+    },
+    {
+     "type": "odd_lamp",
+     "at": [
+      -3.3,
+      2.6,
+      0.0
+     ],
+     "k": 1,
+     "scale": 1.1,
+     "power": 70
+    },
+    {
+     "type": "odd_lamp",
+     "at": [
+      3.3,
+      2.4,
+      0.0
+     ],
+     "k": 2,
+     "scale": 1.2,
+     "power": 70
+    },
+    {
+     "type": "odd_lamp",
+     "at": [
+      6.2,
+      2.4,
+      2.5
+     ],
+     "k": 3,
+     "scale": 1
+    },
+    {
+     "type": "odd_lamp",
+     "at": [
+      7.3,
+      3.9,
+      2.5
+     ],
+     "k": 4,
+     "scale": 1
+    },
+    {
+     "type": "odd_lamp",
+     "at": [
+      6.6,
+      3.4,
+      2.5
+     ],
+     "k": 5,
+     "scale": 0.8
+    },
+    {
+     "type": "odd_lamp",
+     "at": [
+      -6.2,
+      0.8,
+      2.2
+     ],
+     "k": 0,
+     "scale": 1,
+     "power": 70
+    },
+    {
+     "type": "odd_lamp",
+     "at": [
+      -7.0,
+      2.2,
+      2.2
+     ],
+     "k": 1,
+     "scale": 1
+    },
+    {
+     "type": "odd_lamp",
+     "at": [
+      -6.6,
+      -1.2,
+      1.5
+     ],
+     "k": 2,
+     "scale": 1
+    },
+    {
+     "type": "odd_lamp",
+     "at": [
+      -5.0,
+      -2.6,
+      0.0
+     ],
+     "k": 3,
+     "scale": 1.1,
+     "power": 70
+    },
+    {
+     "type": "odd_lamp",
+     "at": [
+      4.6,
+      -2.2,
+      0.0
+     ],
+     "k": 4,
+     "scale": 1.2
+    },
+    {
+     "type": "odd_lamp",
+     "at": [
+      6.6,
+      -3.2,
+      0.0
+     ],
+     "k": 5,
+     "scale": 1.2
+    },
+    {
+     "type": "odd_lamp",
+     "at": [
+      -3.9,
+      4.6,
+      0.0
+     ],
+     "k": 0,
+     "scale": 1.2,
+     "power": 70
+    },
+    {
+     "type": "odd_lamp",
+     "at": [
+      3.4,
+      5.4,
+      0.0
+     ],
+     "k": 1,
+     "scale": 1.1
+    },
+    {
+     "type": "odd_lamp",
+     "at": [
+      7.6,
+      6.4,
+      0.0
+     ],
+     "k": 2,
+     "scale": 1.3
+    },
+    {
+     "type": "odd_lamp",
+     "at": [
+      -7.6,
+      8.6,
+      0.0
+     ],
+     "k": 3,
+     "scale": 1.4
+    },
+    {
+     "type": "odd_lamp",
+     "at": [
+      5.6,
+      0.9,
+      0.0
+     ],
+     "k": 4,
+     "scale": 1
+    },
+    {
+     "type": "odd_lamp",
+     "at": [
+      -7.8,
+      -2.2,
+      0.0
+     ],
+     "k": 5,
+     "scale": 1.3
+    },
+    {
+     "type": "odd_lamp",
+     "at": [
+      -2.5,
+      -3.4,
+      0.0
+     ],
+     "k": 0,
+     "scale": 0.9
+    },
+    {
+     "type": "box",
+     "at": [
+      -1.2,
+      -1.6,
+      0.25
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": [
+      0.85,
+      0.2,
+      0.2
+     ],
+     "bevel": 0.05
+    },
+    {
+     "type": "box",
+     "at": [
+      -0.7,
+      -1.9,
+      0.25
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": [
+      0.2,
+      0.5,
+      0.85
+     ],
+     "bevel": 0.05
+    },
+    {
+     "type": "box",
+     "at": [
+      -0.95,
+      -1.75,
+      0.75
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": [
+      0.95,
+      0.7,
+      0.1
+     ],
+     "bevel": 0.05
+    }
+   ]
+  },
+  "sunny_square": {
+   "kind": "outdoor",
+   "time": "day",
+   "floor": [
+    0.72,
+    0.62,
+    0.46
+   ],
+   "floor_pattern": "stone",
+   "crowd": {
+    "count": 14,
+    "x": [
+     -46,
+     46
+    ],
+    "y": [
+     17.5,
+     19.6
+    ]
+   },
+   "dressing": false,
+   "pieces": [
+    {
+     "type": "clock_tower",
+     "at": [
+      0.0,
+      34.0,
+      0.0
+     ],
+     "hour": 12
+    },
+    {
+     "type": "ice_cream_cart",
+     "at": [
+      -7.5,
+      5.0,
+      0.0
+     ]
+    },
+    {
+     "type": "stage",
+     "at": [
+      0.0,
+      13.0,
+      0.0
+     ],
+     "w": 13,
+     "text": "OUR HERO"
+    },
+    {
+     "type": "fountain",
+     "at": [
+      17.0,
+      15.0,
+      0.0
+     ]
+    },
+    {
+     "type": "banner",
+     "at": [
+      0.0,
+      8.5,
+      15.0
+     ],
+     "text": "NO MORE NIGHT",
+     "w": 13
+    },
+    {
+     "type": "string_lights",
+     "at": [
+      -16.0,
+      8.0,
+      13.0
+     ],
+     "to": [
+      16,
+      8,
+      13
+     ],
+     "sag": 2
+    },
+    {
+     "type": "sun_ball",
+     "at": [
+      -44.0,
+      96.0,
+      46.0
+     ],
+     "r": 11,
+     "power": 0
+    },
+    {
+     "type": "sun_rope",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pts": [
+      [
+       -44,
+       96,
+       58
+      ],
+      [
+       -44,
+       96,
+       140
+      ]
+     ],
+     "r": 0.8
+    },
+    {
+     "type": "deck_chair",
+     "at": [
+      6.4,
+      2.2,
+      0.0
+     ],
+     "color": [
+      0.1,
+      0.35,
+      0.7
+     ]
+    },
+    {
+     "type": "deck_chair",
+     "at": [
+      13.4,
+      3.0,
+      0.0
+     ],
+     "rot": -14
+    },
+    {
+     "type": "parasol",
+     "at": [
+      16.6,
+      6.4,
+      0.0
+     ]
+    },
+    {
+     "type": "deck_chair",
+     "at": [
+      -14.5,
+      3.0,
+      0.0
+     ],
+     "rot": 16,
+     "color": [
+      0.9,
+      0.55,
+      0.05
+     ]
+    },
+    {
+     "type": "parasol",
+     "at": [
+      -18.4,
+      5.0,
+      0.0
+     ],
+     "color": [
+      0.1,
+      0.45,
+      0.6
+     ]
+    },
+    {
+     "type": "kiddie_pool",
+     "at": [
+      -15.0,
+      -3.0,
+      0.0
+     ]
+    },
+    {
+     "type": "soccer_ball",
+     "at": [
+      4.6,
+      -1.9,
+      0.0
+     ],
+     "keys": [
+      {
+       "line": 13,
+       "t": 0.36,
+       "at": [
+        1.6,
+        -2.0,
+        0
+       ],
+       "dur": 0.7
+      },
+      {
+       "line": 13,
+       "t": 0.52,
+       "at": [
+        4.4,
+        -1.9,
+        0
+       ],
+       "dur": 0.6
+      }
+     ]
+    },
+    {
+     "type": "sign",
+     "at": [
+      9.2,
+      4.4,
+      0.0
+     ],
+     "text": "NAP ZONE"
+    },
+    {
+     "type": "balloon",
+     "at": [
+      -5.7,
+      12.0,
+      11.0
+     ]
+    },
+    {
+     "type": "balloon",
+     "at": [
+      5.9,
+      12.0,
+      11.6
+     ]
+    },
+    {
+     "type": "balloon",
+     "at": [
+      -7.0,
+      12.4,
+      9.6
+     ]
+    },
+    {
+     "type": "balloon",
+     "at": [
+      7.2,
+      12.4,
+      9.9
+     ]
+    },
+    {
+     "type": "bench",
+     "at": [
+      -24.0,
+      7.0,
+      0.0
+     ]
+    },
+    {
+     "type": "bench",
+     "at": [
+      25.0,
+      8.0,
+      0.0
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      -11.0,
+      10.0,
+      0.0
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      11.0,
+      10.5,
+      0.0
+     ]
+    },
+    {
+     "type": "sprinkler",
+     "at": [
+      21.0,
+      2.0,
+      0.0
+     ]
+    },
+    {
+     "type": "bin",
+     "at": [
+      -11.2,
+      5.6,
+      0.0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      -2.646,
+      10.176,
+      0.0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      7.635,
+      9.558,
+      0.0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      -21.843,
+      10.471,
+      0.0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      -5.919,
+      9.284,
+      0.0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      -12.338,
+      8.973,
+      0.0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      -17.484,
+      8.85,
+      0.0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      7.59,
+      9.163,
+      0.0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      0.478,
+      9.84,
+      0.0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      -18.827,
+      10.044,
+      0.0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      -13.453,
+      10.129,
+      0.0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      17.067,
+      9.457,
+      0.0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      -7.942,
+      9.561,
+      0.0
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -4.6,
+      3.6,
+      0.0
+     ],
+     "who": 5,
+     "rot": -60,
+     "action": "eat",
+     "face": "smile",
+     "holds": "ice_cream",
+     "show": [
+      13,
+      13
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -9.4,
+      2.6,
+      0.0
+     ],
+     "who": 1,
+     "rot": 40,
+     "action": "eat",
+     "face": "laugh",
+     "holds": "ice_cream",
+     "show": [
+      13,
+      13
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -7.5,
+      7.4,
+      0.0
+     ],
+     "who": "Shopkeeper",
+     "rot": 0,
+     "action": "wave",
+     "face": "smile"
+    },
+    {
+     "type": "person",
+     "at": [
+      0.2,
+      -1.2,
+      0.0
+     ],
+     "who": 14,
+     "rot": 80,
+     "action": "run",
+     "face": "smile",
+     "show": [
+      13,
+      13
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      6.0,
+      -1.0,
+      0.0
+     ],
+     "who": 6,
+     "rot": -80,
+     "action": "run",
+     "face": "laugh",
+     "show": [
+      13,
+      13
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -13.0,
+      9.0,
+      0.0
+     ],
+     "who": 9,
+     "rot": 20,
+     "action": "dance",
+     "face": "laugh"
+    },
+    {
+     "type": "person",
+     "at": [
+      13.0,
+      9.6,
+      0.0
+     ],
+     "who": 2,
+     "rot": -30,
+     "action": "dance",
+     "face": "smile"
+    },
+    {
+     "type": "person",
+     "at": [
+      -5.6,
+      7.6,
+      0.0
+     ],
+     "who": 10,
+     "rot": 150,
+     "action": "clap",
+     "face": "smile",
+     "show": [
+      14,
+      15
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      5.6,
+      7.8,
+      0.0
+     ],
+     "who": 3,
+     "rot": -150,
+     "action": "hold_up",
+     "face": "laugh",
+     "show": [
+      14,
+      15
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -9.4,
+      8.4,
+      0.0
+     ],
+     "who": 8,
+     "rot": 130,
+     "action": "clap",
+     "face": "laugh",
+     "show": [
+      14,
+      15
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      9.2,
+      8.2,
+      0.0
+     ],
+     "who": 12,
+     "rot": -130,
+     "action": "clap",
+     "face": "smile",
+     "show": [
+      14,
+      15
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -2.6,
+      6.0,
+      0.0
+     ],
+     "who": "Rook",
+     "rot": 175,
+     "action": "clap",
+     "face": "smirk",
+     "show": [
+      15,
+      15
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      2.4,
+      6.2,
+      0.0
+     ],
+     "who": "Juno",
+     "rot": -175,
+     "action": "clap",
+     "face": "smile",
+     "show": [
+      15,
+      15
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -14.5,
+      0.6,
+      0.0
+     ],
+     "who": "Sunny",
+     "rot": 16,
+     "action": "sit+smirk",
+     "face": "smile",
+     "seat": 1.25
+    }
+   ]
+  },
+  "under_slab": {
+   "kind": "outdoor",
+   "time": "abyss",
+   "ground": false,
+   "backdrop": false,
+   "crowd": 0,
+   "dressing": false,
+   "moon": false,
+   "stars": false,
+   "pieces": [
+    {
+     "type": "earth_wall",
+     "at": [
+      0.0,
+      4.0,
+      -6.0
+     ],
+     "w": 66,
+     "h": 108
+    },
+    {
+     "type": "sun_rope",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pts": [
+      [
+       0,
+       0,
+       -14
+      ],
+      [
+       0,
+       0,
+       112
+      ]
+     ],
+     "r": 0.34
+    },
+    {
+     "type": "star_field",
+     "at": [
+      0.0,
+      -20.0,
+      40.0
+     ],
+     "r": 150,
+     "count": 80
+    },
+    {
+     "type": "roots",
+     "at": [
+      12.212,
+      1.5,
+      -2.0
+     ],
+     "scale": 0.55
+    },
+    {
+     "type": "roots",
+     "at": [
+      18.019,
+      1.5,
+      7.0
+     ],
+     "scale": 0.55
+    },
+    {
+     "type": "roots",
+     "at": [
+      -11.289,
+      1.5,
+      16.0
+     ],
+     "scale": 0.55
+    },
+    {
+     "type": "roots",
+     "at": [
+      14.478,
+      1.5,
+      25.0
+     ],
+     "scale": 0.55
+    },
+    {
+     "type": "roots",
+     "at": [
+      13.829,
+      1.5,
+      34.0
+     ],
+     "scale": 0.55
+    },
+    {
+     "type": "roots",
+     "at": [
+      18.575,
+      1.5,
+      43.0
+     ],
+     "scale": 0.55
+    },
+    {
+     "type": "roots",
+     "at": [
+      -15.373,
+      1.5,
+      52.0
+     ],
+     "scale": 0.55
+    },
+    {
+     "type": "roots",
+     "at": [
+      10.781,
+      1.5,
+      61.0
+     ],
+     "scale": 0.55
+    },
+    {
+     "type": "roots",
+     "at": [
+      19.457,
+      1.5,
+      70.0
+     ],
+     "scale": 0.55
+    },
+    {
+     "type": "roots",
+     "at": [
+      -16.564,
+      1.5,
+      79.0
+     ],
+     "scale": 0.55
+    },
+    {
+     "type": "roots",
+     "at": [
+      -12.204,
+      1.5,
+      88.0
+     ],
+     "scale": 0.55
+    },
+    {
+     "type": "roots",
+     "at": [
+      -8.729,
+      1.5,
+      97.0
+     ],
+     "scale": 0.55
+    },
+    {
+     "type": "point_light",
+     "at": [
+      3.0,
+      -7.0,
+      68.0
+     ],
+     "power": 4200,
+     "color": [
+      1,
+      0.72,
+      0.42
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -4.0,
+      -8.0,
+      22.0
+     ],
+     "power": 3600,
+     "color": [
+      0.55,
+      0.75,
+      1
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      5.0,
+      -7.0,
+      44.0
+     ],
+     "power": 1200,
+     "color": [
+      1,
+      0.75,
+      0.5
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      6.0,
+      -6.0,
+      4.0
+     ],
+     "power": 1500,
+     "color": [
+      0.5,
+      0.72,
+      1
+     ]
+    },
+    {
+     "type": "ice_block",
+     "at": [
+      5.222,
+      1.0,
+      0.565
+     ],
+     "size": 0.7304941608791329
+    },
+    {
+     "type": "ice_block",
+     "at": [
+      14.626,
+      1.0,
+      7.67
+     ],
+     "size": 0.5967282952997974
+    },
+    {
+     "type": "ice_block",
+     "at": [
+      -11.316,
+      1.0,
+      19.8
+     ],
+     "size": 0.5145141901305064
+    },
+    {
+     "type": "ice_block",
+     "at": [
+      6.624,
+      1.0,
+      3.151
+     ],
+     "size": 0.8354973415801092
+    },
+    {
+     "type": "ice_block",
+     "at": [
+      -5.214,
+      1.0,
+      5.178
+     ],
+     "size": 0.8096500397766171
+    },
+    {
+     "type": "ice_block",
+     "at": [
+      14.036,
+      1.0,
+      14.757
+     ],
+     "size": 0.8180490325410432
+    },
+    {
+     "type": "ice_block",
+     "at": [
+      5.692,
+      1.0,
+      14.515
+     ],
+     "size": 0.5771337927116501
+    },
+    {
+     "type": "ice_block",
+     "at": [
+      -5.078,
+      1.0,
+      8.689
+     ],
+     "size": 0.5477607499743397
+    },
+    {
+     "type": "ice_block",
+     "at": [
+      -12.753,
+      1.0,
+      10.881
+     ],
+     "size": 0.7274895642987815
+    },
+    {
+     "type": "ice_block",
+     "at": [
+      10.008,
+      1.0,
+      18.741
+     ],
+     "size": 0.7065491466089555
+    },
+    {
+     "type": "lantern",
+     "at": [
+      -5.886,
+      1.4,
+      30.0
+     ],
+     "lit": false
+    },
+    {
+     "type": "lantern",
+     "at": [
+      6.553,
+      1.4,
+      37.0
+     ],
+     "lit": false
+    },
+    {
+     "type": "lantern",
+     "at": [
+      5.817,
+      1.4,
+      44.0
+     ],
+     "lit": false
+    },
+    {
+     "type": "lantern",
+     "at": [
+      -6.097,
+      1.4,
+      51.0
+     ],
+     "lit": false
+    },
+    {
+     "type": "lantern",
+     "at": [
+      7.04,
+      1.4,
+      58.0
+     ],
+     "lit": false
+    },
+    {
+     "type": "lantern",
+     "at": [
+      6.261,
+      1.4,
+      65.0
+     ],
+     "lit": false
+    },
+    {
+     "type": "lantern",
+     "at": [
+      6.106,
+      1.4,
+      72.0
+     ],
+     "lit": false
+    },
+    {
+     "type": "lantern",
+     "at": [
+      7.062,
+      1.4,
+      79.0
+     ],
+     "lit": false
+    },
+    {
+     "type": "lantern",
+     "at": [
+      8.914,
+      1.4,
+      86.0
+     ],
+     "lit": false
+    },
+    {
+     "type": "frame",
+     "at": [
+      -6.0,
+      2.0,
+      60.0
+     ],
+     "w": 2,
+     "h": 1.6,
+     "kind": "hills"
+    },
+    {
+     "type": "sun_rope",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pts": [
+      [
+       7,
+       1.6,
+       80
+      ],
+      [
+       8,
+       1.0,
+       66
+      ],
+      [
+       6.6,
+       1.4,
+       60
+      ]
+     ],
+     "r": 0.14
+    },
+    {
+     "type": "tin_bucket",
+     "at": [
+      6.6,
+      1.2,
+      58.4
+     ]
+    },
+    {
+     "type": "mushroom",
+     "at": [
+      -5.0,
+      1.6,
+      72.0
+     ],
+     "scale": 0.5
+    },
+    {
+     "type": "mushroom",
+     "at": [
+      5.5,
+      1.6,
+      75.0
+     ],
+     "scale": 0.4
+    }
+   ]
+  },
+  "frozen_town": {
+   "kind": "outdoor",
+   "time": "night",
+   "ground": false,
+   "backdrop": false,
+   "crowd": 0,
+   "dressing": false,
+   "moon": false,
+   "stars": false,
+   "pieces": [
+    {
+     "type": "earth_slab",
+     "at": [
+      0.0,
+      62.0,
+      0.0
+     ],
+     "snow": true
+    },
+    {
+     "type": "sun_tower",
+     "at": [
+      0.0,
+      4.0,
+      0.0
+     ],
+     "ice": true
+    },
+    {
+     "type": "capstan",
+     "at": [
+      0.0,
+      4.0,
+      0.0
+     ],
+     "ice": true,
+     "rot": 11
+    },
+    {
+     "type": "star_field",
+     "at": [
+      0.0,
+      20.0,
+      20.0
+     ],
+     "r": 260,
+     "count": 160
+    },
+    {
+     "type": "sun_rope",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pts": [
+      [
+       0,
+       -29.4,
+       34.8
+      ],
+      [
+       -9.5,
+       -10.4,
+       4.4
+      ],
+      [
+       -9.95,
+       -9.3,
+       3.25
+      ],
+      [
+       -10,
+       -8.4,
+       2.95
+      ],
+      [
+       -10,
+       46,
+       2.7
+      ]
+     ],
+     "r": 0.3,
+     "color": [
+      0.52,
+      0.44,
+      0.34
+     ],
+     "show": [
+      23,
+      29
+     ]
+    },
+    {
+     "type": "sun_rope",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pts": [
+      [
+       -9.5,
+       -10.4,
+       4.4
+      ],
+      [
+       -9.95,
+       -9.3,
+       3.25
+      ],
+      [
+       -10,
+       -8.4,
+       2.95
+      ],
+      [
+       -10,
+       46,
+       2.7
+      ]
+     ],
+     "r": 0.3,
+     "color": [
+      0.52,
+      0.44,
+      0.34
+     ],
+     "show": [
+      30,
+      32
+     ]
+    },
+    {
+     "type": "sun_rope",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pts": [
+      [
+       0,
+       -29.4,
+       34.8
+      ],
+      [
+       -9.5,
+       -10.4,
+       4.4
+      ]
+     ],
+     "r": 0.36,
+     "color": [
+      0.52,
+      0.44,
+      0.34
+     ],
+     "torn": 0.62,
+     "gap": 2.6,
+     "show": [
+      30,
+      32
+     ]
+    },
+    {
+     "type": "sun_rope",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "pts": [
+      [
+       0,
+       -30,
+       33.6
+      ],
+      [
+       0,
+       -30,
+       -50
+      ]
+     ],
+     "r": 0.3,
+     "color": [
+      0.52,
+      0.44,
+      0.34
+     ]
+    },
+    {
+     "type": "pier",
+     "at": [
+      0.0,
+      -24.4,
+      0.0
+     ],
+     "length": 9,
+     "w": 4.4,
+     "h": 0.16
+    },
+    {
+     "type": "clock",
+     "at": [
+      0.0,
+      -2.7,
+      16.2
+     ],
+     "r": 2.3,
+     "hour": 6.02
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -46.93,
+      24.484,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 0,
+     "lit": false
+    },
+    {
+     "type": "icicles",
+     "at": [
+      -46.0,
+      23.8,
+      6.8
+     ],
+     "w": 8
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -32.602,
+      24.16,
+      0.0
+     ],
+     "style": "harbor",
+     "k": 3,
+     "lit": false
+    },
+    {
+     "type": "icicles",
+     "at": [
+      -33.0,
+      23.8,
+      6.8
+     ],
+     "w": 8
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -20.36,
+      24.67,
+      0.0
+     ],
+     "style": "harbor",
+     "k": 6,
+     "lit": false
+    },
+    {
+     "type": "icicles",
+     "at": [
+      -20.0,
+      23.8,
+      6.8
+     ],
+     "w": 8
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      20.96,
+      24.498,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 9,
+     "lit": false
+    },
+    {
+     "type": "icicles",
+     "at": [
+      20.0,
+      23.8,
+      6.8
+     ],
+     "w": 8
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      33.071,
+      24.614,
+      0.0
+     ],
+     "style": "harbor",
+     "k": 0,
+     "lit": false
+    },
+    {
+     "type": "icicles",
+     "at": [
+      33.0,
+      23.8,
+      6.8
+     ],
+     "w": 8
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      46.202,
+      23.509,
+      0.0
+     ],
+     "style": "harbor",
+     "k": 3,
+     "lit": false
+    },
+    {
+     "type": "icicles",
+     "at": [
+      46.0,
+      23.8,
+      6.8
+     ],
+     "w": 8
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -54.235,
+      45.517,
+      0.0
+     ],
+     "style": "harbor",
+     "k": 5,
+     "lit": false
+    },
+    {
+     "type": "icicles",
+     "at": [
+      -54.0,
+      45.8,
+      6.8
+     ],
+     "w": 8
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -40.938,
+      47.09,
+      0.0
+     ],
+     "style": "harbor",
+     "k": 8,
+     "lit": false
+    },
+    {
+     "type": "icicles",
+     "at": [
+      -41.0,
+      45.8,
+      6.8
+     ],
+     "w": 8
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -28.016,
+      47.962,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 11,
+     "lit": false
+    },
+    {
+     "type": "icicles",
+     "at": [
+      -28.0,
+      45.8,
+      6.8
+     ],
+     "w": 8
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -14.466,
+      47.284,
+      0.0
+     ],
+     "style": "harbor",
+     "k": 2,
+     "lit": false
+    },
+    {
+     "type": "icicles",
+     "at": [
+      -15.0,
+      45.8,
+      6.8
+     ],
+     "w": 8
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      15.629,
+      48.481,
+      0.0
+     ],
+     "style": "harbor",
+     "k": 5,
+     "lit": false
+    },
+    {
+     "type": "icicles",
+     "at": [
+      15.0,
+      45.8,
+      6.8
+     ],
+     "w": 8
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      27.545,
+      46.663,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 8,
+     "lit": false
+    },
+    {
+     "type": "icicles",
+     "at": [
+      28.0,
+      45.8,
+      6.8
+     ],
+     "w": 8
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      40.954,
+      48.312,
+      0.0
+     ],
+     "style": "harbor",
+     "k": 11,
+     "lit": false
+    },
+    {
+     "type": "icicles",
+     "at": [
+      41.0,
+      45.8,
+      6.8
+     ],
+     "w": 8
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      53.906,
+      47.712,
+      0.0
+     ],
+     "style": "harbor",
+     "k": 2,
+     "lit": false
+    },
+    {
+     "type": "icicles",
+     "at": [
+      54.0,
+      45.8,
+      6.8
+     ],
+     "w": 8
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -50.338,
+      71.012,
+      0.0
+     ],
+     "style": "harbor",
+     "k": 10,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -35.951,
+      71.204,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 1,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -21.445,
+      69.04,
+      0.0
+     ],
+     "style": "harbor",
+     "k": 4,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -8.475,
+      69.631,
+      0.0
+     ],
+     "style": "harbor",
+     "k": 7,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      8.014,
+      69.772,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 10,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      21.947,
+      69.641,
+      0.0
+     ],
+     "style": "harbor",
+     "k": 1,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      36.086,
+      69.336,
+      0.0
+     ],
+     "style": "harbor",
+     "k": 4,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      49.202,
+      69.723,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 7,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -37.498,
+      93.106,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 3,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -23.027,
+      93.0,
+      0.0
+     ],
+     "style": "harbor",
+     "k": 6,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -10.495,
+      92.9,
+      0.0
+     ],
+     "style": "harbor",
+     "k": 9,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      10.472,
+      92.68,
+      0.0
+     ],
+     "style": "pastel",
+     "k": 0,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      23.606,
+      93.166,
+      0.0
+     ],
+     "style": "harbor",
+     "k": 3,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      37.313,
+      95.291,
+      0.0
+     ],
+     "style": "harbor",
+     "k": 6,
+     "lit": false
+    },
+    {
+     "type": "pine",
+     "at": [
+      -26.0,
+      16.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "snow": true
+    },
+    {
+     "type": "pine",
+     "at": [
+      27.0,
+      15.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "snow": true
+    },
+    {
+     "type": "pine",
+     "at": [
+      -52.0,
+      14.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "snow": true
+    },
+    {
+     "type": "pine",
+     "at": [
+      52.0,
+      17.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "snow": true
+    },
+    {
+     "type": "pine",
+     "at": [
+      -14.0,
+      36.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "snow": true
+    },
+    {
+     "type": "pine",
+     "at": [
+      12.0,
+      60.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "snow": true
+    },
+    {
+     "type": "pine",
+     "at": [
+      0.0,
+      58.0,
+      0.0
+     ],
+     "scale": 1.2,
+     "snow": true
+    },
+    {
+     "type": "clock_tower",
+     "at": [
+      0.0,
+      112.0,
+      0.0
+     ],
+     "hour": 6,
+     "snow": true
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      -19.0,
+      12.0,
+      0.0
+     ],
+     "lit": false
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      12.0,
+      14.0,
+      0.0
+     ],
+     "lit": false
+    },
+    {
+     "type": "bench",
+     "at": [
+      -24.0,
+      8.0,
+      0.0
+     ],
+     "snow": true
+    },
+    {
+     "type": "bench",
+     "at": [
+      16.0,
+      6.0,
+      0.0
+     ],
+     "snow": true
+    },
+    {
+     "type": "snow_heap",
+     "at": [
+      9.0,
+      -6.0,
+      0.0
+     ],
+     "size": 1.3
+    },
+    {
+     "type": "snow_heap",
+     "at": [
+      -17.0,
+      -4.0,
+      0.0
+     ],
+     "size": 1.2
+    },
+    {
+     "type": "snow_heap",
+     "at": [
+      -20.0,
+      3.0,
+      0.0
+     ],
+     "size": 1.7
+    },
+    {
+     "type": "snow_heap",
+     "at": [
+      13.0,
+      1.0,
+      0.0
+     ],
+     "size": 1.5
+    },
+    {
+     "type": "snow_heap",
+     "at": [
+      22.0,
+      -6.0,
+      0.0
+     ],
+     "size": 1.8
+    },
+    {
+     "type": "snow_heap",
+     "at": [
+      -28.0,
+      -6.0,
+      0.0
+     ],
+     "size": 1.8
+    },
+    {
+     "type": "snow_heap",
+     "at": [
+      7.0,
+      16.0,
+      0.0
+     ],
+     "size": 1.4
+    },
+    {
+     "type": "ice_block",
+     "at": [
+      5.5,
+      -12.0,
+      0.0
+     ],
+     "size": 1
+    },
+    {
+     "type": "ice_block",
+     "at": [
+      -16.0,
+      -11.0,
+      0.0
+     ],
+     "size": 0.9
+    },
+    {
+     "type": "ice_block",
+     "at": [
+      17.0,
+      -11.0,
+      0.0
+     ],
+     "size": 1.2
+    },
+    {
+     "type": "ice_block",
+     "at": [
+      10.0,
+      9.0,
+      0.0
+     ],
+     "size": 0.9
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -3.0,
+      -20.0,
+      12.0
+     ],
+     "power": 3000,
+     "color": [
+      0.55,
+      0.75,
+      1
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -22.0,
+      20.0,
+      14.0
+     ],
+     "power": 3500,
+     "color": [
+      0.45,
+      0.65,
+      1
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      10.0,
+      16.0,
+      16.0
+     ],
+     "power": 3000,
+     "color": [
+      0.5,
+      0.7,
+      1
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -11.15,
+      -4.6,
+      0.0
+     ],
+     "who": "Ilse",
+     "rot": 8,
+     "action": "pull",
+     "face": "nervous"
+    },
+    {
+     "type": "person",
+     "at": [
+      -8.85,
+      -1.1,
+      0.0
+     ],
+     "who": "Oskar",
+     "rot": -8,
+     "action": "pull",
+     "face": "neutral"
+    },
+    {
+     "type": "person",
+     "at": [
+      -11.15,
+      2.4,
+      0.0
+     ],
+     "who": "Wen",
+     "rot": 8,
+     "action": "pull",
+     "face": "sad"
+    },
+    {
+     "type": "person",
+     "at": [
+      -8.85,
+      5.9,
+      0.0
+     ],
+     "who": "Nora",
+     "rot": -8,
+     "action": "pull",
+     "face": "nervous"
+    },
+    {
+     "type": "person",
+     "at": [
+      -11.15,
+      9.4,
+      0.0
+     ],
+     "who": "Tibo",
+     "rot": 8,
+     "action": "pull",
+     "face": "neutral"
+    },
+    {
+     "type": "person",
+     "at": [
+      -8.85,
+      12.9,
+      0.0
+     ],
+     "who": "Ilse",
+     "rot": -8,
+     "action": "pull",
+     "face": "sad"
+    },
+    {
+     "type": "person",
+     "at": [
+      -11.15,
+      16.4,
+      0.0
+     ],
+     "who": "Oskar",
+     "rot": 8,
+     "action": "pull",
+     "face": "nervous"
+    },
+    {
+     "type": "person",
+     "at": [
+      -8.85,
+      19.9,
+      0.0
+     ],
+     "who": "Wen",
+     "rot": -8,
+     "action": "pull",
+     "face": "neutral"
+    },
+    {
+     "type": "person",
+     "at": [
+      -11.15,
+      23.4,
+      0.0
+     ],
+     "who": "Nora",
+     "rot": 8,
+     "action": "pull",
+     "face": "sad"
+    },
+    {
+     "type": "person",
+     "at": [
+      -8.85,
+      26.9,
+      0.0
+     ],
+     "who": "Tibo",
+     "rot": -8,
+     "action": "pull",
+     "face": "nervous"
+    },
+    {
+     "type": "person",
+     "at": [
+      -5.6,
+      -7.6,
+      0.0
+     ],
+     "who": "FrostKid",
+     "rot": 20,
+     "action": "hold",
+     "face": "sad",
+     "holds": "cupcake_frozen"
+    },
+    {
+     "type": "person",
+     "at": [
+      -3.9,
+      -4.6,
+      0.0
+     ],
+     "who": "FrostGirl",
+     "rot": 25,
+     "action": "nervous",
+     "face": "sad"
+    },
+    {
+     "type": "person",
+     "at": [
+      -15.6,
+      0.0,
+      0.0
+     ],
+     "who": "FrostKid",
+     "rot": -20,
+     "action": "nervous",
+     "face": "sad"
+    }
+   ]
+  }
+ },
+ "kit_check": [
+  {
+   "need": "edge of the world",
+   "answer": "new",
+   "how": "sun_edge: floating earth_slab, jetty, rope, sun; town houses reused as neighbours"
+  },
+  {
+   "need": "wheel tower",
+   "answer": "new",
+   "how": "sun_tower with long arm, clock and sign"
+  },
+  {
+   "need": "lamp bedroom",
+   "answer": "new",
+   "how": "lamp_bedroom with 19 new odd_lamp models"
+  },
+  {
+   "need": "sunny square",
+   "answer": "new",
+   "how": "sunny_square at noon light with midnight clock, deck chairs, parasols, stage"
+  },
+  {
+   "need": "under the slab",
+   "answer": "new",
+   "how": "earth_wall with soil layers, fossils, pipes, icicles"
+  },
+  {
+   "need": "frozen mirror town",
+   "answer": "new",
+   "how": "the same slab, tower and wheel in an ice version, people on the rope"
+  },
+  {
+   "need": "both towns",
+   "answer": "new",
+   "how": "under_town: second town hangs upside down below the slab of sun_edge, camera pulls out sideways"
+  },
+  {
+   "need": "Pip",
+   "answer": "new",
+   "how": "custom character, small, braids, star-blue pajamas"
+  },
+  {
+   "need": "Dad",
+   "answer": "new",
+   "how": "custom character in yellow raincoat with the new belt bell"
+  },
+  {
+   "need": "Grandpa Bix",
+   "answer": "reuse",
+   "how": "the known grandpa"
+  },
+  {
+   "need": "Juno",
+   "answer": "reuse",
+   "how": "the known best friend"
+  },
+  {
+   "need": "Mayor",
+   "answer": "reuse",
+   "how": "the known mayor"
+  },
+  {
+   "need": "Frozen townspeople",
+   "answer": "new",
+   "how": "seven custom characters with blankets and the new frost on hair and shoulders"
+  },
+  {
+   "need": "sun on a rope",
+   "answer": "new",
+   "how": "sun_ball in a rope harness, moves on keys"
+  },
+  {
+   "need": "capstan wheel",
+   "answer": "new",
+   "how": "capstan, turns with six people walking in step"
+  },
+  {
+   "need": "iron bar",
+   "answer": "new",
+   "how": "iron_bar through the spokes from line 10"
+  },
+  {
+   "need": "brass bell",
+   "answer": "new",
+   "how": "figure accessory belt_bell"
+  },
+  {
+   "need": "torn rope",
+   "answer": "new",
+   "how": "sun_rope torn at 62 percent, one strand left"
+  }
+ ],
+ "beats": [
+  {
+   "line": 0,
+   "event": "the sun rises on a rope at the edge of a floating town",
+   "how": "establish flight, sun_ball keys up"
+  },
+  {
+   "line": 1,
+   "event": "six people turn the wheel",
+   "how": "capstan spin with orbiting people"
+  },
+  {
+   "line": 2,
+   "event": "the sun drops",
+   "how": "sun_ball falls below the edge"
+  },
+  {
+   "line": 4,
+   "event": "the wheel spins by itself",
+   "how": "fast capstan, nobody there"
+  },
+  {
+   "line": 5,
+   "event": "Dad at the rope",
+   "how": "Dad on the jetty with his hand on the rope"
+  },
+  {
+   "line": 8,
+   "event": "nineteen lamps",
+   "how": "19 odd_lamps"
+  },
+  {
+   "line": 10,
+   "event": "the bar jams the wheel",
+   "how": "iron_bar in the spokes"
+  },
+  {
+   "line": 13,
+   "event": "ice cream, soccer, sunburn",
+   "how": "three shots in the square"
+  },
+  {
+   "line": 16,
+   "event": "Juno listens",
+   "how": "action listen at the rope"
+  },
+  {
+   "line": 22,
+   "event": "down becomes up",
+   "how": "camera rolls half a turn"
+  },
+  {
+   "line": 23,
+   "event": "second town under ours",
+   "how": "camera sinks below the slab"
+  },
+  {
+   "line": 25,
+   "event": "they pull the rope",
+   "how": "line of people with action pull"
+  },
+  {
+   "line": 28,
+   "event": "Dad",
+   "how": "close on Dad in the yellow raincoat"
+  },
+  {
+   "line": 31,
+   "event": "one strand left",
+   "how": "torn sun_rope"
+  },
+  {
+   "line": 32,
+   "event": "both towns on one rope",
+   "how": "side view of the slab"
+  }
+ ],
+ "lines": [
+  {
+   "speaker": "Milo",
+   "text": "In this town, we pull the SUN up on a rope. And I refused to let it go.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "camera": "establish",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "sun_edge",
+     "sfx": [
+      [
+       "chains",
+       0.3,
+       0.5
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Every morning, six of us turn the big wheel, and it comes up over the edge.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        3,
+        -21,
+        12.5
+       ],
+       [
+        0,
+        4,
+        3.4
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        0,
+        -17,
+        9
+       ],
+       [
+        0,
+        4,
+        3.4
+       ],
+       30
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "sun_edge",
+     "sfx": [
+      [
+       "creak",
+       0.3,
+       0.6
+      ]
+     ],
+     "amb": "amb_wind",
+     "weight": 1.2
+    },
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        6.5,
+        -6,
+        3.4
+       ],
+       [
+        0,
+        -30,
+        17
+       ],
+       24
+      ],
+      [
+       1,
+       [
+        5,
+        -8,
+        3.6
+       ],
+       [
+        0,
+        -30,
+        21
+       ],
+       24
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 1.0,
+       "y": -14.5,
+       "action": "look_up",
+       "face": "left"
+      }
+     },
+     "set": "sun_edge",
+     "sfx": [],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "At six in the evening, Grandpa Bix yells, let go. And down it drops.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -2.6,
+        -24,
+        3.6
+       ],
+       [
+        0,
+        -6,
+        9.4
+       ],
+       25
+      ],
+      [
+       1,
+       [
+        -1.2,
+        -21.5,
+        3.8
+       ],
+       [
+        0,
+        -6,
+        9.4
+       ],
+       25
+      ]
+     ],
+     "actors": {
+      "Bix": {
+       "x": -0.6,
+       "y": -9.5,
+       "action": "hold_up+talk",
+       "face": "front",
+       "emotion": "shocked"
+      }
+     },
+     "set": "sun_edge",
+     "sfx": [],
+     "amb": "amb_wind"
+    },
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        3,
+        -5,
+        8
+       ],
+       [
+        0,
+        -30,
+        14
+       ],
+       22
+      ],
+      [
+       1,
+       [
+        3,
+        -4.4,
+        8.6
+       ],
+       [
+        0,
+        -30,
+        -4
+       ],
+       22
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "sun_edge",
+     "sfx": [
+      [
+       "swoosh",
+       0.1
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "That's the only rule we have. Never hold it past six.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        10.2,
+        -23.5,
+        5.2
+       ],
+       [
+        10.6,
+        -9.6,
+        4.5
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        10.4,
+        -21.5,
+        5.2
+       ],
+       [
+        10.6,
+        -9.6,
+        4.5
+       ],
+       30
+      ]
+     ],
+     "actors": {
+      "Bix": {
+       "x": 7.6,
+       "y": -9.9,
+       "action": "reach",
+       "face": "right",
+       "emotion": "look_right"
+      }
+     },
+     "set": "sun_edge",
+     "sfx": [
+      [
+       "door_knock",
+       0.8,
+       0.5
+      ]
+     ],
+     "amb": "amb_wind",
+     "time": "dusk"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "But here's the weird part. We don't lower it. Something PULLS it down.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        2.5,
+        -19,
+        10.5
+       ],
+       [
+        0,
+        4,
+        3.6
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        1,
+        -16,
+        8.5
+       ],
+       [
+        0,
+        4,
+        3.6
+       ],
+       30
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "sun_edge",
+     "sfx": [
+      [
+       "creak",
+       0.1,
+       0.7
+      ]
+     ],
+     "amb": "amb_wind",
+     "time": "dusk"
+    },
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        9,
+        -19,
+        7
+       ],
+       [
+        0,
+        -30,
+        8
+       ],
+       26
+      ],
+      [
+       1,
+       [
+        8,
+        -20,
+        6
+       ],
+       [
+        0,
+        -30,
+        -2
+       ],
+       26
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "sun_edge",
+     "sfx": [
+      [
+       "drag",
+       0.2
+      ]
+     ],
+     "amb": "amb_wind",
+     "time": "dusk"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Two years ago, my dad climbed down that rope to find out what.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -9,
+        -47,
+        7.5
+       ],
+       [
+        -0.4,
+        -25,
+        3.4
+       ],
+       33
+      ],
+      [
+       1,
+       [
+        -7,
+        -44,
+        6.6
+       ],
+       [
+        -0.4,
+        -25,
+        3.4
+       ],
+       33
+      ]
+     ],
+     "actors": {
+      "Dad": {
+       "x": -1.5,
+       "y": -28.2,
+       "action": "reach",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Milo": {
+       "x": -3.0,
+       "y": -17.6,
+       "action": "sad",
+       "face": "front"
+      },
+      "Pip": {
+       "x": 1.6,
+       "y": -17.4,
+       "action": "wave",
+       "face": "front"
+      }
+     },
+     "set": "sun_edge",
+     "sfx": [],
+     "amb": "amb_wind",
+     "time": "dusk",
+     "grade": "flashback"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Yellow raincoat, and a little bell on his belt, so we'd always hear him.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -2.6,
+        -38,
+        4.8
+       ],
+       [
+        -1.7,
+        -28.2,
+        4.2
+       ],
+       42
+      ],
+      [
+       1,
+       [
+        -2.4,
+        -35,
+        3.3
+       ],
+       [
+        -1.5,
+        -28.2,
+        2.7
+       ],
+       56
+      ]
+     ],
+     "actors": {
+      "Dad": {
+       "x": -2.0,
+       "y": -28.2,
+       "action": "idle",
+       "face": "front",
+       "emotion": "smile"
+      }
+     },
+     "set": "sun_edge",
+     "sfx": [
+      [
+       "shop_bell",
+       0.9,
+       0.6
+      ]
+     ],
+     "amb": "amb_wind",
+     "time": "dusk",
+     "grade": "flashback"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "After one night, we didn't hear the bell anymore.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        3.5,
+        -3.5,
+        9.5
+       ],
+       [
+        0,
+        -21,
+        1.5
+       ],
+       27
+      ],
+      [
+       1,
+       [
+        3,
+        -5,
+        9
+       ],
+       [
+        0,
+        -24,
+        0
+       ],
+       27
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": -2.0,
+       "y": -16.2,
+       "action": "idle",
+       "face": "front"
+      },
+      "Pip": {
+       "x": 2.1,
+       "y": -16.0,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "sun_edge",
+     "sfx": [],
+     "amb": "amb_wind",
+     "time": "night"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "My sister Pip hasn't slept in the dark since. She keeps nineteen lamps on.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        0,
+        -13,
+        9.5
+       ],
+       [
+        0,
+        3.4,
+        3.6
+       ],
+       25
+      ],
+      [
+       1,
+       [
+        0,
+        -10.5,
+        8
+       ],
+       [
+        0,
+        3.4,
+        3.6
+       ],
+       25
+      ]
+     ],
+     "actors": {
+      "Pip": {
+       "x": 0,
+       "y": 3.6,
+       "action": "sit+nervous",
+       "face": "front",
+       "seat": 1.9,
+       "emotion": "nervous"
+      }
+     },
+     "set": "lamp_bedroom",
+     "sfx": [
+      [
+       "switch_on",
+       0.4
+      ]
+     ],
+     "amb": "amb_room"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "For her birthday, she only wanted one thing. No more night.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -0.4,
+        -9,
+        5.2
+       ],
+       [
+        0,
+        2.6,
+        4.2
+       ],
+       32
+      ],
+      [
+       1,
+       [
+        0,
+        -6.8,
+        5
+       ],
+       [
+        0,
+        2.6,
+        4.2
+       ],
+       32
+      ]
+     ],
+     "actors": {
+      "Pip": {
+       "x": -1.7,
+       "y": 2.8,
+       "action": "sit+hold",
+       "face": "right",
+       "seat": 1.9,
+       "holds": "cupcake",
+       "emotion": "sad"
+      },
+      "Milo": {
+       "x": 1.9,
+       "y": 2.7,
+       "action": "sit",
+       "face": "left",
+       "seat": 1.9,
+       "emotion": "sad"
+      }
+     },
+     "set": "lamp_bedroom",
+     "sfx": [],
+     "amb": "amb_room"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So at six, I jammed the wheel with an iron bar.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        6.6,
+        3.0,
+        7.4
+       ],
+       [
+        1.2,
+        -5.2,
+        3.4
+       ],
+       27
+      ],
+      [
+       1,
+       [
+        6.0,
+        1.6,
+        6.6
+       ],
+       [
+        1.2,
+        -5.2,
+        3.4
+       ],
+       27
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 1.3,
+       "y": -6.2,
+       "action": "push",
+       "face": "away",
+       "emotion": "nervous"
+      }
+     },
+     "set": "sun_edge",
+     "sfx": [
+      [
+       "chains",
+       0.3
+      ]
+     ],
+     "amb": "amb_wind",
+     "weight": 1.2
+    },
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        0,
+        -22,
+        5
+       ],
+       [
+        0,
+        -9,
+        4.4
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        0,
+        -20.5,
+        5
+       ],
+       [
+        0,
+        -9,
+        4.4
+       ],
+       30
+      ]
+     ],
+     "actors": {
+      "Bix": {
+       "x": -2.4,
+       "y": -3.6,
+       "action": "run",
+       "face": "front",
+       "emotion": "shocked",
+       "to": -0.6,
+       "to_y": -13
+      }
+     },
+     "set": "sun_edge",
+     "sfx": [
+      [
+       "run_wood",
+       0,
+       0.5
+      ]
+     ],
+     "amb": "amb_wind",
+     "weight": 0.8
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The rope went tight. It shook so hard, the whole tower groaned.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        9,
+        -27,
+        5.5
+       ],
+       [
+        0,
+        -8,
+        19
+       ],
+       24
+      ],
+      [
+       1,
+       [
+        8,
+        -25,
+        5
+       ],
+       [
+        0,
+        -10,
+        20
+       ],
+       24
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "sun_edge",
+     "sfx": [
+      [
+       "creak",
+       0.1
+      ],
+      [
+       "rumble",
+       0.5
+      ]
+     ],
+     "amb": "amb_wind",
+     "shake": 1
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And then it just stopped. And the sun STAYED.",
+   "emotion": "excited",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        3,
+        -66,
+        12
+       ],
+       [
+        0,
+        -20,
+        10.5
+       ],
+       27
+      ],
+      [
+       1,
+       [
+        1,
+        -58,
+        10
+       ],
+       [
+        0,
+        -20,
+        11
+       ],
+       27
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -17,
+       "action": "hold_up+laugh",
+       "face": "front",
+       "emotion": "excited"
+      }
+     },
+     "set": "sun_edge",
+     "sfx": [
+      [
+       "magic",
+       0.9,
+       0.5
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The town went crazy. Midnight ice cream. Midnight soccer. Midnight sunburn.",
+   "emotion": "laugh",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -6.5,
+        -13,
+        7
+       ],
+       [
+        -7,
+        4.5,
+        4.4
+       ],
+       27
+      ],
+      [
+       1,
+       [
+        -6.7,
+        -10.5,
+        6
+       ],
+       [
+        -7,
+        4.5,
+        4.4
+       ],
+       27
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "sunny_square",
+     "sfx": [
+      [
+       "bag_open",
+       0.3,
+       0.4
+      ]
+     ],
+     "amb": "amb_city",
+     "weight": 1
+    },
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        3,
+        -15,
+        4
+       ],
+       [
+        3,
+        0,
+        4.6
+       ],
+       26
+      ],
+      [
+       1,
+       [
+        3.1,
+        -14,
+        4
+       ],
+       [
+        3,
+        0,
+        4.6
+       ],
+       26
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "sunny_square",
+     "sfx": [
+      [
+       "punch",
+       0.3,
+       0.4
+      ]
+     ],
+     "amb": "amb_city",
+     "weight": 0.8
+    },
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -12.6,
+        -8,
+        5
+       ],
+       [
+        -14.5,
+        2,
+        3
+       ],
+       33
+      ],
+      [
+       1,
+       [
+        -13,
+        -6.4,
+        4.6
+       ],
+       [
+        -14.5,
+        2,
+        3
+       ],
+       33
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "sunny_square",
+     "sfx": [],
+     "amb": "amb_city",
+     "weight": 0.8
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The mayor gave me a medal. And Pip finally slept.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        0,
+        -3.5,
+        8.6
+       ],
+       [
+        0.3,
+        12.5,
+        7
+       ],
+       33
+      ],
+      [
+       1,
+       [
+        0,
+        -2,
+        8.2
+       ],
+       [
+        0.3,
+        12.5,
+        7
+       ],
+       33
+      ]
+     ],
+     "actors": {
+      "MiloMedal": {
+       "x": -1.9,
+       "y": 12.4,
+       "action": "laugh",
+       "face": "right",
+       "z": 2.0
+      },
+      "Mayor": {
+       "x": 1.9,
+       "y": 12.2,
+       "action": "reach",
+       "face": "left",
+       "z": 2.0,
+       "emotion": "smile"
+      }
+     },
+     "set": "sunny_square",
+     "sfx": [
+      [
+       "shop_bell",
+       0.8,
+       0.4
+      ]
+     ],
+     "amb": "amb_city",
+     "time": "day"
+    },
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        8.0,
+        -9,
+        7.8
+       ],
+       [
+        6.9,
+        2.6,
+        2.6
+       ],
+       33
+      ],
+      [
+       1,
+       [
+        7.6,
+        -7,
+        7.2
+       ],
+       [
+        6.9,
+        2.6,
+        2.6
+       ],
+       33
+      ]
+     ],
+     "actors": {
+      "PipNap": {
+       "x": 6.4,
+       "y": 1.3,
+       "action": "sit+look_up",
+       "face": "front",
+       "seat": 1.25,
+       "emotion": "sleep"
+      }
+     },
+     "set": "sunny_square",
+     "sfx": [],
+     "amb": "amb_city"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "For three days, I was the hero of the brightest town in the world.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -5,
+        -6.5,
+        3.6
+       ],
+       [
+        0,
+        12.4,
+        7.4
+       ],
+       27
+      ],
+      [
+       1,
+       [
+        3,
+        -6.5,
+        3.8
+       ],
+       [
+        0,
+        12.4,
+        7.4
+       ],
+       27
+      ]
+     ],
+     "actors": {
+      "MiloMedal": {
+       "x": 0,
+       "y": 12.3,
+       "action": "hold_up+laugh",
+       "face": "front",
+       "z": 2.0,
+       "emotion": "excited"
+      }
+     },
+     "set": "sunny_square",
+     "sfx": [
+      [
+       "swoosh",
+       0.2,
+       0.4
+      ]
+     ],
+     "amb": "amb_city"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then Juno put her ear on the rope. She does that. She listens to things.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -3.4,
+        -46,
+        6
+       ],
+       [
+        -0.9,
+        -28.6,
+        3.8
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        -2.2,
+        -42.5,
+        5
+       ],
+       [
+        -0.9,
+        -28.6,
+        3.8
+       ],
+       34
+      ]
+     ],
+     "actors": {
+      "Juno": {
+       "x": -1.5,
+       "y": -28.4,
+       "action": "listen",
+       "face": "right",
+       "emotion": "look_right"
+      }
+     },
+     "set": "sun_edge",
+     "sfx": [],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "Milo. Somebody's tapping. Three short, three long, three short.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -2.2,
+        -40.5,
+        5
+       ],
+       [
+        -1.3,
+        -28.6,
+        4.4
+       ],
+       44
+      ],
+      [
+       1,
+       [
+        -2.2,
+        -38,
+        4.9
+       ],
+       [
+        -1.3,
+        -28.6,
+        4.4
+       ],
+       50
+      ]
+     ],
+     "actors": {
+      "Juno": {
+       "x": -1.5,
+       "y": -28.4,
+       "action": "listen",
+       "face": "right",
+       "emotion": "shocked"
+      }
+     },
+     "set": "sun_edge",
+     "sfx": [
+      [
+       "door_knock",
+       1.4,
+       0.5
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "That's S O S. Somebody down there was asking for help.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        2.4,
+        -42,
+        5
+       ],
+       [
+        0.5,
+        -28.4,
+        4.0
+       ],
+       38
+      ],
+      [
+       1,
+       [
+        2.2,
+        -39.5,
+        4.9
+       ],
+       [
+        0.5,
+        -28.4,
+        4.0
+       ],
+       38
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 1.5,
+       "y": -28.3,
+       "action": "lean+reach",
+       "face": "left",
+       "emotion": "shocked"
+      },
+      "Juno": {
+       "x": -1.5,
+       "y": -26.2,
+       "action": "nervous",
+       "face": "right"
+      }
+     },
+     "set": "sun_edge",
+     "sfx": [
+      [
+       "door_knock",
+       0.2,
+       0.5
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Grandpa turned white. He begged me to let go, and not to ask why.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        1.2,
+        -25.6,
+        5.4
+       ],
+       [
+        0,
+        -13.5,
+        4.0
+       ],
+       32
+      ],
+      [
+       1,
+       [
+        0.5,
+        -24.2,
+        5.2
+       ],
+       [
+        0,
+        -13.5,
+        4.0
+       ],
+       32
+      ]
+     ],
+     "actors": {
+      "Bix": {
+       "x": -1.5,
+       "y": -13.6,
+       "action": "reach+nervous",
+       "face": "full_right",
+       "emotion": "nervous"
+      },
+      "Milo": {
+       "x": 1.5,
+       "y": -13.5,
+       "action": "idle",
+       "face": "full_left",
+       "emotion": "shocked"
+      }
+     },
+     "set": "sun_edge",
+     "sfx": [],
+     "amb": "amb_wind",
+     "time": "sunset"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "But I was done not asking. I took a lantern, and I climbed down.",
+   "emotion": "angry",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        4.5,
+        -44,
+        5.2
+       ],
+       [
+        1.0,
+        -28.2,
+        3.6
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        3.6,
+        -40,
+        4.6
+       ],
+       [
+        1.0,
+        -28.2,
+        3.6
+       ],
+       34
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 1.6,
+       "y": -28.2,
+       "action": "idle+angry",
+       "face": "left",
+       "holds": "lantern"
+      }
+     },
+     "set": "sun_edge",
+     "sfx": [
+      [
+       "steps_wood",
+       0.1,
+       0.5
+      ]
+     ],
+     "amb": "amb_wind"
+    },
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        8.5,
+        -43,
+        2
+       ],
+       [
+        0,
+        -29,
+        0
+       ],
+       29
+      ],
+      [
+       1,
+       [
+        7.5,
+        -42,
+        -2
+       ],
+       [
+        0,
+        -29,
+        -5
+       ],
+       29
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -28.9,
+       "action": "climb",
+       "face": "away",
+       "z": -2.4,
+       "to_z": -7,
+       "air": true
+      }
+     },
+     "set": "sun_edge",
+     "sfx": [],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Past the grass. Past the roots. Past the bottom of the world.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        9,
+        -19,
+        72
+       ],
+       [
+        0,
+        0,
+        67
+       ],
+       28
+      ],
+      [
+       1,
+       [
+        8,
+        -14.5,
+        63
+       ],
+       [
+        0,
+        0,
+        61.5
+       ],
+       28
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0.55,
+       "y": 0.95,
+       "action": "climb",
+       "face": "front",
+       "z": 66,
+       "to_z": 58,
+       "air": true
+      }
+     },
+     "set": "under_slab",
+     "sfx": [
+      [
+       "drag",
+       0.2,
+       0.4
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And then my stomach flipped. Down wasn't down anymore. I was climbing UP.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        6,
+        -15,
+        25
+       ],
+       [
+        0,
+        0,
+        23.5
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        5,
+        -13,
+        24
+       ],
+       [
+        0,
+        0,
+        22.4
+       ],
+       30
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0.55,
+       "y": 0.95,
+       "action": "climb+look_down",
+       "face": "front",
+       "z": 22,
+       "to_z": 19.6,
+       "air": true
+      }
+     },
+     "set": "under_slab",
+     "sfx": [
+      [
+       "reverse_whoosh",
+       0.4,
+       0.6
+      ]
+     ],
+     "amb": "amb_wind"
+    },
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        4,
+        -14,
+        21
+       ],
+       [
+        0,
+        0,
+        21.6
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        3,
+        -15.5,
+        20.5
+       ],
+       [
+        0,
+        0,
+        21.6
+       ],
+       30
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0.55,
+       "y": 0.95,
+       "action": "climb",
+       "face": "front",
+       "z": 19.4,
+       "to_z": 18.6,
+       "air": true,
+       "emotion": "shocked"
+      }
+     },
+     "set": "under_slab",
+     "sfx": [],
+     "amb": "amb_wind",
+     "roll": [
+      0,
+      180
+     ],
+     "cut": true
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "There was another town. On the other side of ours. Black, and frozen solid.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        0,
+        -104,
+        -10
+       ],
+       [
+        0,
+        -22,
+        -14
+       ],
+       27
+      ],
+      [
+       0.55,
+       [
+        0,
+        -104,
+        -46
+       ],
+       [
+        0,
+        -14,
+        -40
+       ],
+       27
+      ],
+      [
+       1,
+       [
+        0,
+        -74,
+        -50
+       ],
+       [
+        0,
+        -8,
+        -43
+       ],
+       27
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "sun_edge",
+     "sfx": [
+      [
+       "sub_drop",
+       0.4
+      ]
+     ],
+     "amb": "amb_wind",
+     "roll": [
+      0,
+      180
+     ],
+     "time": "night",
+     "weight": 1.1
+    },
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        14,
+        -62,
+        26
+       ],
+       [
+        -2,
+        0,
+        9
+       ],
+       27
+      ],
+      [
+       1,
+       [
+        8,
+        -50,
+        18
+       ],
+       [
+        -2,
+        0,
+        9
+       ],
+       27
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "frozen_town",
+     "sfx": [],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The same wheel. The same tower. And a long line of people, all holding one rope.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -2,
+        -21,
+        8
+       ],
+       [
+        0,
+        3,
+        6
+       ],
+       27
+      ],
+      [
+       1,
+       [
+        -1,
+        -18.5,
+        7.6
+       ],
+       [
+        0,
+        3,
+        6
+       ],
+       27
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "frozen_town",
+     "sfx": [],
+     "amb": "amb_wind",
+     "weight": 0.8
+    },
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -19,
+        -20,
+        9.5
+       ],
+       [
+        -10,
+        3,
+        3.0
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        -17,
+        -16.5,
+        8.5
+       ],
+       [
+        -10,
+        3,
+        3.0
+       ],
+       30
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "frozen_town",
+     "sfx": [
+      [
+       "creak",
+       0.3,
+       0.5
+      ]
+     ],
+     "amb": "amb_wind",
+     "weight": 1.1
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Nothing was stealing our sun. They were pulling it UP.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -25,
+        -4,
+        6
+       ],
+       [
+        -10,
+        3,
+        3.6
+       ],
+       26
+      ],
+      [
+       1,
+       [
+        -24.5,
+        1,
+        5.6
+       ],
+       [
+        -10,
+        6,
+        3.6
+       ],
+       26
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "frozen_town",
+     "sfx": [
+      [
+       "groan",
+       0.3,
+       0.5
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Our night was their morning. And I'd kept it for three days.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -4.0,
+        -19.5,
+        5
+       ],
+       [
+        -5.4,
+        -7.4,
+        3.2
+       ],
+       38
+      ],
+      [
+       1,
+       [
+        -4.4,
+        -16,
+        4.2
+       ],
+       [
+        -5.4,
+        -7.4,
+        3.2
+       ],
+       38
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "frozen_town",
+     "sfx": [],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then I heard a little bell.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -13.4,
+        -15.6,
+        3.0
+       ],
+       [
+        -10.85,
+        -8.3,
+        2.2
+       ],
+       50
+      ],
+      [
+       1,
+       [
+        -13.0,
+        -14.4,
+        2.7
+       ],
+       [
+        -10.75,
+        -8.3,
+        2.05
+       ],
+       50
+      ]
+     ],
+     "actors": {
+      "DadIce": {
+       "x": -11.25,
+       "y": -8.0,
+       "action": "pull",
+       "face": "front"
+      }
+     },
+     "set": "frozen_town",
+     "sfx": [
+      [
+       "shop_bell",
+       0.3,
+       0.7
+      ]
+     ],
+     "amb": "amb_wind",
+     "music": "stop"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The man at the very front was wearing a yellow raincoat.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -14.6,
+        -21,
+        5.2
+       ],
+       [
+        -10,
+        -8,
+        4.0
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        -13,
+        -16,
+        5.0
+       ],
+       [
+        -10,
+        -8,
+        4.4
+       ],
+       40
+      ]
+     ],
+     "actors": {
+      "DadIce": {
+       "x": -11.25,
+       "y": -8.0,
+       "action": "pull",
+       "face": "front",
+       "emotion": "shocked"
+      }
+     },
+     "set": "frozen_town",
+     "sfx": [
+      [
+       "reverse_whoosh",
+       0,
+       0.5
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Dad never got lost. He saw those kids freezing, and he stayed to pull.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -15.5,
+        -25.5,
+        6
+       ],
+       [
+        -11,
+        -9,
+        3.7
+       ],
+       31
+      ],
+      [
+       1,
+       [
+        -14.6,
+        -23,
+        5.6
+       ],
+       [
+        -11,
+        -9,
+        3.7
+       ],
+       31
+      ]
+     ],
+     "actors": {
+      "DadIce": {
+       "x": -11.25,
+       "y": -8.0,
+       "action": "pull",
+       "face": "front",
+       "emotion": "smile"
+      },
+      "Milo": {
+       "x": -14.3,
+       "y": -10.8,
+       "action": "sad",
+       "face": "right",
+       "holds": "lantern"
+      }
+     },
+     "set": "frozen_town",
+     "sfx": [],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I yelled, I'll go back, I'll let it go! He just pointed at the rope.",
+   "emotion": "excited",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -14.6,
+        -26,
+        4.6
+       ],
+       [
+        -10.6,
+        -8,
+        6.0
+       ],
+       29
+      ],
+      [
+       1,
+       [
+        -14,
+        -23.5,
+        4.2
+       ],
+       [
+        -10.4,
+        -8,
+        7
+       ],
+       29
+      ]
+     ],
+     "actors": {
+      "DadIce": {
+       "x": -11.25,
+       "y": -8,
+       "action": "hold_up+look_up",
+       "face": "front",
+       "emotion": "sad"
+      },
+      "Milo": {
+       "x": -14.6,
+       "y": -10.2,
+       "action": "shock",
+       "face": "right",
+       "emotion": "excited"
+      }
+     },
+     "set": "frozen_town",
+     "sfx": [],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "It was down to one last thread.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -15,
+        -28,
+        14
+       ],
+       [
+        -6.2,
+        -17.1,
+        15.1
+       ],
+       36
+      ],
+      [
+       1,
+       [
+        -14,
+        -26,
+        14
+       ],
+       [
+        -6.2,
+        -17.1,
+        15.1
+       ],
+       46
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "frozen_town",
+     "sfx": [
+      [
+       "creak",
+       0.2
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And up on our side, Juno felt it shake. So the whole town grabbed the wheel… to pull me home.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        3.6,
+        -20,
+        11
+       ],
+       [
+        0,
+        4,
+        3.4
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        1.5,
+        -16.5,
+        8.5
+       ],
+       [
+        0,
+        4,
+        3.4
+       ],
+       30
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "sun_edge",
+     "sfx": [
+      [
+       "creak",
+       0.2
+      ]
+     ],
+     "amb": "amb_wind",
+     "weight": 1
+    },
+    {
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        46,
+        -120,
+        10
+       ],
+       [
+        0,
+        -28,
+        2
+       ],
+       27
+      ],
+      [
+       1,
+       [
+        108,
+        -205,
+        -12
+       ],
+       [
+        0,
+        8,
+        -15
+       ],
+       27
+      ]
+     ],
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "set": "sun_edge",
+     "sfx": [
+      [
+       "rumble",
+       0.2
+      ]
+     ],
+     "amb": "amb_wind",
+     "time": "dusk",
+     "weight": 1.5,
+     "end": "black"
+    }
+   ]
+  }
+ ],
+ "twist": {
+  "believed": "Something in the dark steals the sun every evening and it took Dad",
+  "truth": "People in a second town on the underside of the world pull the sun over to their side. Dad found them freezing and stayed to help. By holding the sun Milo has frozen them for three days.",
+  "reveal_line": 28,
+  "clue_lines": [
+   4,
+   6
+  ],
+  "image": "A black, frozen mirror town with the same tower, dozens of people on one rope, Dad in his yellow raincoat at the front",
+  "camera_idea": "The first picture shows our bright town on a floating slab of earth from above. At the reveal the camera sinks past the grass edge and the roots, below the slab, and there the second town hangs upside down, dark, on the same rope."
+ },
+ "review_warnings": [
+  "the first spoken sentence is long; the hook should land in under 2 seconds"
+ ],
+ "sound_notes": "Wind, rope and wood set the room; the bell on Dad's belt lands in silence."
+}

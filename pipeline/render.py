@@ -210,6 +210,37 @@ def pose(t, action, phase=0.0, speaking=False, gait=None, seat=SEAT, height=1.0)
             p["armL"], p["elbowL"] = (-0.3 * g1, 0.12, 0), (-0.14 - 1.0 * g1, 0.1, -0.7 * g1)
         h = p["head"]
         p["head"] = (h[0] + 0.05 * math.sin(w * 0.9), h[1] + 0.04 * g2, h[2] + 0.06 * g1)
+    if "push" in acts:   # leans into a bar at chest height with both hands (capstan wheel, heavy door)
+        p["armL"], p["elbowL"] = (-1.25, 0.04, 0.06), (-0.30, 0, 0)
+        p["armR"], p["elbowR"] = (-1.25, -0.04, -0.06), (-0.30, 0, 0)
+        p["lean"], p["head"] = (0.24, 0, 0), (-0.16, 0, 0.04 * math.sin(w * 0.6 + phase))
+    if "pull" in acts:   # tug of war: leans back, both fists on the rope in front of the belly, heels dug in
+        k = 0.5 + 0.5 * math.sin(w * 0.55 + phase * 0.15)
+        p["armL"], p["elbowL"] = (-1.02 + 0.12 * k, 0.02, 0.20), (-0.42 - 0.25 * k, -0.25, 0)
+        p["armR"], p["elbowR"] = (-0.80 + 0.12 * k, -0.02, -0.20), (-0.62 - 0.25 * k, 0.25, 0)
+        p["lean"], p["head"] = (-0.16 - 0.07 * k, 0, 0), (0.18, 0, 0)
+        p["legL"], p["kneeL"] = (-0.42, 0.10, 0), (0.30, 0, 0)
+        p["legR"], p["kneeR"] = (0.10, -0.10, 0), (0.28, 0, 0)
+    if "climb" in acts:   # hangs on a rope in front of the body, hand over hand
+        s = math.sin(w * 0.45 + phase)
+        p["armL"], p["elbowL"] = (-2.45 + 0.28 * s, 0.05, 0.22), (-0.55 - 0.45 * s, -0.10, 0)
+        p["armR"], p["elbowR"] = (-2.45 - 0.28 * s, -0.05, -0.22), (-0.55 + 0.45 * s, 0.10, 0)
+        p["legL"], p["kneeL"] = (-0.75 + 0.22 * s, 0.10, 0), (1.15 - 0.25 * s, 0, 0)
+        p["legR"], p["kneeR"] = (-0.75 - 0.22 * s, -0.10, 0), (1.15 + 0.25 * s, 0, 0)
+        p["head"] = (0.10, 0, 0.12 * s)
+    if "listen" in acts:   # ear against something, one hand flat next to the head
+        p["lean"], p["head"] = (0.10, -0.14, 0), (0.02, -0.26, 0.05)
+        p["armR"], p["elbowR"] = (-1.35, -0.10, 0.1), (-1.15, 0.0, 0)
+    if "call" in acts:   # shouts far away: both hands cupped around the mouth (or a megaphone in the right one)
+        k = math.sin(w * 0.7 + phase)
+        p["armL"], p["elbowL"] = (-0.95, 0.30, 0.10), (-1.95, -0.42, 0)
+        p["armR"], p["elbowR"] = (-0.95, -0.30, -0.10), (-1.95, 0.42, 0)
+        p["lean"], p["head"] = (0.10 + 0.05 * k, 0, 0), (-0.16 + 0.04 * k, 0, 0)
+    if "hug" in acts:   # arms around somebody standing right in front
+        k = 0.05 * math.sin(w * 0.5 + phase)
+        p["armL"], p["elbowL"] = (-1.05 + k, 0.30, 0.12), (-0.55, -0.95, 0)
+        p["armR"], p["elbowR"] = (-1.05 + k, -0.30, -0.12), (-0.55, 0.95, 0)
+        p["lean"], p["head"] = (0.12, 0, 0.03 * math.sin(w * 0.4)), (0.14, 0.12, 0.10)
     if "tremble" in acts:   # tries to hold still and cannot
         for j, q in (("elbowL", 1), ("elbowR", 1.3)):
             e = p[j]
@@ -277,7 +308,7 @@ def setup_render(out, fps):
     s.cycles.max_bounces = 3
     s.cycles.diffuse_bounces = 2
     s.cycles.glossy_bounces = 1
-    s.cycles.transparent_max_bounces = 6
+    s.cycles.transparent_max_bounces = 14
     s.render.use_persistent_data = True
     s.render.resolution_x = 720
     s.render.resolution_y = 1280
@@ -450,13 +481,16 @@ def main():
     props = {n: sets.build_prop(n.split("#")[0]) for n in prop_names}
 
     cam_data = bpy.data.cameras.new("cam")
-    cam = bpy.data.objects.new("cam", cam_data)
-    bpy.context.collection.objects.link(cam)
+    cam = bpy.data.objects.new("cam", None)       # the rig: moves and looks at the target
+    eye = bpy.data.objects.new("eye", cam_data)   # the camera in it: only rolls ("roll": [from, to] degrees on a shot)
+    eye.parent = cam
+    for o in (cam, eye):
+        bpy.context.collection.objects.link(o)
     shaker = bpy.data.objects.new("cam_shake", None)  # "shake": the sky/ground trembles (camera jitter)
     bpy.context.collection.objects.link(shaker)
     cam.parent = shaker
     shake_rng = random.Random(7)
-    bpy.context.scene.camera = cam
+    bpy.context.scene.camera = eye
     target = bpy.data.objects.new("cam_target", None)
     bpy.context.collection.objects.link(target)
     tc = cam.constraints.new("TRACK_TO")
@@ -575,6 +609,9 @@ def main():
         if any(before[q] != now[q] for q in before.keys() & now.keys()) or before.keys() - now.keys():
             glide = 0   # somebody stands elsewhere: a clean cut instead of a figure jumping during a camera move
         prev_set, prev_actors = set_name, actors
+        r0, r1 = shot.get("roll", (0, 0))
+        for f, deg in {f0: r0, f1 - 1: r1}.items():
+            key(eye, "rotation_euler", (0, 0, math.radians(deg)), f)
         for frac, loc, aim, lens in path:
             f = f0 + int(round(frac * (f1 - 1 - f0)))
             if frac == 0 and glide:
@@ -604,7 +641,7 @@ def main():
         set_interp(root, "CONSTANT")
     for d, _ in figure_lights:
         set_interp(d, "CONSTANT")
-    for o in (cam, target, cam_data):
+    for o in (cam, target, cam_data, eye):
         set_interp(o, "BEZIER")  # eased camera moves instead of robotic linear ones
     for o in (sky[2], sky[2].data, bpy.context.scene.world.node_tree):
         set_interp(o, "CONSTANT")

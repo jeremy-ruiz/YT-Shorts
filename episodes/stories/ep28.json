@@ -1,0 +1,353 @@
+{
+ "title": "In this town, we pull the sun up on a rope ☀️",
+ "logline": "Milo jams the wheel that lowers the sun so his little sister never has to see the dark again. Then somebody at the other end of the rope starts tapping for help.",
+ "rule": "Never hold the sun past six. The true reason: there is one sun for two towns, and our night is the other town's morning. Grandpa Bix knows and has kept quiet because he told Dad to go and look.",
+ "twists_considered": [
+  "The sun is the lure of something huge below",
+  "The sun burns the memory of whoever pulls it",
+  "The rope pulls the town, not the sun",
+  "The sun is an egg and holding it up hatches it",
+  "There is a second town on the underside of the world and our night is their morning, and Dad is pulling there (chosen)"
+ ],
+ "twist": {
+  "believed": "Something in the dark steals the sun every evening and it took Dad",
+  "truth": "People in a second town on the underside of the world pull the sun over to their side. Dad found them freezing and stayed to help. By holding the sun Milo has frozen them for three days.",
+  "reveal_line": 28,
+  "clue_lines": [
+   4,
+   6
+  ],
+  "image": "A black, frozen mirror town with the same tower, dozens of people on one rope, Dad in his yellow raincoat at the front",
+  "camera_idea": "The first picture shows our bright town on a floating slab of earth from above. At the reveal the camera sinks past the grass edge and the roots, below the slab, and there the second town hangs upside down, dark, on the same rope."
+ },
+ "lines": [
+  {
+   "speaker": "Milo",
+   "text": "In this town, we pull the SUN up on a rope. And I refused to let it go.",
+   "emotion": "shocked",
+   "place": "edge of the world",
+   "see": "From far away: a slab of earth floats in a dark sky with a whole small town on top. A thick rope runs from a tower over an arm at the edge, and a glowing sun hangs on it, rising."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Every morning, six of us turn the big wheel, and it comes up over the edge.",
+   "emotion": "story",
+   "place": "wheel tower",
+   "see": "Milo and others push the spokes of a huge wooden wheel, the rope winds up, warm light grows."
+  },
+  {
+   "speaker": "Milo",
+   "text": "At six in the evening, Grandpa Bix yells, let go. And down it drops.",
+   "emotion": "story",
+   "place": "wheel tower",
+   "see": "Bix by a big clock showing six, arm raised. The sun sinks at the edge behind him."
+  },
+  {
+   "speaker": "Milo",
+   "text": "That's the only rule we have. Never hold it past six.",
+   "emotion": "mysterious",
+   "place": "wheel tower",
+   "see": "A wooden sign on the tower: LET GO AT SIX. Bix taps it."
+  },
+  {
+   "speaker": "Milo",
+   "text": "But here's the weird part. We don't lower it. Something PULLS it down.",
+   "emotion": "creepy",
+   "place": "edge of the world",
+   "see": "Dusk. Nobody touches the wheel, but it spins by itself and the rope races over the edge."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Two years ago, my dad climbed down that rope to find out what.",
+   "emotion": "sad",
+   "place": "edge of the world",
+   "see": "A man in a yellow raincoat stands at the edge with one hand on the rope and looks back at Milo and Pip."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Yellow raincoat, and a little bell on his belt, so we'd always hear him.",
+   "emotion": "story",
+   "place": "edge of the world",
+   "see": "Close on the yellow raincoat and the small brass bell."
+  },
+  {
+   "speaker": "Milo",
+   "text": "After one night, we didn't hear the bell anymore.",
+   "emotion": "whisper",
+   "place": "edge of the world",
+   "see": "Milo and Pip alone at the edge, the rope hangs into black."
+  },
+  {
+   "speaker": "Milo",
+   "text": "My sister Pip hasn't slept in the dark since. She keeps nineteen lamps on.",
+   "emotion": "story",
+   "place": "lamp bedroom",
+   "see": "Pip sits upright in bed, awake, the room is packed with glowing lamps."
+  },
+  {
+   "speaker": "Milo",
+   "text": "For her birthday, she only wanted one thing. No more night.",
+   "emotion": "sad",
+   "place": "lamp bedroom",
+   "see": "Pip with a cupcake, Milo beside her on the bed; the window behind is black."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So at six, I jammed the wheel with an iron bar.",
+   "emotion": "nervous",
+   "place": "wheel tower",
+   "see": "Milo shoves an iron bar through the spokes, Bix runs at him waving both arms."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The rope went tight. It shook so hard, the whole tower groaned.",
+   "emotion": "creepy",
+   "place": "wheel tower",
+   "see": "The rope trembles, tense as a string, the tower sways, dust falls."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And then it just stopped. And the sun STAYED.",
+   "emotion": "excited",
+   "place": "edge of the world",
+   "see": "The sun hangs still at the edge, golden light over everyone, people lift their hands."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The town went crazy. Midnight ice cream. Midnight soccer. Midnight sunburn.",
+   "emotion": "laugh",
+   "place": "sunny square",
+   "see": "The square in full sun under a clock at twelve: ice cream cart, kids with a ball, a man in a deck chair, red as a tomato."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The mayor gave me a medal. And Pip finally slept.",
+   "emotion": "story",
+   "place": "sunny square",
+   "see": "The mayor hangs a medal on Milo. Pip sleeps in a deck chair in the sun."
+  },
+  {
+   "speaker": "Milo",
+   "text": "For three days, I was the hero of the brightest town in the world.",
+   "emotion": "excited",
+   "place": "sunny square",
+   "see": "Milo on the mayor's box, everybody cheers."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then Juno put her ear on the rope. She does that. She listens to things.",
+   "emotion": "mysterious",
+   "place": "wheel tower",
+   "see": "Juno presses her ear against the tight rope, her face falls."
+  },
+  {
+   "speaker": "Juno",
+   "text": "Milo. Somebody's tapping. Three short, three long, three short.",
+   "emotion": "whisper",
+   "place": "wheel tower",
+   "see": "Close on Juno, ear at the rope, eyes wide."
+  },
+  {
+   "speaker": "Milo",
+   "text": "That's S O S. Somebody down there was asking for help.",
+   "emotion": "nervous",
+   "place": "wheel tower",
+   "see": "Milo puts his own ear on the rope and freezes."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Grandpa turned white. He begged me to let go, and not to ask why.",
+   "emotion": "story",
+   "place": "wheel tower",
+   "see": "Bix holds Milo by the shoulders, pleading."
+  },
+  {
+   "speaker": "Milo",
+   "text": "But I was done not asking. I took a lantern, and I climbed down.",
+   "emotion": "angry",
+   "place": "edge of the world",
+   "see": "Milo at the edge with a lantern, one leg already over."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Past the grass. Past the roots. Past the bottom of the world.",
+   "emotion": "mysterious",
+   "place": "under the slab",
+   "see": "Milo tiny on the rope beside a wall of earth with roots and icicles, his lantern the only light."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And then my stomach flipped. Down wasn't down anymore. I was climbing UP.",
+   "emotion": "shocked",
+   "place": "under the slab",
+   "see": "The picture turns upside down with Milo on the rope."
+  },
+  {
+   "speaker": "Milo",
+   "text": "There was another town. On the other side of ours. Black, and frozen solid.",
+   "emotion": "creepy",
+   "place": "frozen mirror town",
+   "see": "Wide: a town like ours, the same tower, no light at all, everything in ice."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The same wheel. The same tower. And a long line of people, all holding one rope.",
+   "emotion": "story",
+   "place": "frozen mirror town",
+   "see": "A long line of people in blankets and frost, all with their hands on the rope."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Nothing was stealing our sun. They were pulling it UP.",
+   "emotion": "whisper",
+   "place": "frozen mirror town",
+   "see": "The line of people leans back and pulls together. Nothing moves."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Our night was their morning. And I'd kept it for three days.",
+   "emotion": "sad",
+   "place": "frozen mirror town",
+   "see": "A small child in a blanket holds a cupcake with a frozen candle and looks at Milo."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then I heard a little bell.",
+   "emotion": "whisper",
+   "place": "frozen mirror town",
+   "see": "Close on a small brass bell on a belt, swinging."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The man at the very front was wearing a yellow raincoat.",
+   "emotion": "shocked",
+   "place": "frozen mirror town",
+   "see": "Dad, frost on the yellow raincoat, both hands on the rope, turns his face to Milo."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Dad never got lost. He saw those kids freezing, and he stayed to pull.",
+   "emotion": "sad",
+   "place": "frozen mirror town",
+   "see": "Dad and Milo face each other, the children behind Dad."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I yelled, I'll go back, I'll let it go! He just pointed at the rope.",
+   "emotion": "excited",
+   "place": "frozen mirror town",
+   "see": "Dad points up at the rope."
+  },
+  {
+   "speaker": "Milo",
+   "text": "It was down to one last thread.",
+   "emotion": "whisper",
+   "place": "frozen mirror town",
+   "see": "Close on the rope, torn, held by a single strand."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And up on our side, Juno felt it shake. So the whole town grabbed the wheel… to pull me home.",
+   "emotion": "creepy",
+   "place": "both towns",
+   "see": "From far away and from the side: the slab with the bright town on top, the dark one upside down below, one rope around the edge, and a crowd at the wheel above."
+  }
+ ],
+ "needs": {
+  "places": [
+   {
+    "name": "edge of the world",
+    "look": "The grassy edge of a floating slab of earth, nothing but dark blue sky beyond. A wooden arm with a pulley sticks out over the drop, the sun rope runs over it. The sun is a glowing ball about house size with a rope collar."
+   },
+   {
+    "name": "wheel tower",
+    "look": "Open wooden tower with a horizontal wheel with long spokes, like a ship's capstan, thick rope wound around it, big clock, sign LET GO AT SIX"
+   },
+   {
+    "name": "lamp bedroom",
+    "look": "Small kid's room at night, crammed with lamps of every kind, warm light, one black window"
+   },
+   {
+    "name": "sunny square",
+    "look": "Town square in blazing low sun, clock at twelve, bunting, ice cream cart, deck chairs, mayor's box"
+   },
+   {
+    "name": "under the slab",
+    "look": "Vertical wall of dirt, roots, stones and pipes in darkness, icicles further down, the rope in front"
+   },
+   {
+    "name": "frozen mirror town",
+    "look": "Same tower and same houses as ours but dark blue, snow and ice on everything, icicles, no lit window, only Milo's lantern"
+   },
+   {
+    "name": "both towns",
+    "look": "Side view of the whole slab: bright town on top, dark frozen town upside down underneath, one rope around the edge with the sun on the bright side"
+   }
+  ],
+  "people": [
+   {
+    "name": "Pip",
+    "look": "Milo's sister, about 7, small, two pigtails, star pajamas",
+    "role": "The reason Milo breaks the rule",
+    "detail": "Always near a lamp; first time asleep in the sun"
+   },
+   {
+    "name": "Dad",
+    "look": "Around 40, short beard, yellow raincoat, brass bell on his belt",
+    "role": "Went down two years ago, pulls for the other town",
+    "detail": "The bell"
+   },
+   {
+    "name": "Grandpa Bix",
+    "look": "Old man, grey beard, flat cap, brown vest, walking stick, kind worried eyes",
+    "role": "Calls the hour, knows the truth",
+    "detail": "Never answers why"
+   },
+   {
+    "name": "Juno",
+    "look": "Milo's best friend, about 14, dark hair in a bun, purple hoodie, sharp eyes",
+    "role": "Hears the tapping",
+    "detail": "Puts her ear on things"
+   },
+   {
+    "name": "Mayor",
+    "look": "Round man in a dark suit with top hat, golden chain and sunglasses",
+    "role": "Medal",
+    "detail": "Sunglasses at midnight"
+   },
+   {
+    "name": "Frozen townspeople",
+    "look": "Blankets, scarves, frost on hair and shoulders, one small child with a cupcake",
+    "role": "They pull their morning up",
+    "detail": "Same poses as our wheel crew"
+   }
+  ],
+  "things": [
+   {
+    "name": "sun on a rope",
+    "look": "Glowing golden ball as big as a house with a thick rope collar and an iron ring",
+    "does": "Rises, sinks, hangs still"
+   },
+   {
+    "name": "capstan wheel",
+    "look": "Huge wooden drum standing upright with eight long spokes that people push in a circle",
+    "does": "Turns, spins by itself, gets jammed"
+   },
+   {
+    "name": "iron bar",
+    "look": "Dark rusty iron bar as long as Milo, stuck between the spokes of the wheel",
+    "does": "Jams the wheel"
+   },
+   {
+    "name": "brass bell",
+    "look": "Small shiny brass bell with a leather strap, hanging on the belt of Dad's raincoat",
+    "does": "Identifies Dad"
+   },
+   {
+    "name": "torn rope",
+    "look": "Thick rope, torn open, loose fibres sticking out, held by one last thin strand",
+    "does": "Cliffhanger"
+   }
+  ]
+ }
+}

@@ -11,6 +11,7 @@ import figure
 import props3d as P
 import worlds as W
 import worlds2 as W2
+import worlds3 as W3
 import characters
 from characters import _new_mesh_object, box, material
 
@@ -477,6 +478,7 @@ LOOKS = {
     "dusk": ((0.60, 0.38, 0.60), (0.06, 0.08, 0.28), 0.9, 0.9, (0.85, 0.6, 0.9), (70, 0, 30)),
     "night": ((0.05, 0.07, 0.18), (0.005, 0.01, 0.04), 0.8, 0.35, (0.55, 0.65, 1.0), (55, 0, 20)),
     "abyss": ((0.010, 0.014, 0.030), (0.001, 0.002, 0.006), 1.0, 0.16, (0.55, 0.68, 1.0), (40, 0, 25)),   # black above, no star
+    "fog": ((0.52, 0.60, 0.68), (0.40, 0.48, 0.58), 0.75, 0.5, (0.85, 0.92, 1.0), (40, 0, 20)),   # inside a white night fog
     "deepsea": ((0.012, 0.10, 0.19), (0.0, 0.015, 0.07), 1.0, 0.9, (0.55, 0.85, 1.0), (22, 0, 12)),
     "underwater": ((0.10, 0.55, 0.85), (0.0, 0.12, 0.45), 1.0, 2.4, (0.65, 0.9, 1.0), (28, 0, 12)),
 }
@@ -532,7 +534,7 @@ def figure_lights(meshes):
     return out
 
 
-FIGURE_LIGHT = {"day": 0.25, "sunset": 0.5, "dusk": 0.8, "night": 1.15, "abyss": 1.3, "deepsea": 0.5, "underwater": 0.4,   # outdoors
+FIGURE_LIGHT = {"day": 0.25, "sunset": 0.5, "dusk": 0.8, "night": 1.15, "abyss": 1.3, "fog": 0.7, "deepsea": 0.5, "underwater": 0.4,   # outdoors
                 "bright": 0.2, "dim": 0.75, "dark": 0.85}                                      # rooms
 
 
@@ -745,6 +747,15 @@ def build_suburb(ox, rng, night=False):
 #   ep27: umbrella (closed, tilt, scale) · umbrella_roof (w, d, gap) · rain (w, d, h, count; needs "drift") · color_stream (length) · raincoat_hooks (count; z = board) ·
 #   window_frame (w, h, ww, hh, side in, bars) · fog_pane (w, h, fog, face, size, dx, dz) · face_wall (cols, rows, milo "row,col") · paint_jars (w, k) · high_chair ·
 #   paint_counter (w) · mirror_pane (w, h: a real mirror; add it last) · boots · open_house (door open, hallway, porch at y - 1.6, z 1)
+#   ep28 (worlds3.py): earth_slab (r, th: floating disc of earth, grass on top, ice below; set "ground": false) · sun_tower (ice; wheel tower with the arm over the
+#   edge, arm tip at y - 34, z 34) · capstan (ice; use "spin" axis z) · sun_ball (r, strength, power) · sun_rope (pts, r, torn 0..1) · rope_knots (h; needs "drift") ·
+#   under_town (z = underside: the second town, upside down) · earth_wall (w, h) · iron_bar · odd_lamp (k 0-5, power) · deck_chair · parasol · soccer_ball ·
+#   star_field (r) · ice_block · text_board (text, w, h). Person: "orbit": {"c": [x, y], "r", "dps", "a0"} = walks in a circle in step with a piece that has the same "spin"
+#   ep29: fog_sheet (w, h, alpha, strength: upright veil) · fog_puffs (w, d, count, s: low rolling fog) · lighthouse (h, on) · light_beams (len; "spin" z) · round_wall (r, h, window) ·
+#   lock_door (open deg) · big_key (scale) · lamp_room (on) · ferry_wreck · list_paper (w, names) · missing_wall (cols, rows, named) · earmuffs (count > 1 = basket) · sea_cap
+#   ep30: parcel (size, label, open) · glass_tube (pts, r, posts = ground z) · tube_flap (up) · post_hill (r, h) · post_office (crack, lit) · dam (w, h, drip, broken) ·
+#   shelf_wall (w, h; turn with rot) · round_window (w, h, r, cz) · packing_desk (power) · photo_board (cols, rows, named) · crossed_shelf · bus_front (lit) · roll_gate (w, h) ·
+#   rubber_boat · birthday_cake (candles) · drowned_tower (under)
 #   every piece: "drift": {"axis", "v", "lo", "span"} = endless movement, "spin": {"axis", "dps"} = turns (neither together with "keys")
 #   "rot" is applied here for every piece: a builder in worlds*.py must not turn itself. "all_acc": ["backkey"] in the episode = everybody wears it
 PIECE_TYPES = ["box", "glow", "cylinder", "sphere", "text", "point_light", "house", "tree", "pine", "palm",
@@ -785,6 +796,14 @@ PIECE_TYPES = ["box", "glow", "cylinder", "sphere", "text", "point_light", "hous
                # ep27 the town where faces are paint
                "umbrella", "umbrella_roof", "rain", "color_stream", "raincoat_hooks", "window_frame", "fog_pane", "face_wall", "paint_jars", "high_chair", "paint_counter", "paint_shop",
                "awning_shop", "mirror_pane", "boots", "open_house",
+               # ep28 the sun on a rope (worlds3.py)
+               "earth_slab", "sun_tower", "capstan", "sun_ball", "sun_rope", "rope_knots", "under_town", "earth_wall", "iron_bar", "odd_lamp", "deck_chair", "parasol",
+               "soccer_ball", "star_field", "ice_block", "text_board",
+               # ep29 the fog that calls names
+               "fog_sheet", "fog_puffs", "lighthouse", "light_beams", "round_wall", "lock_door", "big_key", "lamp_room", "ferry_wreck", "list_paper", "missing_wall", "earmuffs", "sea_cap",
+               # ep30 one box per person: pneumatic mail, dam, endless shelves
+               "parcel", "glass_tube", "tube_flap", "post_hill", "post_office", "dam", "shelf_wall", "round_window", "packing_desk", "photo_board", "crossed_shelf",
+               "bus_front", "roll_gate", "rubber_boat", "birthday_cake", "drowned_tower",
                # a real figure with its own face, clothes and action (named character or townsperson number)
                "person"]
 
@@ -933,6 +952,8 @@ def _piece(i, p, ox, rng):
         made += W.PIECES[t](X, y, z, p, rng)
     elif t in W2.PIECES:
         made += W2.PIECES[t](X, y, z, p, rng)
+    elif t in W3.PIECES:
+        made += W3.PIECES[t](X, y, z, p, rng)
     elif t == "_snowman":
         made.append(P.snowman(X, y, rng, p.get("scale", 1.0)))
     elif t == "box":
@@ -1363,7 +1384,7 @@ def build_custom(name, spec, ox, rng):
                        rng.uniform(8, 25)], "count": 25, "size": 3, "rot": rng.uniform(-30, 30)}, ox, rng)
         elif spec.get("time") == "day":
             for k in range(6):
-                _cloud(f"{name}{k}", ox + rng.uniform(-100, 100), rng.uniform(140, 190), rng.uniform(35, 65), 1.6, rng)
+                _cloud(f"{name}{k}", ox + rng.uniform(-100, 100), rng.uniform(140, 190) + spec.get("cloud_dy", 0), rng.uniform(35, 65) + spec.get("cloud_dz", 0), 1.6, rng)
     if spec.get("freeze"):   # [from_line, to_line] or a list of such ranges: everybody in this place stands still like statues
         fz = spec["freeze"]
         FREEZE[ox] = [(list(r) + [None])[:2] for r in (fz if isinstance(fz[0], list) else [fz])]
@@ -1395,6 +1416,7 @@ def build_custom(name, spec, ox, rng):
 # Any piece may carry
 #   "show": [from_line, to_line]       visible only during these lines (index into "lines"; null = open end)
 #   "keys": [{"line": n, "at": [x,y,z], "rot": deg, "dur": s, "t": 0..1}]
+#   or [{"line": n, "t": 0.1, "t1": 0.9, "path": [[x,y,z], ...]}] = travels evenly through all points during that share of the line
 #                                      at the start of line n (+ t of the line) it moves/turns to this pose
 #                                      over dur seconds (0 = jump). "at" is relative to the set like "at".
 # "group" pieces combine parts that move together: {"type": "group", "at": [x,y,z], "rot": deg,
@@ -1491,12 +1513,15 @@ def _build_piece(name, p, ox, rng):
     if pivot is not None and (p.get("keys") or p.get("show")):
         ANIM.append((pivot, objs, p, ox))
     if pivot is not None and (p.get("drift") or p.get("spin")):
+        if p.get("drift", {}).get("axis") == "x":   # "lo" is written in the coordinates of the set
+            p = dict(p, drift=dict(p["drift"], lo=p["drift"]["lo"] + ox))
         LOOPS.append((pivot, p))
     return objs
 
 
 def animate(line_start, line_end, fps, last_frame):
     """Key visibility and moves of story-driven pieces. line_start/line_end(i) -> seconds."""
+    from render import all_fcurves
     def fr(sec):
         return int(round(sec * fps)) + 1
     for pivot, objs, p, ox in ANIM:
@@ -1522,6 +1547,16 @@ def animate(line_start, line_end, fps, last_frame):
             ln = k.get("line", 0)
             t0 = line_start(ln) + k.get("t", 0) * (line_end(ln) - line_start(ln))
             f0 = fr(t0)
+            if k.get("path"):   # travels evenly through all points and arrives at the share "t1" of the line
+                f1, n = fr(line_start(ln) + k.get("t1", 1.0) * (line_end(ln) - line_start(ln))), len(k["path"])
+                for i, q in enumerate(k["path"]):
+                    loc = (ox + q[0], q[1], q[2])
+                    pivot.location = loc
+                    pivot.keyframe_insert("location", frame=f0 + (f1 - f0) * i / max(1, n - 1))
+                for o_ in all_fcurves(pivot.animation_data.action):
+                    for kp in o_.keyframe_points:
+                        kp.interpolation = "LINEAR"
+                continue
             f1 = f0 + max(0, int(round(k.get("dur", 0) * fps)))
             pivot.location = loc
             pivot.rotation_euler = (0, ry, rz)
@@ -1815,6 +1850,12 @@ def _act(p, sp, fps, last_frame, line_start, line_end, step):
         alive = not hold or "acts" in d and c["t0"] > fa   # an own cue during the freeze breaks the statue
         tt = (t if alive else fa) - c["t0"] if c["t0"] > 0 else (t if alive else fa) + ph
         rz, at, gait = math.radians(c["rot"]), c["from"], None
+        if d.get("orbit"):   # walks in a circle around "c" (people pushing a capstan)
+            ob = d["orbit"]
+            a = math.radians(ob.get("a0", 0) + ob["dps"] * (f - 1) / fps)
+            at = (sp["ox"] + ob["c"][0] + ob["r"] * math.cos(a), ob["c"][1] + ob["r"] * math.sin(a), sp["at"][2])
+            rz = a + (math.pi if ob["dps"] > 0 else 0)
+            gait = abs(math.radians(ob["dps"])) * ob["r"] * (f - 1) / fps / (3.6 * h)
         if c["to"]:
             k = min(1.0, max(0.0, tt / c["dur"]))
             at = tuple(a + (b - a) * k for a, b in zip(c["from"], c["goal"]))
@@ -1929,7 +1970,11 @@ def check_places(shots, specs, default_set, seat, fps):
         return None
 
     def down(x, y, z):
-        hit, loc, *_ = scene.ray_cast(dg, (x, y, z), (0, 0, -1))
+        for _ in range(8):   # fog and light carry nobody and stand in nobody's way
+            hit, loc, _, _, ob, _ = scene.ray_cast(dg, (x, y, z), (0, 0, -1))
+            if not hit or ob.name.split(".")[0] not in ("beam", "beamdisc", "bubble"):
+                break
+            z = loc.z - 0.02
         return loc.z if hit else None
     for s, shot in zip(shots, specs):
         ox = SET_OFFSET[shot.get("set", default_set)]
