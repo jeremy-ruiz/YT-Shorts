@@ -54,7 +54,7 @@ gh api 'repos/jeremy-ruiz/YT-Shorts/issues?state=open&labels=freigabe&per_page=2
    Run `--story-brief` again after each save: it then gives the next free id.
    Until all three stories are saved, do not run `--brief`, do not open `pipeline/` and do not read other episodes: you
    must not know what exists while you write. Take your time: the hook, a twist that follows from the premise, a
-   cliffhanger. Reread it as a 15-year-old who has never seen the series: would they get it on the first watch?
+   last question everybody wants to answer. Each story is about 60 seconds long (word count in the brief). Reread it as a 15-year-old who has never seen the series: would they get it on the first watch?
 3. **Staging, for each of the three stories.** `python3 -m agents.story_writer --brief --id epXX` now shows the story and
    what already exists. Go through the story's needs one by one: what fits is reused, what is close is adapted, and
    **everything else is built new**: custom sets, custom characters, new models in `pipeline/props3d.py` with a new piece type in

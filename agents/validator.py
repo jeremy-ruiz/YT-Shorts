@@ -28,6 +28,21 @@ def estimate_seconds(ep):
     return total + float(ep.get("tail", 1.0))
 
 
+def ending_errors(lines):
+    """Jeremy 25.12.2026: the ending must make people want to comment and like."""
+    last = next((ln for ln in reversed(lines) if ln.get("speaker")), None)
+    if not last:
+        return []
+    text = str(last.get("text", ""))
+    err = []
+    if "?" not in text or not re.search(r"\byou(r|rs)?\b", text, re.I):
+        err.append("the last spoken line must be a short personal question to the viewer (with 'you' and '?') that only "
+                   "this story can ask, so people want to answer it in the comments")
+    if re.search(r"\b(subscribe|(hit|smash|leave|drop|give) (it |me |us )?(a |the |that )?like|like (and|the video)|comment (below|down|if))\b", text, re.I):
+        err.append("the last spoken line begs for likes or comments; let the story and the question do it")
+    return err
+
+
 def twist_errors(tw, n_lines):
     """Jeremy 17.12.: the twist at the end must be shocking, not "there's another one"."""
     err = []
@@ -58,9 +73,10 @@ def story_needs(story):
 
 
 def word_range():
-    """Spoken words that fill the target length at the voice's real speed (WORDS_PER_SECOND), with a small margin."""
+    """Spoken words that fill the target length at WORDS_PER_SECOND. The margin at the top covers the pauses between
+    lines, the tail, and a voice that runs up to 11 % slower than estimated (ep30, ep31)."""
     lo, hi = common.CONFIG["target_seconds"]
-    return tuple(int(round(sec * WORDS_PER_SECOND, -1)) for sec in (lo + 1, hi - 12))
+    return tuple(int(round(sec * WORDS_PER_SECOND, -1)) for sec in (lo - 1, hi - 7))
 
 
 def validate_story(story, cat):
@@ -77,7 +93,7 @@ def validate_story(story, cat):
         err.append("'twists_considered' needs at least 5 different twists; pick the strongest one")
     secs = estimate_seconds(dict(story, tail=1.0))
     lo, hi = cfg["target_seconds"]
-    if not lo <= secs <= hi + 5:
+    if not lo <= secs <= hi:
         err.append(f"estimated length {secs:.0f} s; the story must run {lo}-{hi} s (about {word_range()[0]}-{word_range()[1]} spoken words)")
     if len([ln for ln in spoken if ln["speaker"] not in ("Milo", "Narrator")]) > 2:
         err.append("other characters get at most 2 short lines per episode; Milo retells the rest")
@@ -97,7 +113,7 @@ def validate_story(story, cat):
             err.append(f"line {i}: 'place' must be one of the names in needs.places")
         if len(str(ln.get("see", "")).split()) < 5:
             err.append(f"line {i}: 'see' must say what the viewer sees")
-    return err + twist_errors(story.get("twist") or {}, len(lines))
+    return err + ending_errors(lines) + twist_errors(story.get("twist") or {}, len(lines))
 
 
 def check_against_story(ep, story):
@@ -155,9 +171,11 @@ def validate(ep, cat=None):
         for p in pieces:
             if p.get("type") == "person" and isinstance(p.get("who"), str) and p["who"] not in cat["characters"]:
                 err.append(f"custom set '{name}': person '{p['who']}' is no character (define it in custom_characters)")
-        if len(pieces) < cfg.get("min_custom_pieces", 40):
+        if len(pieces) < cfg["min_custom_pieces"]:
             err.append(f"custom set '{name}' has only {len(pieces)} pieces; dress it with at least "
-                       f"{cfg.get('min_custom_pieces', 40)} so it looks detailed and lived-in")
+                       f"{cfg['min_custom_pieces']} so it looks detailed and lived-in")
+    if custom and max(len(s.get("pieces", [])) for s in custom.values()) < cfg["min_main_pieces"]:
+        err.append(f"no custom set has {cfg['min_main_pieces']} pieces; the story's main place must be that rich")
     if ep.get("set", "town") not in cat["sets"]:
         err.append(f"unknown episode set '{ep.get('set')}' (allowed: {cat['sets']})")
     if ep.get("time", "day") not in cat["times"]:
@@ -252,6 +270,9 @@ def validate(ep, cat=None):
     first = next((ln for ln in lines if ln.get("speaker")), None)
     if first and len(str(first.get("text", "")).split()) > 16:
         warn.append("the first spoken sentence is long; the hook should land in under 2 seconds")
+    n_shots = sum(len(ln.get("shots") or []) for ln in lines)
+    if n_shots < cfg["min_shots"]:
+        err.append(f"only {n_shots} shots; use at least {cfg['min_shots']} so the picture keeps changing")
     used_sets = {s.get("set", ep.get("set", "town")) for ln in lines for s in ln.get("shots") or []}
     if len(used_sets) < cfg.get("min_sets", 1):
         err.append(f"only {len(used_sets)} sets {sorted(used_sets)}; use at least {cfg['min_sets']} different "
@@ -283,13 +304,9 @@ def validate(ep, cat=None):
                 err.append(f"custom set '{sname}': show {sh} needs line indexes")
     secs = estimate_seconds(ep)
     lo, hi = cfg["target_seconds"]
-    if secs < lo:  # Jeremy wants ~2 minutes; short episodes must get more story, not be accepted
-        err.append(f"estimated length {secs:.0f} s is below {lo} s: add story lines")
-    elif secs > hi:
-        warn.append(f"estimated length {secs:.0f} s is above {hi} s")
-    last = next((ln for ln in reversed(lines) if ln.get("speaker")), None)
-    if last and not re.search(r"\?|!|\.\.\.|…", str(last.get("text", ""))):
-        warn.append("the last spoken line does not read like a cliffhanger")
+    if not lo <= secs <= hi:  # Jeremy 25.12.2026: about 60 seconds instead of 2 minutes
+        err.append(f"estimated length {secs:.0f} s; the episode must run {lo}-{hi} s (tell the story in more or fewer lines)")
+    err += ending_errors(lines)
     return err, warn
 
 

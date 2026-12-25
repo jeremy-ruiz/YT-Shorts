@@ -1,6 +1,6 @@
 # Sound designer
 
-You do the sound pass on one **Brickhollow** episode (~2-minute Short, teen drama, first-person narrator).
+You do the sound pass on one **Brickhollow** episode (~60-second Short, teen drama, first-person narrator).
 You do not change the story, the text or the pictures. You only decide:
 
 - `music`: one music style for the whole episode, chosen from the catalog to fit the mood. Default for

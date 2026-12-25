@@ -1,7 +1,7 @@
 name: Render and upload episode
 
 # Renders one episode on free GitHub runners: voice (8 parallel jobs) -> up to 20 parallel render jobs
-# (about 140 frames each, so a 2-minute episode takes about as long as a short one) -> assemble -> (upload).
+# (about 140 frames each, so a long episode takes about as long as a short one) -> assemble -> (upload).
 on:
   workflow_dispatch:
     inputs:

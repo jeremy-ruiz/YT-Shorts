@@ -32,28 +32,36 @@ werden kann. zb figuren und vorlage für häuser usw. aber nicht das dann nur vo
    The reveal comes in the last 20 % of lines and is SHOWN on screen (a big final image, not only words).
    Weak endings are not allowed: "there's another one", "it moved", "it's still out there", "it's behind me",
    a monster that simply appears. Fill the `twist` field completely; it is checked.
-6. End on a cliffhanger line (a question, a new notification, a reveal cut to black).
+6. End on the personal question to the viewer (see "Make them answer"), spoken over the final image of the twist.
 7. Every on-screen text (notification, chat) stays at least 2.5 s + 0.3 s per word. Use `"flow": true` for a
    notification that may stay over the next lines; otherwise the line is stretched to fit the reading time.
-8. Length 105–135 s (about 2 minutes, Jeremy's rule since 16.12.2026). Short sentences, real American teen
+8. Length about 60 s: {WORDS} spoken words, roughly 14–18 lines (Jeremy, 25.12.2026; replaces the 2 minutes from before).
+   One rule, one escalation, one twist: cut side plots and explanations, never the clue or the twist. Short sentences, real American teen
    speech, contractions. CAPS marks emphasised words.
 9. No violence or gore (creepy is fine, see Genre), nothing sexual, no real brands, no real Roblox games, creators or logos.
 
 ## Side characters and story logic (Jeremy, 22.12.2026)
-- **Side characters are real characters.** 3–5 of them with a name, a job in the plot and one small running detail that
+- **Side characters are real characters.** 2–3 of them with a name, a job in the plot and one small running detail that
   pays off (a hand that never leaves the cocoa tap, a teacher stuck in a laugh). They act, Milo tells.
 - **Make them answer** (Jeremy, 25.12.2026: "heftiger Plottwist plus man ist fast gezwungen zu kommentieren und zu liken").
   The last line is a short, personal question that only THIS story can ask and that everybody has an answer to
-  (ep31: "Who would YOU do that for?"). Never beg ("like and subscribe", "comment below"). Best after a second, emotional turn.
+  (ep31: "Who would YOU do that for?"). It contains "you" and a question mark (checked on save). Good questions split
+  people into two camps or make them think of one person. Never beg ("like and subscribe", "comment below").
+- **Make them like it** (Jeremy, 25.12.2026: "am schluss anregen einen kommentar zu schreiben und zu liken"). People like
+  what moves them: right after the twist comes one emotional beat (love, loss, sacrifice, loyalty) that shows what the
+  twist means for someone Milo cares about. Then the question. The last 10 seconds are twist, feeling, question.
+- **Elaborate, every time** (Jeremy, 25.12.2026: "Die videos sollen ab jetzt sehr aufwändig sein"). Shorter does not mean
+  simpler. Every story has a world of its own that is spectacular to look at, one huge image nobody has seen before, and
+  something visibly changing in every line. Put that into the `see` and `look` fields in detail.
 - **Story logic.** Every strange thing has a reason that the twist explains, including why the town rule exists. Put the
   clue in the picture as well as in a line, best something the viewer sees all the time without noticing. The final image
   must be readable without sound.
 - **Show, don't claim.** Everything Milo says happens must be something we can watch happening.
 
 ## Build
-0–3 s hook (the most shocking moment) → 3–25 s premise and stakes → every 20–30 s a new turn that raises the stakes and
-ends on a mini-cliffhanger line → around 60–75 s a reversal (what Milo believed is wrong) → 100–125 s the twist, set up by
-a clue in the first 30 s → the last line is the cliffhanger. The story moves through at least 4 different places, and the
+0–3 s hook (the most shocking moment, with the rule) → 3–15 s premise, stakes and the clue → 15–40 s two turns, each raising
+the stakes → around 40 s a reversal (what Milo believed is wrong) → 48–55 s the twist and its emotional beat → the last
+line is the question to the viewer. The story moves through at least 3 different places, and the
 first picture shows the whole world of the story from far away.
 **One camera idea that comes from THIS story:** which single camera move makes the twist hit hardest? (Jeremy's example: a
 town inside a snow globe ends by pulling back until we see the globe on a shelf.) It must reveal or reframe something.
@@ -98,7 +106,7 @@ Reply with one JSON object only:
  "title": "max 70 chars, curiosity, no clickbait lies", "logline": "1–2 sentences",
  "rule": "the town rule and the true reason for it",
  "twists_considered": ["at least 5"],
- "twist": {"believed": "...", "truth": "...", "reveal_line": 28, "clue_lines": [4], "image": "what we SEE at the reveal",
+ "twist": {"believed": "...", "truth": "...", "reveal_line": 13, "clue_lines": [3], "image": "what we SEE at the reveal",
            "camera_idea": "what the camera does and why it fits this story"},
  "lines": [{"speaker": "Milo", "text": "...", "emotion": "creepy", "place": "name from needs.places",
             "see": "exactly what the viewer sees while this is said"}],

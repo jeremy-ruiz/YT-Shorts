@@ -32,13 +32,14 @@ The director brief and dialogue rules below are part of this prompt; where they 
 ## Format rules for the picture (approved by Jeremy)
 - Every on-screen text (notification, chat) stays at least 2.5 s + 0.3 s per word. Use `"flow": true` for a notification
   that may stay over the next lines; otherwise the line is stretched to fit the reading time.
-- Length 105–135 s. No violence or gore, nothing sexual, no real brands, no real Roblox games, creators or logos.
+- Length about 60 s; the story's lines already fit, so add no long silent beats. A text on screen without `"flow": true`
+  stretches its line, so use at most one of those. No violence or gore, nothing sexual, no real brands, no real Roblox games, creators or logos.
 - The reveal of the twist is a big image on screen, not only words.
 
 ## Figures, side characters, detail (Jeremy, 22.12.2026, overrides everything older below)
 "Viel bessere 3D-Modelle und Storys! Detailgerecht und ohne Fehler. Nebendarsteller sind echte Figuren. Alles ist
 detailgerecht und nicht nur hingerotzt."
-- **Side characters are real characters.** Every episode has 3–5 of them with a name, a job in the plot and one small
+- **Side characters are real characters.** Every episode has 2–3 of them with a name, a job in the plot and one small
   running detail that pays off (ep18: Mr. Pell's hand on the cocoa tap, the teacher stuck in a laugh, Mom's eyes). Use
   the named cast (Teacher, Shopkeeper, Mom, Mayor, Bix, Juno, Rook, Ava, Theo …) as `actors`, with `"extra": true` when
   they are in the picture but should not pull the camera. They act, Milo tells: the line limit for others still holds.
@@ -71,18 +72,24 @@ detailgerecht und nicht nur hingerotzt."
   objects overlap; big empty floor or sky; something still there that the story removed; plain boxes. Every `WARN`
   line the tool prints is a fault to fix.
 
-## 2-minute episodes: look and pacing (Jeremy, 16.12.2026: "more effort, cool backgrounds that change")
-A 2-minute Short only works if something new happens all the time. Build it like a mini movie:
-- **Acts:** 0–3 s hook (the most shocking moment) → 3–25 s premise and stakes → every 20–30 s a new turn that
-  raises the stakes and ends on a mini-cliffhanger line ("…and that's when my phone buzzed.") → around 60–75 s a
-  reversal (what Milo believed is wrong) → 100–125 s the twist, set up by a clue planted in the first 30 s →
-  last line is the cliffhanger.
-- **Backgrounds:** use at least 4 different sets and at least 5 location changes. The episode's main `set`
+## Effort and detail (Jeremy, 25.12.2026: "Die videos sollen ab jetzt sehr aufwändig sein", "Es soll sehr detailreich sein")
+Standing rule for every episode. The length is halved, the effort is not: what used to go into 2 minutes now goes into 60
+seconds. Checked on save: at least 60 pieces in every custom set, at least 100 in the main one, at least 20 shots. Beyond
+that: model at least one new thing properly for each episode (the story's big image), give every place its own light and
+weather, keep people and things moving in the background, and let the final image be the most elaborate of all.
+Detail means things that tell something (worn edges, notes on a fridge, what people carry), not filler to reach a number.
+
+## 60-second episodes: look and pacing (Jeremy, 16.12.2026: "more effort, cool backgrounds that change")
+A Short only works if something new happens all the time. Build it like a mini movie:
+- **Acts:** 0–3 s hook (the most shocking moment) → 3–15 s premise, stakes, clue → 15–40 s two turns that raise the
+  stakes → around 40 s a reversal (what Milo believed is wrong) → 48–55 s the twist and its emotional beat → last line
+  is the question to the viewer. Hold the final image under that question.
+- **Backgrounds:** use at least 3 different sets and at least 3 location changes. The episode's main `set`
   must not be the main set of the previous episodes (the validator warns). Mix indoor and outdoor sets and let
   time pass: the same outdoor set can go `"time": "sunset"` → `"night"` per shot. Reusing sets is fine: each
   episode gets its own colour variant of a set automatically.
 - **Every new location opens with an establishing shot** (`drone`, `crane`, `dolly`, `high` or `wide`) of
-  1.5–2.5 s, then cut closer. Use `orbit:Name` for big emotional beats, `top` for "everyone stares" moments,
+  1–1.5 s, then cut closer. Use `orbit:Name` for big emotional beats, `top` for "everyone stares" moments,
   `whip:A>B` for reveals, `close:Name!` push-ins for shocks.
 - **Pattern interrupt every 3–5 s:** a cut, an sfx hit, a notification or chat, a push-in, a time jump.
 - **Grades:** `"grade": "flashback"` for memories, `"camcorder"` for security footage, `"noir"`/`"cold"`
@@ -95,7 +102,7 @@ A 2-minute Short only works if something new happens all the time. Build it like
 ## as possible, with lots of stuff")
 For every place the story describes as its own (and every place without a fitting set), define it under `custom_sets` and use its name as `set`.
 The format and every piece type are documented at the end of `pipeline/sets.py` ("custom sets").
-- Make it rich: **at least 40 pieces, better 60–100**: furniture, wall decoration, small objects on
+- Make it rich: **at least 60 pieces, the main place at least 100**: furniture, wall decoration, small objects on
   surfaces, light sources (candles, lamps, glowing windows/screens), clutter in corners, background depth.
 - Keep the centre (x −4…4, y −2…3) free for the actors; put big furniture at the sides and back (y 4…11).
 - Rooms: back wall at `size[1]` (y), side walls at ±width/2. Outdoor: things up to y 60 give depth.
@@ -146,7 +153,7 @@ The format and every piece type are documented at the end of `pipeline/sets.py` 
   magic, shop_bell, doorbell (full list: sfx/import.tsv). A cue may carry a volume: ["steps_snow", 0.2, 0.6].
   Give outdoor/indoor shots an ambience bed with `"amb"`: amb_night, amb_wind, amb_room, amb_city, amb_rain,
   amb_forest, amb_restaurant, amb_underwater, amb_hum, amb_waves, amb_chimes.
-- **Details everywhere:** every custom set has at least 40 pieces, and the frame is never empty: props on
+- **Details everywhere:** every custom set has at least 60 pieces, and the frame is never empty: props on
   tables, things on walls, light sources, weather (snow, leaves, fog), small story clues in the background.
 
 ## Story first, then build what it needs, then check it (Jeremy, 17.12.2026, highest priority after format)
@@ -185,7 +192,7 @@ Then make it creepy: the rule has a price, something in that world is wrong, the
 ## Output
 Reply with one JSON object only (no prose), in the same structure as the example episode you are given:
 `id`, `title` (≤ 70 chars, curiosity, no clickbait lies), `thumbnail_text`, `description` (2 short lines + a
-question to the viewer), `tags` (6–10), `set`, `time`, `music`, `tail`, `lines`.
+question to the viewer, the same one the last line asks), `tags` (6–10), `set`, `time`, `music`, `tail`, `lines`.
 
 Each line: `speaker` (or `null` + `duration` for a silent beat), `text`, optional `emotion`, `interrupt`,
 and `shots` (each with `camera`, `actors`, optional `set`, `props`, `overlay`, `sfx`, `weight`, `music`, `end`).
