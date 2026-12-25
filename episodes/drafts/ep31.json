@@ -1,0 +1,12747 @@
+{
+ "id": "ep31",
+ "title": "In this town, everyone has a number. My mom's is 1 💔",
+ "thumbnail_text": "MOM = 1",
+ "description": "In this town you can see how many times you'll still see someone. The morning after the eclipse, my mom's number was 1.\n\nWho would YOU do that for? Tell me their name in the comments 💔\n\nNew Brickhollow story every day.",
+ "tags": [
+  "brickhollow",
+  "in this town",
+  "story",
+  "animation",
+  "plot twist",
+  "sad story",
+  "mom",
+  "eclipse",
+  "roblox story",
+  "shorts"
+ ],
+ "set": "number_town",
+ "time": "day",
+ "music": "eerie",
+ "tail": 1.6,
+ "seed": "ep31",
+ "custom_characters": {
+  "Baker": {
+   "skin": [
+    0.84,
+    0.52,
+    0.36
+   ],
+   "hair": [
+    0.19,
+    0.075,
+    0.03
+   ],
+   "hair_style": "bun",
+   "eyes": [
+    0.1,
+    0.3,
+    0.12
+   ],
+   "lashes": true,
+   "top": "sweater",
+   "shirt": [
+    0.6,
+    0.12,
+    0.14
+   ],
+   "color2": [
+    0.85,
+    0.8,
+    0.72
+   ],
+   "bottom": "jeans",
+   "pants": [
+    0.08,
+    0.14,
+    0.3
+   ],
+   "shoes": "sneaker",
+   "shoe_color": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "acc": [
+    "apron",
+    "necklace",
+    "watch"
+   ],
+   "height": 1.05,
+   "apron": [
+    0.9,
+    0.84,
+    0.7
+   ]
+  },
+  "BakerBlind": {
+   "skin": [
+    0.84,
+    0.52,
+    0.36
+   ],
+   "hair": [
+    0.19,
+    0.075,
+    0.03
+   ],
+   "hair_style": "bun",
+   "eyes": [
+    0.62,
+    0.68,
+    0.72
+   ],
+   "lashes": true,
+   "top": "sweater",
+   "shirt": [
+    0.6,
+    0.12,
+    0.14
+   ],
+   "color2": [
+    0.85,
+    0.8,
+    0.72
+   ],
+   "bottom": "jeans",
+   "pants": [
+    0.08,
+    0.14,
+    0.3
+   ],
+   "shoes": "sneaker",
+   "shoe_color": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "acc": [
+    "necklace",
+    "watch"
+   ],
+   "height": 1.05,
+   "pupil": [
+    0.74,
+    0.78,
+    0.8
+   ]
+  },
+  "MiloBlind": {
+   "skin": [
+    0.84,
+    0.52,
+    0.35
+   ],
+   "hair": [
+    0.19,
+    0.075,
+    0.028
+   ],
+   "hair_style": "swoop",
+   "eyes": [
+    0.62,
+    0.68,
+    0.72
+   ],
+   "top": "hoodie",
+   "shirt": [
+    0.95,
+    0.27,
+    0.03
+   ],
+   "bottom": "jeans",
+   "pants": [
+    0.05,
+    0.11,
+    0.3
+   ],
+   "shoes": "sneaker",
+   "shoe_color": [
+    0.68,
+    0.04,
+    0.05
+   ],
+   "shoe_accent": [
+    0.85,
+    0.85,
+    0.83
+   ],
+   "bag": [
+    0.05,
+    0.19,
+    0.6
+   ],
+   "phones": [
+    0.02,
+    0.33,
+    0.85
+   ],
+   "acc": [
+    "headphones",
+    "backpack",
+    "bandaid"
+   ],
+   "height": 0.97,
+   "pupil": [
+    0.74,
+    0.78,
+    0.8
+   ]
+  },
+  "MiloWell": {
+   "skin": [
+    0.84,
+    0.52,
+    0.35
+   ],
+   "hair": [
+    0.19,
+    0.075,
+    0.028
+   ],
+   "hair_style": "swoop",
+   "eyes": [
+    0.1,
+    0.3,
+    0.12
+   ],
+   "top": "tee",
+   "shirt": [
+    0.55,
+    0.78,
+    0.86
+   ],
+   "bottom": "pants",
+   "pants": [
+    0.55,
+    0.78,
+    0.86
+   ],
+   "shoes": "sneaker",
+   "shoe_color": [
+    0.68,
+    0.04,
+    0.05
+   ],
+   "shoe_accent": [
+    0.85,
+    0.85,
+    0.83
+   ],
+   "bag": [
+    0.05,
+    0.19,
+    0.6
+   ],
+   "phones": [
+    0.02,
+    0.33,
+    0.85
+   ],
+   "acc": [
+    "bandaid"
+   ],
+   "height": 0.97
+  },
+  "Mailman": {
+   "skin": [
+    0.62,
+    0.36,
+    0.22
+   ],
+   "hair": [
+    0.05,
+    0.03,
+    0.02
+   ],
+   "hair_style": "crop",
+   "eyes": [
+    0.16,
+    0.08,
+    0.03
+   ],
+   "top": "shirt",
+   "shirt": [
+    0.1,
+    0.26,
+    0.58
+   ],
+   "bottom": "shorts",
+   "pants": [
+    0.05,
+    0.1,
+    0.26
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.1,
+    0.05,
+    0.03
+   ],
+   "hat": [
+    0.08,
+    0.2,
+    0.48
+   ],
+   "tie": [
+    0.6,
+    0.05,
+    0.05
+   ],
+   "acc": [
+    "cap",
+    "mustache",
+    "mailbag",
+    "badge",
+    "tie"
+   ],
+   "height": 1.07
+  },
+  "EyeDoctor": {
+   "skin": [
+    0.88,
+    0.6,
+    0.46
+   ],
+   "hair": [
+    0.55,
+    0.55,
+    0.56
+   ],
+   "hair_style": "sidepart",
+   "eyes": [
+    0.1,
+    0.28,
+    0.5
+   ],
+   "top": "coat",
+   "shirt": [
+    0.45,
+    0.62,
+    0.78
+   ],
+   "jacket": [
+    0.86,
+    0.88,
+    0.9
+   ],
+   "bottom": "pants",
+   "pants": [
+    0.12,
+    0.14,
+    0.2
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.04,
+    0.03,
+    0.03
+   ],
+   "tie": [
+    0.1,
+    0.45,
+    0.4
+   ],
+   "acc": [
+    "round_glasses",
+    "tie",
+    "badge"
+   ],
+   "height": 1.14,
+   "width": 0.94
+  }
+ },
+ "custom_sets": {
+  "number_town": {
+   "kind": "outdoor",
+   "time": "sunset",
+   "floor": [
+    0.52,
+    0.44,
+    0.34
+   ],
+   "floor_pattern": "stone",
+   "backdrop": false,
+   "crowd": {
+    "count": 11,
+    "x": [
+     -30,
+     30
+    ],
+    "y": [
+     17.6,
+     19.8
+    ]
+   },
+   "crowd_nums": [
+    [
+     0,
+     2,
+     "rand"
+    ],
+    [
+     4,
+     4,
+     "rand"
+    ]
+   ],
+   "dressing": false,
+   "moon": false,
+   "establish": [
+    [
+     0,
+     [
+      16,
+      -92,
+      58
+     ],
+     [
+      0,
+      34,
+      16
+     ],
+     25
+    ],
+    [
+     0.42,
+     [
+      5,
+      -40,
+      20
+     ],
+     [
+      0,
+      14,
+      9
+     ],
+     27
+    ],
+    [
+     0.75,
+     [
+      1.0,
+      -15,
+      6.6
+     ],
+     [
+      0.6,
+      -2,
+      5.9
+     ],
+     30
+    ],
+    [
+     1,
+     [
+      0.8,
+      -12.4,
+      6.0
+     ],
+     [
+      0.6,
+      -2,
+      5.9
+     ],
+     31
+    ]
+   ],
+   "pieces": [
+    {
+     "type": "tall_house",
+     "at": [
+      -49,
+      24,
+      0
+     ],
+     "k": 0,
+     "lit": true
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -37,
+      24,
+      0
+     ],
+     "k": 5,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -25,
+      24,
+      0
+     ],
+     "k": 10,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -13,
+      24,
+      0
+     ],
+     "k": 3,
+     "lit": true
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      13,
+      24,
+      0
+     ],
+     "k": 8,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      25,
+      24,
+      0
+     ],
+     "k": 1,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      37,
+      24,
+      0
+     ],
+     "k": 6,
+     "lit": true
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      49,
+      24,
+      0
+     ],
+     "k": 11,
+     "lit": false
+    },
+    {
+     "type": "box",
+     "at": [
+      0,
+      55,
+      4.45
+     ],
+     "size": [
+      140,
+      30,
+      9
+     ],
+     "color": [
+      0.42,
+      0.36,
+      0.3
+     ],
+     "bevel": 0.3
+    },
+    {
+     "type": "stone_wall",
+     "at": [
+      0,
+      39.8,
+      0
+     ],
+     "w": 138,
+     "h": 9
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -55,
+      46,
+      9
+     ],
+     "k": 5,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -43,
+      46,
+      9
+     ],
+     "k": 10,
+     "lit": true
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -31,
+      46,
+      9
+     ],
+     "k": 3,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -19,
+      46,
+      9
+     ],
+     "k": 8,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -7,
+      46,
+      9
+     ],
+     "k": 1,
+     "lit": true
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      7,
+      46,
+      9
+     ],
+     "k": 6,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      19,
+      46,
+      9
+     ],
+     "k": 11,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      31,
+      46,
+      9
+     ],
+     "k": 4,
+     "lit": true
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      43,
+      46,
+      9
+     ],
+     "k": 9,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      55,
+      46,
+      9
+     ],
+     "k": 2,
+     "lit": false
+    },
+    {
+     "type": "box",
+     "at": [
+      0,
+      77,
+      8.95
+     ],
+     "size": [
+      130,
+      30,
+      18
+     ],
+     "color": [
+      0.42,
+      0.36,
+      0.3
+     ],
+     "bevel": 0.3
+    },
+    {
+     "type": "stone_wall",
+     "at": [
+      0,
+      61.8,
+      9
+     ],
+     "w": 128,
+     "h": 9
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -49,
+      68,
+      18
+     ],
+     "k": 8,
+     "lit": true
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -37,
+      68,
+      18
+     ],
+     "k": 1,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -25,
+      68,
+      18
+     ],
+     "k": 6,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -13,
+      68,
+      18
+     ],
+     "k": 11,
+     "lit": true
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      13,
+      68,
+      18
+     ],
+     "k": 4,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      25,
+      68,
+      18
+     ],
+     "k": 9,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      37,
+      68,
+      18
+     ],
+     "k": 2,
+     "lit": true
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      49,
+      68,
+      18
+     ],
+     "k": 7,
+     "lit": false
+    },
+    {
+     "type": "box",
+     "at": [
+      0,
+      99,
+      13.45
+     ],
+     "size": [
+      120,
+      30,
+      27
+     ],
+     "color": [
+      0.42,
+      0.36,
+      0.3
+     ],
+     "bevel": 0.3
+    },
+    {
+     "type": "stone_wall",
+     "at": [
+      0,
+      83.8,
+      18
+     ],
+     "w": 118,
+     "h": 9
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -43,
+      90,
+      27
+     ],
+     "k": 1,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -31,
+      90,
+      27
+     ],
+     "k": 6,
+     "lit": true
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -19,
+      90,
+      27
+     ],
+     "k": 11,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      19,
+      90,
+      27
+     ],
+     "k": 4,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      31,
+      90,
+      27
+     ],
+     "k": 9,
+     "lit": true
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      43,
+      90,
+      27
+     ],
+     "k": 2,
+     "lit": false
+    },
+    {
+     "type": "clock_tower",
+     "at": [
+      0,
+      92,
+      27
+     ],
+     "hour": 9.2
+    },
+    {
+     "type": "group",
+     "at": [
+      -33,
+      -2,
+      0
+     ],
+     "rot": 90,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 1,
+       "lit": false
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -33,
+      10,
+      0
+     ],
+     "rot": 90,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 4,
+       "lit": false
+      }
+     ]
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      -9,
+      7,
+      0
+     ]
+    },
+    {
+     "type": "bench",
+     "at": [
+      -16,
+      5,
+      0
+     ],
+     "rot": 0
+    },
+    {
+     "type": "tree",
+     "at": [
+      -20,
+      14,
+      0
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      -14,
+      12,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      -11.5,
+      6.2,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      -12.6,
+      6.6,
+      0
+     ]
+    },
+    {
+     "type": "string_lights",
+     "at": [
+      -24,
+      20,
+      14
+     ],
+     "to": [
+      0,
+      14,
+      10
+     ],
+     "sag": 2.5
+    },
+    {
+     "type": "group",
+     "at": [
+      33,
+      -2,
+      0
+     ],
+     "rot": -90,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 5,
+       "lit": false
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      33,
+      10,
+      0
+     ],
+     "rot": -90,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 8,
+       "lit": false
+      }
+     ]
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      9,
+      7,
+      0
+     ]
+    },
+    {
+     "type": "bench",
+     "at": [
+      16,
+      5,
+      0
+     ],
+     "rot": 0
+    },
+    {
+     "type": "tree",
+     "at": [
+      20,
+      14,
+      0
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      14,
+      12,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      11.5,
+      6.2,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      12.6,
+      6.6,
+      0
+     ]
+    },
+    {
+     "type": "string_lights",
+     "at": [
+      24,
+      20,
+      14
+     ],
+     "to": [
+      0,
+      14,
+      10
+     ],
+     "sag": 2.5
+    },
+    {
+     "type": "fountain",
+     "at": [
+      0,
+      13,
+      0
+     ]
+    },
+    {
+     "type": "ground_patch",
+     "at": [
+      0,
+      2,
+      0.02
+     ],
+     "size": [
+      64,
+      34
+     ],
+     "color": [
+      0.6,
+      0.5,
+      0.38
+     ],
+     "pattern": "stone"
+    },
+    {
+     "type": "text_board",
+     "at": [
+      13.5,
+      1.5,
+      5.2
+     ],
+     "text": "NEVER SAY\nA NUMBER\nOUT LOUD",
+     "w": 6.4,
+     "h": 4.4,
+     "size": 0.95
+    },
+    {
+     "type": "cylinder",
+     "at": [
+      11.3,
+      1.8,
+      2.4
+     ],
+     "r": 0.18,
+     "h": 4.8,
+     "color": [
+      0.25,
+      0.15,
+      0.08
+     ]
+    },
+    {
+     "type": "cylinder",
+     "at": [
+      15.7,
+      1.8,
+      2.4
+     ],
+     "r": 0.18,
+     "h": 4.8,
+     "color": [
+      0.25,
+      0.15,
+      0.08
+     ]
+    },
+    {
+     "type": "ground_patch",
+     "at": [
+      0,
+      -47,
+      0.03
+     ],
+     "size": [
+      190,
+      56
+     ],
+     "color": [
+      0.2,
+      0.4,
+      0.12
+     ],
+     "pattern": ""
+    },
+    {
+     "type": "ground_patch",
+     "at": [
+      0,
+      -47,
+      0.05
+     ],
+     "size": [
+      13,
+      57
+     ],
+     "color": [
+      0.62,
+      0.5,
+      0.36
+     ],
+     "pattern": "stone"
+    },
+    {
+     "type": "fence",
+     "at": [
+      -26,
+      -19.5,
+      0
+     ],
+     "length": 36
+    },
+    {
+     "type": "fence",
+     "at": [
+      26,
+      -19.5,
+      0
+     ],
+     "length": 36
+    },
+    {
+     "type": "tree",
+     "at": [
+      11.417,
+      -23.0,
+      0
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      -14.822,
+      -24.6,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      24.356,
+      -26.2,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      -34.251,
+      -27.8,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      15.715,
+      -29.4,
+      0
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      -14.823,
+      -31.0,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      18.881,
+      -32.6,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      -36.758,
+      -34.2,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      16.012,
+      -35.8,
+      0
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      -36.182,
+      -37.4,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      33.514,
+      -39.0,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      -15.644,
+      -40.6,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      29.212,
+      -42.2,
+      0
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      -26.224,
+      -43.8,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      25.027,
+      -45.4,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      -44.876,
+      -47.0,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      14.166,
+      -48.6,
+      0
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      -11.692,
+      -50.2,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      42.953,
+      -51.8,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      -24.7,
+      -53.4,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      17.749,
+      -55.0,
+      0
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      -22.231,
+      -56.6,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      23.406,
+      -58.2,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      -43.474,
+      -59.8,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      18.151,
+      -61.4,
+      0
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      -18.375,
+      -63.0,
+      0
+     ]
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      -8,
+      -24,
+      0
+     ]
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      -8,
+      -36,
+      0
+     ]
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      8,
+      -24,
+      0
+     ]
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      8,
+      -36,
+      0
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -40,
+      38,
+      9
+     ],
+     "who": 0,
+     "rot": -60,
+     "action": "idle",
+     "face": "smile",
+     "num": "2959",
+     "num_scale": 1.5
+    },
+    {
+     "type": "person",
+     "at": [
+      -22,
+      38.2,
+      9
+     ],
+     "who": 1,
+     "rot": 30,
+     "action": "idle",
+     "face": "smile",
+     "num": "3352",
+     "num_scale": 1.5
+    },
+    {
+     "type": "person",
+     "at": [
+      -8,
+      38,
+      9
+     ],
+     "who": 2,
+     "rot": -20,
+     "action": "wave",
+     "face": "smile",
+     "num": "509",
+     "num_scale": 1.5
+    },
+    {
+     "type": "person",
+     "at": [
+      9,
+      38.4,
+      9
+     ],
+     "who": 3,
+     "rot": -60,
+     "action": "talk",
+     "face": "smile",
+     "num": "8715",
+     "num_scale": 1.5
+    },
+    {
+     "type": "person",
+     "at": [
+      24,
+      38,
+      9
+     ],
+     "who": 4,
+     "rot": 70,
+     "action": "talk",
+     "face": "smile",
+     "num": "3589",
+     "num_scale": 1.5
+    },
+    {
+     "type": "person",
+     "at": [
+      41,
+      38.2,
+      9
+     ],
+     "who": 5,
+     "rot": -20,
+     "action": "wave",
+     "face": "smile",
+     "num": "6032",
+     "num_scale": 1.5
+    },
+    {
+     "type": "person",
+     "at": [
+      -34,
+      60,
+      18
+     ],
+     "who": 6,
+     "rot": -20,
+     "action": "wave",
+     "face": "smile",
+     "num": "3603",
+     "num_scale": 1.5
+    },
+    {
+     "type": "person",
+     "at": [
+      -15,
+      60.3,
+      18
+     ],
+     "who": 7,
+     "rot": 70,
+     "action": "idle",
+     "face": "smile",
+     "num": "4327",
+     "num_scale": 1.5
+    },
+    {
+     "type": "person",
+     "at": [
+      6,
+      60,
+      18
+     ],
+     "who": 8,
+     "rot": 30,
+     "action": "wave",
+     "face": "smile",
+     "num": "5489",
+     "num_scale": 1.5
+    },
+    {
+     "type": "person",
+     "at": [
+      20,
+      60.2,
+      18
+     ],
+     "who": 9,
+     "rot": 70,
+     "action": "wave",
+     "face": "smile",
+     "num": "5195",
+     "num_scale": 1.5
+    },
+    {
+     "type": "person",
+     "at": [
+      36,
+      60,
+      18
+     ],
+     "who": 10,
+     "rot": -20,
+     "action": "talk",
+     "face": "smile",
+     "num": "1573",
+     "num_scale": 1.5
+    },
+    {
+     "type": "person",
+     "at": [
+      -26,
+      82,
+      27
+     ],
+     "who": 11,
+     "rot": 30,
+     "action": "idle",
+     "face": "smile",
+     "num": "9185",
+     "num_scale": 1.5
+    },
+    {
+     "type": "person",
+     "at": [
+      -9,
+      82,
+      27
+     ],
+     "who": 12,
+     "rot": 30,
+     "action": "idle",
+     "face": "smile",
+     "num": "2855",
+     "num_scale": 1.5
+    },
+    {
+     "type": "person",
+     "at": [
+      12,
+      82,
+      27
+     ],
+     "who": 13,
+     "rot": -20,
+     "action": "idle",
+     "face": "smile",
+     "num": "9865",
+     "num_scale": 1.5
+    },
+    {
+     "type": "person",
+     "at": [
+      27,
+      82,
+      27
+     ],
+     "who": 14,
+     "rot": 30,
+     "action": "talk",
+     "face": "smile",
+     "num": "1579",
+     "num_scale": 1.5
+    },
+    {
+     "type": "person",
+     "at": [
+      -6.5,
+      7.5,
+      0
+     ],
+     "show": [
+      3,
+      3
+     ],
+     "who": 3,
+     "rot": -30,
+     "action": "idle",
+     "face": "smile",
+     "num_scale": 1.25,
+     "nums": [
+      [
+       0,
+       0,
+       "312"
+      ],
+      [
+       3,
+       0.45,
+       "311"
+      ]
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -13.4,
+      9.4,
+      0
+     ],
+     "who": 8,
+     "rot": 50,
+     "action": "talk",
+     "talk": true,
+     "num": "2540"
+    },
+    {
+     "type": "person",
+     "at": [
+      7.2,
+      8.2,
+      0
+     ],
+     "who": 11,
+     "rot": 30,
+     "action": "eat",
+     "holds": "donut",
+     "num": "96"
+    },
+    {
+     "type": "dog",
+     "at": [
+      5.2,
+      6.6,
+      0
+     ],
+     "rot": 40,
+     "pose": "stand"
+    },
+    {
+     "type": "person",
+     "at": [
+      19,
+      1,
+      0
+     ],
+     "who": 14,
+     "rot": -70,
+     "action": "phone",
+     "holds": "phone",
+     "num": "705"
+    },
+    {
+     "type": "person",
+     "at": [
+      -19,
+      2,
+      0
+     ],
+     "who": 5,
+     "rot": 60,
+     "action": "idle",
+     "num": "1833"
+    },
+    {
+     "type": "person",
+     "at": [
+      -22,
+      0.5,
+      0
+     ],
+     "who": 16,
+     "rot": -60,
+     "action": "laugh",
+     "num": "58"
+    }
+   ]
+  },
+  "mom_kitchen": {
+   "kind": "room",
+   "size": [
+    22.5,
+    10,
+    11
+   ],
+   "wall": [
+    0.93,
+    0.76,
+    0.46
+   ],
+   "floor": [
+    0.52,
+    0.33,
+    0.18
+   ],
+   "floor_pattern": "planks",
+   "light": "bright",
+   "pieces": [
+    {
+     "type": "kitchen_unit",
+     "at": [
+      -5.2,
+      9.8,
+      0
+     ],
+     "w": 7,
+     "sink": true
+    },
+    {
+     "type": "stove",
+     "at": [
+      1.2,
+      9.9,
+      0
+     ]
+    },
+    {
+     "type": "window",
+     "at": [
+      -5.2,
+      9.75,
+      7.0
+     ],
+     "w": 3.6,
+     "h": 3.2,
+     "view": "day"
+    },
+    {
+     "type": "glow",
+     "at": [
+      -5.2,
+      9.62,
+      7.0
+     ],
+     "size": [
+      3.2,
+      0.05,
+      2.8
+     ],
+     "color": [
+      0.75,
+      0.9,
+      1
+     ],
+     "strength": 2.2
+    },
+    {
+     "type": "table",
+     "at": [
+      -1.8,
+      2.6,
+      0
+     ],
+     "size": [
+      6,
+      3.2
+     ],
+     "h": 2.7
+    },
+    {
+     "type": "rug",
+     "at": [
+      -1,
+      1,
+      0.0
+     ],
+     "size": [
+      13,
+      8
+     ],
+     "color": [
+      0.75,
+      0.42,
+      0.12
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      5.0,
+      8.9,
+      3.6
+     ],
+     "size": [
+      2.9,
+      2.4,
+      7.2
+     ],
+     "color": [
+      0.36,
+      0.62,
+      0.56
+     ],
+     "bevel": 0.3
+    },
+    {
+     "type": "box",
+     "at": [
+      5.0,
+      7.66,
+      4.9
+     ],
+     "size": [
+      2.8,
+      0.1,
+      0.07
+     ],
+     "color": [
+      0.3,
+      0.1,
+      0.08
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      3.9,
+      7.6,
+      5.8
+     ],
+     "size": [
+      0.14,
+      0.2,
+      1.2
+     ],
+     "color": [
+      0.75,
+      0.75,
+      0.75
+     ],
+     "bevel": 0.05
+    },
+    {
+     "type": "box",
+     "at": [
+      3.9,
+      7.6,
+      3.4
+     ],
+     "size": [
+      0.14,
+      0.2,
+      1.6
+     ],
+     "color": [
+      0.75,
+      0.75,
+      0.75
+     ],
+     "bevel": 0.05
+    },
+    {
+     "type": "drawing",
+     "at": [
+      5.2,
+      7.6,
+      6.2
+     ],
+     "text": "ME AND MOM",
+     "scale": 0.5
+    },
+    {
+     "type": "drawing",
+     "at": [
+      5.7,
+      7.6,
+      3.6
+     ],
+     "text": "MOM",
+     "scale": 0.42
+    },
+    {
+     "type": "door",
+     "at": [
+      8.6,
+      9.8,
+      0
+     ]
+    },
+    {
+     "type": "clock",
+     "at": [
+      1.2,
+      9.75,
+      9.3
+     ],
+     "r": 0.8,
+     "hour": 8.1
+    },
+    {
+     "type": "shelf",
+     "at": [
+      -9.7,
+      8.8,
+      0
+     ],
+     "w": 2.6,
+     "h": 7.4
+    },
+    {
+     "type": "plant",
+     "at": [
+      -10,
+      4.5,
+      0
+     ]
+    },
+    {
+     "type": "plant",
+     "at": [
+      10,
+      8.6,
+      0
+     ]
+    },
+    {
+     "type": "chair",
+     "at": [
+      -5.8,
+      2.6,
+      0
+     ],
+     "rot": 80
+    },
+    {
+     "type": "chair",
+     "at": [
+      2.2,
+      3.0,
+      0
+     ],
+     "rot": -80
+    },
+    {
+     "type": "group",
+     "at": [
+      -2.4,
+      2.4,
+      2.72
+     ],
+     "parts": [
+      {
+       "type": "pancake_stack",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "scale": 0.17,
+       "count": 6
+      }
+     ]
+    },
+    {
+     "type": "plate",
+     "at": [
+      -4.0,
+      2.0,
+      2.72
+     ],
+     "scale": 0.12
+    },
+    {
+     "type": "plate",
+     "at": [
+      -0.2,
+      2.0,
+      2.72
+     ],
+     "scale": 0.12
+    },
+    {
+     "type": "cup",
+     "at": [
+      -3.4,
+      3.4,
+      2.72
+     ]
+    },
+    {
+     "type": "cup",
+     "at": [
+      0.3,
+      3.2,
+      2.72
+     ]
+    },
+    {
+     "type": "milk_jug",
+     "at": [
+      -1.0,
+      3.3,
+      2.72
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      -1.6,
+      3.7,
+      2.72
+     ],
+     "h": 1.1
+    },
+    {
+     "type": "flower",
+     "at": [
+      -1.4,
+      3.6,
+      2.72
+     ],
+     "h": 0.9
+    },
+    {
+     "type": "wisps",
+     "at": [
+      -2.4,
+      2.4,
+      3.6
+     ]
+    },
+    {
+     "type": "wisps",
+     "at": [
+      0.6,
+      8.6,
+      4.6
+     ],
+     "h": 1.8
+    },
+    {
+     "type": "pendant_lamp",
+     "at": [
+      -1.8,
+      2.6,
+      10.9
+     ],
+     "h": 2.2,
+     "power": 180
+    },
+    {
+     "type": "frame",
+     "at": [
+      -1.9,
+      9.75,
+      7.6
+     ],
+     "w": 1.9,
+     "h": 1.5,
+     "kind": "hills"
+    },
+    {
+     "type": "frame",
+     "at": [
+      9.6,
+      9.75,
+      8.6
+     ],
+     "w": 1.5,
+     "h": 1.2,
+     "kind": "rocket"
+    },
+    {
+     "type": "string_lights",
+     "at": [
+      -10,
+      9.5,
+      10.2
+     ],
+     "to": [
+      10,
+      9.5,
+      10.2
+     ],
+     "sag": 0.8
+    },
+    {
+     "type": "frame",
+     "at": [
+      3.2,
+      9.75,
+      8.2
+     ],
+     "w": 1.0,
+     "h": 1.0,
+     "kind": "hills"
+    },
+    {
+     "type": "basket",
+     "at": [
+      9.4,
+      5.6,
+      0
+     ],
+     "text": "LAUNDRY"
+    },
+    {
+     "type": "boots",
+     "at": [
+      7.0,
+      8.6,
+      0
+     ]
+    },
+    {
+     "type": "umbrella",
+     "at": [
+      10.2,
+      7.2,
+      0
+     ],
+     "closed": true
+    },
+    {
+     "type": "crate",
+     "at": [
+      -10.2,
+      1.6,
+      0
+     ],
+     "size": 1.4
+    },
+    {
+     "type": "stool",
+     "at": [
+      7.6,
+      3.2,
+      0
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -5.2,
+      6.5,
+      7.5
+     ],
+     "power": 900,
+     "color": [
+      1,
+      0.86,
+      0.62
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      2,
+      -8,
+      8
+     ],
+     "power": 500,
+     "color": [
+      1,
+      0.9,
+      0.75
+     ]
+    },
+    {
+     "type": "cup",
+     "at": [
+      -6.8,
+      8.5,
+      3.1
+     ]
+    },
+    {
+     "type": "frame",
+     "at": [
+      -7.9,
+      9.75,
+      7.7
+     ],
+     "w": 1.1,
+     "h": 1.4,
+     "kind": "stripes"
+    },
+    {
+     "type": "rug",
+     "at": [
+      7.8,
+      7.6,
+      0.01
+     ],
+     "size": [
+      3.4,
+      2.2
+     ],
+     "color": [
+      0.12,
+      0.25,
+      0.35
+     ]
+    },
+    {
+     "type": "sandwiches",
+     "at": [
+      -3.4,
+      8.6,
+      3.1
+     ]
+    },
+    {
+     "type": "red_thread",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "a": "Milo.B",
+     "b": "Baker.B",
+     "r": 0.09,
+     "color": [
+      0.95,
+      0.18,
+      0.45
+     ],
+     "knot": false,
+     "show": [
+      9,
+      9
+     ]
+    }
+   ]
+  },
+  "eclipse_hill": {
+   "kind": "outdoor",
+   "time": "eclipse",
+   "floor": [
+    0.16,
+    0.36,
+    0.12
+   ],
+   "backdrop": false,
+   "crowd": 0,
+   "dressing": false,
+   "moon": false,
+   "stars": false,
+   "pieces": [
+    {
+     "type": "eclipse",
+     "at": [
+      0,
+      175,
+      82
+     ],
+     "r": 17
+    },
+    {
+     "type": "star_field",
+     "at": [
+      0,
+      60,
+      40
+     ],
+     "r": 185,
+     "count": 110
+    },
+    {
+     "type": "group",
+     "at": [
+      -50,
+      -44,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 0,
+       "lit": true
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -38,
+      -44,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 5,
+       "lit": false
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -26,
+      -44,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 10,
+       "lit": true
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -14,
+      -44,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 3,
+       "lit": false
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -2,
+      -44,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 8,
+       "lit": true
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      10,
+      -44,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 1,
+       "lit": false
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      22,
+      -44,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 6,
+       "lit": true
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      34,
+      -44,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 11,
+       "lit": false
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      46,
+      -44,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 4,
+       "lit": true
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -53,
+      -62,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 3,
+       "lit": false
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -41,
+      -62,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 8,
+       "lit": true
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -29,
+      -62,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 1,
+       "lit": false
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -17,
+      -62,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 6,
+       "lit": true
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -5,
+      -62,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 11,
+       "lit": false
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      7,
+      -62,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 4,
+       "lit": true
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      19,
+      -62,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 9,
+       "lit": false
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      31,
+      -62,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 2,
+       "lit": true
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      43,
+      -62,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 7,
+       "lit": false
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      55,
+      -62,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 0,
+       "lit": true
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -50,
+      -80,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 6,
+       "lit": true
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -38,
+      -80,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 11,
+       "lit": false
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -26,
+      -80,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 4,
+       "lit": true
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -14,
+      -80,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 9,
+       "lit": false
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      -2,
+      -80,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 2,
+       "lit": true
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      10,
+      -80,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 7,
+       "lit": false
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      22,
+      -80,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 0,
+       "lit": true
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      34,
+      -80,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 5,
+       "lit": false
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "at": [
+      46,
+      -80,
+      0
+     ],
+     "rot": 180,
+     "parts": [
+      {
+       "type": "tall_house",
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "k": 10,
+       "lit": true
+      }
+     ]
+    },
+    {
+     "type": "clock_tower",
+     "at": [
+      9,
+      -98,
+      0
+     ],
+     "hour": 1.1
+    },
+    {
+     "type": "point_light",
+     "at": [
+      0,
+      26,
+      16
+     ],
+     "power": 9000,
+     "color": [
+      1,
+      0.62,
+      0.34
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      0,
+      -20,
+      14
+     ],
+     "power": 1500,
+     "color": [
+      0.5,
+      0.6,
+      1
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -3.9,
+      0.3,
+      0
+     ],
+     "who": "Juno",
+     "rot": 184,
+     "action": "look_up",
+     "face": "shock",
+     "acc": [
+      "eclipse_glasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      3.9,
+      -2.6,
+      0
+     ],
+     "who": 2,
+     "rot": 178,
+     "action": "look_up+point",
+     "face": "smile",
+     "acc": [
+      "eclipse_glasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      7.0,
+      0.4,
+      0
+     ],
+     "who": "Rook",
+     "rot": 175,
+     "action": "look_up",
+     "face": "smile",
+     "acc": [
+      "eclipse_glasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -7.4,
+      -1.8,
+      0
+     ],
+     "who": 9,
+     "rot": 186,
+     "action": "look_up",
+     "face": "shock",
+     "acc": [
+      "eclipse_glasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -10.8,
+      0.6,
+      0
+     ],
+     "who": "Mayor",
+     "rot": 180,
+     "action": "look_up",
+     "face": "smile",
+     "acc": [
+      "eclipse_glasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      10.6,
+      -1.4,
+      0
+     ],
+     "who": "Teacher",
+     "rot": 185,
+     "action": "look_up",
+     "face": "shock",
+     "acc": [
+      "eclipse_glasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      13.8,
+      0.8,
+      0
+     ],
+     "who": 6,
+     "rot": 175,
+     "action": "look_up+point",
+     "face": "smile",
+     "acc": [
+      "eclipse_glasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -14.2,
+      -0.8,
+      0
+     ],
+     "who": 12,
+     "rot": 177,
+     "action": "look_up",
+     "face": "shock",
+     "acc": [
+      "eclipse_glasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -7.2,
+      -4.8,
+      0
+     ],
+     "who": 1,
+     "rot": 176,
+     "action": "look_up+point",
+     "face": "smile",
+     "acc": [
+      "eclipse_glasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      5.6,
+      -5.4,
+      0
+     ],
+     "who": 4,
+     "rot": 181,
+     "action": "look_up",
+     "face": "shock",
+     "acc": [
+      "eclipse_glasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      17.6,
+      -6.0,
+      0
+     ],
+     "who": 7,
+     "rot": 183,
+     "action": "look_up+point",
+     "face": "shock",
+     "acc": [
+      "eclipse_glasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -17.9,
+      -7.6,
+      0
+     ],
+     "who": 10,
+     "rot": 179,
+     "action": "look_up+point",
+     "face": "shock",
+     "acc": [
+      "eclipse_glasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      9.8,
+      -6.8,
+      0
+     ],
+     "who": 13,
+     "rot": 184,
+     "action": "look_up+point",
+     "face": "smile",
+     "acc": [
+      "eclipse_glasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -9.9,
+      -6.2,
+      0
+     ],
+     "who": 15,
+     "rot": 175,
+     "action": "look_up",
+     "face": "smile",
+     "acc": [
+      "eclipse_glasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -13.6,
+      -7.0,
+      0
+     ],
+     "who": 17,
+     "rot": 186,
+     "action": "look_up+point",
+     "face": "smile",
+     "acc": [
+      "eclipse_glasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      13.6,
+      -7.2,
+      0
+     ],
+     "who": 0,
+     "rot": 185,
+     "action": "look_up",
+     "face": "smile",
+     "acc": [
+      "eclipse_glasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      17.4,
+      -2.4,
+      0
+     ],
+     "who": "Bix",
+     "rot": 178,
+     "action": "look_up",
+     "face": "shock",
+     "acc": [
+      "eclipse_glasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -17.6,
+      -3.4,
+      0
+     ],
+     "who": 8,
+     "rot": 179,
+     "action": "look_up",
+     "face": "smile",
+     "acc": [
+      "eclipse_glasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -21,
+      -5.4,
+      0
+     ],
+     "who": 3,
+     "rot": 175,
+     "action": "look_up",
+     "face": "smile",
+     "acc": [
+      "eclipse_glasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      21,
+      -6.8,
+      0
+     ],
+     "who": 5,
+     "rot": 178,
+     "action": "look_up",
+     "face": "smile",
+     "acc": [
+      "eclipse_glasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -12.2,
+      -10.6,
+      0
+     ],
+     "who": 11,
+     "rot": 174,
+     "action": "look_up",
+     "face": "smile",
+     "acc": [
+      "eclipse_glasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      12,
+      -11.4,
+      0
+     ],
+     "who": 14,
+     "rot": 183,
+     "action": "look_up+point",
+     "face": "smile",
+     "acc": [
+      "eclipse_glasses"
+     ]
+    },
+    {
+     "type": "rug",
+     "at": [
+      -10,
+      8.6,
+      0.02
+     ],
+     "size": [
+      4.6,
+      3
+     ],
+     "color": [
+      0.7,
+      0.1,
+      0.1
+     ]
+    },
+    {
+     "type": "basket",
+     "at": [
+      -8.6,
+      9.2,
+      0
+     ],
+     "text": "PICNIC"
+    },
+    {
+     "type": "cup",
+     "at": [
+      -11.2,
+      8.6,
+      0.05
+     ]
+    },
+    {
+     "type": "rug",
+     "at": [
+      12.5,
+      8.4,
+      0.02
+     ],
+     "size": [
+      4.6,
+      3
+     ],
+     "color": [
+      0.12,
+      0.3,
+      0.6
+     ]
+    },
+    {
+     "type": "basket",
+     "at": [
+      13.9,
+      9.0,
+      0
+     ],
+     "text": "PICNIC"
+    },
+    {
+     "type": "cup",
+     "at": [
+      11.3,
+      8.4,
+      0.05
+     ]
+    },
+    {
+     "type": "rug",
+     "at": [
+      -12.5,
+      5.4,
+      0.02
+     ],
+     "size": [
+      4.6,
+      3
+     ],
+     "color": [
+      0.8,
+      0.55,
+      0.1
+     ]
+    },
+    {
+     "type": "basket",
+     "at": [
+      -11.1,
+      6.0,
+      0
+     ],
+     "text": "PICNIC"
+    },
+    {
+     "type": "cup",
+     "at": [
+      -13.7,
+      5.4,
+      0.05
+     ]
+    },
+    {
+     "type": "telescope",
+     "at": [
+      15.5,
+      4.6,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      -8,
+      9,
+      0
+     ],
+     "w": 16,
+     "d": 5,
+     "count": 70,
+     "h": 0.7
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      9,
+      9.6,
+      0
+     ],
+     "w": 16,
+     "d": 5,
+     "count": 70,
+     "h": 0.7
+    },
+    {
+     "type": "bush",
+     "at": [
+      -20,
+      2,
+      0
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      21,
+      3,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      -27,
+      -6,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      27,
+      -10,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      -3,
+      7.4,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      4.6,
+      7.8,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      -9.4,
+      7,
+      0
+     ]
+    },
+    {
+     "type": "fence",
+     "at": [
+      -30,
+      -20,
+      0
+     ],
+     "length": 20
+    },
+    {
+     "type": "fence",
+     "at": [
+      30,
+      -20,
+      0
+     ],
+     "length": 20
+    }
+   ]
+  },
+  "bakery": {
+   "kind": "outdoor",
+   "time": "day",
+   "floor": [
+    0.5,
+    0.42,
+    0.34
+   ],
+   "floor_pattern": "stone",
+   "backdrop": false,
+   "crowd": {
+    "count": 7,
+    "x": [
+     -34,
+     34
+    ],
+    "y": [
+     21.8,
+     24
+    ]
+   },
+   "dressing": false,
+   "pieces": [
+    {
+     "type": "window_frame",
+     "at": [
+      0,
+      10,
+      7
+     ],
+     "w": 10,
+     "h": 9,
+     "ww": 26,
+     "hh": 14,
+     "side": "in",
+     "color": [
+      0.86,
+      0.66,
+      0.42
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -13,
+      0,
+      7
+     ],
+     "size": [
+      0.5,
+      24,
+      14
+     ],
+     "color": [
+      0.8,
+      0.58,
+      0.36
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      13,
+      0,
+      7
+     ],
+     "size": [
+      0.5,
+      24,
+      14
+     ],
+     "color": [
+      0.8,
+      0.58,
+      0.36
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      0,
+      0,
+      14.2
+     ],
+     "size": [
+      26.5,
+      26,
+      0.5
+     ],
+     "color": [
+      0.88,
+      0.8,
+      0.66
+     ]
+    },
+    {
+     "type": "ground_patch",
+     "at": [
+      0,
+      -1,
+      0.02
+     ],
+     "size": [
+      26,
+      22
+     ],
+     "color": [
+      0.72,
+      0.5,
+      0.32
+     ],
+     "pattern": "checker"
+    },
+    {
+     "type": "cake_counter",
+     "at": [
+      0,
+      2.6,
+      0
+     ],
+     "w": 14
+    },
+    {
+     "type": "bread_shelf",
+     "at": [
+      -9.2,
+      9.7,
+      0
+     ],
+     "w": 7,
+     "h": 8.6
+    },
+    {
+     "type": "bread_shelf",
+     "at": [
+      9.2,
+      9.7,
+      0
+     ],
+     "w": 7,
+     "h": 8.6
+    },
+    {
+     "type": "bread_shelf",
+     "at": [
+      -12.6,
+      2.2,
+      0
+     ],
+     "w": 8,
+     "h": 8,
+     "rot": 90
+    },
+    {
+     "type": "text_board",
+     "at": [
+      9.2,
+      9.5,
+      11.4
+     ],
+     "text": "FRESH TODAY",
+     "w": 6.4,
+     "h": 1.5,
+     "size": 0.8
+    },
+    {
+     "type": "text_board",
+     "at": [
+      -9.2,
+      9.5,
+      11.4
+     ],
+     "text": "MOM'S BUNS 2.-",
+     "w": 6.4,
+     "h": 1.5,
+     "size": 0.66
+    },
+    {
+     "type": "pendant_lamp",
+     "at": [
+      -5.2,
+      1.8,
+      13.9
+     ],
+     "h": 4.2,
+     "power": 420
+    },
+    {
+     "type": "pendant_lamp",
+     "at": [
+      5.2,
+      1.8,
+      13.9
+     ],
+     "h": 4.2,
+     "power": 420
+    },
+    {
+     "type": "point_light",
+     "at": [
+      0,
+      -9,
+      10
+     ],
+     "power": 1700,
+     "color": [
+      1,
+      0.86,
+      0.66
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      0,
+      6.8,
+      11
+     ],
+     "power": 700,
+     "color": [
+      1,
+      0.85,
+      0.6
+     ]
+    },
+    {
+     "type": "sandwiches",
+     "at": [
+      -5.4,
+      2.4,
+      3.45
+     ]
+    },
+    {
+     "type": "cup",
+     "at": [
+      6.0,
+      2.2,
+      3.45
+     ]
+    },
+    {
+     "type": "cup",
+     "at": [
+      3.7,
+      2.6,
+      3.45
+     ]
+    },
+    {
+     "type": "donut",
+     "at": [
+      -2.0,
+      2.0,
+      3.5
+     ]
+    },
+    {
+     "type": "plate",
+     "at": [
+      -2.0,
+      2.0,
+      3.44
+     ],
+     "scale": 0.12
+    },
+    {
+     "type": "flower",
+     "at": [
+      -3.4,
+      2.8,
+      3.45
+     ],
+     "h": 1.2
+    },
+    {
+     "type": "flower",
+     "at": [
+      -3.15,
+      2.9,
+      3.45
+     ],
+     "h": 1.0
+    },
+    {
+     "type": "plant",
+     "at": [
+      11.6,
+      -4,
+      0
+     ]
+    },
+    {
+     "type": "stool",
+     "at": [
+      -9.6,
+      -2.4,
+      0
+     ]
+    },
+    {
+     "type": "stool",
+     "at": [
+      -7,
+      -3.2,
+      0
+     ]
+    },
+    {
+     "type": "table",
+     "at": [
+      10.2,
+      -1.0,
+      0
+     ],
+     "size": [
+      3,
+      3
+     ],
+     "h": 2.7
+    },
+    {
+     "type": "cup",
+     "at": [
+      10.2,
+      -1,
+      2.72
+     ]
+    },
+    {
+     "type": "clock",
+     "at": [
+      0,
+      9.5,
+      12.6
+     ],
+     "r": 0.8,
+     "hour": 11.3
+    },
+    {
+     "type": "rug",
+     "at": [
+      0,
+      -3.6,
+      0.03
+     ],
+     "size": [
+      9,
+      4
+     ],
+     "color": [
+      0.55,
+      0.14,
+      0.1
+     ]
+    },
+    {
+     "type": "crate",
+     "at": [
+      -11.6,
+      -5,
+      0
+     ],
+     "size": 1.6
+    },
+    {
+     "type": "basket",
+     "at": [
+      -11.4,
+      -8,
+      0
+     ],
+     "text": "ROLLS"
+    },
+    {
+     "type": "milk_jug",
+     "at": [
+      -6.4,
+      2.8,
+      3.45
+     ]
+    },
+    {
+     "type": "string_lights",
+     "at": [
+      -12.6,
+      9.2,
+      13.2
+     ],
+     "to": [
+      12.6,
+      9.2,
+      13.2
+     ],
+     "sag": 1.0
+    },
+    {
+     "type": "ground_patch",
+     "at": [
+      0,
+      17,
+      0.03
+     ],
+     "size": [
+      120,
+      12
+     ],
+     "color": [
+      0.55,
+      0.5,
+      0.45
+     ],
+     "pattern": "stone"
+    },
+    {
+     "type": "ground_patch",
+     "at": [
+      0,
+      28,
+      0.025
+     ],
+     "size": [
+      120,
+      9
+     ],
+     "color": [
+      0.16,
+      0.16,
+      0.18
+     ],
+     "pattern": ""
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      7.5,
+      20.5,
+      0
+     ]
+    },
+    {
+     "type": "bench",
+     "at": [
+      -7,
+      20.4,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      -13,
+      20,
+      0
+     ]
+    },
+    {
+     "type": "hydrant",
+     "at": [
+      4.4,
+      19.8,
+      0
+     ]
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -44,
+      36,
+      0
+     ],
+     "k": 2,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -33,
+      36,
+      0
+     ],
+     "k": 9,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -22,
+      36,
+      0
+     ],
+     "k": 4,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -11,
+      36,
+      0
+     ],
+     "k": 11,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      0,
+      36,
+      0
+     ],
+     "k": 6,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      11,
+      36,
+      0
+     ],
+     "k": 1,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      22,
+      36,
+      0
+     ],
+     "k": 8,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      33,
+      36,
+      0
+     ],
+     "k": 3,
+     "lit": false
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      44,
+      36,
+      0
+     ],
+     "k": 10,
+     "lit": false
+    },
+    {
+     "type": "person",
+     "at": [
+      5.4,
+      -1.2,
+      0
+     ],
+     "who": "Mailman",
+     "rot": -38,
+     "action": "hold_up",
+     "holds": "letters",
+     "face": "smile",
+     "num": "1",
+     "show": [
+      11,
+      11
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      1.0,
+      14.6,
+      0
+     ],
+     "who": "Mailman",
+     "rot": 20,
+     "action": "wave",
+     "face": "smile",
+     "num": "1",
+     "show": [
+      12,
+      12
+     ],
+     "acts": [
+      {
+       "line": 12,
+       "t": 0.3,
+       "to": [
+        13.5,
+        15.4
+       ],
+       "dur": 1.9
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -20,
+      16.5,
+      0
+     ],
+     "who": 4,
+     "rot": 80,
+     "action": "idle",
+     "show": [
+      10,
+      11
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -4,
+      17,
+      0
+     ],
+     "who": 9,
+     "rot": -60,
+     "action": "talk",
+     "talk": true,
+     "show": [
+      11,
+      11
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -0.6,
+      17.4,
+      0
+     ],
+     "who": 2,
+     "rot": 60,
+     "action": "idle",
+     "show": [
+      11,
+      11
+     ]
+    },
+    {
+     "type": "red_thread",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "a": "Milo.B",
+     "b": "Baker.B",
+     "r": 0.09,
+     "color": [
+      0.95,
+      0.18,
+      0.45
+     ],
+     "knot": false
+    }
+   ]
+  },
+  "bus_street": {
+   "kind": "outdoor",
+   "time": "sunset",
+   "floor": [
+    0.4,
+    0.38,
+    0.35
+   ],
+   "floor_pattern": "stone",
+   "backdrop": false,
+   "crowd": 0,
+   "dressing": false,
+   "pieces": [
+    {
+     "type": "ground_patch",
+     "at": [
+      0,
+      0,
+      0.02
+     ],
+     "size": [
+      150,
+      17
+     ],
+     "color": [
+      0.62,
+      0.54,
+      0.45
+     ],
+     "pattern": "stone"
+    },
+    {
+     "type": "ground_patch",
+     "at": [
+      0,
+      14.4,
+      0.025
+     ],
+     "size": [
+      150,
+      11
+     ],
+     "color": [
+      0.13,
+      0.13,
+      0.15
+     ],
+     "pattern": ""
+    },
+    {
+     "type": "ground_patch",
+     "at": [
+      0,
+      24,
+      0.03
+     ],
+     "size": [
+      150,
+      8
+     ],
+     "color": [
+      0.58,
+      0.51,
+      0.43
+     ],
+     "pattern": "stone"
+    },
+    {
+     "type": "ground_patch",
+     "at": [
+      0,
+      -20,
+      0.03
+     ],
+     "size": [
+      150,
+      22
+     ],
+     "color": [
+      0.15,
+      0.15,
+      0.17
+     ],
+     "pattern": ""
+    },
+    {
+     "type": "box",
+     "at": [
+      -60,
+      -19,
+      0.06
+     ],
+     "size": [
+      4,
+      0.35,
+      0.04
+     ],
+     "color": [
+      0.85,
+      0.82,
+      0.7
+     ],
+     "bevel": 0
+    },
+    {
+     "type": "box",
+     "at": [
+      -50,
+      -19,
+      0.06
+     ],
+     "size": [
+      4,
+      0.35,
+      0.04
+     ],
+     "color": [
+      0.85,
+      0.82,
+      0.7
+     ],
+     "bevel": 0
+    },
+    {
+     "type": "box",
+     "at": [
+      -40,
+      -19,
+      0.06
+     ],
+     "size": [
+      4,
+      0.35,
+      0.04
+     ],
+     "color": [
+      0.85,
+      0.82,
+      0.7
+     ],
+     "bevel": 0
+    },
+    {
+     "type": "box",
+     "at": [
+      -30,
+      -19,
+      0.06
+     ],
+     "size": [
+      4,
+      0.35,
+      0.04
+     ],
+     "color": [
+      0.85,
+      0.82,
+      0.7
+     ],
+     "bevel": 0
+    },
+    {
+     "type": "box",
+     "at": [
+      -20,
+      -19,
+      0.06
+     ],
+     "size": [
+      4,
+      0.35,
+      0.04
+     ],
+     "color": [
+      0.85,
+      0.82,
+      0.7
+     ],
+     "bevel": 0
+    },
+    {
+     "type": "box",
+     "at": [
+      -10,
+      -19,
+      0.06
+     ],
+     "size": [
+      4,
+      0.35,
+      0.04
+     ],
+     "color": [
+      0.85,
+      0.82,
+      0.7
+     ],
+     "bevel": 0
+    },
+    {
+     "type": "box",
+     "at": [
+      0,
+      -19,
+      0.06
+     ],
+     "size": [
+      4,
+      0.35,
+      0.04
+     ],
+     "color": [
+      0.85,
+      0.82,
+      0.7
+     ],
+     "bevel": 0
+    },
+    {
+     "type": "box",
+     "at": [
+      10,
+      -19,
+      0.06
+     ],
+     "size": [
+      4,
+      0.35,
+      0.04
+     ],
+     "color": [
+      0.85,
+      0.82,
+      0.7
+     ],
+     "bevel": 0
+    },
+    {
+     "type": "box",
+     "at": [
+      20,
+      -19,
+      0.06
+     ],
+     "size": [
+      4,
+      0.35,
+      0.04
+     ],
+     "color": [
+      0.85,
+      0.82,
+      0.7
+     ],
+     "bevel": 0
+    },
+    {
+     "type": "box",
+     "at": [
+      30,
+      -19,
+      0.06
+     ],
+     "size": [
+      4,
+      0.35,
+      0.04
+     ],
+     "color": [
+      0.85,
+      0.82,
+      0.7
+     ],
+     "bevel": 0
+    },
+    {
+     "type": "box",
+     "at": [
+      40,
+      -19,
+      0.06
+     ],
+     "size": [
+      4,
+      0.35,
+      0.04
+     ],
+     "color": [
+      0.85,
+      0.82,
+      0.7
+     ],
+     "bevel": 0
+    },
+    {
+     "type": "box",
+     "at": [
+      50,
+      -19,
+      0.06
+     ],
+     "size": [
+      4,
+      0.35,
+      0.04
+     ],
+     "color": [
+      0.85,
+      0.82,
+      0.7
+     ],
+     "bevel": 0
+    },
+    {
+     "type": "box",
+     "at": [
+      60,
+      -19,
+      0.06
+     ],
+     "size": [
+      4,
+      0.35,
+      0.04
+     ],
+     "color": [
+      0.85,
+      0.82,
+      0.7
+     ],
+     "bevel": 0
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -52,
+      28,
+      0
+     ],
+     "lit": false,
+     "show": [
+      0,
+      17
+     ],
+     "k": 3
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -52,
+      28,
+      0
+     ],
+     "lit": true,
+     "show": [
+      18,
+      18
+     ],
+     "k": 3
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -52,
+      28,
+      0
+     ],
+     "lit": true,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.61,
+       "at": [
+        -52,
+        28,
+        -400
+       ]
+      }
+     ],
+     "k": 3
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -52,
+      28,
+      -400
+     ],
+     "lit": false,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.61,
+       "at": [
+        -52,
+        28,
+        0
+       ]
+      }
+     ],
+     "k": 3
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -52,
+      28,
+      0
+     ],
+     "lit": false,
+     "show": [
+      20,
+      34
+     ],
+     "k": 3
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -41,
+      28,
+      0
+     ],
+     "lit": false,
+     "show": [
+      0,
+      17
+     ],
+     "k": 8
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -41,
+      28,
+      0
+     ],
+     "lit": true,
+     "show": [
+      18,
+      18
+     ],
+     "k": 8
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -41,
+      28,
+      0
+     ],
+     "lit": true,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.58,
+       "at": [
+        -41,
+        28,
+        -400
+       ]
+      }
+     ],
+     "k": 8
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -41,
+      28,
+      -400
+     ],
+     "lit": false,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.58,
+       "at": [
+        -41,
+        28,
+        0
+       ]
+      }
+     ],
+     "k": 8
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -41,
+      28,
+      0
+     ],
+     "lit": false,
+     "show": [
+      20,
+      34
+     ],
+     "k": 8
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -30,
+      28,
+      0
+     ],
+     "lit": false,
+     "show": [
+      0,
+      17
+     ],
+     "k": 1
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -30,
+      28,
+      0
+     ],
+     "lit": true,
+     "show": [
+      18,
+      18
+     ],
+     "k": 1
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -30,
+      28,
+      0
+     ],
+     "lit": true,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.55,
+       "at": [
+        -30,
+        28,
+        -400
+       ]
+      }
+     ],
+     "k": 1
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -30,
+      28,
+      -400
+     ],
+     "lit": false,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.55,
+       "at": [
+        -30,
+        28,
+        0
+       ]
+      }
+     ],
+     "k": 1
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -30,
+      28,
+      0
+     ],
+     "lit": false,
+     "show": [
+      20,
+      34
+     ],
+     "k": 1
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -19,
+      28,
+      0
+     ],
+     "lit": false,
+     "show": [
+      0,
+      17
+     ],
+     "k": 6
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -19,
+      28,
+      0
+     ],
+     "lit": true,
+     "show": [
+      18,
+      18
+     ],
+     "k": 6
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -19,
+      28,
+      0
+     ],
+     "lit": true,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.52,
+       "at": [
+        -19,
+        28,
+        -400
+       ]
+      }
+     ],
+     "k": 6
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -19,
+      28,
+      -400
+     ],
+     "lit": false,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.52,
+       "at": [
+        -19,
+        28,
+        0
+       ]
+      }
+     ],
+     "k": 6
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -19,
+      28,
+      0
+     ],
+     "lit": false,
+     "show": [
+      20,
+      34
+     ],
+     "k": 6
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -8,
+      28,
+      0
+     ],
+     "lit": false,
+     "show": [
+      0,
+      17
+     ],
+     "k": 11
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -8,
+      28,
+      0
+     ],
+     "lit": true,
+     "show": [
+      18,
+      18
+     ],
+     "k": 11
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -8,
+      28,
+      0
+     ],
+     "lit": true,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.49,
+       "at": [
+        -8,
+        28,
+        -400
+       ]
+      }
+     ],
+     "k": 11
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -8,
+      28,
+      -400
+     ],
+     "lit": false,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.49,
+       "at": [
+        -8,
+        28,
+        0
+       ]
+      }
+     ],
+     "k": 11
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      -8,
+      28,
+      0
+     ],
+     "lit": false,
+     "show": [
+      20,
+      34
+     ],
+     "k": 11
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      8,
+      28,
+      0
+     ],
+     "lit": false,
+     "show": [
+      0,
+      17
+     ],
+     "k": 4
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      8,
+      28,
+      0
+     ],
+     "lit": true,
+     "show": [
+      18,
+      18
+     ],
+     "k": 4
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      8,
+      28,
+      0
+     ],
+     "lit": true,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.46,
+       "at": [
+        8,
+        28,
+        -400
+       ]
+      }
+     ],
+     "k": 4
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      8,
+      28,
+      -400
+     ],
+     "lit": false,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.46,
+       "at": [
+        8,
+        28,
+        0
+       ]
+      }
+     ],
+     "k": 4
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      8,
+      28,
+      0
+     ],
+     "lit": false,
+     "show": [
+      20,
+      34
+     ],
+     "k": 4
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      19,
+      28,
+      0
+     ],
+     "lit": false,
+     "show": [
+      0,
+      17
+     ],
+     "k": 9
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      19,
+      28,
+      0
+     ],
+     "lit": true,
+     "show": [
+      18,
+      18
+     ],
+     "k": 9
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      19,
+      28,
+      0
+     ],
+     "lit": true,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.49,
+       "at": [
+        19,
+        28,
+        -400
+       ]
+      }
+     ],
+     "k": 9
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      19,
+      28,
+      -400
+     ],
+     "lit": false,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.49,
+       "at": [
+        19,
+        28,
+        0
+       ]
+      }
+     ],
+     "k": 9
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      19,
+      28,
+      0
+     ],
+     "lit": false,
+     "show": [
+      20,
+      34
+     ],
+     "k": 9
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      30,
+      28,
+      0
+     ],
+     "lit": false,
+     "show": [
+      0,
+      17
+     ],
+     "k": 2
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      30,
+      28,
+      0
+     ],
+     "lit": true,
+     "show": [
+      18,
+      18
+     ],
+     "k": 2
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      30,
+      28,
+      0
+     ],
+     "lit": true,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.52,
+       "at": [
+        30,
+        28,
+        -400
+       ]
+      }
+     ],
+     "k": 2
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      30,
+      28,
+      -400
+     ],
+     "lit": false,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.52,
+       "at": [
+        30,
+        28,
+        0
+       ]
+      }
+     ],
+     "k": 2
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      30,
+      28,
+      0
+     ],
+     "lit": false,
+     "show": [
+      20,
+      34
+     ],
+     "k": 2
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      41,
+      28,
+      0
+     ],
+     "lit": false,
+     "show": [
+      0,
+      17
+     ],
+     "k": 7
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      41,
+      28,
+      0
+     ],
+     "lit": true,
+     "show": [
+      18,
+      18
+     ],
+     "k": 7
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      41,
+      28,
+      0
+     ],
+     "lit": true,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.55,
+       "at": [
+        41,
+        28,
+        -400
+       ]
+      }
+     ],
+     "k": 7
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      41,
+      28,
+      -400
+     ],
+     "lit": false,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.55,
+       "at": [
+        41,
+        28,
+        0
+       ]
+      }
+     ],
+     "k": 7
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      41,
+      28,
+      0
+     ],
+     "lit": false,
+     "show": [
+      20,
+      34
+     ],
+     "k": 7
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      52,
+      28,
+      0
+     ],
+     "lit": false,
+     "show": [
+      0,
+      17
+     ],
+     "k": 0
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      52,
+      28,
+      0
+     ],
+     "lit": true,
+     "show": [
+      18,
+      18
+     ],
+     "k": 0
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      52,
+      28,
+      0
+     ],
+     "lit": true,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.58,
+       "at": [
+        52,
+        28,
+        -400
+       ]
+      }
+     ],
+     "k": 0
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      52,
+      28,
+      -400
+     ],
+     "lit": false,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.58,
+       "at": [
+        52,
+        28,
+        0
+       ]
+      }
+     ],
+     "k": 0
+    },
+    {
+     "type": "tall_house",
+     "at": [
+      52,
+      28,
+      0
+     ],
+     "lit": false,
+     "show": [
+      20,
+      34
+     ],
+     "k": 0
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      -33,
+      6.6,
+      0
+     ],
+     "lit": false,
+     "show": [
+      0,
+      17
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      -33,
+      6.6,
+      0
+     ],
+     "lit": true,
+     "show": [
+      18,
+      18
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      -33,
+      6.6,
+      0
+     ],
+     "lit": true,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.05,
+       "at": [
+        -33,
+        6.6,
+        -400
+       ]
+      }
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      -33,
+      6.6,
+      -400
+     ],
+     "lit": false,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.05,
+       "at": [
+        -33,
+        6.6,
+        0
+       ]
+      }
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      -33,
+      6.6,
+      0
+     ],
+     "lit": false,
+     "show": [
+      20,
+      34
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      -20,
+      6.6,
+      0
+     ],
+     "lit": false,
+     "show": [
+      0,
+      17
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      -20,
+      6.6,
+      0
+     ],
+     "lit": true,
+     "show": [
+      18,
+      18
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      -20,
+      6.6,
+      0
+     ],
+     "lit": true,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.11,
+       "at": [
+        -20,
+        6.6,
+        -400
+       ]
+      }
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      -20,
+      6.6,
+      -400
+     ],
+     "lit": false,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.11,
+       "at": [
+        -20,
+        6.6,
+        0
+       ]
+      }
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      -20,
+      6.6,
+      0
+     ],
+     "lit": false,
+     "show": [
+      20,
+      34
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      -7.5,
+      6.6,
+      0
+     ],
+     "lit": false,
+     "show": [
+      0,
+      17
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      -7.5,
+      6.6,
+      0
+     ],
+     "lit": true,
+     "show": [
+      18,
+      18
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      -7.5,
+      6.6,
+      0
+     ],
+     "lit": true,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.17,
+       "at": [
+        -7.5,
+        6.6,
+        -400
+       ]
+      }
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      -7.5,
+      6.6,
+      -400
+     ],
+     "lit": false,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.17,
+       "at": [
+        -7.5,
+        6.6,
+        0
+       ]
+      }
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      -7.5,
+      6.6,
+      0
+     ],
+     "lit": false,
+     "show": [
+      20,
+      34
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      7.5,
+      6.6,
+      0
+     ],
+     "lit": false,
+     "show": [
+      0,
+      17
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      7.5,
+      6.6,
+      0
+     ],
+     "lit": true,
+     "show": [
+      18,
+      18
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      7.5,
+      6.6,
+      0
+     ],
+     "lit": true,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.23,
+       "at": [
+        7.5,
+        6.6,
+        -400
+       ]
+      }
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      7.5,
+      6.6,
+      -400
+     ],
+     "lit": false,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.23,
+       "at": [
+        7.5,
+        6.6,
+        0
+       ]
+      }
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      7.5,
+      6.6,
+      0
+     ],
+     "lit": false,
+     "show": [
+      20,
+      34
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      20,
+      6.6,
+      0
+     ],
+     "lit": false,
+     "show": [
+      0,
+      17
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      20,
+      6.6,
+      0
+     ],
+     "lit": true,
+     "show": [
+      18,
+      18
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      20,
+      6.6,
+      0
+     ],
+     "lit": true,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.29,
+       "at": [
+        20,
+        6.6,
+        -400
+       ]
+      }
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      20,
+      6.6,
+      -400
+     ],
+     "lit": false,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.29,
+       "at": [
+        20,
+        6.6,
+        0
+       ]
+      }
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      20,
+      6.6,
+      0
+     ],
+     "lit": false,
+     "show": [
+      20,
+      34
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      33,
+      6.6,
+      0
+     ],
+     "lit": false,
+     "show": [
+      0,
+      17
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      33,
+      6.6,
+      0
+     ],
+     "lit": true,
+     "show": [
+      18,
+      18
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      33,
+      6.6,
+      0
+     ],
+     "lit": true,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.35,
+       "at": [
+        33,
+        6.6,
+        -400
+       ]
+      }
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      33,
+      6.6,
+      -400
+     ],
+     "lit": false,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.35,
+       "at": [
+        33,
+        6.6,
+        0
+       ]
+      }
+     ],
+     "power": 900
+    },
+    {
+     "type": "street_lantern",
+     "at": [
+      33,
+      6.6,
+      0
+     ],
+     "lit": false,
+     "show": [
+      20,
+      34
+     ],
+     "power": 900
+    },
+    {
+     "type": "star_field",
+     "at": [
+      0,
+      60,
+      20
+     ],
+     "r": 170,
+     "count": 130,
+     "show": [
+      18,
+      18
+     ]
+    },
+    {
+     "type": "star_field",
+     "at": [
+      0,
+      60,
+      20
+     ],
+     "r": 170,
+     "count": 130,
+     "show": [
+      19,
+      19
+     ],
+     "keys": [
+      {
+       "line": 19,
+       "t": 0.84,
+       "at": [
+        0,
+        60,
+        -900
+       ]
+      }
+     ]
+    },
+    {
+     "type": "clock_tower",
+     "at": [
+      0,
+      62,
+      0
+     ],
+     "hour": 2.0,
+     "show": [
+      0,
+      18
+     ]
+    },
+    {
+     "type": "clock_tower",
+     "at": [
+      0,
+      62,
+      0
+     ],
+     "hour": 2.0,
+     "lit": false,
+     "show": [
+      19,
+      34
+     ]
+    },
+    {
+     "type": "street_clock",
+     "at": [
+      -11.5,
+      5.4,
+      0
+     ],
+     "hour": 2.0
+    },
+    {
+     "type": "bench",
+     "at": [
+      0,
+      1.9,
+      0
+     ]
+    },
+    {
+     "type": "bus_stop",
+     "at": [
+      24,
+      5,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      -26,
+      4.6,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      27.5,
+      3.6,
+      0
+     ]
+    },
+    {
+     "type": "bin",
+     "at": [
+      4.4,
+      5.6,
+      0
+     ]
+    },
+    {
+     "type": "hydrant",
+     "at": [
+      -15.4,
+      4.9,
+      0
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      -23,
+      5.4,
+      0
+     ]
+    },
+    {
+     "type": "bike",
+     "at": [
+      12.5,
+      5.6,
+      0
+     ],
+     "rot": 80
+    },
+    {
+     "type": "power_pole",
+     "at": [
+      44,
+      8,
+      0
+     ]
+    },
+    {
+     "type": "power_pole",
+     "at": [
+      -44,
+      8,
+      0
+     ]
+    },
+    {
+     "type": "ice_cream_cart",
+     "at": [
+      -17.5,
+      3.4,
+      0
+     ]
+    },
+    {
+     "type": "town_bus",
+     "at": [
+      -13.5,
+      11,
+      0
+     ],
+     "show": [
+      17,
+      17
+     ]
+    },
+    {
+     "type": "town_bus",
+     "at": [
+      11.5,
+      11,
+      0
+     ],
+     "show": [
+      17,
+      17
+     ]
+    },
+    {
+     "type": "town_bus",
+     "at": [
+      -13.5,
+      11,
+      0
+     ],
+     "lit": true,
+     "show": [
+      18,
+      18
+     ]
+    },
+    {
+     "type": "town_bus",
+     "at": [
+      11.5,
+      11,
+      0
+     ],
+     "lit": true,
+     "show": [
+      18,
+      18
+     ]
+    },
+    {
+     "type": "town_bus",
+     "at": [
+      -13.5,
+      11,
+      0
+     ],
+     "show": [
+      19,
+      34
+     ]
+    },
+    {
+     "type": "town_bus",
+     "at": [
+      11.5,
+      11,
+      0
+     ],
+     "show": [
+      19,
+      34
+     ]
+    },
+    {
+     "type": "clothes_wagon",
+     "at": [
+      11.0,
+      -1.2,
+      0
+     ],
+     "show": [
+      17,
+      19
+     ]
+    },
+    {
+     "type": "clothes_wagon",
+     "at": [
+      16.5,
+      2.2,
+      0
+     ],
+     "show": [
+      20,
+      34
+     ]
+    },
+    {
+     "type": "suitcase",
+     "at": [
+      -3.5,
+      6.8,
+      0
+     ],
+     "show": [
+      17,
+      34
+     ]
+    },
+    {
+     "type": "suitcase",
+     "at": [
+      -9.8,
+      7.0,
+      0
+     ],
+     "show": [
+      17,
+      34
+     ]
+    },
+    {
+     "type": "suitcase",
+     "at": [
+      3.2,
+      7.2,
+      0
+     ],
+     "show": [
+      17,
+      34
+     ]
+    },
+    {
+     "type": "suitcase",
+     "at": [
+      20.4,
+      6.6,
+      0
+     ],
+     "show": [
+      17,
+      34
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      0,
+      -12,
+      14
+     ],
+     "power": 2600,
+     "color": [
+      0.45,
+      0.58,
+      1
+     ],
+     "show": [
+      18,
+      24
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -14,
+      -1,
+      0
+     ],
+     "who": 0,
+     "rot": -90,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      28
+     ],
+     "num_scale": 1.45,
+     "nums": [
+      [
+       13,
+       0,
+       "1"
+      ],
+      [
+       25,
+       0,
+       null
+      ]
+     ],
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        -10.8,
+        -1
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.55,
+       "action": "shock",
+       "rot": 99.7275785514016,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.3,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        -9.6,
+        8.6
+       ],
+       "dur": 2.2
+      },
+      {
+       "line": 17,
+       "t": 0.5,
+       "action": "idle",
+       "rot": 150,
+       "face": "nervous"
+      },
+      {
+       "line": 25,
+       "t": 0,
+       "action": "idle",
+       "rot": 43.54610453489112,
+       "face": "sad"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -10.5,
+      2.6,
+      0
+     ],
+     "who": 1,
+     "rot": -70,
+     "action": "phone",
+     "face": "smile",
+     "show": [
+      13,
+      28
+     ],
+     "num_scale": 1.45,
+     "nums": [
+      [
+       13,
+       0,
+       "1"
+      ],
+      [
+       25,
+       0,
+       null
+      ]
+     ],
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        -7.3,
+        2.6
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.55,
+       "action": "shock",
+       "rot": 83.48019824834302,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.32,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        -7.4,
+        8.8
+       ],
+       "dur": 2.3000000000000003
+      },
+      {
+       "line": 17,
+       "t": 0.5,
+       "action": "idle",
+       "rot": 150,
+       "face": "nervous"
+      },
+      {
+       "line": 25,
+       "t": 0,
+       "action": "idle",
+       "rot": 35.69522765935668,
+       "face": "nervous"
+      }
+     ],
+     "acc": [
+      "sunglasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -7,
+      -2.6,
+      0
+     ],
+     "who": 2,
+     "rot": -90,
+     "action": "phone",
+     "face": "smile",
+     "show": [
+      13,
+      28
+     ],
+     "num_scale": 1.45,
+     "nums": [
+      [
+       13,
+       0,
+       "1"
+      ],
+      [
+       25,
+       0,
+       null
+      ]
+     ],
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        -3.8,
+        -2.6
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.55,
+       "action": "shock",
+       "rot": 119.74488129694222,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.33999999999999997,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        -6.2,
+        6.6
+       ],
+       "dur": 2.4000000000000004
+      },
+      {
+       "line": 17,
+       "t": 0.5,
+       "action": "idle",
+       "rot": 170,
+       "face": "nervous"
+      },
+      {
+       "line": 25,
+       "t": 0,
+       "action": "idle",
+       "rot": 37.43160297841057,
+       "face": "sad"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -4.6,
+      3.4,
+      0
+     ],
+     "who": 3,
+     "rot": -70,
+     "action": "talk",
+     "face": "smile",
+     "show": [
+      13,
+      28
+     ],
+     "num_scale": 1.45,
+     "nums": [
+      [
+       13,
+       0,
+       "1"
+      ],
+      [
+       25,
+       0,
+       null
+      ]
+     ],
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        -6.6,
+        3.4
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.55,
+       "action": "shock",
+       "rot": 66.5014343240479,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.36,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        -12.4,
+        8.8
+       ],
+       "dur": 2.5
+      },
+      {
+       "line": 17,
+       "t": 0.5,
+       "action": "idle",
+       "rot": 150,
+       "face": "nervous"
+      },
+      {
+       "line": 25,
+       "t": 0,
+       "action": "idle",
+       "rot": 50.28544674938259,
+       "face": "nervous"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      5.0,
+      -2.2,
+      0
+     ],
+     "who": 5,
+     "rot": 70,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      28
+     ],
+     "num_scale": 1.45,
+     "nums": [
+      [
+       13,
+       0,
+       "1"
+      ],
+      [
+       25,
+       0,
+       null
+      ]
+     ],
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        7.0,
+        -2.2
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.55,
+       "action": "shock",
+       "rot": -125.75388725443676,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.38,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        18.6,
+        8.8
+       ],
+       "dur": 2.6
+      },
+      {
+       "line": 17,
+       "t": 0.5,
+       "action": "idle",
+       "rot": 170,
+       "face": "nervous"
+      },
+      {
+       "line": 25,
+       "t": 0,
+       "action": "idle",
+       "rot": -61.023919076310776,
+       "face": "sad"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      7.4,
+      3.0,
+      0
+     ],
+     "who": 6,
+     "rot": -90,
+     "action": "talk",
+     "face": "smile",
+     "show": [
+      13,
+      28
+     ],
+     "num_scale": 1.45,
+     "nums": [
+      [
+       13,
+       0,
+       "1"
+      ],
+      [
+       25,
+       0,
+       null
+      ]
+     ],
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        10.600000000000001,
+        3.0
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.55,
+       "action": "shock",
+       "rot": -77.79953127261922,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.3,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        16.4,
+        8.7
+       ],
+       "dur": 2.7
+      },
+      {
+       "line": 17,
+       "t": 0.5,
+       "action": "idle",
+       "rot": 150,
+       "face": "nervous"
+      },
+      {
+       "line": 25,
+       "t": 0,
+       "action": "idle",
+       "rot": -58.12040315297727,
+       "face": "nervous"
+      }
+     ],
+     "acc": [
+      "sunglasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      10.8,
+      -0.6,
+      0
+     ],
+     "who": 7,
+     "rot": 90,
+     "action": "phone",
+     "face": "smile",
+     "show": [
+      13,
+      28
+     ],
+     "num_scale": 1.45,
+     "nums": [
+      [
+       13,
+       0,
+       "1"
+      ],
+      [
+       25,
+       0,
+       null
+      ]
+     ],
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        7.6000000000000005,
+        -0.6
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.55,
+       "action": "shock",
+       "rot": -100.4914770123316,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.32,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        14.6,
+        6.8
+       ],
+       "dur": 2.2
+      },
+      {
+       "line": 17,
+       "t": 0.5,
+       "action": "idle",
+       "rot": -60,
+       "face": "nervous"
+      },
+      {
+       "line": 25,
+       "t": 0,
+       "action": "idle",
+       "rot": -60.38206630812958,
+       "face": "sad"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      14.2,
+      2.4,
+      0
+     ],
+     "who": 8,
+     "rot": -90,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      28
+     ],
+     "num_scale": 1.45,
+     "nums": [
+      [
+       13,
+       0,
+       "1"
+      ],
+      [
+       25,
+       0,
+       null
+      ]
+     ],
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        11.0,
+        2.4
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.55,
+       "action": "shock",
+       "rot": -85.97173633351487,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.33999999999999997,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        20.8,
+        8.6
+       ],
+       "dur": 2.3000000000000003
+      },
+      {
+       "line": 17,
+       "t": 0.5,
+       "action": "idle",
+       "rot": -60,
+       "face": "nervous"
+      },
+      {
+       "line": 25,
+       "t": 0,
+       "action": "idle",
+       "rot": -64.09986032095657,
+       "face": "nervous"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      17.4,
+      -2.4,
+      0
+     ],
+     "who": 9,
+     "rot": 70,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      28
+     ],
+     "num_scale": 1.45,
+     "nums": [
+      [
+       13,
+       0,
+       "1"
+      ],
+      [
+       25,
+       0,
+       null
+      ]
+     ],
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        20.599999999999998,
+        -2.4
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.55,
+       "action": "shock",
+       "rot": -102.31944525663661,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.36,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        12.6,
+        8.6
+       ],
+       "dur": 2.4000000000000004
+      },
+      {
+       "line": 17,
+       "t": 0.5,
+       "action": "idle",
+       "rot": 170,
+       "face": "nervous"
+      },
+      {
+       "line": 25,
+       "t": 0,
+       "action": "idle",
+       "rot": -51.28477998415957,
+       "face": "sad"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -17.6,
+      -3.2,
+      0
+     ],
+     "who": 10,
+     "rot": -90,
+     "action": "talk",
+     "face": "smile",
+     "show": [
+      13,
+      28
+     ],
+     "num_scale": 1.45,
+     "nums": [
+      [
+       13,
+       0,
+       "1"
+      ],
+      [
+       25,
+       0,
+       null
+      ]
+     ],
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        -20.8,
+        -3.2
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.55,
+       "action": "shock",
+       "rot": 104.647375272363,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.38,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        -15,
+        8.7
+       ],
+       "dur": 2.5
+      },
+      {
+       "line": 17,
+       "t": 0.5,
+       "action": "idle",
+       "rot": -150,
+       "face": "nervous"
+      },
+      {
+       "line": 25,
+       "t": 0,
+       "action": "idle",
+       "rot": 55.7842978675626,
+       "face": "nervous"
+      }
+     ],
+     "acc": [
+      "sunglasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -21,
+      1,
+      0
+     ],
+     "who": 11,
+     "rot": -70,
+     "action": "phone",
+     "face": "smile",
+     "show": [
+      13,
+      28
+     ],
+     "num_scale": 1.45,
+     "nums": [
+      [
+       13,
+       0,
+       "1"
+      ],
+      [
+       25,
+       0,
+       null
+      ]
+     ],
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        -17.8,
+        1
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.55,
+       "action": "shock",
+       "rot": 91.0912162252626,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.3,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        -17.4,
+        8.8
+       ],
+       "dur": 2.6
+      },
+      {
+       "line": 17,
+       "t": 0.5,
+       "action": "idle",
+       "rot": 170,
+       "face": "nervous"
+      },
+      {
+       "line": 25,
+       "t": 0,
+       "action": "idle",
+       "rot": 59.376417975146104,
+       "face": "sad"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      21,
+      0.6,
+      0
+     ],
+     "who": 12,
+     "rot": -90,
+     "action": "talk",
+     "face": "smile",
+     "show": [
+      13,
+      28
+     ],
+     "num_scale": 1.45,
+     "nums": [
+      [
+       13,
+       0,
+       "1"
+      ],
+      [
+       25,
+       0,
+       null
+      ]
+     ],
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        24.2,
+        0.6
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.55,
+       "action": "shock",
+       "rot": -92.18164140355147,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.32,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        23,
+        8.4
+       ],
+       "dur": 2.7
+      },
+      {
+       "line": 17,
+       "t": 0.5,
+       "action": "idle",
+       "rot": 150,
+       "face": "nervous"
+      },
+      {
+       "line": 25,
+       "t": 0,
+       "action": "idle",
+       "rot": -66.7112746165335,
+       "face": "nervous"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -25,
+      -2.4,
+      0
+     ],
+     "who": 13,
+     "rot": -70,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      28
+     ],
+     "num_scale": 1.45,
+     "nums": [
+      [
+       13,
+       0,
+       "1"
+      ],
+      [
+       25,
+       0,
+       null
+      ]
+     ],
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        -21.8,
+        -2.4
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.55,
+       "action": "shock",
+       "rot": 98.64280258000453,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.33999999999999997,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        -20,
+        8.4
+       ],
+       "dur": 2.2
+      },
+      {
+       "line": 17,
+       "t": 0.5,
+       "action": "idle",
+       "rot": -60,
+       "face": "nervous"
+      },
+      {
+       "line": 25,
+       "t": 0,
+       "action": "idle",
+       "rot": 63.66458999611866,
+       "face": "sad"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      25,
+      -3,
+      0
+     ],
+     "who": 14,
+     "rot": -90,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      28
+     ],
+     "num_scale": 1.45,
+     "nums": [
+      [
+       13,
+       0,
+       "1"
+      ],
+      [
+       25,
+       0,
+       null
+      ]
+     ],
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        21.8,
+        -3
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.55,
+       "action": "shock",
+       "rot": -99.98182928773318,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.36,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        25.4,
+        8.2
+       ],
+       "dur": 2.3000000000000003
+      },
+      {
+       "line": 17,
+       "t": 0.5,
+       "action": "idle",
+       "rot": 170,
+       "face": "nervous"
+      },
+      {
+       "line": 25,
+       "t": 0,
+       "action": "idle",
+       "rot": -69.09865508094259,
+       "face": "nervous"
+      }
+     ],
+     "acc": [
+      "sunglasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -3.0,
+      -6.6,
+      0
+     ],
+     "who": 15,
+     "rot": 70,
+     "action": "talk",
+     "face": "smile",
+     "show": [
+      13,
+      28
+     ],
+     "num_scale": 1.45,
+     "nums": [
+      [
+       13,
+       0,
+       "1"
+      ],
+      [
+       25,
+       0,
+       null
+      ]
+     ],
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        -5.0,
+        -6.6
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.55,
+       "action": "shock",
+       "rot": 159.44395478041653,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.38,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        -4.6,
+        8.8
+       ],
+       "dur": 2.4000000000000004
+      },
+      {
+       "line": 17,
+       "t": 0.5,
+       "action": "idle",
+       "rot": 170,
+       "face": "nervous"
+      },
+      {
+       "line": 25,
+       "t": 0,
+       "action": "idle",
+       "rot": 24.06563158055727,
+       "face": "sad"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      3.4,
+      -6.8,
+      0
+     ],
+     "who": 16,
+     "rot": 90,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      28
+     ],
+     "num_scale": 1.45,
+     "nums": [
+      [
+       13,
+       0,
+       "1"
+      ],
+      [
+       25,
+       0,
+       null
+      ]
+     ],
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        5.4,
+        -6.8
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.55,
+       "action": "shock",
+       "rot": -157.47943439710312,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.3,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        9.8,
+        8.8
+       ],
+       "dur": 2.5
+      },
+      {
+       "line": 17,
+       "t": 0.5,
+       "action": "idle",
+       "rot": -150,
+       "face": "nervous"
+      },
+      {
+       "line": 25,
+       "t": 0,
+       "action": "idle",
+       "rot": -43.57502572748458,
+       "face": "nervous"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -9.6,
+      -6.4,
+      0
+     ],
+     "who": 17,
+     "rot": -90,
+     "action": "phone",
+     "face": "smile",
+     "show": [
+      13,
+      28
+     ],
+     "num_scale": 1.45,
+     "nums": [
+      [
+       13,
+       0,
+       "1"
+      ],
+      [
+       25,
+       0,
+       null
+      ]
+     ],
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        -6.3999999999999995,
+        -6.4
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.55,
+       "action": "shock",
+       "rot": 129.0938588862295,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.32,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        -13.6,
+        6.4
+       ],
+       "dur": 2.6
+      },
+      {
+       "line": 17,
+       "t": 0.5,
+       "action": "idle",
+       "rot": -60,
+       "face": "nervous"
+      },
+      {
+       "line": 25,
+       "t": 0,
+       "action": "idle",
+       "rot": 59.848452018177895,
+       "face": "sad"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      10,
+      -6.2,
+      0
+     ],
+     "who": 4,
+     "rot": -70,
+     "action": "phone",
+     "face": "smile",
+     "show": [
+      13,
+      28
+     ],
+     "num_scale": 1.45,
+     "nums": [
+      [
+       13,
+       0,
+       "1"
+      ],
+      [
+       25,
+       0,
+       null
+      ]
+     ],
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        13.2,
+        -6.2
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.55,
+       "action": "shock",
+       "rot": -127.23483398157467,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.33999999999999997,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        6.6,
+        8.8
+       ],
+       "dur": 2.7
+      },
+      {
+       "line": 17,
+       "t": 0.5,
+       "action": "idle",
+       "rot": 150,
+       "face": "nervous"
+      },
+      {
+       "line": 25,
+       "t": 0,
+       "action": "idle",
+       "rot": -32.650802296595565,
+       "face": "nervous"
+      }
+     ],
+     "acc": [
+      "sunglasses"
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -16.5,
+      13,
+      0
+     ],
+     "who": 3,
+     "rot": -40,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      16
+     ],
+     "num": "1",
+     "num_scale": 1.45,
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        -19.5,
+        13
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.5,
+       "action": "shock",
+       "rot": 54.891619726822185,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.28,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        -34,
+        12.136055953539541
+       ],
+       "dur": 2.845
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -9.5,
+      15.5,
+      0
+     ],
+     "who": 10,
+     "rot": -90,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      16
+     ],
+     "num": "1",
+     "num_scale": 1.45,
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        -6.5,
+        15.5
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.52,
+       "action": "shock",
+       "rot": 33.97046877601952,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.30000000000000004,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        -34,
+        16.11638561597139
+       ],
+       "dur": 3.335
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -3.6,
+      12.6,
+      0
+     ],
+     "who": 17,
+     "rot": 90,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      16
+     ],
+     "num": "1",
+     "num_scale": 1.45,
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        -6.6,
+        12.6
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.54,
+       "action": "shock",
+       "rot": 17.81888891452278,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.32,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        -34,
+        12.154466893966186
+       ],
+       "dur": 3.748
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      2.6,
+      16,
+      0
+     ],
+     "who": 6,
+     "rot": 40,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      16
+     ],
+     "num": "1",
+     "num_scale": 1.45,
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        5.6,
+        16
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.56,
+       "action": "shock",
+       "rot": -10.097504384075284,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.34,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        34,
+        15.600909365554156
+       ],
+       "dur": 3.818
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      8.4,
+      13.4,
+      0
+     ],
+     "who": 13,
+     "rot": -90,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      16
+     ],
+     "num": "1",
+     "num_scale": 1.45,
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        11.4,
+        13.4
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.58,
+       "action": "shock",
+       "rot": -34.99202019855867,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.36000000000000004,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        34,
+        13.206897191610278
+       ],
+       "dur": 3.412
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      15,
+      15.6,
+      0
+     ],
+     "who": 2,
+     "rot": -90,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      16
+     ],
+     "num": "1",
+     "num_scale": 1.45,
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        12,
+        15.6
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.6,
+       "action": "shock",
+       "rot": -46.56935480474899,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.38,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        34,
+        15.81039025697784
+       ],
+       "dur": 2.95
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      21,
+      13,
+      0
+     ],
+     "who": 9,
+     "rot": 40,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      16
+     ],
+     "num": "1",
+     "num_scale": 1.45,
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        18,
+        13
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.5,
+       "action": "shock",
+       "rot": -61.08457565837331,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.4,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        34,
+        13.340695777149774
+       ],
+       "dur": 2.67
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -12.6,
+      23,
+      0
+     ],
+     "who": 16,
+     "rot": -90,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      16
+     ],
+     "num": "1",
+     "num_scale": 1.45,
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        -15.6,
+        23
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.52,
+       "action": "shock",
+       "rot": 30.256437163529263,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.28,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        -34,
+        22.746404273901216
+       ],
+       "dur": 3.1180000000000003
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -5.8,
+      22.6,
+      0
+     ],
+     "who": 5,
+     "rot": -40,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      16
+     ],
+     "num": "1",
+     "num_scale": 1.45,
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        -2.8,
+        22.6
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.54,
+       "action": "shock",
+       "rot": 15.300845572449992,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.30000000000000004,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        -34,
+        22.946745617225393
+       ],
+       "dur": 3.5940000000000003
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      0.8,
+      23.2,
+      0
+     ],
+     "who": 12,
+     "rot": 40,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      16
+     ],
+     "num": "1",
+     "num_scale": 1.45,
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        3.8,
+        23.2
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.56,
+       "action": "shock",
+       "rot": -2.1016543276712936,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.32,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        34,
+        23.782897117549822
+       ],
+       "dur": 3.944
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      6.6,
+      22.8,
+      0
+     ],
+     "who": 1,
+     "rot": -40,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      16
+     ],
+     "num": "1",
+     "num_scale": 1.45,
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        3.5999999999999996,
+        22.8
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.58,
+       "action": "shock",
+       "rot": -17.140349304757727,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.34,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        34,
+        22.908479781247646
+       ],
+       "dur": 3.5380000000000003
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      13,
+      23,
+      0
+     ],
+     "who": 8,
+     "rot": -90,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      16
+     ],
+     "num": "1",
+     "num_scale": 1.45,
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        16,
+        23
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.6,
+       "action": "shock",
+       "rot": -31.041709925488608,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.36000000000000004,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        34,
+        22.096564230672765
+       ],
+       "dur": 3.0900000000000003
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -2.2,
+      8.6,
+      0
+     ],
+     "who": 15,
+     "rot": -90,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      16
+     ],
+     "num": "1",
+     "num_scale": 1.45,
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        -5.2,
+        8.6
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.5,
+       "action": "shock",
+       "rot": 16.990823291986167,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.38,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        -34,
+        7.696265939594465
+       ],
+       "dur": 3.846
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      9.8,
+      9.4,
+      0
+     ],
+     "who": 4,
+     "rot": -40,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      16
+     ],
+     "num": "1",
+     "num_scale": 1.45,
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        12.8,
+        9.4
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.52,
+       "action": "shock",
+       "rot": -50.77432590266328,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.4,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        34,
+        8.945882001268918
+       ],
+       "dur": 3.314
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -18.4,
+      8.8,
+      0
+     ],
+     "who": 11,
+     "rot": 90,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      16
+     ],
+     "num": "1",
+     "num_scale": 1.45,
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        -21.4,
+        8.8
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.54,
+       "action": "shock",
+       "rot": 68.09129517181809,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.28,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        -34,
+        8.455556265239213
+       ],
+       "dur": 2.712
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -12.4,
+      -1.2,
+      0
+     ],
+     "who": 0,
+     "rot": -40,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      16
+     ],
+     "num": "1",
+     "num_scale": 1.45,
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        -9.4,
+        -1.2
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.56,
+       "action": "shock",
+       "rot": 101.84207611532777,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.30000000000000004,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        -34,
+        -1.918614224106461
+       ],
+       "dur": 3.132
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      1.6,
+      -4.4,
+      0
+     ],
+     "who": 7,
+     "rot": 90,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      16
+     ],
+     "num": "1",
+     "num_scale": 1.45,
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        4.6,
+        -4.4
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.58,
+       "action": "shock",
+       "rot": -164.57783868126134,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.32,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        34,
+        -4.774746474641493
+       ],
+       "dur": 3.888
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      12.6,
+      -4.6,
+      0
+     ],
+     "who": 14,
+     "rot": 90,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      13,
+      16
+     ],
+     "num": "1",
+     "num_scale": 1.45,
+     "acts": [
+      {
+       "line": 13,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        15.6,
+        -4.6
+       ],
+       "dur": 2.9
+      },
+      {
+       "line": 15,
+       "t": 0.6,
+       "action": "shock",
+       "rot": -115.46334506187162,
+       "face": "shock"
+      },
+      {
+       "line": 16,
+       "t": 0.34,
+       "action": "run",
+       "face": "nervous",
+       "to": [
+        34,
+        -5.149242726884819
+       ],
+       "dur": 3.1180000000000003
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -16.0,
+      0.2,
+      0
+     ],
+     "who": "Student2",
+     "rot": 30,
+     "action": "hold",
+     "holds": "ice_cream",
+     "face": "nervous",
+     "show": [
+      17,
+      28
+     ],
+     "nums": [
+      [
+       17,
+       0,
+       "1"
+      ],
+      [
+       25,
+       0,
+       null
+      ]
+     ],
+     "acts": [
+      {
+       "line": 25,
+       "t": 0,
+       "rot": 70
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -7.6,
+      1.0,
+      0
+     ],
+     "who": "Mailman",
+     "rot": 60,
+     "action": "idle",
+     "face": "sad",
+     "show": [
+      25,
+      28
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      9.6,
+      1.6,
+      0
+     ],
+     "who": "EyeDoctor",
+     "rot": -62,
+     "action": "think",
+     "face": "sad",
+     "show": [
+      25,
+      28
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      -19,
+      -0.4,
+      0
+     ],
+     "who": "Mayor",
+     "rot": 40,
+     "action": "idle",
+     "show": [
+      18,
+      24
+     ],
+     "num": "1"
+    },
+    {
+     "type": "person",
+     "at": [
+      -15.6,
+      1.6,
+      0
+     ],
+     "who": "Mayor",
+     "rot": 66,
+     "action": "idle",
+     "face": "sad",
+     "show": [
+      25,
+      28
+     ]
+    },
+    {
+     "type": "person",
+     "at": [
+      13.4,
+      -0.2,
+      0
+     ],
+     "who": "Rook",
+     "rot": -70,
+     "action": "idle",
+     "face": "shock",
+     "show": [
+      25,
+      28
+     ]
+    },
+    {
+     "type": "red_thread",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "a": "Milo.B",
+     "b": "Baker.B",
+     "r": 0.09,
+     "color": [
+      0.95,
+      0.18,
+      0.45
+     ],
+     "knot": false
+    },
+    {
+     "type": "red_thread",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "a": "MiloBlind.B",
+     "b": "Baker.B",
+     "r": 0.09,
+     "color": [
+      0.95,
+      0.18,
+      0.45
+     ],
+     "knot": false
+    }
+   ]
+  },
+  "the_dark": {
+   "kind": "outdoor",
+   "time": "void",
+   "ground": false,
+   "backdrop": false,
+   "crowd": 0,
+   "dressing": false,
+   "moon": false,
+   "stars": false,
+   "pieces": [
+    {
+     "type": "motes",
+     "at": [
+      2.891,
+      1.914,
+      -0.693
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      -0.052,
+      1.26,
+      0.087
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      2.069,
+      3.004,
+      -0.986
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      1.431,
+      5.804,
+      1.599
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      -2.119,
+      5.938,
+      0.861
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      -1.128,
+      5.428,
+      0.568
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      2.957,
+      2.571,
+      -0.191
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      -2.248,
+      -2.478,
+      2.478
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      -0.431,
+      4.946,
+      0.649
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      2.014,
+      -1.777,
+      2.86
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      2.294,
+      5.602,
+      1.066
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      -1.451,
+      -0.845,
+      0.03
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      -3.273,
+      -2.497,
+      2.484
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      -1.546,
+      3.383,
+      -0.215
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      1.158,
+      1.215,
+      0.1
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      -1.274,
+      5.272,
+      2.099
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      2.673,
+      2.38,
+      2.283
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      -0.638,
+      -2.378,
+      1.606
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      3.176,
+      4.317,
+      2.861
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      -3.069,
+      4.663,
+      1.833
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      -1.518,
+      2.981,
+      0.802
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      -2.427,
+      1.585,
+      0.335
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      3.202,
+      4.833,
+      0.907
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      -2.854,
+      0.925,
+      -0.377
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      -1.955,
+      -0.106,
+      2.408
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      -1.536,
+      -2.468,
+      0.299
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      1.519,
+      4.596,
+      2.27
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      1.582,
+      -0.946,
+      1.04
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      0.679,
+      -1.399,
+      -0.439
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      -1.567,
+      0.501,
+      0.766
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      -1.458,
+      2.453,
+      1.701
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      1.987,
+      2.816,
+      -0.327
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      1.504,
+      -1.714,
+      2.841
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      1.768,
+      3.468,
+      1.96
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      -0.593,
+      5.699,
+      -0.311
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      0.098,
+      3.141,
+      1.338
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      2.41,
+      1.391,
+      -0.202
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "motes",
+     "at": [
+      -0.144,
+      -2.882,
+      0.487
+     ],
+     "w": 14,
+     "d": 10,
+     "h": 10,
+     "count": 7
+    },
+    {
+     "type": "number",
+     "at": [
+      0,
+      0,
+      4.2
+     ],
+     "scale": 2.6,
+     "nums": [
+      [
+       29,
+       0,
+       "1"
+      ],
+      [
+       29,
+       0.62,
+       "0"
+      ],
+      [
+       30,
+       0,
+       null
+      ],
+      [
+       31,
+       0,
+       "0"
+      ],
+      [
+       31,
+       0.5,
+       "1"
+      ],
+      [
+       31,
+       0.56,
+       "47"
+      ],
+      [
+       31,
+       0.61,
+       "520"
+      ],
+      [
+       31,
+       0.66,
+       "3900"
+      ],
+      [
+       31,
+       0.72,
+       null
+      ]
+     ]
+    },
+    {
+     "type": "number",
+     "at": [
+      0,
+      0,
+      4.6
+     ],
+     "scale": 1.75,
+     "nums": [
+      [
+       31,
+       0.72,
+       "11000"
+      ]
+     ]
+    },
+    {
+     "type": "number",
+     "at": [
+      0,
+      0,
+      -60
+     ],
+     "num": "0"
+    },
+    {
+     "type": "point_light",
+     "at": [
+      0,
+      -4,
+      -50
+     ],
+     "power": 2600,
+     "color": [
+      1,
+      0.66,
+      0.2
+     ],
+     "show": [
+      31,
+      31
+     ],
+     "keys": [
+      {
+       "line": 31,
+       "t": 0.72,
+       "at": [
+        0,
+        -4,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      0,
+      -5,
+      4
+     ],
+     "power": 60,
+     "color": [
+      1,
+      0.25,
+      0.2
+     ],
+     "show": [
+      30,
+      30
+     ]
+    }
+   ]
+  },
+  "hospital_room": {
+   "kind": "room",
+   "size": [
+    22.5,
+    10,
+    11.5
+   ],
+   "wall": [
+    0.5,
+    0.7,
+    0.68
+   ],
+   "floor": [
+    0.48,
+    0.56,
+    0.58
+   ],
+   "floor_pattern": "tiles",
+   "light": "dim",
+   "pieces": [
+    {
+     "type": "hospital_bed",
+     "at": [
+      -1,
+      4.2,
+      0
+     ]
+    },
+    {
+     "type": "window",
+     "at": [
+      -3.2,
+      9.75,
+      7.2
+     ],
+     "w": 5.2,
+     "h": 4.6
+    },
+    {
+     "type": "glow",
+     "at": [
+      -3.2,
+      9.62,
+      7.2
+     ],
+     "size": [
+      4.8,
+      0.05,
+      4.2
+     ],
+     "color": [
+      0.8,
+      0.92,
+      1
+     ],
+     "strength": 1.5
+    },
+    {
+     "type": "eye_chart",
+     "at": [
+      5.6,
+      9.6,
+      7.0
+     ]
+    },
+    {
+     "type": "monitor_cart",
+     "at": [
+      -8.6,
+      5.6,
+      0
+     ]
+    },
+    {
+     "type": "nightstand",
+     "at": [
+      6.6,
+      7.2,
+      0
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      6.3,
+      7.0,
+      2.6
+     ],
+     "h": 1.4
+    },
+    {
+     "type": "flower",
+     "at": [
+      6.7,
+      7.2,
+      2.6
+     ],
+     "h": 1.6
+    },
+    {
+     "type": "flower",
+     "at": [
+      7.0,
+      6.9,
+      2.6
+     ],
+     "h": 1.2
+    },
+    {
+     "type": "cup",
+     "at": [
+      5.9,
+      6.6,
+      2.6
+     ]
+    },
+    {
+     "type": "balloon",
+     "at": [
+      8.8,
+      7.4,
+      8.2
+     ]
+    },
+    {
+     "type": "balloon",
+     "at": [
+      9.6,
+      6.6,
+      7.0
+     ],
+     "color": [
+      0.95,
+      0.7,
+      0.1
+     ]
+    },
+    {
+     "type": "balloon",
+     "at": [
+      8.3,
+      6.4,
+      6.4
+     ],
+     "color": [
+      0.1,
+      0.45,
+      0.85
+     ]
+    },
+    {
+     "type": "chair",
+     "at": [
+      2.6,
+      0.7,
+      0
+     ],
+     "rot": -40
+    },
+    {
+     "type": "rug",
+     "at": [
+      0,
+      -1.6,
+      0.0
+     ],
+     "size": [
+      12,
+      6
+     ],
+     "color": [
+      0.35,
+      0.62,
+      0.6
+     ]
+    },
+    {
+     "type": "plant",
+     "at": [
+      -10.2,
+      8.4,
+      0
+     ]
+    },
+    {
+     "type": "clock",
+     "at": [
+      1.6,
+      9.7,
+      9.8
+     ],
+     "r": 0.8,
+     "hour": 8.0
+    },
+    {
+     "type": "door",
+     "at": [
+      9.4,
+      9.8,
+      0
+     ]
+    },
+    {
+     "type": "drawing",
+     "at": [
+      1.9,
+      9.6,
+      6.6
+     ],
+     "text": "GET WELL MILO",
+     "scale": 0.8,
+     "tilt": 5
+    },
+    {
+     "type": "drawing",
+     "at": [
+      2.6,
+      9.58,
+      3.9
+     ],
+     "text": "FROM JUNO",
+     "scale": 0.6,
+     "tilt": -7
+    },
+    {
+     "type": "frame",
+     "at": [
+      -8.2,
+      9.75,
+      7.6
+     ],
+     "w": 2.2,
+     "h": 1.7,
+     "kind": "hills"
+    },
+    {
+     "type": "shelf",
+     "at": [
+      10.4,
+      4.4,
+      0
+     ],
+     "w": 2.2,
+     "h": 6.4,
+     "rot": -90
+    },
+    {
+     "type": "string_lights",
+     "at": [
+      -10.6,
+      9.4,
+      10.4
+     ],
+     "to": [
+      10.6,
+      9.4,
+      10.4
+     ],
+     "sag": 0.7
+    },
+    {
+     "type": "presents",
+     "at": [
+      7.8,
+      3.4,
+      0
+     ],
+     "count": 3
+    },
+    {
+     "type": "stool",
+     "at": [
+      -6.4,
+      1.2,
+      0
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -3.2,
+      6.6,
+      8
+     ],
+     "power": 700,
+     "color": [
+      1,
+      0.9,
+      0.72
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      0,
+      -8,
+      8
+     ],
+     "power": 420,
+     "color": [
+      1,
+      0.92,
+      0.8
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      0,
+      9.7,
+      1.6
+     ],
+     "size": [
+      22,
+      0.12,
+      3.2
+     ],
+     "color": [
+      0.42,
+      0.68,
+      0.68
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      0,
+      9.62,
+      3.25
+     ],
+     "size": [
+      22,
+      0.16,
+      0.16
+     ],
+     "color": [
+      0.92,
+      0.95,
+      0.95
+     ]
+    },
+    {
+     "type": "bin",
+     "at": [
+      -9.8,
+      2.6,
+      0
+     ]
+    },
+    {
+     "type": "photo_frame",
+     "at": [
+      6.0,
+      7.6,
+      2.65
+     ],
+     "w": 0.9,
+     "h": 0.7
+    },
+    {
+     "type": "cup",
+     "at": [
+      -6.4,
+      1.2,
+      1.95
+     ]
+    },
+    {
+     "type": "glow",
+     "at": [
+      -7,
+      9.56,
+      10.9
+     ],
+     "size": [
+      0.5,
+      0.05,
+      0.18
+     ],
+     "color": [
+      1,
+      0.4,
+      0.4
+     ],
+     "strength": 1.0
+    },
+    {
+     "type": "glow",
+     "at": [
+      -5,
+      9.56,
+      10.9
+     ],
+     "size": [
+      0.5,
+      0.05,
+      0.18
+     ],
+     "color": [
+      1,
+      0.8,
+      0.3
+     ],
+     "strength": 1.0
+    },
+    {
+     "type": "glow",
+     "at": [
+      -3,
+      9.56,
+      10.9
+     ],
+     "size": [
+      0.5,
+      0.05,
+      0.18
+     ],
+     "color": [
+      0.4,
+      0.8,
+      1
+     ],
+     "strength": 1.0
+    },
+    {
+     "type": "glow",
+     "at": [
+      -1,
+      9.56,
+      10.9
+     ],
+     "size": [
+      0.5,
+      0.05,
+      0.18
+     ],
+     "color": [
+      0.5,
+      1,
+      0.5
+     ],
+     "strength": 1.0
+    },
+    {
+     "type": "glow",
+     "at": [
+      1,
+      9.56,
+      10.9
+     ],
+     "size": [
+      0.5,
+      0.05,
+      0.18
+     ],
+     "color": [
+      1,
+      0.4,
+      0.4
+     ],
+     "strength": 1.0
+    },
+    {
+     "type": "glow",
+     "at": [
+      3,
+      9.56,
+      10.9
+     ],
+     "size": [
+      0.5,
+      0.05,
+      0.18
+     ],
+     "color": [
+      1,
+      0.8,
+      0.3
+     ],
+     "strength": 1.0
+    },
+    {
+     "type": "glow",
+     "at": [
+      5,
+      9.56,
+      10.9
+     ],
+     "size": [
+      0.5,
+      0.05,
+      0.18
+     ],
+     "color": [
+      0.4,
+      0.8,
+      1
+     ],
+     "strength": 1.0
+    },
+    {
+     "type": "glow",
+     "at": [
+      7,
+      9.56,
+      10.9
+     ],
+     "size": [
+      0.5,
+      0.05,
+      0.18
+     ],
+     "color": [
+      0.5,
+      1,
+      0.5
+     ],
+     "strength": 1.0
+    },
+    {
+     "type": "person",
+     "at": [
+      7.9,
+      6.2,
+      0
+     ],
+     "who": "EyeDoctor",
+     "rot": -40,
+     "action": "hold_up",
+     "holds": "clipboard",
+     "face": "smile",
+     "num": "3",
+     "show": [
+      32,
+      34
+     ]
+    }
+   ]
+  }
+ },
+ "kit_check": [
+  {
+   "need": "number town",
+   "answer": "new",
+   "how": "number_town: terraced hill town with a glowing number over every person (new number system), houses reused"
+  },
+  {
+   "need": "Mom's kitchen",
+   "answer": "adapt",
+   "how": "mom_kitchen: known furniture in a new sunny room with pancakes"
+  },
+  {
+   "need": "eclipse hill",
+   "answer": "new",
+   "how": "eclipse_hill: new eclipse with corona and ring light, new sky, telescope, picnic"
+  },
+  {
+   "need": "bakery",
+   "answer": "new",
+   "how": "bakery: new bread shelves and cake counter, real street behind the window"
+  },
+  {
+   "need": "bus street",
+   "answer": "new",
+   "how": "bus_street: new town buses, wagon, lamps and windows that go out one by one, the same place in dark and in sun"
+  },
+  {
+   "need": "hospital room",
+   "answer": "new",
+   "how": "hospital_room: new bed, monitor, eye chart"
+  },
+  {
+   "need": "the dark",
+   "answer": "new",
+   "how": "the_dark: black space with motes and the counting number"
+  },
+  {
+   "need": "Mom",
+   "answer": "adapt",
+   "how": "custom character Baker with apron and bun, BakerBlind with pale eyes"
+  },
+  {
+   "need": "Juno",
+   "answer": "reuse",
+   "how": "Juno"
+  },
+  {
+   "need": "Mailman",
+   "answer": "new",
+   "how": "custom character with cap, bag, letters"
+  },
+  {
+   "need": "EyeDoctor",
+   "answer": "new",
+   "how": "custom character with white coat and clipboard"
+  },
+  {
+   "need": "Rook",
+   "answer": "reuse",
+   "how": "Rook"
+  },
+  {
+   "need": "Mayor",
+   "answer": "reuse",
+   "how": "Mayor"
+  },
+  {
+   "need": "Glowing numbers",
+   "answer": "new",
+   "how": "worlds4.py numbers follow every head and flip"
+  },
+  {
+   "need": "Eclipse glasses",
+   "answer": "new",
+   "how": "acc eclipse_glasses, crushed_glasses in Milo's hand"
+  },
+  {
+   "need": "Jump rope",
+   "answer": "adapt",
+   "how": "red_thread between belts, pink and thick"
+  },
+  {
+   "need": "Dark edges",
+   "answer": "new",
+   "how": "shot field dark, pipeline/darkness.py"
+  },
+  {
+   "need": "Buses",
+   "answer": "new",
+   "how": "town_bus"
+  }
+ ],
+ "beats": [
+  {
+   "line": 0,
+   "event": "every head has a number, Mom's is a red 1",
+   "how": "establish path ends on Mom"
+  },
+  {
+   "line": 1,
+   "event": "the number drops",
+   "how": "Rook 8212 -> 8211"
+  },
+  {
+   "line": 3,
+   "event": "it only goes down",
+   "how": "312 -> 311"
+  },
+  {
+   "line": 6,
+   "event": "everybody wears glasses except Milo",
+   "how": "reverse shot along the row"
+  },
+  {
+   "line": 7,
+   "event": "a 1 over Mom",
+   "how": "kitchen"
+  },
+  {
+   "line": 9,
+   "event": "jump rope between the belts",
+   "how": "pink rope"
+  },
+  {
+   "line": 12,
+   "event": "mailman waves and leaves",
+   "how": "person walks past the window"
+  },
+  {
+   "line": 13,
+   "event": "street full of ones",
+   "how": "high shot"
+  },
+  {
+   "line": 16,
+   "event": "everybody runs",
+   "how": "person acts"
+  },
+  {
+   "line": 19,
+   "event": "lamps, windows, stars go out",
+   "how": "keys in line 19"
+  },
+  {
+   "line": 25,
+   "event": "bright day",
+   "how": "hard cut, time day"
+  },
+  {
+   "line": 29,
+   "event": "1 turns to 0",
+   "how": "number piece"
+  },
+  {
+   "line": 31,
+   "event": "0 jumps to 11000",
+   "how": "number piece"
+  },
+  {
+   "line": 32,
+   "event": "Mom looks past him",
+   "how": "BakerBlind"
+  },
+  {
+   "line": 34,
+   "event": "1 over Milo",
+   "how": "same frame as the opening"
+  }
+ ],
+ "lines": [
+  {
+   "speaker": "Milo",
+   "text": "In this town, a number shows how many times you'll still SEE someone. My mom's says ONE.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "camera": "establish",
+     "set": "number_town",
+     "actors": {
+      "Baker": {
+       "x": 1.6,
+       "y": -2,
+       "action": "idle",
+       "face": "front",
+       "emotion": "smile",
+       "num": "1",
+       "num_scale": 1.35
+      },
+      "Milo": {
+       "x": -2.6,
+       "y": -1.2,
+       "action": "idle",
+       "face": "right",
+       "emotion": "shock"
+      }
+     },
+     "sfx": [
+      [
+       "whoosh_real",
+       0,
+       0.5
+      ],
+      [
+       "hit_creepy",
+       2.6,
+       0.6
+      ]
+     ],
+     "amb": "amb_city"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "It floats over everybody's head. Every time you meet them, it drops.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "number_town",
+     "actors": {
+      "Milo": {
+       "x": -3.0,
+       "y": 0,
+       "action": "wave",
+       "face": "right",
+       "emotion": "smile"
+      },
+      "Rook": {
+       "x": 7.0,
+       "to": 1.6,
+       "y": -0.4,
+       "action": "walk",
+       "face": "left",
+       "emotion": "smirk",
+       "num": [
+        [
+         "8212",
+         0
+        ],
+        [
+         "8211",
+         0.62
+        ]
+       ]
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        -1.5,
+        -17,
+        5.6
+       ],
+       [
+        -0.5,
+        0,
+        5.2
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        1.6,
+        -15,
+        5.6
+       ],
+       [
+        1.4,
+        0,
+        5.4
+       ],
+       31
+      ]
+     ],
+     "sfx": [
+      [
+       "steps_street",
+       0,
+       0.4
+      ],
+      [
+       "glass_touch",
+       2.5,
+       0.5
+      ]
+     ],
+     "amb": "amb_city"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "My best friend Juno? Nine thousand. My eye doctor? Four. I'm good with four.",
+   "emotion": "laugh",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "number_town",
+     "actors": {
+      "Juno": {
+       "x": -1.0,
+       "y": 0,
+       "action": "wave",
+       "face": "front",
+       "emotion": "smile",
+       "num": "9000"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        -1.2,
+        -11.5,
+        5.4
+       ],
+       [
+        -1.0,
+        0,
+        5.4
+       ],
+       32
+      ],
+      [
+       1,
+       [
+        -1.0,
+        -10.2,
+        5.4
+       ],
+       [
+        -1.0,
+        0,
+        5.4
+       ],
+       33
+      ]
+     ],
+     "weight": 1.1,
+     "sfx": [],
+     "amb": "amb_city"
+    },
+    {
+     "camera": "path",
+     "set": "number_town",
+     "actors": {
+      "EyeDoctor": {
+       "x": 5.0,
+       "y": 1,
+       "action": "hold_up",
+       "face": "front",
+       "holds": "clipboard",
+       "emotion": "smile",
+       "num": "4"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        4.2,
+        -12,
+        5.8
+       ],
+       [
+        5.0,
+        1,
+        5.9
+       ],
+       32
+      ],
+      [
+       1,
+       [
+        4.6,
+        -10.6,
+        5.8
+       ],
+       [
+        5.0,
+        1,
+        5.9
+       ],
+       33
+      ]
+     ],
+     "weight": 1.2,
+     "sfx": [
+      [
+       "glass_touch",
+       0.4,
+       0.4
+      ]
+     ],
+     "amb": "amb_city"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "It only goes down. It never, ever goes up.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "number_town",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        -6.2,
+        -6.5,
+        6.2
+       ],
+       [
+        -6.5,
+        7.5,
+        6.0
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        -6.4,
+        -3.2,
+        6.6
+       ],
+       [
+        -6.5,
+        7.5,
+        6.3
+       ],
+       38
+      ]
+     ],
+     "sfx": [
+      [
+       "glass_touch",
+       1.0,
+       0.6
+      ]
+     ],
+     "amb": "amb_city"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And there's one rule. Never say a number out loud. It just scares people.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "number_town",
+     "actors": {
+      "Mayor": {
+       "x": 7.9,
+       "y": -0.4,
+       "action": "whisper",
+       "face": "front",
+       "emotion": "nervous",
+       "num": "203"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        9.8,
+        -18.5,
+        5.2
+       ],
+       [
+        10.4,
+        1,
+        5.0
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        10.0,
+        -16.6,
+        5.2
+       ],
+       [
+        10.4,
+        1,
+        5.1
+       ],
+       31
+      ]
+     ],
+     "sfx": [
+      [
+       "whispers",
+       1.2,
+       0.5
+      ]
+     ],
+     "amb": "amb_city"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "On Sunday, Mom still had eleven thousand. Then came the big eclipse.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "eclipse_hill",
+     "actors": {
+      "Milo": {
+       "x": -1.3,
+       "y": -0.2,
+       "action": "look_up",
+       "face": "away"
+      },
+      "Baker": {
+       "x": 1.4,
+       "y": 0.4,
+       "action": "look_up",
+       "face": "away",
+       "num": "11000"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        0.6,
+        -15,
+        5.2
+       ],
+       [
+        0.3,
+        30,
+        16.5
+       ],
+       23
+      ],
+      [
+       1,
+       [
+        0.3,
+        -12.4,
+        6.0
+       ],
+       [
+        0.1,
+        30,
+        20.5
+       ],
+       23
+      ]
+     ],
+     "sfx": [
+      [
+       "drone_creepy",
+       0.6,
+       0.5
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The whole town wore those goofy cardboard glasses. I'd sat on mine. But hey… best view of my life.",
+   "emotion": "excited",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "eclipse_hill",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": 1.0,
+       "action": "look_up",
+       "face": "away",
+       "emotion": "excited"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        7.5,
+        13,
+        5.6
+       ],
+       [
+        1.4,
+        -1,
+        4.3
+       ],
+       31
+      ],
+      [
+       1,
+       [
+        3.4,
+        13.4,
+        5.4
+       ],
+       [
+        0.6,
+        -1,
+        4.3
+       ],
+       31
+      ]
+     ],
+     "weight": 1.1,
+     "sfx": [],
+     "amb": "amb_wind"
+    },
+    {
+     "camera": "path",
+     "set": "eclipse_hill",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": 1.0,
+       "action": "look_up+hold",
+       "face": "away",
+       "emotion": "shocked",
+       "holds": "crushed_glasses"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        0.4,
+        10.4,
+        4.9
+       ],
+       [
+        0,
+        1,
+        4.0
+       ],
+       36
+      ],
+      [
+       1,
+       [
+        0.1,
+        8.0,
+        5.0
+       ],
+       [
+        0,
+        1,
+        4.3
+       ],
+       38
+      ]
+     ],
+     "sfx": [
+      [
+       "paper_crumple",
+       0.1,
+       0.6
+      ]
+     ],
+     "weight": 1.3,
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Next morning, I came down for pancakes. And over Mom's head was a ONE.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "mom_kitchen",
+     "actors": {
+      "Baker": {
+       "x": 1.7,
+       "y": -0.8,
+       "action": "hold",
+       "face": "front",
+       "emotion": "smile",
+       "holds": "pan",
+       "num": "1",
+       "num_scale": 1.3
+      },
+      "Milo": {
+       "x": -2.9,
+       "y": -2.0,
+       "action": "idle",
+       "face": "right",
+       "emotion": "shock"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        -1.2,
+        -14.5,
+        6.2
+       ],
+       [
+        -0.4,
+        1,
+        4.8
+       ],
+       29
+      ],
+      [
+       1,
+       [
+        -0.4,
+        -13,
+        5.8
+       ],
+       [
+        -0.2,
+        1,
+        5.3
+       ],
+       29
+      ]
+     ],
+     "dark": [
+      0.12,
+      0.16
+     ],
+     "sfx": [
+      [
+       "glass_touch",
+       0.3,
+       0.3
+      ],
+      [
+       "hit_creepy",
+       2.3,
+       0.6
+      ]
+     ],
+     "amb": "amb_room"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "One means this is it. If I lose sight of her, she's gone.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "mom_kitchen",
+     "actors": {
+      "Baker": {
+       "x": 2.2,
+       "y": -0.8,
+       "action": "hold",
+       "face": "front",
+       "emotion": "smile",
+       "holds": "pan",
+       "num": "1",
+       "num_scale": 1.2
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        0.2,
+        -8.6,
+        6.2
+       ],
+       [
+        2.2,
+        -0.8,
+        6.0
+       ],
+       36
+      ],
+      [
+       1,
+       [
+        0.5,
+        -7.3,
+        6.3
+       ],
+       [
+        2.2,
+        -0.8,
+        6.2
+       ],
+       38
+      ]
+     ],
+     "dark": [
+      0.18,
+      0.2
+     ],
+     "weight": 1,
+     "sfx": [],
+     "amb": "amb_room"
+    },
+    {
+     "camera": "close:Milo!",
+     "set": "mom_kitchen",
+     "actors": {
+      "Milo": {
+       "x": -3.4,
+       "y": -2.4,
+       "action": "tremble",
+       "face": "front",
+       "emotion": "shock"
+      }
+     },
+     "dark": [
+      0.2,
+      0.2
+     ],
+     "weight": 1,
+     "sfx": [
+      [
+       "clock_creepy",
+       0,
+       0.5
+      ]
+     ],
+     "amb": "amb_room"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I didn't look away. I tied a jump rope from my belt to hers.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "mom_kitchen",
+     "actors": {
+      "Baker": {
+       "x": 2.1,
+       "y": -2.4,
+       "action": "laugh",
+       "face": "front",
+       "emotion": "laugh",
+       "num": "1"
+      },
+      "Milo": {
+       "x": -2.4,
+       "y": -2.4,
+       "action": "hold",
+       "face": "front",
+       "emotion": "nervous"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        -0.1,
+        -18,
+        5.2
+       ],
+       [
+        -0.1,
+        -2,
+        4.6
+       ],
+       31
+      ],
+      [
+       1,
+       [
+        -0.1,
+        -16,
+        5.0
+       ],
+       [
+        -0.1,
+        -2,
+        4.5
+       ],
+       31
+      ]
+     ],
+     "dark": [
+      0.2,
+      0.22
+     ],
+     "sfx": [
+      [
+       "cloth",
+       0.6,
+       0.6
+      ]
+     ],
+     "amb": "amb_room"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I stared at her all day at work. She just gave me half her donut. What's mine is yours, she always says.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "bakery",
+     "actors": {
+      "Baker": {
+       "x": 1.8,
+       "y": 5.6,
+       "action": "idle",
+       "face": "front",
+       "emotion": "smile",
+       "num": "1"
+      },
+      "Milo": {
+       "x": -2.2,
+       "y": 5.6,
+       "action": "lean",
+       "face": "full_right",
+       "emotion": "nervous"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        -1,
+        -12,
+        6.2
+       ],
+       [
+        -0.2,
+        4,
+        5.6
+       ],
+       29
+      ],
+      [
+       1,
+       [
+        0,
+        -10,
+        6.0
+       ],
+       [
+        -0.1,
+        4,
+        5.7
+       ],
+       30
+      ]
+     ],
+     "dark": [
+      0.24,
+      0.26
+     ],
+     "weight": 1.1,
+     "sfx": [],
+     "amb": "amb_restaurant"
+    },
+    {
+     "camera": "path",
+     "set": "bakery",
+     "actors": {
+      "Baker": {
+       "x": 1.9,
+       "y": 5.2,
+       "action": "reach",
+       "face": "full_left",
+       "emotion": "smile",
+       "holds": "donut",
+       "num": "1"
+      },
+      "Milo": {
+       "x": -2.1,
+       "y": 5.6,
+       "action": "idle",
+       "face": "right",
+       "emotion": "nervous"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        -0.1,
+        -7.2,
+        5.6
+       ],
+       [
+        -0.1,
+        5,
+        5.3
+       ],
+       32
+      ],
+      [
+       1,
+       [
+        -0.1,
+        -5.8,
+        5.6
+       ],
+       [
+        -0.1,
+        5,
+        5.3
+       ],
+       33
+      ]
+     ],
+     "dark": [
+      0.26,
+      0.28
+     ],
+     "weight": 1.2,
+     "sfx": [],
+     "amb": "amb_restaurant"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then the mailman came in. ONE.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "bakery",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        1.4,
+        -13.5,
+        5.6
+       ],
+       [
+        4.4,
+        0,
+        5.2
+       ],
+       32
+      ],
+      [
+       1,
+       [
+        2.6,
+        -11.5,
+        5.6
+       ],
+       [
+        5.2,
+        -1,
+        5.4
+       ],
+       33
+      ]
+     ],
+     "sfx": [
+      [
+       "shop_bell",
+       0,
+       0.7
+      ],
+      [
+       "hit_creepy",
+       1.0,
+       0.6
+      ]
+     ],
+     "dark": [
+      0.28,
+      0.3
+     ],
+     "amb": "amb_restaurant"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "He waved, he walked around the corner, and I never saw him again.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "bakery",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        0.4,
+        -3.4,
+        6.2
+       ],
+       [
+        1.2,
+        14,
+        5.4
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        0.6,
+        -1.2,
+        6.2
+       ],
+       [
+        2.4,
+        14,
+        5.4
+       ],
+       30
+      ]
+     ],
+     "dark": [
+      0.3,
+      0.33
+     ],
+     "sfx": [
+      [
+       "steps_street",
+       1.2,
+       0.5
+      ],
+      [
+       "reverse_whoosh",
+       2.4,
+       0.4
+      ]
+     ],
+     "amb": "amb_restaurant"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I looked outside. The whole street was full of ones.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "bus_street",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        -3,
+        -22,
+        25
+       ],
+       [
+        0,
+        5,
+        1
+       ],
+       25
+      ],
+      [
+       1,
+       [
+        2,
+        -19,
+        17
+       ],
+       [
+        0,
+        6,
+        2
+       ],
+       26
+      ]
+     ],
+     "dark": [
+      0.3,
+      0.32
+     ],
+     "sfx": [
+      [
+       "sub_drop",
+       0.9,
+       0.7
+      ]
+     ],
+     "time": "day",
+     "amb": "amb_city"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Something was coming for ALL of us. It had to be the eclipse.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "bus_street",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -2.6,
+       "action": "look_up",
+       "face": "front",
+       "emotion": "nervous"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        0,
+        -13,
+        3.0
+       ],
+       [
+        0,
+        0,
+        5.2
+       ],
+       28
+      ],
+      [
+       1,
+       [
+        0,
+        -10.5,
+        2.6
+       ],
+       [
+        0,
+        0,
+        5.6
+       ],
+       28
+      ]
+     ],
+     "dark": [
+      0.33,
+      0.36
+     ],
+     "sfx": [
+      [
+       "rumble",
+       0.6,
+       0.5
+      ]
+     ],
+     "time": "day",
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I broke the rule. I climbed on a bench and yelled, you're all a one!",
+   "emotion": "angry",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "bus_street",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": 1.8,
+       "action": "call",
+       "face": "front",
+       "emotion": "angry",
+       "z": 1.25
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        2.4,
+        -17.5,
+        6.8
+       ],
+       [
+        0,
+        1.6,
+        5.4
+       ],
+       29
+      ],
+      [
+       1,
+       [
+        -1,
+        -15.6,
+        6.6
+       ],
+       [
+        0,
+        1.6,
+        5.6
+       ],
+       30
+      ]
+     ],
+     "dark": [
+      0.36,
+      0.38
+     ],
+     "sfx": [
+      [
+       "wood_drop",
+       0.7,
+       0.4
+      ]
+     ],
+     "time": "day",
+     "amb": "amb_city"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Nobody screamed. They just grabbed their kids and ran.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "bus_street",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": 1.8,
+       "action": "shock",
+       "face": "front",
+       "emotion": "shock",
+       "z": 1.25
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        -2,
+        -22,
+        10
+       ],
+       [
+        0,
+        2,
+        3.6
+       ],
+       27
+      ],
+      [
+       1,
+       [
+        2,
+        -19.5,
+        9
+       ],
+       [
+        0,
+        3,
+        3.6
+       ],
+       27
+      ]
+     ],
+     "dark": [
+      0.38,
+      0.42
+     ],
+     "shake": 0.5,
+     "sfx": [
+      [
+       "run_street",
+       1.0,
+       0.8
+      ]
+     ],
+     "time": "day",
+     "amb": "amb_city"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The Mayor called the buses. Rook packed his whole wardrobe.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "bus_street",
+     "actors": {
+      "Mayor": {
+       "x": -7.4,
+       "y": 1.6,
+       "action": "point",
+       "face": "right",
+       "emotion": "nervous",
+       "num": "1"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        -8,
+        -13.5,
+        6.4
+       ],
+       [
+        -7.4,
+        5,
+        5.4
+       ],
+       27
+      ],
+      [
+       1,
+       [
+        -6.6,
+        -12.5,
+        6.2
+       ],
+       [
+        -6.6,
+        5,
+        5.4
+       ],
+       27
+      ]
+     ],
+     "dark": [
+      0.42,
+      0.44
+     ],
+     "weight": 1,
+     "sfx": [
+      [
+       "car_start",
+       0,
+       0.6
+      ]
+     ],
+     "time": "day",
+     "amb": "amb_city"
+    },
+    {
+     "camera": "path",
+     "set": "bus_street",
+     "actors": {
+      "Rook": {
+       "x": 5.6,
+       "to": 4.9,
+       "y": -1.2,
+       "action": "walk",
+       "face": "left",
+       "emotion": "nervous",
+       "num": "1"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        9.6,
+        -15,
+        6.0
+       ],
+       [
+        7.6,
+        0,
+        4.2
+       ],
+       29
+      ],
+      [
+       1,
+       [
+        7.4,
+        -14,
+        5.8
+       ],
+       [
+        7.0,
+        0,
+        4.2
+       ],
+       29
+      ]
+     ],
+     "dark": [
+      0.44,
+      0.46
+     ],
+     "weight": 1.1,
+     "sfx": [
+      [
+       "drag",
+       0,
+       0.6
+      ]
+     ],
+     "time": "day",
+     "amb": "amb_city"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And then it got dark. Way too early.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "bus_street",
+     "actors": {
+      "Milo": {
+       "x": -1.9,
+       "y": -2.4,
+       "action": "look_up",
+       "face": "front",
+       "emotion": "nervous"
+      },
+      "Baker": {
+       "x": 2.4,
+       "y": -2.4,
+       "action": "idle",
+       "face": "front",
+       "emotion": "smile",
+       "num": "1"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        1,
+        -19,
+        8.2
+       ],
+       [
+        -0.6,
+        4,
+        5.6
+       ],
+       27
+      ],
+      [
+       1,
+       [
+        -1,
+        -17,
+        7.6
+       ],
+       [
+        -0.6,
+        4,
+        5.8
+       ],
+       27
+      ]
+     ],
+     "time": "dusk",
+     "dark": [
+      0.46,
+      0.56
+     ],
+     "sfx": [
+      [
+       "drone_creepy",
+       0,
+       0.6
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The streetlights went out. Then the windows. Then the stars.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "bus_street",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        0,
+        -23,
+        11
+       ],
+       [
+        0,
+        14,
+        10.5
+       ],
+       26
+      ],
+      [
+       1,
+       [
+        0,
+        -21,
+        11
+       ],
+       [
+        0,
+        16,
+        13
+       ],
+       26
+      ]
+     ],
+     "time": "night",
+     "dark": [
+      0.48,
+      0.72
+     ],
+     "sfx": [
+      [
+       "switch_off",
+       0.2,
+       0.8
+      ],
+      [
+       "switch_off",
+       0.6,
+       0.8
+      ],
+      [
+       "switch_off",
+       1.0,
+       0.8
+      ],
+      [
+       "switch_off",
+       1.6,
+       0.8
+      ],
+      [
+       "sub_drop",
+       2.6,
+       0.6
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I could barely see the bus. I just held on to that rope.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "bus_street",
+     "actors": {
+      "Milo": {
+       "x": -1.9,
+       "y": -2.4,
+       "action": "hold",
+       "face": "right",
+       "emotion": "nervous"
+      },
+      "Baker": {
+       "x": 1.9,
+       "y": -2.4,
+       "action": "idle",
+       "face": "left",
+       "emotion": "smile",
+       "num": "1"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        0,
+        -18,
+        5.2
+       ],
+       [
+        0,
+        -2,
+        4.7
+       ],
+       31
+      ],
+      [
+       1,
+       [
+        0,
+        -16,
+        5.2
+       ],
+       [
+        0,
+        -2,
+        4.7
+       ],
+       31
+      ]
+     ],
+     "time": "night",
+     "dark": [
+      0.72,
+      0.76
+     ],
+     "sfx": [
+      [
+       "breathing",
+       0.3,
+       0.7
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then somebody grabbed my arm. It was Juno.",
+   "emotion": "story",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "bus_street",
+     "actors": {
+      "Milo": {
+       "x": 1.9,
+       "y": -2.2,
+       "action": "idle",
+       "face": "left",
+       "emotion": "nervous"
+      },
+      "Juno": {
+       "x": -1.9,
+       "y": -2.2,
+       "action": "reach",
+       "face": "right",
+       "num": "1",
+       "emotion": "nervous"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        0,
+        -12.5,
+        5.0
+       ],
+       [
+        0,
+        -2,
+        4.9
+       ],
+       31
+      ],
+      [
+       1,
+       [
+        0,
+        -11.2,
+        5.0
+       ],
+       [
+        0,
+        -2,
+        4.9
+       ],
+       32
+      ]
+     ],
+     "time": "night",
+     "dark": [
+      0.7,
+      0.66
+     ],
+     "sfx": [
+      [
+       "cloth",
+       0.4,
+       0.8
+      ],
+      [
+       "hit_creepy",
+       0.5,
+       0.5
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "Milo. What's MY number?",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "bus_street",
+     "actors": {
+      "Milo": {
+       "x": 1.9,
+       "y": -2.2,
+       "action": "idle",
+       "face": "left",
+       "emotion": "nervous"
+      },
+      "Juno": {
+       "x": -1.9,
+       "y": -2.2,
+       "action": "idle",
+       "face": "right",
+       "num": "1",
+       "emotion": "nervous"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        -1.2,
+        -9.8,
+        5.2
+       ],
+       [
+        -1.8,
+        -2,
+        5.1
+       ],
+       35
+      ],
+      [
+       1,
+       [
+        -1.4,
+        -9,
+        5.2
+       ],
+       [
+        -1.8,
+        -2,
+        5.1
+       ],
+       36
+      ]
+     ],
+     "time": "night",
+     "dark": [
+      0.62,
+      0.62
+     ],
+     "sfx": [],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "One, I said. I'm so sorry. She went really quiet.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "bus_street",
+     "actors": {
+      "Milo": {
+       "x": 1.9,
+       "y": -2.2,
+       "action": "sad",
+       "face": "left",
+       "emotion": "tear"
+      },
+      "Juno": {
+       "x": -1.9,
+       "y": -2.2,
+       "action": "idle",
+       "face": "right",
+       "num": "1",
+       "emotion": "sad"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        1.4,
+        -9.6,
+        5.0
+       ],
+       [
+        1.8,
+        -2,
+        4.7
+       ],
+       37
+      ],
+      [
+       1,
+       [
+        1.6,
+        -8.6,
+        5.0
+       ],
+       [
+        1.8,
+        -2,
+        4.7
+       ],
+       38
+      ]
+     ],
+     "time": "night",
+     "dark": [
+      0.64,
+      0.68
+     ],
+     "sfx": [],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Juno",
+   "text": "Yours still says nine thousand.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "bus_street",
+     "actors": {
+      "Milo": {
+       "x": 1.9,
+       "y": -2.2,
+       "action": "idle",
+       "face": "left",
+       "emotion": "nervous"
+      },
+      "Juno": {
+       "x": -1.9,
+       "y": -2.2,
+       "action": "idle",
+       "face": "right",
+       "num": "1",
+       "emotion": "sad"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        -1.6,
+        -8.6,
+        5.0
+       ],
+       [
+        -1.8,
+        -2,
+        4.8
+       ],
+       38
+      ],
+      [
+       1,
+       [
+        -1.7,
+        -7.4,
+        4.9
+       ],
+       [
+        -1.8,
+        -2,
+        4.7
+       ],
+       42
+      ]
+     ],
+     "time": "night",
+     "dark": [
+      0.7,
+      0.82
+     ],
+     "sfx": [],
+     "amb": "amb_wind",
+     "music": "stop"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Nobody in this town was in danger. And it wasn't dark.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "bus_street",
+     "actors": {
+      "MiloBlind": {
+       "x": 0,
+       "y": -2.4,
+       "action": "grope",
+       "face": "front",
+       "emotion": "nervous",
+       "num": "9000",
+       "num_scale": 1.25
+      },
+      "Juno": {
+       "x": -4.4,
+       "y": -1.8,
+       "action": "idle",
+       "face": "full_right",
+       "emotion": "tear"
+      },
+      "Baker": {
+       "x": 4.9,
+       "y": -1.8,
+       "action": "idle",
+       "face": "full_left",
+       "emotion": "sad"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        0,
+        -13,
+        5.6
+       ],
+       [
+        0,
+        -1,
+        5.4
+       ],
+       30
+      ],
+      [
+       0.18,
+       [
+        0,
+        -13.4,
+        5.7
+       ],
+       [
+        0,
+        -1,
+        5.4
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        0,
+        -18.5,
+        8.2
+       ],
+       [
+        0,
+        0,
+        5.2
+       ],
+       28
+      ]
+     ],
+     "time": "day",
+     "cut": true,
+     "sfx": [
+      [
+       "reverse_whoosh",
+       0,
+       0.5
+      ],
+      [
+       "boom",
+       0.1,
+       0.7
+      ]
+     ],
+     "amb": "amb_city"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "It was two in the afternoon. The sun was shining. Just not for ME.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "bus_street",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        -14.5,
+        -9,
+        8.6
+       ],
+       [
+        -11.5,
+        5,
+        9.4
+       ],
+       36
+      ],
+      [
+       1,
+       [
+        -13.5,
+        -7.6,
+        8.8
+       ],
+       [
+        -11.5,
+        5,
+        9.6
+       ],
+       38
+      ]
+     ],
+     "time": "day",
+     "weight": 0.8,
+     "sfx": [
+      [
+       "clock",
+       0.1,
+       0.8
+      ]
+     ],
+     "amb": "amb_city"
+    },
+    {
+     "camera": "path",
+     "set": "bus_street",
+     "actors": {
+      "MiloBlind": {
+       "x": 0,
+       "y": -2.4,
+       "action": "idle",
+       "face": "front",
+       "emotion": "sad"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        0.4,
+        -9.8,
+        5.0
+       ],
+       [
+        0,
+        -2.4,
+        4.7
+       ],
+       38
+      ],
+      [
+       1,
+       [
+        0.1,
+        -8.2,
+        4.9
+       ],
+       [
+        0,
+        -2.4,
+        4.75
+       ],
+       42
+      ]
+     ],
+     "time": "day",
+     "weight": 1.3,
+     "sfx": [],
+     "amb": "amb_city"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The number never said how long they'd be here. It said how often I'd SEE them.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "eclipse_hill",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": 1.0,
+       "action": "look_up",
+       "face": "away",
+       "emotion": "excited"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        -10.5,
+        10.5,
+        5.2
+       ],
+       [
+        -9.5,
+        -1,
+        4.5
+       ],
+       33
+      ],
+      [
+       0.6,
+       [
+        1.0,
+        10,
+        5.0
+       ],
+       [
+        0.4,
+        0,
+        4.5
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        0.2,
+        7.2,
+        4.7
+       ],
+       [
+        0,
+        1,
+        4.6
+       ],
+       40
+      ]
+     ],
+     "sfx": [
+      [
+       "drone_creepy",
+       0,
+       0.6
+      ],
+      [
+       "hit_creepy",
+       3.4,
+       0.7
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I had one look left. So I turned to Mom, and I didn't blink.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "bus_street",
+     "actors": {
+      "Baker": {
+       "x": 1.9,
+       "y": -2.0,
+       "action": "idle",
+       "face": "front",
+       "emotion": "tear",
+       "num": "1"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        1.5,
+        -9.6,
+        5.8
+       ],
+       [
+        1.9,
+        -2,
+        5.55
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        1.8,
+        -7.8,
+        5.8
+       ],
+       [
+        1.9,
+        -2,
+        5.6
+       ],
+       36
+      ]
+     ],
+     "time": "night",
+     "dark": [
+      0.6,
+      0.78
+     ],
+     "cut": true,
+     "sfx": [
+      [
+       "breathing",
+       0,
+       0.6
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "The one turned into a zero. And everything went black.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "the_dark",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        0,
+        -9.5,
+        4.8
+       ],
+       [
+        0,
+        0,
+        5.3
+       ],
+       32
+      ],
+      [
+       0.62,
+       [
+        0,
+        -10.5,
+        4.8
+       ],
+       [
+        0,
+        0,
+        5.3
+       ],
+       32
+      ],
+      [
+       1,
+       [
+        0,
+        -18,
+        4.8
+       ],
+       [
+        0,
+        0,
+        5.4
+       ],
+       32
+      ]
+     ],
+     "time": "void",
+     "sfx": [
+      [
+       "glass_touch",
+       1.6,
+       0.8
+      ],
+      [
+       "sub_drop",
+       1.7,
+       0.8
+      ]
+     ],
+     "amb": "amb_hum"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Only her hand was still there.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "the_dark",
+     "actors": {
+      "Milo": {
+       "x": -2.0,
+       "y": 0,
+       "action": "reach",
+       "face": "full_right",
+       "air": true
+      },
+      "Baker": {
+       "x": 2.0,
+       "y": 2.2,
+       "action": "reach",
+       "face": "full_left",
+       "air": true,
+       "z": -0.28
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        0,
+        -8.5,
+        3.6
+       ],
+       [
+        0,
+        1.1,
+        3.05
+       ],
+       38
+      ],
+      [
+       1,
+       [
+        0,
+        -6.8,
+        3.5
+       ],
+       [
+        0,
+        1.1,
+        3.0
+       ],
+       40
+      ]
+     ],
+     "time": "void",
+     "dark": [
+      0.66,
+      0.6
+     ],
+     "dark_at": [
+      0.5,
+      0.5
+     ],
+     "sfx": [
+      [
+       "cloth",
+       0.3,
+       0.5
+      ]
+     ],
+     "amb": "amb_hum"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "But numbers never go up. So why did hers jump back to eleven thousand?",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "the_dark",
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -320,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        0,
+        -17,
+        4.8
+       ],
+       [
+        0,
+        0,
+        5.4
+       ],
+       32
+      ],
+      [
+       0.7,
+       [
+        0,
+        -15,
+        4.8
+       ],
+       [
+        0,
+        0,
+        5.4
+       ],
+       32
+      ],
+      [
+       1,
+       [
+        0,
+        -22,
+        4.8
+       ],
+       [
+        0,
+        0,
+        5.4
+       ],
+       32
+      ]
+     ],
+     "time": "void",
+     "sfx": [
+      [
+       "tick",
+       1.9,
+       0.8
+      ],
+      [
+       "riser_real",
+       0.6,
+       0.6
+      ],
+      [
+       "magic",
+       2.8,
+       0.8
+      ]
+     ],
+     "amb": "amb_hum"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I opened my eyes. I could see everything. Mom was smiling. Just… not quite at me.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "hospital_room",
+     "actors": {
+      "MiloWell": {
+       "x": -1.6,
+       "y": 1.4,
+       "action": "sit",
+       "face": "right",
+       "seat": 2.75,
+       "emotion": "smile"
+      },
+      "BakerBlind": {
+       "x": 2.6,
+       "y": 0.7,
+       "action": "sit",
+       "face": "left",
+       "seat": 1.25,
+       "emotion": "past",
+       "num": "11000",
+       "num_scale": 0.72,
+       "num_z": -1.0
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        0.4,
+        -14.5,
+        6.4
+       ],
+       [
+        0.7,
+        3,
+        5.0
+       ],
+       29
+      ],
+      [
+       1,
+       [
+        0.8,
+        -13.5,
+        6.0
+       ],
+       [
+        0.9,
+        2,
+        5.0
+       ],
+       29
+      ]
+     ],
+     "dark": [
+      0.8,
+      0
+     ],
+     "weight": 1,
+     "sfx": [
+      [
+       "cloth",
+       0,
+       0.6
+      ],
+      [
+       "magic",
+       0.3,
+       0.4
+      ]
+     ],
+     "amb": "amb_room"
+    },
+    {
+     "camera": "path",
+     "set": "hospital_room",
+     "actors": {
+      "BakerBlind": {
+       "x": 2.6,
+       "y": 0.7,
+       "action": "sit",
+       "face": "left",
+       "seat": 1.25,
+       "emotion": "past",
+       "num": "11000",
+       "num_scale": 0.72,
+       "num_z": -1.0
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        2.2,
+        -9.6,
+        4.9
+       ],
+       [
+        3.0,
+        0.4,
+        4.8
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        2.6,
+        -8.4,
+        4.8
+       ],
+       [
+        3.0,
+        0.4,
+        4.7
+       ],
+       35
+      ]
+     ],
+     "weight": 1.2,
+     "sfx": [],
+     "amb": "amb_room"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "What's mine is yours, she said. She gave me her eyes.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "hospital_room",
+     "actors": {
+      "MiloWell": {
+       "x": -1.0,
+       "y": 1.2,
+       "action": "sit+reach",
+       "face": "right",
+       "seat": 2.75,
+       "emotion": "tear"
+      },
+      "BakerBlind": {
+       "x": 2.6,
+       "y": 0.7,
+       "action": "sit",
+       "face": "left",
+       "seat": 1.25,
+       "emotion": "past"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        0.8,
+        -13.4,
+        5.2
+       ],
+       [
+        1.0,
+        1,
+        4.3
+       ],
+       33
+      ],
+      [
+       1,
+       [
+        1.0,
+        -12,
+        5.0
+       ],
+       [
+        1.0,
+        1,
+        4.3
+       ],
+       33
+      ]
+     ],
+     "weight": 1,
+     "sfx": [],
+     "amb": "amb_room"
+    },
+    {
+     "camera": "path",
+     "set": "hospital_room",
+     "actors": {
+      "BakerBlind": {
+       "x": 2.6,
+       "y": 0.7,
+       "action": "sit",
+       "face": "front",
+       "seat": 1.25,
+       "emotion": "past"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        2.7,
+        -5.8,
+        4.3
+       ],
+       [
+        3.1,
+        0.4,
+        4.0
+       ],
+       42
+      ],
+      [
+       1,
+       [
+        2.9,
+        -5.0,
+        4.25
+       ],
+       [
+        3.1,
+        0.4,
+        4.0
+       ],
+       46
+      ]
+     ],
+     "weight": 1.1,
+     "sfx": [
+      [
+       "hit_creepy",
+       0.2,
+       0.4
+      ]
+     ],
+     "amb": "amb_room"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So be honest. Who would YOU do that for?",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "camera": "path",
+     "set": "hospital_room",
+     "actors": {
+      "MiloWell": {
+       "x": -1.4,
+       "y": 1.4,
+       "action": "sit",
+       "face": "front",
+       "seat": 2.75,
+       "emotion": "tear",
+       "num": [
+        [
+         null,
+         0
+        ],
+        [
+         "1",
+         0.42
+        ]
+       ],
+       "num_scale": 1.35,
+       "num_z": 0.75
+      },
+      "BakerBlind": {
+       "x": 2.6,
+       "y": 0.7,
+       "action": "sit",
+       "face": "left",
+       "seat": 1.25,
+       "emotion": "past"
+      }
+     },
+     "path": [
+      [
+       0,
+       [
+        -1.0,
+        -8.4,
+        6.0
+       ],
+       [
+        -1.2,
+        1.4,
+        5.6
+       ],
+       33
+      ],
+      [
+       1,
+       [
+        0.5,
+        -14.0,
+        6.3
+       ],
+       [
+        0.7,
+        1.4,
+        5.6
+       ],
+       31
+      ]
+     ],
+     "dark": [
+      0,
+      0.42
+     ],
+     "sfx": [
+      [
+       "glass_touch",
+       1.0,
+       0.6
+      ]
+     ],
+     "amb": "amb_room"
+    }
+   ]
+  }
+ ],
+ "twist": {
+  "believed": "The eclipse cursed the town: Mom and everybody else will be gone after today",
+  "truth": "Nobody was in danger. Milo looked into the eclipse without glasses and was losing his sight. Mom gives him her own eyes: his number for her jumps back up, and hers for him ends.",
+  "reveal_line": 32,
+  "clue_lines": [
+   2,
+   6,
+   10
+  ],
+  "image": "Everything is sharp again, Mom smiles under a golden 11000, but her pale eyes look past Milo; over his head hangs the red 1 she saw last",
+  "camera_idea": "From the eclipse on the picture is what Milo's eyes still see: the edges get a little darker in every scene without a word about it. At the reveal the camera leaves his eyes for the first time and the same street is bright day. After that his sight comes back brighter than ever, and the last picture is a red 1 over Milo's head, framed like Mom's 1 in the first picture, so the video loops."
+ },
+ "review_warnings": [
+  "the first spoken sentence is long; the hook should land in under 2 seconds"
+ ],
+ "sound_notes": "quiet town, then lights clicking off, silence before Juno's line, a heartbeat of nothing in the dark"
+}

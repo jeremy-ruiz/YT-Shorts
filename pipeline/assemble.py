@@ -14,6 +14,7 @@ import numpy as np
 import soundfile as sf
 
 sys.path.insert(0, os.path.dirname(__file__))
+import darkness  # noqa: E402
 import episode  # noqa: E402
 import overlays  # noqa: E402
 import music as music_lib  # noqa: E402
@@ -386,6 +387,16 @@ def main():
             f"drawtext=fontfile={font}:text='{stamp}':fontcolor=white:fontsize=60:x=w-tw-70:y=146:{en}"
             f"[g{gi}]")
         last = f"[g{gi}]"
+    extra = []
+    if darkness.used(ep):   # failing eyes: a black edge closes in, under captions and overlays
+        raw = os.path.join(build, "dark.gray")
+        dw, dh = darkness.write_video(ep, timing, raw)
+        extra = ["-f", "rawvideo", "-pix_fmt", "gray", "-s", f"{dw}x{dh}", "-r", str(fps), "-i", raw]
+        idx = 2 + sum(1 for s in timing["shots"] if ep["lines"][s["line"]]["shots"][s["shot"]].get("overlay"))   # after frames, overlays, audio
+        chain.append(f"[{idx}:v]scale={W}:{H}:flags=bicubic,format=gbrp[dk]")
+        chain.append(f"{last}format=gbrp[dkb]")
+        chain.append("[dkb][dk]blend=all_mode=multiply:eof_action=repeat,format=yuv420p[dark]")
+        last = "[dark]"
     # start time of every overlay, so a "flow" overlay can make way for the next one
     ov_starts = sorted(s["start"] + ep["lines"][s["line"]]["shots"][s["shot"]]["overlay"].get("at", 0.0)
                        for s in timing["shots"] if ep["lines"][s["line"]]["shots"][s["shot"]].get("overlay"))
@@ -423,7 +434,7 @@ def main():
     out = os.path.join(build, "final.mp4")
     cmd = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
            "-framerate", str(fps), "-i", os.path.join(frames, "%04d.jpg")] + inputs + [
-        "-i", audio,
+        "-i", audio] + extra + [
         "-filter_complex", ";".join(chain),
         "-map", "[outv]", "-map", f"{k + 1}:a",
         "-t", f"{dur:.3f}",

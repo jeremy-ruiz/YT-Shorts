@@ -12,6 +12,7 @@ import props3d as P
 import worlds as W
 import worlds2 as W2
 import worlds3 as W3
+import worlds4 as W4
 import characters
 from characters import _new_mesh_object, box, material
 
@@ -478,7 +479,9 @@ LOOKS = {
     "dusk": ((0.60, 0.38, 0.60), (0.06, 0.08, 0.28), 0.9, 0.9, (0.85, 0.6, 0.9), (70, 0, 30)),
     "night": ((0.05, 0.07, 0.18), (0.005, 0.01, 0.04), 0.8, 0.35, (0.55, 0.65, 1.0), (55, 0, 20)),
     "abyss": ((0.010, 0.014, 0.030), (0.001, 0.002, 0.006), 1.0, 0.16, (0.55, 0.68, 1.0), (40, 0, 25)),   # black above, no star
+    "void": ((0.0, 0.0, 0.0), (0.0, 0.0, 0.0), 0.0, 0.0, (1.0, 1.0, 1.0), (40, 0, 25)),   # nothing at all, only what glows
     "fog": ((0.52, 0.60, 0.68), (0.40, 0.48, 0.58), 0.75, 0.5, (0.85, 0.92, 1.0), (40, 0, 20)),   # inside a white night fog
+    "eclipse": ((0.62, 0.27, 0.13), (0.012, 0.022, 0.10), 0.75, 0.55, (0.95, 0.72, 0.55), (62, 0, 176)),   # dusk all around, dark above, light from behind the crowd's view
     "deepsea": ((0.012, 0.10, 0.19), (0.0, 0.015, 0.07), 1.0, 0.9, (0.55, 0.85, 1.0), (22, 0, 12)),
     "underwater": ((0.10, 0.55, 0.85), (0.0, 0.12, 0.45), 1.0, 2.4, (0.65, 0.9, 1.0), (28, 0, 12)),
 }
@@ -534,7 +537,7 @@ def figure_lights(meshes):
     return out
 
 
-FIGURE_LIGHT = {"day": 0.25, "sunset": 0.5, "dusk": 0.8, "night": 1.15, "abyss": 1.3, "fog": 0.7, "deepsea": 0.5, "underwater": 0.4,   # outdoors
+FIGURE_LIGHT = {"day": 0.25, "sunset": 0.5, "dusk": 0.8, "night": 1.15, "abyss": 1.3, "void": 0.7, "eclipse": 0.75, "fog": 0.7, "deepsea": 0.5, "underwater": 0.4,   # outdoors
                 "bright": 0.2, "dim": 0.75, "dark": 0.85}                                      # rooms
 
 
@@ -756,6 +759,9 @@ def build_suburb(ox, rng, night=False):
 #   ep30: parcel (size, label, open) · glass_tube (pts, r, posts = ground z) · tube_flap (up) · post_hill (r, h) · post_office (crack, lit) · dam (w, h, drip, broken) ·
 #   shelf_wall (w, h; turn with rot) · round_window (w, h, r, cz) · packing_desk (power) · photo_board (cols, rows, named) · crossed_shelf · bus_front (lit) · roll_gate (w, h) ·
 #   rubber_boat · birthday_cake (candles) · drowned_tower (under)
+#   ep31 (worlds4.py): number (num, nums [[line, share, text]], scale: glowing number in the air) · eclipse (r) · town_bus (side view, lit, luggage) · clothes_wagon ·
+#   bread_shelf (w, h) · cake_counter (w) · eye_chart · hospital_bed (mattress top z 2.5) · monitor_cart · motes (w, d, h, count) · telescope. Numbers over heads: actor "num",
+#   person "num"/"nums", set "crowd_nums" (see worlds4.py). Person "acc": [...] = wears this as well (eclipse_glasses, sunglasses). "time": "eclipse"
 #   every piece: "drift": {"axis", "v", "lo", "span"} = endless movement, "spin": {"axis", "dps"} = turns (neither together with "keys")
 #   "rot" is applied here for every piece: a builder in worlds*.py must not turn itself. "all_acc": ["backkey"] in the episode = everybody wears it
 PIECE_TYPES = ["box", "glow", "cylinder", "sphere", "text", "point_light", "house", "tree", "pine", "palm",
@@ -804,6 +810,8 @@ PIECE_TYPES = ["box", "glow", "cylinder", "sphere", "text", "point_light", "hous
                # ep30 one box per person: pneumatic mail, dam, endless shelves
                "parcel", "glass_tube", "tube_flap", "post_hill", "post_office", "dam", "shelf_wall", "round_window", "packing_desk", "photo_board", "crossed_shelf",
                "bus_front", "roll_gate", "rubber_boat", "birthday_cake", "drowned_tower",
+               # ep31 the town of numbers (worlds4.py)
+               "number", "eclipse", "town_bus", "clothes_wagon", "bread_shelf", "cake_counter", "eye_chart", "hospital_bed", "monitor_cart", "motes", "telescope",
                # a real figure with its own face, clothes and action (named character or townsperson number)
                "person"]
 
@@ -954,6 +962,8 @@ def _piece(i, p, ox, rng):
         made += W2.PIECES[t](X, y, z, p, rng)
     elif t in W3.PIECES:
         made += W3.PIECES[t](X, y, z, p, rng)
+    elif t in W4.PIECES:
+        made += W4.PIECES[t](X, y, z, p, rng)
     elif t == "_snowman":
         made.append(P.snowman(X, y, rng, p.get("scale", 1.0)))
     elif t == "box":
@@ -1040,7 +1050,7 @@ def _piece(i, p, ox, rng):
     elif t == "cobweb":
         made.append(P.cobweb(X, y, z or 8, p.get("r", 1.8)))
     elif t == "clock_tower":   # the landmark; "hour" sets its hands (11.98 = almost midnight)
-        made.append(P.clock_tower(X, y, p.get("scale", 1.0), p.get("hour", 11.9), p.get("snow", False)))
+        made.append(P.clock_tower(X, y, p.get("scale", 1.0), p.get("hour", 11.9), p.get("snow", False), windows=p.get("lit", True)))   # "lit": false = dark windows, the dials still glow
     elif t == "footprint":
         made.append(P.footprint(X, y, 0, p.get("scale", 1.0)))
     elif t == "stall":   # market stall; "goods": cocoa | donuts | toys
@@ -1677,7 +1687,13 @@ def _person(name, p, ox, rng):
     for a in [p] + list(p.get("acts", [])):
         ex |= {a.get("face") or "neutral", faces.face_for(set(a.get("action", p.get("action", "idle")).split("+")))}
     ex = sorted(ex)
-    if isinstance(who, str):
+    if p.get("acc"):   # wears something on top of the usual clothes
+        spec = characters.CHARACTERS[who] if isinstance(who, str) else figure.random_person(random.Random(f"brickhollow-{who % TOWNSPEOPLE}"))
+        eyes = {"eclipse_glasses", "sunglasses"} & set(p["acc"])
+        spec = dict(spec, acc=[a for a in spec.get("acc", []) if not (eyes and a in ("glasses", "round_glasses", "monocle"))] + list(p["acc"]),
+                    card=[(.82, .14, .10), (.08, .30, .70), (.90, .60, .08), (.12, .50, .25)][sum(map(ord, name)) % 4])
+        parts = figure.figure(name, spec, exprs=ex, cell=320, key=(who, tuple(p["acc"]), spec["card"], tuple(ex)))
+    elif isinstance(who, str):
         parts = characters.build_extra(name, who, ex)
     else:
         parts = figure.figure(name, figure.random_person(random.Random(f"brickhollow-{who % TOWNSPEOPLE}")), exprs=ex, cell=320, key=(who % TOWNSPEOPLE, tuple(ex)))

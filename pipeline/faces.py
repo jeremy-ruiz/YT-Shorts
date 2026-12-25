@@ -17,7 +17,7 @@ MOUTH = (122, 28, 40, 255)
 TONGUE = (232, 98, 108, 255)
 WHITE = (255, 255, 255, 255)
 
-EXPRESSIONS = ["neutral", "smile", "smirk", "shock", "sad", "angry", "nervous", "laugh", "look_left", "look_right", "tear", "sleep",
+EXPRESSIONS = ["neutral", "smile", "smirk", "shock", "sad", "angry", "nervous", "laugh", "look_left", "look_right", "tear", "past", "sleep",
                "drip", "wash", "half", "blank"]
 STATES = ["closed", "half", "open", "blink"]
 
@@ -27,11 +27,11 @@ ACTION_FACE = [("phone_shock", "shock"), ("shock", "shock"), ("laugh", "laugh"),
 EMOTION_FACE = {"excited": "smile", "angry": "angry", "sad": "sad", "shocked": "shock", "nervous": "nervous",
                 "laugh": "laugh", "whisper": "nervous", "creepy": "nervous", "mysterious": "neutral",
                 "calm": "neutral", "story": "neutral", "smile": "smile", "smirk": "smirk", "neutral": "neutral",
-                "look_left": "look_left", "look_right": "look_right", "tear": "tear", "shock": "shock", "sleep": "sleep"}
+                "look_left": "look_left", "look_right": "look_right", "tear": "tear", "shock": "shock", "sleep": "sleep", "past": "past"}
 
 
 def face_for(acts, emotion=None):
-    if emotion in ("look_left", "look_right", "tear", "sleep", "drip", "wash", "half", "blank"):   # the eyes tell the story, whatever the body does
+    if emotion in ("look_left", "look_right", "tear", "past", "sleep", "drip", "wash", "half", "blank"):   # the eyes tell the story, whatever the body does
         return emotion
     for act, face in ACTION_FACE:
         if act in acts:
@@ -52,6 +52,7 @@ SPEC = {
     # only the eyes move (left/right as seen on screen when the figure faces the camera)
     "look_left": ((1.08, 0.8, -38, 0), (-10, 4, -14), "line"),
     "look_right": ((1.08, 0.8, 38, 0), (-10, 4, -14), "line"),
+    "past": ((1.0, 1.0, -26, -14), (-8, 6, -14), "smile"),   # a warm smile that just misses you
     "sleep": ((1.0, 1.0, 0, 0), (0, 4, 0), "line"),   # eyes stay shut
     "tear": ((1.12, 0.78, 0, 0), (-26, 12, -20), "smile"),   # a frozen smile while a tear runs down
     # ep27 painted faces in the rain: first streak, running all over, one half gone, nothing left
@@ -112,7 +113,7 @@ def _eyes(img, look, expr, blink):
             e.ellipse([_u(v) for v in (ix - rr, iy - rr * 1.14, ix + rr, iy + rr * 1.14)], fill=c + (255,))
         e.ellipse([_u(v) for v in (ix - r * 0.62, iy + r * 0.2, ix + r * 0.62, iy + r * 1.0)],
                   fill=tuple(min(255, int(v * 1.25 + 25)) for v in col) + (255,))
-        e.ellipse([_u(v) for v in (ix - r * 0.5, iy - r * 0.58, ix + r * 0.5, iy + r * 0.58)], fill=(16, 12, 16, 255))
+        e.ellipse([_u(v) for v in (ix - r * 0.5, iy - r * 0.58, ix + r * 0.5, iy + r * 0.58)], fill=(_rgb(look["pupil"]) + (255,)) if look.get("pupil") else (16, 12, 16, 255))   # a pale pupil = blind
         e.ellipse([_u(v) for v in (ix - r * 0.6, iy - r * 0.85, ix - r * 0.02, iy - r * 0.25)], fill=WHITE)
         e.ellipse([_u(v) for v in (ix + r * 0.25, iy + r * 0.35, ix + r * 0.5, iy + r * 0.6)], fill=(255, 255, 255, 230))
         img.paste(eye, (0, 0), mask)

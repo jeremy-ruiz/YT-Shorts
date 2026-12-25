@@ -241,6 +241,15 @@ def pose(t, action, phase=0.0, speaking=False, gait=None, seat=SEAT, height=1.0)
         p["armL"], p["elbowL"] = (-1.05 + k, 0.30, 0.12), (-0.55, -0.95, 0)
         p["armR"], p["elbowR"] = (-1.05 + k, -0.30, -0.12), (-0.55, 0.95, 0)
         p["lean"], p["head"] = (0.12, 0, 0.03 * math.sin(w * 0.4)), (0.14, 0.12, 0.10)
+    if "hand_l" in acts:   # holds hands with somebody at his/her side: left or right arm a little out
+        p["armL"], p["elbowL"] = (-0.06, 0.30, 0), (-0.10, 0, 0)
+    if "hand_r" in acts:
+        p["armR"], p["elbowR"] = (-0.06, -0.30, 0), (-0.10, 0, 0)
+    if "grope" in acts:   # cannot see: both hands feel the air in front
+        a, b = math.sin(w * 0.38 + phase), math.sin(w * 0.31 + phase + 1.3)
+        p["armL"], p["elbowL"] = (-1.15 + 0.18 * a, 0.22 + 0.14 * b, 0), (-0.35, 0, 0)
+        p["armR"], p["elbowR"] = (-1.30 - 0.18 * b, -0.20 - 0.14 * a, 0), (-0.30, 0, 0)
+        p["head"] = (-0.10, 0.03 * a, 0.16 * b)
     if "tremble" in acts:   # tries to hold still and cannot
         for j, q in (("elbowL", 1), ("elbowR", 1.3)):
             e = p[j]
@@ -628,6 +637,9 @@ def main():
     sets.animate(lambda i: tl[i]["start"], lambda i: tl[i].get("end", tl[i]["start"] + 2), fps, total)
     sets.animate_loops(fps, total)
     sets.animate_crowd(fps, total, lambda i: tl[i]["start"], lambda i: tl[i].get("end", tl[i]["start"] + 2))
+    sets.W4.animate(parts, [(int(round(s["start"] * fps)) + 1, int(round(s["end"] * fps)) + 1, sh["actors"]) for s, sh in zip(timing["shots"], all_shots)],
+                    sets.CROWD, ep.get("custom_sets"), sets.SET_OFFSET, lambda i: tl[i]["start"], lambda i: tl[i].get("end", tl[i]["start"] + 2), fps, total)
+    sets.W4.face_camera(cam)
     for o in sets.ANIM:
         for ob in o[1]:
             set_interp(ob, "CONSTANT")

@@ -781,7 +781,7 @@ def snowman(x, y, rng, s=1.0, name="snowman"):
 
 
 # ---------------------------------------------------------------- landmark: the clock tower (it can also walk)
-def _tower_body(hour, snow, glow):
+def _tower_body(hour, snow, glow, windows=True):
     g, b, st, tr = Geo(), mat((.30, .115, .07), "brick", scale=1.5), mat((.42, .40, .36), "brick", scale=3), mat((.52, .49, .43))
     dk = mat((.05, .06, .075), "shingle")
     g.box((9, 9, 24), (0, 0, 14), b)
@@ -806,7 +806,7 @@ def _tower_body(hour, snow, glow):
                 P = np.array([(q, -4.56, z)]) @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])
                 g.rbox((1.5, .2, 3.4), P[0], tr, .06, r=(0, 0, a * math.pi / 2))
                 P = np.array([(q, -4.68, z)]) @ np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]])
-                g.box((1.0, .1, 2.9), P[0], mat((1, .6, .2), glow=2.5) if glow else mat((.05, .07, .1)), r=(0, 0, a * math.pi / 2))
+                g.box((1.0, .1, 2.9), P[0], mat((1, .6, .2), glow=2.5) if glow and windows else mat((.05, .07, .1)), r=(0, 0, a * math.pi / 2))
     # clock storey
     g.box((9.6, 9.6, 9.2), (0, 0, 30.6), b)
     for a in range(4):
@@ -864,8 +864,8 @@ def _merge(a, b):
     a.count += b.count
 
 
-def clock_tower(x, y, s=1.0, hour=11.9, snow=False, glow=3.0, name="tower"):
-    me = shared(("tower", round(hour, 2), snow, glow), lambda: _tower_body(hour, snow, glow))
+def clock_tower(x, y, s=1.0, hour=11.9, snow=False, glow=3.0, name="tower", windows=True):
+    me = shared(("tower", round(hour, 2), snow, glow, windows), lambda: _tower_body(hour, snow, glow, windows))
     return put(me, name, (x, y, 0), 0, s)
 
 

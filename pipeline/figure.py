@@ -743,6 +743,10 @@ def build_head(spec, rng):
                 g.tube(P, .034, fm, closed=True, seg=8)
             g.tube([c + (sx * .22, 0, .05), (sx * .66, -.5, HZ + .07), (sx * .73, .02, HZ + .06)], .022, fm, seg=7)
         g.tube([(-.05, -.70, HZ + .05), (0, -.715, HZ + .075), (.05, -.70, HZ + .05)], .024, fm, seg=7)
+    for kind in ("eclipse_glasses", "sunglasses"):   # ep31
+        if kind in acc:
+            import worlds4
+            worlds4.eyewear(g, kind, HZ, spec)
     if "monocle" in acc:
         g.torus(.2, .025, (.236, -.69, HZ + .035), mat(GOLD, "metal"), r=(1.57, 0, 0), seg=28)
         g.tube([(.42, -.68, HZ), (.5, -.66, HZ - .3), (.44, -.62, HZ - .62)], .012, mat(GOLD, "metal"), seg=6)
@@ -861,6 +865,8 @@ _meshes = {}
 
 def look_of(spec):
     look = {"skin": tuple(spec["skin"][:3]), "eyes": spec.get("eyes", (.16, .08, .03)), "brow": spec.get("brow", dark(spec["hair"], .8))}
+    if spec.get("pupil"):
+        look["pupil"] = tuple(spec["pupil"][:3])
     acc = spec.get("acc", ())
     for k in ("lashes", "old", "stubble"):
         if spec.get(k):

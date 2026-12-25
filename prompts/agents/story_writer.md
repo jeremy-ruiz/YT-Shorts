@@ -49,7 +49,9 @@ detailgerecht und nicht nur hingerotzt."
   Aim for 10–16 people in a public place, in small groups that look at each other. `"crowd"` adds walkers on a street.
 - `"freeze": [from, to]` on a custom set stops everybody in it. Actions for actors: `freeze` (statue, combine it:
   `"laugh+freeze"`), `tremble`, `dance`, `clap`, `eat`, `hold`, `reach` (screen-right hand forward), all combinable with `+`.
-  Actor `"emotion"` also takes `look_left`, `look_right` (only the eyes move) and `tear`. `"holds"` works on actors too.
+  Actor `"emotion"` also takes `look_left`, `look_right` (only the eyes move) and `tear`. `past` = a smile that just misses you.
+  Glowing number over a head: actor `"num"`: "1" or [["1",0],["0",0.5]] (share of the shot). Failing eyes / closing black edge: shot
+  field `"dark"`: [from, to] 0..1. `"holds"` works on actors too.
 - **Scale:** a figure is 5.4 high, a door 6.4, a seat 1.2, a table 2.7, a house 17–21 wide and 14 deep (put houses 22 apart),
   a lamp post 11, a power pole 18, the clock tower 56. Everything in the kit is built to this scale: do not rebuild
   furniture, houses or street objects from boxes, use the pieces; new things go into `pipeline/props3d.py` with the

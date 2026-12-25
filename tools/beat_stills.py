@@ -45,6 +45,19 @@ def main():
         sys.exit("render failed (see the error above)")
     for f, line, what in todo:
         print(f"line index {line:2d}  {os.path.join(out, f'still_{f:04d}.jpg')}  {what}")
+    sys.path.insert(0, os.path.join(HERE, "..", "pipeline"))
+    import darkness
+    if darkness.used(ep):   # the black edge is added by assemble.py: show it here as well
+        import numpy as np
+        from PIL import Image
+        for f in frames:
+            s = next(q for q in reversed(shots) if q["start"] * fps + 1 <= f)
+            shot = ep["lines"][s["line"]]["shots"][s["shot"]]
+            if shot.get("dark"):
+                p = os.path.join(out, f"still_{f:04d}.jpg")
+                a = np.asarray(Image.open(p).convert("RGB"))
+                k = darkness.mask(darkness.level(shot, .8), a.shape[1], a.shape[0], tuple(shot.get("dark_at", (.5, .42))))
+                Image.fromarray((a * k[..., None]).astype(np.uint8)).save(p, quality=90)
     from PIL import Image   # contact sheets: 12 stills each, in story order
     for k in range(0, len(frames), 12):
         ims = [Image.open(os.path.join(out, f"still_{f:04d}.jpg")) for f in frames[k:k + 12]]

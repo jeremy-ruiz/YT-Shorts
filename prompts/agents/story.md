@@ -42,6 +42,9 @@ werden kann. zb figuren und vorlage für häuser usw. aber nicht das dann nur vo
 ## Side characters and story logic (Jeremy, 22.12.2026)
 - **Side characters are real characters.** 3–5 of them with a name, a job in the plot and one small running detail that
   pays off (a hand that never leaves the cocoa tap, a teacher stuck in a laugh). They act, Milo tells.
+- **Make them answer** (Jeremy, 25.12.2026: "heftiger Plottwist plus man ist fast gezwungen zu kommentieren und zu liken").
+  The last line is a short, personal question that only THIS story can ask and that everybody has an answer to
+  (ep31: "Who would YOU do that for?"). Never beg ("like and subscribe", "comment below"). Best after a second, emotional turn.
 - **Story logic.** Every strange thing has a reason that the twist explains, including why the town rule exists. Put the
   clue in the picture as well as in a line, best something the viewer sees all the time without noticing. The final image
   must be readable without sound.

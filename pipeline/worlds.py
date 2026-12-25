@@ -626,11 +626,12 @@ def tie_threads(cast, people, shots, fps, last_frame):
                 n, _, side = v.partition(".")
                 if n not in who:
                     raise SystemExit(f"red_thread: nobody is called '{n}'")
-                t.parent = who[n]["twist" + (side or "L")]
-                t.location = (0, 0, -.76)
+                belt = side == "B"   # ".B" = tied to the belt instead of a wrist
+                t.parent = who[n]["body"] if belt else who[n]["twist" + (side or "L")]
+                t.location = (0, -.60, 1.95) if belt else (0, 0, -.76)
                 if n in cast:
                     need.add(n)
-                if p.get("knot", True):
+                if p.get("knot", True) and not belt:
                     g = Geo()
                     knot_geo(g, (0, 0, -.76), p.get("knot_size", .82))
                     kn = g.obj(f"thr{k}{e}_knot", who[n]["twist" + (side or "L")])
@@ -641,7 +642,7 @@ def tie_threads(cast, people, shots, fps, last_frame):
             ends.append((t, None))
         g = Geo()
         r = p.get("r", .05)
-        g.tube([(0, 0, 0), (0, .5, 0), (0, 1, 0)], r, _thread_mat(), seg=6)
+        g.tube([(0, 0, 0), (0, .5, 0), (0, 1, 0)], r, mat(tuple(p["color"]), "knit") if p.get("color") else _thread_mat(), seg=6)
         o = g.obj(f"thr{k}")
         o.visible_shadow = False
         c = o.constraints.new("COPY_LOCATION")
