@@ -1,0 +1,369 @@
+{
+ "title": "In this town, everyone has a number. My mom's is 1 💔",
+ "logline": "Everybody in town sees over each head how many times they will still see that person. The morning after the eclipse Mom's says one, so Milo refuses to look away, until he learns why everybody is a one, and what Mom does about it.",
+ "rule": "Never say a number out loud. Everybody only sees their own numbers, so nobody ever compares them, and that is exactly why nobody notices that the ones are only in Milo's eyes.",
+ "twists_considered": [
+  "Mom has to leave town and it was never death",
+  "Milo is the one who dies",
+  "The numbers count lies",
+  "The eclipse really curses the town",
+  "Mom's number is one because she never leaves again",
+  "The number counts seeing, and Milo is going blind because he watched the eclipse without glasses (chosen)"
+ ],
+ "twist": {
+  "believed": "The eclipse cursed the town: Mom and everybody else will be gone after today",
+  "truth": "Nobody was in danger. Milo looked into the eclipse without glasses and was losing his sight. Mom gives him her own eyes: his number for her jumps back up, and hers for him ends.",
+  "reveal_line": 32,
+  "clue_lines": [
+   2,
+   6,
+   10
+  ],
+  "image": "Everything is sharp again, Mom smiles under a golden 11000, but her pale eyes look past Milo; over his head hangs the red 1 she saw last",
+  "camera_idea": "From the eclipse on the picture is what Milo's eyes still see: the edges get a little darker in every scene without a word about it. At the reveal the camera leaves his eyes for the first time and the same street is bright day. After that his sight comes back brighter than ever, and the last picture is a red 1 over Milo's head, framed like Mom's 1 in the first picture, so the video loops."
+ },
+ "lines": [
+  {
+   "speaker": "Milo",
+   "text": "In this town, a number shows how many times you'll still SEE someone. My mom's says ONE.",
+   "emotion": "shocked",
+   "place": "number town",
+   "see": "From high above: a cosy hill town in warm light with a glowing number floating over every single person. Flying in on Mom at her front door, a big red 1 over her head, Milo staring at her."
+  },
+  {
+   "speaker": "Milo",
+   "text": "It floats over everybody's head. Every time you meet them, it drops.",
+   "emotion": "story",
+   "place": "number town",
+   "see": "Milo on the square, Rook walks past him with a big glowing number that ticks down by one."
+  },
+  {
+   "speaker": "Milo",
+   "text": "My best friend Juno? Nine thousand. My eye doctor? Four. I'm good with four.",
+   "emotion": "laugh",
+   "place": "number town",
+   "see": "Juno with 9000 over her head grins and waves; the eye doctor in a white coat with a head mirror and a clipboard, a 4 over his head."
+  },
+  {
+   "speaker": "Milo",
+   "text": "It only goes down. It never, ever goes up.",
+   "emotion": "mysterious",
+   "place": "number town",
+   "see": "Close on one glowing number over a neighbour, it flips one lower and stays."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And there's one rule. Never say a number out loud. It just scares people.",
+   "emotion": "whisper",
+   "place": "number town",
+   "see": "A town sign with a crossed-out speech bubble holding a number. The Mayor in front of it puts a finger to his lips."
+  },
+  {
+   "speaker": "Milo",
+   "text": "On Sunday, Mom still had eleven thousand. Then came the big eclipse.",
+   "emotion": "mysterious",
+   "place": "eclipse hill",
+   "see": "The hill above the town, black sun with a burning ring in a dark blue sky, the whole town standing in the grass, 11000 over Mom."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The whole town wore those goofy cardboard glasses. I'd sat on mine. But hey… best view of my life.",
+   "emotion": "excited",
+   "place": "eclipse hill",
+   "see": "Everybody looks up wearing cardboard glasses. Only Milo, in the middle, has bare eyes wide open, crushed glasses in his hand, the ring of light on his face."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Next morning, I came down for pancakes. And over Mom's head was a ONE.",
+   "emotion": "shocked",
+   "place": "Mom's kitchen",
+   "see": "Sunny kitchen, Mom at the stove turns round with a pancake pan, smiling, a red 1 over her head. Milo frozen at the door."
+  },
+  {
+   "speaker": "Milo",
+   "text": "One means this is it. If I lose sight of her, she's gone.",
+   "emotion": "nervous",
+   "place": "Mom's kitchen",
+   "see": "Close on the red 1, then on Milo's wide eyes. Mom hums."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I didn't look away. I tied a jump rope from my belt to hers.",
+   "emotion": "story",
+   "place": "Mom's kitchen",
+   "see": "Milo ties a pink jump rope between himself and Mom, who laughs."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I stared at her all day at work. She just gave me half her donut. What's mine is yours, she always says.",
+   "emotion": "story",
+   "place": "bakery",
+   "see": "The bakery: Mom behind the counter with bread, Milo right next to her on the rope, staring from very close. Mom holds out a donut to him, smiling."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then the mailman came in. ONE.",
+   "emotion": "creepy",
+   "place": "bakery",
+   "see": "The mailman with his bag in the door, a red 1 over his head, Milo turns his eyes."
+  },
+  {
+   "speaker": "Milo",
+   "text": "He waved, he walked around the corner, and I never saw him again.",
+   "emotion": "whisper",
+   "place": "bakery",
+   "see": "Through the shop window the mailman waves and leaves the picture. Empty pavement."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I looked outside. The whole street was full of ones.",
+   "emotion": "shocked",
+   "place": "bus street",
+   "see": "The street from above: dozens of people walking, a red 1 over every head."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Something was coming for ALL of us. It had to be the eclipse.",
+   "emotion": "creepy",
+   "place": "bus street",
+   "see": "Milo in the street, tiny between all the red ones, he looks up at the sky."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I broke the rule. I climbed on a bench and yelled, you're all a one!",
+   "emotion": "angry",
+   "place": "bus street",
+   "see": "Milo stands on a bench with arms up and yells, everybody turns to him."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Nobody screamed. They just grabbed their kids and ran.",
+   "emotion": "whisper",
+   "place": "bus street",
+   "see": "The people stand shocked for a beat, then run in all directions."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The Mayor called the buses. Rook packed his whole wardrobe.",
+   "emotion": "story",
+   "place": "bus street",
+   "see": "Two yellow buses, the Mayor waving people in, Rook pulls a wagon stacked high with clothes and a lamp."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And then it got dark. Way too early.",
+   "emotion": "creepy",
+   "place": "bus street",
+   "see": "The street sinks into darkness while people still queue. An ice cream melts in a girl's hand, some wear sunglasses."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The streetlights went out. Then the windows. Then the stars.",
+   "emotion": "mysterious",
+   "place": "bus street",
+   "see": "Lamp after lamp goes out down the street, then the lit windows, black closes in from the edges."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I could barely see the bus. I just held on to that rope.",
+   "emotion": "nervous",
+   "place": "bus street",
+   "see": "Nearly black, only Milo's hands on the pink rope and the red 1 at the other end."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then somebody grabbed my arm. It was Juno.",
+   "emotion": "story",
+   "place": "bus street",
+   "see": "Juno steps out of the dark, a red 1 over her head, holds his arm."
+  },
+  {
+   "speaker": "Juno",
+   "text": "Milo. What's MY number?",
+   "emotion": "nervous",
+   "place": "bus street",
+   "see": "Close on Juno, worried, the 1 over her."
+  },
+  {
+   "speaker": "Milo",
+   "text": "One, I said. I'm so sorry. She went really quiet.",
+   "emotion": "whisper",
+   "place": "bus street",
+   "see": "Milo with tears, Juno stares at him and slowly looks at his eyes."
+  },
+  {
+   "speaker": "Juno",
+   "text": "Yours still says nine thousand.",
+   "emotion": "whisper",
+   "place": "bus street",
+   "see": "Juno's view: over Milo's head glows a big calm golden 9000."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Nobody in this town was in danger. And it wasn't dark.",
+   "emotion": "shocked",
+   "place": "bus street",
+   "see": "Hard cut out of the black: blazing sunny afternoon, blue sky, everybody at the buses standing still and looking at Milo, who gropes in the air."
+  },
+  {
+   "speaker": "Milo",
+   "text": "It was two in the afternoon. The sun was shining. Just not for ME.",
+   "emotion": "shocked",
+   "place": "bus street",
+   "see": "Bright day, clock at two. Milo's eyes are pale and look past everybody, Juno waves a hand before his face."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The number never said how long they'd be here. It said how often I'd SEE them.",
+   "emotion": "mysterious",
+   "place": "eclipse hill",
+   "see": "The eclipse again, slowly along the row: glasses, glasses, glasses, Milo with bare eyes."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I had one look left. So I turned to Mom, and I didn't blink.",
+   "emotion": "whisper",
+   "place": "bus street",
+   "see": "Milo's view, dark all around, only Mom's face still clear in the middle, she smiles with tears, red 1 over her."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The one turned into a zero. And everything went black.",
+   "emotion": "whisper",
+   "place": "the dark",
+   "see": "The 1 flips to 0, Mom's face goes out, black, only the 0 is left."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Only her hand was still there.",
+   "emotion": "sad",
+   "place": "the dark",
+   "see": "In the black two hands holding each other in a faint glimmer."
+  },
+  {
+   "speaker": "Milo",
+   "text": "But numbers never go up. So why did hers jump back to eleven thousand?",
+   "emotion": "mysterious",
+   "place": "the dark",
+   "see": "Black. The red 0 rattles, spins up and turns into a blazing golden 11000 that lights the dark."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I opened my eyes. I could see everything. Mom was smiling. Just… not quite at me.",
+   "emotion": "whisper",
+   "place": "hospital room",
+   "see": "Bright hospital room, a bandage slides off, everything is sharp and colourful. Mom sits at the bed with a warm smile, 11000 over her, and her pale eyes look past Milo."
+  },
+  {
+   "speaker": "Milo",
+   "text": "What's mine is yours, she said. She gave me her eyes.",
+   "emotion": "sad",
+   "place": "hospital room",
+   "see": "Close on Mom's face: her eyes are pale now. Milo's eyes are clear and green like hers were. She feels for his cheek, he holds her hand."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So be honest. Who would YOU do that for?",
+   "emotion": "whisper",
+   "place": "hospital room",
+   "see": "Milo turns to the viewer with tears in his new eyes, Mom's hand in his. A glowing 1 floats over his head: the number Mom saw last."
+  }
+ ],
+ "needs": {
+  "places": [
+   {
+    "name": "number town",
+    "look": "A cosy hill town with stepped colourful houses around a round square with a fountain, golden morning light, glowing numbers floating over everyone so the whole town sparkles from far away"
+   },
+   {
+    "name": "Mom's kitchen",
+    "look": "Small sunny kitchen with a round table, stove, pancake stack, syrup, fridge full of drawings and magnets, checked curtains and light falling through the window"
+   },
+   {
+    "name": "eclipse hill",
+    "look": "A grassy hill above the town during a total solar eclipse, black sun with a burning white and orange ring, deep blue dusk, picnic blankets, a telescope and rows of people looking up"
+   },
+   {
+    "name": "bakery",
+    "look": "Warm little bakery with shelves of bread and rolls, a glass counter full of cakes, chalkboard, hanging lamps and a big shop window to the street"
+   },
+   {
+    "name": "bus street",
+    "look": "The main street with shops, awnings, benches, street lamps and a clock, two yellow buses at the kerb, once in darkness and once in blazing sunshine"
+   },
+   {
+    "name": "hospital room",
+    "look": "Bright friendly hospital room with a white bed, big window with morning sun, flowers, balloons, get well cards and an eye chart on the wall"
+   },
+   {
+    "name": "the dark",
+    "look": "Complete blackness with nothing but the glowing number floating in it and two hands in a faint red glimmer"
+   }
+  ],
+  "people": [
+   {
+    "name": "Mom",
+    "look": "Milo's mother, warm smile, apron over her dress, hair tied up, flour on the sleeves",
+    "role": "The one he must not lose sight of",
+    "detail": "She keeps smiling, because the number she sees over Milo is huge"
+   },
+   {
+    "name": "Juno",
+    "look": "Milo's best friend, same age, her usual colourful clothes and hair",
+    "role": "Breaks the rule and saves him from the mistake",
+    "detail": "Nine thousand at the start, nine thousand at the end"
+   },
+   {
+    "name": "Mailman",
+    "look": "Friendly man in a blue uniform with cap and a big leather bag of letters",
+    "role": "The first other one, he disappears around the corner",
+    "detail": "Always waves; he is standing in the sunny crowd at the reveal"
+   },
+   {
+    "name": "EyeDoctor",
+    "look": "Tall thin man in a white coat with round glasses, a head mirror and a clipboard",
+    "role": "The joke number that comes true",
+    "detail": "Four visits: he stands in the hospital room at the end"
+   },
+   {
+    "name": "Rook",
+    "look": "Milo's sporty classmate in his usual jacket, proud and a bit vain",
+    "role": "Flees with his wardrobe",
+    "detail": "The wagon stacked high with clothes"
+   },
+   {
+    "name": "Mayor",
+    "look": "Round man in a suit with top hat and gold chain",
+    "role": "Guards the rule and calls the buses",
+    "detail": "Finger on his lips at the sign"
+   }
+  ],
+  "things": [
+   {
+    "name": "Glowing numbers",
+    "look": "Thick rounded glowing digits floating over a head, gold when high, red when it is a one",
+    "does": "Follow their person and flip down, at the very end flip up"
+   },
+   {
+    "name": "Eclipse glasses",
+    "look": "Cardboard glasses with black foil lenses and coloured frames, worn by everybody on the hill",
+    "does": "Everybody wears them except Milo, his are crushed in his hand"
+   },
+   {
+    "name": "Jump rope",
+    "look": "Pink jump rope with white handles tied from Milo's belt to Mom's apron",
+    "does": "Keeps him connected to Mom, also in the dark"
+   },
+   {
+    "name": "Dark edges",
+    "look": "A soft black vignette around the picture that grows from scene to scene until only the middle is left",
+    "does": "Shows from the eclipse on what Milo's eyes still see and vanishes at the reveal"
+   },
+   {
+    "name": "Buses",
+    "look": "Two yellow town buses with open doors and suitcases on the roof",
+    "does": "Take the frightened people away"
+   }
+  ]
+ }
+}
