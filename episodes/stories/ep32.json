@@ -1,0 +1,212 @@
+{
+ "title": "In this town, you grow younger. This baby is my dad 👶",
+ "logline": "Everybody in Milo's town is born old and counts down to zero, then a giant stork takes them for ever. When Milo's dad turns zero, Milo holds on to the stork and sees where babies really come from.",
+ "rule": "You are born at eighty and get one year younger every birthday; at zero the stork takes you and nobody comes back. True reason: the storks carry every zero to our world, where they are born as a baby. Their last day is our day one.",
+ "twists_considered": [
+  "The storks eat the babies (too cheap)",
+  "Milo is the youngest-looking and will be next tonight",
+  "The stork is Milo's grown-down mom",
+  "The town is a nursery mobile over a crib",
+  "The storks deliver them to our world: every newborn has already lived a whole life and remembers (chosen)"
+ ],
+ "twist": {
+  "believed": "At zero you die: the stork is the end and Milo is losing his dad.",
+  "truth": "The stork is the delivery. Every zero is born in our world on the same night; babies stare because they still remember.",
+  "reveal_line": 14,
+  "clue_lines": [
+   0,
+   3,
+   4
+  ],
+  "image": "A hospital at night: the stork has put Dad through the window into a crib, a new mom and dad bend over him crying with joy, Milo hangs outside at the glass, and there is a stork at every window of the building.",
+  "camera_idea": "The camera starts tight on Dad's hand tapping the window and pulls back until the whole hospital is in the picture with a stork at every lit window: one goodbye turns into hundreds of births."
+ },
+ "lines": [
+  {
+   "speaker": "Milo",
+   "text": "In this town, we're born OLD and we grow younger. This baby is my dad.",
+   "emotion": "creepy",
+   "place": "stork hills",
+   "see": "Far view: a village on round green hills in the evening, over it an enormous nest tower with a giant white stork on top. Then close: Milo behind an old stroller, in it a baby with a tiny brown mustache-coloured curl and Dad's big round glasses."
+  },
+  {
+   "speaker": "Milo",
+   "text": "You start at eighty. Then you count down, one birthday at a time.",
+   "emotion": "story",
+   "place": "stork hills",
+   "see": "The village lane: old people with toy backpacks walk to school, small kids in suits and ties carry briefcases to work."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The day I was born, I had a gray beard. Dad carried me home anyway.",
+   "emotion": "laugh",
+   "place": "stork hills",
+   "see": "Memory in warm light: gray-haired Dad with round glasses proudly walks with a bundled old Milo with a gray beard."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And every night, he'd tap the window twice. That means: I'm still here.",
+   "emotion": "calm",
+   "place": "Milo's room",
+   "see": "Dad, a boy by now, same glasses, taps twice on the round window, a warm light goes on; Milo in bed looks at him."
+  },
+  {
+   "speaker": "Milo",
+   "text": "But at zero, the stork comes. And nobody it takes ever comes back.",
+   "emotion": "mysterious",
+   "place": "stork hills",
+   "see": "Night, the nest tower: the giant stork turns its head and its eye glows; a row of empty strollers stands at the foot of the tower."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Last night, Dad turned zero.",
+   "emotion": "sad",
+   "place": "Milo's room",
+   "see": "Cake with a candle in the shape of a 0 on the table, the baby with glasses in the crib, the clock shortly before twelve."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I locked every window, and I held him tight.",
+   "emotion": "whisper",
+   "place": "Milo's room",
+   "see": "Boards over the window, chairs against the door, Milo sits on the floor in front of the crib. A huge bird shadow slides over the wall."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then the whole roof opened.",
+   "emotion": "shocked",
+   "place": "Milo's room",
+   "see": "The roof lifts away like a lid, behind it the night sky and the head of the stork, bigger than the bed."
+  },
+  {
+   "speaker": "Milo",
+   "text": "It took him so gently.",
+   "emotion": "creepy",
+   "place": "Milo's room",
+   "see": "The beak lifts the baby in a white cloth out of the crib. The baby does not cry."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I grabbed its leg, and up we went.",
+   "emotion": "excited",
+   "place": "sky of storks",
+   "see": "Milo hangs on a long orange leg, the village gets small below him."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Above the clouds, there were hundreds of them. Each one carrying somebody's mom. Somebody's best friend.",
+   "emotion": "mysterious",
+   "place": "sky of storks",
+   "see": "Over a sea of clouds in moonlight: storks as far as you can see, each with a white bundle in its beak."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I thought this was the end. But under the clouds was a city. YOUR city.",
+   "emotion": "whisper",
+   "place": "the city",
+   "see": "The clouds open: a normal modern city at night, towers, cars, street lights, and in the middle a hospital."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The stork laid him in a tiny hospital bed.",
+   "emotion": "story",
+   "place": "the hospital",
+   "see": "Outside at the hospital window: the stork puts the bundle through the open window into a clear crib."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And two strangers started crying. Because their baby was finally here.",
+   "emotion": "shocked",
+   "place": "the hospital",
+   "see": "Inside: a woman in a hospital gown and a man bend over the crib, crying and laughing. A name card and a balloon: IT'S A BOY."
+  },
+  {
+   "speaker": "Milo",
+   "text": "His last day… was his FIRST day.",
+   "emotion": "sad",
+   "place": "the hospital",
+   "see": "Dad in the crib in a blue blanket. Milo is outside at the glass with one hand on it."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then he looked right at me. And tapped the glass. Twice.",
+   "emotion": "whisper",
+   "place": "the hospital",
+   "see": "The baby's small hand on the window, two little light rings; the camera pulls back: a stork at every window."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Has a baby ever stared at you like it KNEW you?",
+   "emotion": "creepy",
+   "place": "the hospital",
+   "see": "The whole hospital from outside, a stork at every lit window, in each window a baby that turns its head to us."
+  }
+ ],
+ "needs": {
+  "places": [
+   {
+    "name": "stork hills",
+    "look": "Round green hills with crooked storybook cottages, round doors, a winding lane, laundry of tiny clothes, and an enormous wooden tower with a nest as big as a house and a giant stork; evening sun, later moonlight"
+   },
+   {
+    "name": "Milo's room",
+    "look": "Attic room with sloping wooden roof, round window, crib, bed, a cake with a 0 candle, a wall of family portraits in which Dad gets younger from frame to frame; warm lamp, then moonlight when the roof is gone"
+   },
+   {
+    "name": "sky of storks",
+    "look": "Endless sea of clouds under a huge moon, dozens of giant storks with white bundles"
+   },
+   {
+    "name": "the city",
+    "look": "A normal modern city at night from above, lit windows, cars, a hospital with a red cross sign"
+   },
+   {
+    "name": "the hospital",
+    "look": "Front of a hospital with a grid of lit windows; behind one the maternity room: bed, crib of clear plastic, monitor, balloons, flowers"
+   }
+  ],
+  "people": [
+   {
+    "name": "Milo",
+    "look": "fifteen, blocky, brown hair, red hoodie, dark jeans, white sneakers, big worried eyes",
+    "role": "narrator, son",
+    "detail": "answers the two taps"
+   },
+   {
+    "name": "Dad",
+    "look": "round glasses at every age: gray-haired man, boy, baby in a blue blanket",
+    "role": "father who turns zero",
+    "detail": "taps the window twice"
+   },
+   {
+    "name": "the new parents",
+    "look": "woman in a pale hospital gown with dark bun, man with rolled-up sleeves",
+    "role": "get the baby",
+    "detail": "cry and laugh"
+   },
+   {
+    "name": "townspeople",
+    "look": "old people with school bags, children in suits",
+    "role": "show the rule",
+    "detail": "everything is the wrong way round"
+   }
+  ],
+  "things": [
+   {
+    "name": "giant stork",
+    "look": "white, black wing tips, long orange beak and legs, as tall as a house, calm eye",
+    "does": "takes the zeros"
+   },
+   {
+    "name": "stroller",
+    "look": "old-fashioned dark blue pram with a hood and big thin spoked wheels",
+    "does": "Milo pushes his dad"
+   },
+   {
+    "name": "zero cake",
+    "look": "cake with a candle shaped like a 0",
+    "does": "shows the date"
+   }
+  ]
+ }
+}

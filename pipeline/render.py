@@ -241,6 +241,10 @@ def pose(t, action, phase=0.0, speaking=False, gait=None, seat=SEAT, height=1.0)
         p["armL"], p["elbowL"] = (-1.05 + k, 0.30, 0.12), (-0.55, -0.95, 0)
         p["armR"], p["elbowR"] = (-1.05 + k, -0.30, -0.12), (-0.55, 0.95, 0)
         p["lean"], p["head"] = (0.12, 0, 0.03 * math.sin(w * 0.4)), (0.14, 0.12, 0.10)
+    if "hush" in acts:   # right hand pressed over the mouth, left one holds the elbow
+        p["armR"], p["elbowR"] = (-1.02, -0.02, -0.14), (-2.12, 0.40, 0.35)
+        p["armL"], p["elbowL"] = (-0.50, 0.04, 0.2), (-1.35, -0.95, 0)
+        p["head"] = (0.06, 0, 0.05 * math.sin(w * 0.3 + phase))
     if "hand_l" in acts:   # holds hands with somebody at his/her side: left or right arm a little out
         p["armL"], p["elbowL"] = (-0.06, 0.30, 0), (-0.10, 0, 0)
     if "hand_r" in acts:
@@ -480,7 +484,7 @@ def main():
                 looks[n].add(faces.face_for(set(a.get("action", "idle").split("+")),
                                             a.get("emotion") or (ln.get("emotion") if ln.get("speaker") == n else None)))
     parts = {n: characters.build(n, sorted(looks[n])) for n in cast}
-    figure_lights = sets.figure_lights([m for p in list(parts.values()) + [c[0] for c in sets.CROWD] for m in p["meshes"]])
+    figure_lights = sets.figure_lights([m for p in list(parts.values()) + [c[0] for c in sets.CROWD] for m in p["meshes"]] + sets.W5.LIT)
     hands = {}   # one object per (actor, thing): a dict comprehension would build a new, never hidden copy for every shot
     for sh in all_shots:
         for n, a in sh["actors"].items():

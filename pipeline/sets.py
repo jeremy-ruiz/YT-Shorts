@@ -13,6 +13,7 @@ import worlds as W
 import worlds2 as W2
 import worlds3 as W3
 import worlds4 as W4
+import worlds5 as W5
 import characters
 from characters import _new_mesh_object, box, material
 
@@ -482,6 +483,7 @@ LOOKS = {
     "void": ((0.0, 0.0, 0.0), (0.0, 0.0, 0.0), 0.0, 0.0, (1.0, 1.0, 1.0), (40, 0, 25)),   # nothing at all, only what glows
     "fog": ((0.52, 0.60, 0.68), (0.40, 0.48, 0.58), 0.75, 0.5, (0.85, 0.92, 1.0), (40, 0, 20)),   # inside a white night fog
     "eclipse": ((0.62, 0.27, 0.13), (0.012, 0.022, 0.10), 0.75, 0.55, (0.95, 0.72, 0.55), (62, 0, 176)),   # dusk all around, dark above, light from behind the crowd's view
+    "lostrain": ((0.72, 0.30, 0.52), (0.13, 0.05, 0.26), 0.95, 2.3, (1.0, 0.72, 0.56), (52, 0, -38)),   # purple storm light over the desert (ep34)
     "deepsea": ((0.012, 0.10, 0.19), (0.0, 0.015, 0.07), 1.0, 0.9, (0.55, 0.85, 1.0), (22, 0, 12)),
     "underwater": ((0.10, 0.55, 0.85), (0.0, 0.12, 0.45), 1.0, 2.4, (0.65, 0.9, 1.0), (28, 0, 12)),
 }
@@ -537,7 +539,7 @@ def figure_lights(meshes):
     return out
 
 
-FIGURE_LIGHT = {"day": 0.25, "sunset": 0.5, "dusk": 0.8, "night": 1.15, "abyss": 1.3, "void": 0.7, "eclipse": 0.75, "fog": 0.7, "deepsea": 0.5, "underwater": 0.4,   # outdoors
+FIGURE_LIGHT = {"day": 0.25, "sunset": 0.5, "dusk": 0.8, "night": 1.15, "abyss": 1.3, "void": 0.7, "eclipse": 0.75, "fog": 0.7, "lostrain": 0.6, "deepsea": 0.5, "underwater": 0.4,   # outdoors
                 "bright": 0.2, "dim": 0.75, "dark": 0.85}                                      # rooms
 
 
@@ -762,6 +764,16 @@ def build_suburb(ox, rng, night=False):
 #   ep31 (worlds4.py): number (num, nums [[line, share, text]], scale: glowing number in the air) · eclipse (r) · town_bus (side view, lit, luggage) · clothes_wagon ·
 #   bread_shelf (w, h) · cake_counter (w) · eye_chart · hospital_bed (mattress top z 2.5) · monitor_cart · motes (w, d, h, count) · telescope. Numbers over heads: actor "num",
 #   person "num"/"nums", set "crowd_nums" (see worlds4.py). Person "acc": [...] = wears this as well (eclipse_glasses, sunglasses). "time": "eclipse"
+#   ep32 (worlds5.py): green_hill (r, h) · stork (pose stand|fly|carry|head, bundle, sling, flap, glow, k) · nest_tower (h) · cottage (k, lit, power) · pram (color) · baby (who, side, look,
+#   nod, face, blanket) · baby_arm · cradle · tap_ring (r) · zero_cake · family_wall (who, text, step) · story_room (size, wx, wall, bars) · room_roof · window_boards · bird_shadow · pane ·
+#   night_block (w, d, h, k) · hospital_far · hospital_front (cols, rows, c0, r0) · ward_crib (text) · foil_balloon (kind, text) · tiny_laundry (w)
+#   ep33: hull_house (kind hull|stern|tank, k, lit) · air_dome (r, flat; shrink it with "scale" keys) · air_gauge + gauge_needle (tilt) · drowned_playground · sunken_school · airlock (text) ·
+#   wet_rope · mom_photo (who) · ship_lamp (lit, power) · glass_crack (r, arms, k) · hull_ribs (w, d, h, rise) · sea_floor (r) · kelp (count, h) · silt (w, d, h, count). Action "hush",
+#   person accessory "dive_helmet"
+#   ep34: lost_thing (kind sock|key|teddy|...|piano, k, turn) · lost_rain (w, d, h, count, clear; needs "drift" axis z) · lost_heap (r, h, count, kinds) · storm_eye (r, hole, power; "spin" z) ·
+#   light_shaft (h, r, r2) · junk_house (k, w, h, roof pitch|flat) · welcome_arch (text) · scrap_tower (deck z 24) · climb_rope (len) · e_torch (on, len) · lost_poster (who, name, line) ·
+#   big_wheel (part stand|wheel) · tin_roof (24 x 18, z 0) · catch_net · lost_box (w, d, h). Accessories "harness", "goggles"; "time": "lostrain" = purple storm light
+#   "keys" may also hold "scale" (size0 = size before the first key)
 #   every piece: "drift": {"axis", "v", "lo", "span"} = endless movement, "spin": {"axis", "dps"} = turns (neither together with "keys")
 #   "rot" is applied here for every piece: a builder in worlds*.py must not turn itself. "all_acc": ["backkey"] in the episode = everybody wears it
 PIECE_TYPES = ["box", "glow", "cylinder", "sphere", "text", "point_light", "house", "tree", "pine", "palm",
@@ -812,6 +824,15 @@ PIECE_TYPES = ["box", "glow", "cylinder", "sphere", "text", "point_light", "hous
                "bus_front", "roll_gate", "rubber_boat", "birthday_cake", "drowned_tower",
                # ep31 the town of numbers (worlds4.py)
                "number", "eclipse", "town_bus", "clothes_wagon", "bread_shelf", "cake_counter", "eye_chart", "hospital_bed", "monitor_cart", "motes", "telescope",
+               # ep32 the town where everybody grows younger (worlds5.py)
+               "stork", "nest_tower", "green_hill", "cottage", "baby", "baby_arm", "tap_ring", "pram", "zero_cake", "family_wall", "story_room", "room_roof", "window_boards", "cradle", "bird_shadow", "pane",
+               "night_block", "hospital_far", "hospital_front", "ward_crib", "foil_balloon", "tiny_laundry",
+               # ep33 the town in a bubble at the bottom of the sea
+               "hull_house", "air_gauge", "gauge_needle", "drowned_playground", "sunken_school", "airlock", "wet_rope", "mom_photo", "ship_lamp", "glass_crack", "hull_ribs",
+               "sea_floor", "kelp", "silt", "air_dome",
+               # ep34 it rains everything you ever lost
+               "lost_thing", "lost_rain", "lost_heap", "storm_eye", "light_shaft", "junk_house", "welcome_arch", "scrap_tower", "climb_rope", "e_torch", "lost_poster", "big_wheel",
+               "tin_roof", "catch_net", "lost_box",
                # a real figure with its own face, clothes and action (named character or townsperson number)
                "person"]
 
@@ -964,6 +985,8 @@ def _piece(i, p, ox, rng):
         made += W3.PIECES[t](X, y, z, p, rng)
     elif t in W4.PIECES:
         made += W4.PIECES[t](X, y, z, p, rng)
+    elif t in W5.PIECES:
+        made += W5.PIECES[t](X, y, z, p, rng)
     elif t == "_snowman":
         made.append(P.snowman(X, y, rng, p.get("scale", 1.0)))
     elif t == "box":
@@ -1553,6 +1576,9 @@ def animate(line_start, line_end, fps, last_frame):
         pivot.rotation_euler.y = ry
         pivot.keyframe_insert("location", frame=1)
         pivot.keyframe_insert("rotation_euler", frame=1)
+        if any("scale" in k for k in p.get("keys") or []):
+            pivot.scale = (p.get("size0", 1.0),) * 3   # "size0": size before the first scale key
+            pivot.keyframe_insert("scale", frame=1)
         for k in sorted(p.get("keys", []), key=lambda k: (k.get("line", 0), k.get("t", 0))):
             ln = k.get("line", 0)
             t0 = line_start(ln) + k.get("t", 0) * (line_end(ln) - line_start(ln))
@@ -1577,6 +1603,10 @@ def animate(line_start, line_end, fps, last_frame):
                 loc = (ox + kx, ky, kz)
             if "rot" in k:
                 rz = math.radians(k["rot"])
+            if "scale" in k:   # grows or shrinks to this share of its size
+                pivot.keyframe_insert("scale", frame=max(1, f0 - (1 if f1 == f0 else 0)))
+                pivot.scale = (k["scale"],) * 3
+                pivot.keyframe_insert("scale", frame=f1)
             if "tilt" in k:   # sideways swing (a bell, a boat, a lamp)
                 ry = math.radians(k["tilt"])
             pivot.location = loc

@@ -790,7 +790,7 @@ def cliff(x, y, z, p, rng):
 def cloud_sea(x, y, z, p, rng):
     """Sheet of soft clouds, z = its top; leaves a hole of radius r around the cliff."""
     g, r = Geo(), random.Random(11)
-    m, m2 = mat((.93, .95, 1.0), "cloth"), mat((.84, .88, .96), "cloth")
+    m, m2 = mat((.93, .95, 1.0), "cloth", glow=p.get("glow", 0)), mat((.84, .88, .96), "cloth", glow=p.get("glow", 0) * .7)   # "glow": moonlit clouds
     g.box((900, 700, 1), (0, 120, -14), m2)
     for k in range(int(p.get("count", 170))):
         a, q = r.uniform(0, 6.28), r.uniform(p.get("r", 70), 300) if k > 50 else r.uniform(p.get("r", 70), 110)

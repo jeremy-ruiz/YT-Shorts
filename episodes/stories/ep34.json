@@ -1,0 +1,216 @@
+{
+ "title": "In this town, it rains everything you ever lost ☂️",
+ "logline": "Once a year everything people have ever lost rains on a desert town. Milo waits for his lost brother, until he comes down on a rope and shows Milo who was really lost.",
+ "rule": "Once a year it rains lost things and each one finds its person. True reason: the town is the place where everything lost ends up, and that includes the people who live there.",
+ "twists_considered": [
+  "The rain takes something for everything it gives",
+  "The things come from a plane that crashed",
+  "Eli threw himself away to find Milo",
+  "It rains tomorrow's losses",
+  "Milo is the lost one, his brother has been searching for him, and everybody in town is somebody's lost person (chosen)"
+ ],
+ "twist": {
+  "believed": "Milo lost his brother and waits for him to fall from the sky.",
+  "truth": "Milo got lost. The town is the lost-and-found of the world, everybody in it is missing somewhere else, and Eli has come to get him.",
+  "reveal_line": 14,
+  "clue_lines": [
+   4,
+   6
+  ],
+  "image": "Eli hangs on a rope under the purple clouds and holds out an old, folded poster: MISSING, with a photo of little Milo.",
+  "camera_idea": "The camera rises from the poster along the rope and looks straight down on the town: from above, the streets full of things and people looking up are a giant lost-and-found box."
+ },
+ "lines": [
+  {
+   "speaker": "Milo",
+   "text": "In this town, it rains everything you ever LOST.",
+   "emotion": "excited",
+   "place": "the desert town",
+   "see": "Far view: a small town in an orange desert under a swirling purple cloud, out of which thousands of things fall."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Once a year, the sky turns purple, and down it comes. Keys. Teddy bears. A million socks.",
+   "emotion": "story",
+   "place": "the desert town",
+   "see": "Main street: socks, keys, teddy bears and umbrellas bounce on tin roofs, people with pots on their heads run around with nets."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And every single thing finds its person.",
+   "emotion": "mysterious",
+   "place": "the desert town",
+   "see": "A teddy bear with one eye falls right into the arms of an old man, who hugs it."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Juno caught her first tooth. She was not happy about it.",
+   "emotion": "laugh",
+   "place": "the desert town",
+   "see": "Juno looks at a huge baby tooth in her hand, disgusted."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Funny thing is, nobody here remembers moving here. We were all just… here.",
+   "emotion": "creepy",
+   "place": "the desert town",
+   "see": "The town sign: WELCOME BACK. Under it people of all times: a sailor, a girl with a balloon, an old pilot."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Me, I only wait for one thing. My big brother, Eli.",
+   "emotion": "sad",
+   "place": "Milo's roof",
+   "see": "Milo on a roof with a net, around him a wall of things he has caught: single gloves, kites, a small red shoe."
+  },
+  {
+   "speaker": "Milo",
+   "text": "When I was five, we were at the fair. I let go of his hand for ONE second. Gone.",
+   "emotion": "nervous",
+   "place": "the fair",
+   "see": "Memory: fair at night with a Ferris wheel and lights, a big boy and little Milo in a crowd; the hands come apart."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then, last night, his flashlight fell at my feet. It was still ON.",
+   "emotion": "shocked",
+   "place": "Milo's roof",
+   "see": "A yellow flashlight with an E on it lands on the roof, its beam points straight up."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then came a rope. And the rope was moving.",
+   "emotion": "whisper",
+   "place": "Milo's roof",
+   "see": "A long rope comes down out of the cloud and jerks."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I climbed the water tower, with pianos crashing down around me.",
+   "emotion": "excited",
+   "place": "the water tower",
+   "see": "Milo on the ladder of the water tower, a piano and bicycles fall past."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And out of the clouds came Eli. All grown up.",
+   "emotion": "shocked",
+   "place": "the water tower",
+   "see": "A grown young man in a climbing harness and a yellow jacket comes down on the rope."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I yelled, I FOUND you!",
+   "emotion": "excited",
+   "place": "the water tower",
+   "see": "Milo on top of the tank stretches out his arms and beams."
+  },
+  {
+   "speaker": "Milo",
+   "text": "He just shook his head, and unfolded a piece of paper.",
+   "emotion": "whisper",
+   "place": "the water tower",
+   "see": "Eli, tears in his eyes, takes an old folded paper out of his jacket."
+  },
+  {
+   "speaker": "Milo",
+   "text": "MISSING. With MY face on it.",
+   "emotion": "shocked",
+   "place": "the water tower",
+   "see": "The poster fills the picture: MISSING, a photo of little Milo."
+  },
+  {
+   "speaker": "Milo",
+   "text": "He was never lost. I was. We ALL were.",
+   "emotion": "creepy",
+   "place": "above the town",
+   "see": "The camera rises and looks down: the whole town with all its people looking up, between mountains of lost things."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Eight years. And he never stopped looking.",
+   "emotion": "sad",
+   "place": "above the town",
+   "see": "The brothers hug on the rope, behind them the light in the cloud."
+  },
+  {
+   "speaker": "Milo",
+   "text": "If it rained everything you ever lost… what would YOU catch first?",
+   "emotion": "mysterious",
+   "place": "above the town",
+   "see": "The two float up into the light, around them all the things keep falling past us."
+  }
+ ],
+ "needs": {
+  "places": [
+   {
+    "name": "the desert town",
+    "look": "Small tin-roof town in an orange desert, houses patched together from lost things (doors from everywhere, umbrellas as awnings, a bus as a cafe), heaps of socks and keys, sign WELCOME BACK, swirling purple cloud"
+   },
+   {
+    "name": "Milo's roof",
+    "look": "Flat roof with a deck chair, net, wall of found things, a small red shoe, view over the town"
+   },
+   {
+    "name": "the fair",
+    "look": "Fair at night: Ferris wheel, stalls with light bulbs, balloons, crowd"
+   },
+   {
+    "name": "the water tower",
+    "look": "High old water tower with a ladder over the roofs, cloud very near, things falling past"
+   },
+   {
+    "name": "above the town",
+    "look": "High over the town straight under the cloud, warm light from the hole in the cloud, the town tiny below"
+   }
+  ],
+  "people": [
+   {
+    "name": "Milo",
+    "look": "fifteen, blocky, brown hair, red hoodie, dark jeans, white sneakers, big worried eyes; in the memory five years old with a small red shoe",
+    "role": "narrator",
+    "detail": "holds a net"
+   },
+   {
+    "name": "Eli",
+    "look": "like Milo but grown, 20, yellow jacket, climbing harness, light stubble; in the memory a boy of 12 in the same yellow",
+    "role": "brother",
+    "detail": "yellow flashlight with an E"
+   },
+   {
+    "name": "Juno",
+    "look": "teenage girl, dark ponytail, yellow jacket, jeans, raised eyebrow",
+    "role": "catches her tooth",
+    "detail": "disgusted"
+   },
+   {
+    "name": "townspeople",
+    "look": "from different times: a sailor, a pilot with goggles, a girl with a balloon",
+    "role": "clue that everybody is lost",
+    "detail": "look up"
+   }
+  ],
+  "things": [
+   {
+    "name": "falling things",
+    "look": "socks, big keys, teddy bears, open umbrellas, bikes and a piano",
+    "does": "rain"
+   },
+   {
+    "name": "flashlight",
+    "look": "chunky yellow plastic flashlight with a black letter E",
+    "does": "announces Eli"
+   },
+   {
+    "name": "rope",
+    "look": "long thick climbing rope that hangs down from the cloud",
+    "does": "comes down from the cloud"
+   },
+   {
+    "name": "poster",
+    "look": "old folded paper, MISSING, photo of little Milo",
+    "does": "the reveal"
+   }
+  ]
+ }
+}

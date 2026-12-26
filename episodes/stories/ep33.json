@@ -1,0 +1,216 @@
+{
+ "title": "In this town, every lie makes our bubble smaller 🫧",
+ "logline": "A town lives in one bubble of air at the bottom of the ocean and every untrue sentence makes it smaller. Milo hunts the liar who does it every night at nine, and finds out it is him.",
+ "rule": "Every untrue sentence shrinks the bubble, even if you don't know it is untrue. True meaning: the bubble knows the truth better than the people do; it has been telling Milo for a year that his mom is alive.",
+ "twists_considered": [
+  "The mayor lies about the way up",
+  "There is no water outside, the whole ocean is painted",
+  "The bubble is the breath of a whale",
+  "Dad lies every night that Mom is fine",
+  "Milo is the liar without knowing it, and the lie is 'you're never coming back', so Mom is alive (chosen)"
+ ],
+ "twist": {
+  "believed": "Somebody in town is a secret liar who is drowning everybody, and Mom is gone for ever.",
+  "truth": "Milo's own goodnight sentence is the lie. The bubble shrinks because it is not true: Mom is alive and on her way home, following his lamp.",
+  "reveal_line": 14,
+  "clue_lines": [
+   2,
+   5
+  ],
+  "image": "Mom in her old brass diving suit stands outside the glass in the black water with a light in her hand and lays her glove on the bubble, on the inside Milo lays his hand against it, the lamp between them.",
+  "camera_idea": "The camera flies from Milo's lamp out through the glass into the black water, turns round, and we see the tiny bubble the way Mom sees it: one light at the bottom of the sea. Then her glove comes into the picture."
+ },
+ "lines": [
+  {
+   "speaker": "Milo",
+   "text": "In this town, every LIE makes our bubble smaller.",
+   "emotion": "creepy",
+   "place": "bubble town",
+   "see": "From far away in the dark ocean: a glowing bubble on the sea floor with a whole little town in it. It jerks and gets a bit smaller."
+  },
+  {
+   "speaker": "Milo",
+   "text": "We live at the bottom of the ocean. One bubble of air. No way up.",
+   "emotion": "story",
+   "place": "bubble town",
+   "see": "Inside: crooked houses made of ship parts, coral gardens, lanterns; above the roofs the curved water with a whale swimming past."
+  },
+  {
+   "speaker": "Milo",
+   "text": "It counts even if you don't KNOW it's a lie.",
+   "emotion": "mysterious",
+   "place": "bubble town",
+   "see": "A big brass gauge on the square, its needle trembles. People look up, worried."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Rook once said it was Tuesday. It was Wednesday. We lost the whole playground.",
+   "emotion": "laugh",
+   "place": "the edge",
+   "see": "Rook shrugs at the glass; behind him, outside in the water, a slide and swings with fish swimming through."
+  },
+  {
+   "speaker": "Milo",
+   "text": "My mom was our only diver. A year ago, she went up to get help. Only her rope came back.",
+   "emotion": "sad",
+   "place": "the airlock",
+   "see": "The round airlock door, an empty hook for a diving suit, a cut-off rope that lies wet on the floor; Milo holds the end."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So every night at nine, I light her lamp, and I tell her goodnight.",
+   "emotion": "calm",
+   "place": "Milo's window",
+   "see": "Milo at a round window lights an old ship's lamp next to Mom's photo. He whispers. Outside the window the glass shivers."
+  },
+  {
+   "speaker": "Milo",
+   "text": "But somebody kept lying. Every single night, the water came closer.",
+   "emotion": "nervous",
+   "place": "bubble town",
+   "see": "The bubble jerks inwards, the outer houses are suddenly in the water."
+  },
+  {
+   "speaker": "Milo",
+   "text": "First it took the school. Now it was touching our roofs.",
+   "emotion": "creepy",
+   "place": "the edge",
+   "see": "The school under water with fish in the windows; the glass presses against the chimneys."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So the mayor banned talking. The whole town stood there, dead silent.",
+   "emotion": "whisper",
+   "place": "bubble town",
+   "see": "Everybody stands on the square with a hand over their mouth, eyes on the clock."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Nine o'clock. Not a sound. And the bubble held.",
+   "emotion": "mysterious",
+   "place": "bubble town",
+   "see": "The clock shows nine. The gauge stands still. People breathe out."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I ran home, lit her lamp, and whispered the same thing as always.",
+   "emotion": "story",
+   "place": "Milo's window",
+   "see": "Milo at the window, the lamp goes on, Mom's photo in its light."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Goodnight, Mom. I know you're never coming back.",
+   "emotion": "sad",
+   "place": "Milo's window",
+   "see": "Close on Milo's face at the lamp."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And the bubble CRACKED.",
+   "emotion": "shocked",
+   "place": "Milo's window",
+   "see": "A crack of light races over the glass, the room shakes."
+  },
+  {
+   "speaker": "Milo",
+   "text": "The liar was ME. But wait. If that's a lie…",
+   "emotion": "whisper",
+   "place": "Milo's window",
+   "see": "Milo turns slowly to the window. Outside, far away in the black water, a tiny light."
+  },
+  {
+   "speaker": "Milo",
+   "text": "…then she IS coming back.",
+   "emotion": "shocked",
+   "place": "outside",
+   "see": "The camera is outside in the black water: a diver in a brass suit with a light walks towards the tiny bubble."
+  },
+  {
+   "speaker": "Milo",
+   "text": "She'd been following my lamp home.",
+   "emotion": "sad",
+   "place": "outside",
+   "see": "Her glove on the glass, his hand on the inside, the lamp between them. Mom's face in the helmet."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So be honest. How small would YOUR bubble be by tonight?",
+   "emotion": "creepy",
+   "place": "outside",
+   "see": "From far away: the one glowing bubble in the huge dark ocean, two small figures at the glass."
+  }
+ ],
+ "needs": {
+  "places": [
+   {
+    "name": "bubble town",
+    "look": "Little town on the sea floor in a glowing glass bubble: houses made from ship hulls and portholes, coral gardens, lanterns, a square with a clock and a brass air gauge; outside dark blue water, whale, fish, kelp, wrecks"
+   },
+   {
+    "name": "the edge",
+    "look": "Where the street ends at the curved glass: the drowned playground and school behind it with fish and seaweed"
+   },
+   {
+    "name": "the airlock",
+    "look": "Round brass door with a wheel, pipes, hooks for diving suits, one empty, wet floor"
+   },
+   {
+    "name": "Milo's window",
+    "look": "Small room in a ship's cabin: big round porthole, ship's lamp, photo of Mom in the diving suit, bunk, nets, shells"
+   },
+   {
+    "name": "outside",
+    "look": "Black deep water with floating particles, sea floor with rocks and kelp, the tiny warm bubble in the distance"
+   }
+  ],
+  "people": [
+   {
+    "name": "Milo",
+    "look": "fifteen, blocky, brown hair, red hoodie, dark jeans, white sneakers, big worried eyes",
+    "role": "narrator",
+    "detail": "lights the lamp every night"
+   },
+   {
+    "name": "Mom",
+    "look": "brass diving helmet with round window, canvas suit, heavy boots, light in her hand; brown hair",
+    "role": "diver who is believed lost",
+    "detail": "follows the lamp"
+   },
+   {
+    "name": "Rook",
+    "look": "lanky teenager, dark messy hair, purple jacket, sleepy half-closed eyes",
+    "role": "says the wrong day",
+    "detail": "shrugs"
+   },
+   {
+    "name": "the Mayor",
+    "look": "round older man, top hat, dark suit, golden chain, gray moustache",
+    "role": "bans talking",
+    "detail": "hand over mouth"
+   }
+  ],
+  "things": [
+   {
+    "name": "the bubble",
+    "look": "huge glass-like dome of air that glows blue at the rim",
+    "does": "gets smaller with each lie"
+   },
+   {
+    "name": "ship's lamp",
+    "look": "old brass ship lamp with a handle and warm orange light",
+    "does": "Milo lights it, Mom follows it"
+   },
+   {
+    "name": "air gauge",
+    "look": "big brass dial on a post with a red needle",
+    "does": "shows how much air is left"
+   },
+   {
+    "name": "rope",
+    "look": "thick wet diving rope with a frayed torn end",
+    "does": "all that came back"
+   }
+  ]
+ }
+}

@@ -624,6 +624,9 @@ def build_torso(spec):
         g.tube([(.52, -.60, 2.12), (.54, -.76, 1.98), (.52, -.72, 1.86)], .035, mat((.20, .08, .03), "leather"), seg=6)
         g.zloft([(0, .24, .24), (.05, .22, .22), (.22, .15, .15), (.33, .06, .06)], br, at=(.52, -.80, 1.50), e=2, seg=18)
         g.ball(.06, (.52, -.80, 1.48), mat(STEEL, "metal"), seg=8)
+    if "harness" in acc:   # climbing harness (ep34)
+        import worlds5
+        worlds5.harness(g, chest)
     if "medal" in acc:   # gold medal on a ribbon
         for sx in (-1, 1):
             g.tube([chest(sx * .40, 3.75, .08), chest(sx * .2, 3.3, .1), chest(0, 2.98, .1)], 1, mat((.62, .03, .05), "cloth"), flat=(.09, .02), ref=(1, 0, 0), seg=8)
@@ -747,6 +750,12 @@ def build_head(spec, rng):
         if kind in acc:
             import worlds4
             worlds4.eyewear(g, kind, HZ, spec)
+    if "goggles" in acc:   # pilot's goggles on the forehead (ep34)
+        import worlds5
+        worlds5.goggles(g, HZ)
+    if "dive_helmet" in acc:   # brass diving helmet (ep33)
+        import worlds5
+        worlds5.dive_helmet(g, HZ)
     if "monocle" in acc:
         g.torus(.2, .025, (.236, -.69, HZ + .035), mat(GOLD, "metal"), r=(1.57, 0, 0), seg=28)
         g.tube([(.42, -.68, HZ), (.5, -.66, HZ - .3), (.44, -.62, HZ - .62)], .012, mat(GOLD, "metal"), seg=6)
