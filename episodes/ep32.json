@@ -13031,7 +13031,7 @@
        30
       ]
      ],
-     "amb": "amb_forest"
+     "amb": "amb_wind"
     },
     {
      "camera": "path",
@@ -13142,7 +13142,7 @@
        34
       ]
      ],
-     "amb": "amb_forest",
+     "amb": "amb_wind",
      "grade": "flashback",
      "time": "sunset"
     }
