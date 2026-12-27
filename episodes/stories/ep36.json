@@ -1,0 +1,223 @@
+{
+ "title": "Our town is a board game. I haven't moved in nine years 🎲",
+ "logline": "Everybody in town moves when the giant dice fall, only Milo is stuck on Start under his own private snow. Then he runs to the edge of the board.",
+ "rule": "You move when your number is rolled. In truth every person is a playing piece, and a piece can only move when its player rolls. Milo's player stopped coming.",
+ "twists_considered": [
+  "The finish is the lid of the box",
+  "The dice are loaded by Juno",
+  "Milo is the only real person on the board",
+  "The pieces are players who lost",
+  "The snow is dust because Milo's player, a grandson, stopped coming nine years ago",
+  "The old man is Milo himself"
+ ],
+ "twist": {
+  "believed": "Milo is cursed: his number never comes and it only snows on him.",
+  "truth": "The snow is dust. He is the piece of a boy who stopped visiting his grandpa, and the old man has waited nine years for that turn instead of taking it himself.",
+  "reveal_line": 14,
+  "clue_lines": [
+   4,
+   5
+  ],
+  "image": "A dark living room: a tiny glowing board town on a table, a giant old man leaning over it, an empty chair on the other side, and one single square covered in grey dust.",
+  "camera_idea": "The camera runs with Milo to the edge and then simply keeps going: off the board, back across the table, until the whole town is a little lit board under a lamp and the empty chair comes into the picture."
+ },
+ "lines": [
+  {
+   "speaker": "Milo",
+   "text": "Our whole town is a BOARD GAME. And I haven't moved in nine years.",
+   "emotion": "shocked",
+   "place": "Board Town",
+   "see": "From high above: a town built on a gigantic game board, a ring of bright coloured squares with houses, trees and little people on them, a winding path, and one grey square in the corner."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Every morning, two giant dice fall out of the sky.",
+   "emotion": "excited",
+   "place": "Board Town",
+   "see": "Two dice as big as houses tumble down and bounce across the town square, people jump aside."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Whatever they show, somebody has to walk. No matter what's waiting there.",
+   "emotion": "mysterious",
+   "place": "Board Town",
+   "see": "The dice lie still, a five and a two. A line of townspeople, each standing on a small round base, looks up at them."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Juno landed on the beach. Rook landed in jail. Twice.",
+   "emotion": "laugh",
+   "place": "Jail and beach squares",
+   "see": "Left Juno in a deck chair on a yellow square with a palm tree; right Rook behind bars on an orange square, annoyed."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And me? My number never comes. I'm still on Start.",
+   "emotion": "sad",
+   "place": "Milo's Start square",
+   "see": "Milo alone on a square with a big faded arrow and the word START, chin in his hands."
+  },
+  {
+   "speaker": "Milo",
+   "text": "It snows here, too. Only on MY square.",
+   "emotion": "creepy",
+   "place": "Milo's Start square",
+   "see": "Grey flakes fall in a neat column onto his square only; everything around him is green and sunny. It lies knee-deep on his mailbox and bench."
+  },
+  {
+   "speaker": "Milo",
+   "text": "People say I'm cursed. They walk all the way around me.",
+   "emotion": "story",
+   "place": "Milo's Start square",
+   "see": "Townspeople hop past in a wide curve and look away."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So last night, I cheated. I RAN.",
+   "emotion": "excited",
+   "place": "Jail and beach squares",
+   "see": "Night. Milo leaps from square to square, his round base clacking, over the jail square."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Past the jail. Past the beach. Right to the edge of the world.",
+   "emotion": "nervous",
+   "place": "The edge of the board",
+   "see": "Milo runs over the white border of the board and stops: the board simply ends, a thick cardboard edge."
+  },
+  {
+   "speaker": "Milo",
+   "text": "There's no ocean out there. There's a TABLE.",
+   "emotion": "shocked",
+   "place": "The edge of the board",
+   "see": "Below the edge a huge plain of polished wood, a coffee cup as tall as a tower, reading glasses like a bridge."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And an old man, as big as a mountain, sitting in the dark.",
+   "emotion": "creepy",
+   "place": "The edge of the board",
+   "see": "Out of the darkness a giant kind old face with a white beard lit by one lamp, a die between two huge fingers."
+  },
+  {
+   "speaker": "Milo",
+   "text": "He rolls for Juno. He rolls for Rook. Then he looks at the empty chair... and waits.",
+   "emotion": "whisper",
+   "place": "Grandpa's room",
+   "see": "The camera has pulled far back: the living room, the tiny lit board, the old man on one side, an empty chair with a small red cushion on the other."
+  },
+  {
+   "speaker": "Milo",
+   "text": "That's not snow on me. It's DUST.",
+   "emotion": "shocked",
+   "place": "Grandpa's room",
+   "see": "Close: the little Milo piece on the Start square, covered in grey dust; dust drifts down through the lamp light."
+  },
+  {
+   "speaker": "Milo",
+   "text": "There's a photo on the wall. Him, and a little boy, playing US.",
+   "emotion": "whisper",
+   "place": "Grandpa's room",
+   "see": "On the wall a photo: the old man and a small boy with a red scarf laughing over this very board. The calendar next to it is nine years old."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I'm not cursed. I'm that boy's piece. And he stopped coming.",
+   "emotion": "sad",
+   "place": "Grandpa's room",
+   "see": "The empty chair with the small red cushion, thick dust on it; in front of it the grey Start square with the tiny Milo. The old man's hand reaches for the piece, stops and goes back."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then the door opened. Somebody tall sat down, and blew the dust off me.",
+   "emotion": "whisper",
+   "place": "Grandpa's room",
+   "see": "Warm light falls into the room. A tall young man sits on the empty chair, bends down and blows; the dust flies off the piece in a golden cloud."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Who's still waiting for YOUR turn?",
+   "emotion": "calm",
+   "place": "Grandpa's room",
+   "see": "Wide: grandpa and grandson bent over the lit little board, the old man laughs; the dust is gone, the grandson's hand moves Milo's piece one square further."
+  }
+ ],
+ "needs": {
+  "places": [
+   {
+    "name": "Board Town",
+    "look": "A square board as big as a town: coloured path squares around the border and a winding path inside, each with its own small scene, green felt in the middle with a fountain, houses, trees, cards lying like huge billboards. Morning sun."
+   },
+   {
+    "name": "Milo's Start square",
+    "look": "One pale square with a big arrow and START, a bench, a mailbox, a little tent, all under a thick layer of grey flakes that keep falling, only here."
+   },
+   {
+    "name": "Jail and beach squares",
+    "look": "An orange square with a cage of bars and a yellow square with sand, palm tree, deck chair, parasol and water."
+   },
+   {
+    "name": "The edge of the board",
+    "look": "The thick layered cardboard edge of the board at night, below it a wooden table plain, giant cup, giant glasses, giant cards, one lamp far above."
+   },
+   {
+    "name": "Grandpa's room",
+    "look": "A cosy dark living room: round table with the lit board, a hanging lamp, an old armchair with the old man, an empty chair with a red cushion, wallpaper, bookshelf, grandfather clock, photo, old calendar, a door with warm light behind it."
+   }
+  ],
+  "people": [
+   {
+    "name": "Milo",
+    "look": "the regular Milo on a round playing-piece base, dusty",
+    "role": "narrator, the piece nobody moves",
+    "detail": "grey dust on hair and shoulders"
+   },
+   {
+    "name": "Juno",
+    "look": "the regular Juno, teenage girl on a round base, wearing big sunglasses",
+    "role": "lands on the beach",
+    "detail": "always lucky"
+   },
+   {
+    "name": "Rook",
+    "look": "the regular Rook, teenage boy on a round base, looking annoyed",
+    "role": "lands in jail",
+    "detail": "keeps ending up behind bars"
+   },
+   {
+    "name": "The old man",
+    "look": "white beard, bald with white side hair, glasses, knitted cardigan, giant next to the board",
+    "role": "keeps the game alive",
+    "detail": "keeps looking at the empty chair"
+   },
+   {
+    "name": "The grandson",
+    "look": "tall young man, brown hair like Milo, red scarf, jacket",
+    "role": "comes back",
+    "detail": "sits on the small red cushion of his childhood"
+   }
+  ],
+  "things": [
+   {
+    "name": "Giant dice",
+    "look": "white cubes as big as houses with black dots and rounded edges",
+    "does": "decide who moves"
+   },
+   {
+    "name": "Round bases",
+    "look": "a flat coloured disc under every person's feet",
+    "does": "the clue that they are pieces"
+   },
+   {
+    "name": "Dust",
+    "look": "grey flakes falling in one column, a thick layer",
+    "does": "looks like snow, is the twist"
+   },
+   {
+    "name": "Tiny board",
+    "look": "the whole town as a small lit model on the table",
+    "does": "shows the truth"
+   }
+  ]
+ }
+}

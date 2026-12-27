@@ -571,6 +571,13 @@ def build_torso(spec):
         g.rings([((.32 + dx, y, z), np.array([1., 0, 0]), np.array([0, 1., 0]), .17, .06) for dx, y, z in ((0, -.62, 3.95), (.02, -.68, 3.7), (.04, -.66, 3.3), (.05, -.62, 2.9))], sc, e=4)
         for k in range(5):
             g.tube([(.23 + k * .07, -.62, 2.92), (.23 + k * .072, -.62, 2.76)], .022, sc, seg=5)
+    if "dusty" in acc:   # ep36
+        import worlds6
+        worlds6.dust_layer(g, shoulders=True)
+    for a in ("jar_full", "jar_half", "jar_low", "jar_dark"):   # ep37
+        if a in acc:
+            import worlds6
+            worlds6.chest_jar(g, worlds6.JARS[a])
     if "headphones" in acc:  # resting around the neck, cups on the collarbones
         g.torus(.56, .05, (0, .05, 4.03), mat(BLACK), arc=(-40, 220), sc=(1.05, .95), r=(-.06, 0, 0))
         for sx in (-1, 1):
@@ -663,7 +670,7 @@ def build_head(spec, rng):
         g.ball(.1, (sx * .745, .03, HZ - .04), mat(dark(spec["skin"], .72), "skin"), scale=(.3, .7, 1.1), seg=10)
     if "mask" not in acc and "noface" not in acc:
         g.ball(.075, (0, -.645, HZ - .11), sk, scale=(1, .7, .8), seg=12)  # nose
-    hat = next((a for a in ("cap", "captain", "beanie", "top_hat", "hood", "helmet") if a in acc), None)
+    hat = next((a for a in ("cap", "captain", "beanie", "top_hat", "hood", "helmet", "nightcap") if a in acc), None)
     style = spec.get("hair_style", "crop")
     if hat in (None, "helmet"):
         hair(g, style, hc, rng, spec.get("hair_tips"))
@@ -731,6 +738,12 @@ def build_head(spec, rng):
             g.ball(.16, (0, -.55, .02), hm, seg=10)
             for sx in (-1, 1):
                 g.poly([(-.1, 0), (.1, 0), (.17, -.5), (-.17, -.5)][::-1], .05, hm, at=(sx * .1, -.62, 0), r=(0, -sx * .45, 0))
+    if hat == "nightcap":   # ep35
+        import worlds6
+        worlds6.nightcap(g, spec)
+    if "dusty" in acc:   # ep36
+        import worlds6
+        worlds6.dust_layer(g)
     if hat == "helmet":
         cap(g, mat(hatc), lambda az: 34, .24, rows=10)
     front = lambda x, z, o=0.03: (x, surf((x, -math.sqrt(max(.02, .4 - x * x)), z - HZ), o)[0][1], z)
@@ -951,6 +964,18 @@ def figure(name, spec, exprs=None, cell=faces.CELL, key=None):
         parts["elbow" + s] = empty(f"{name}_elbow{s}", (0, 0, -ELBOW), parts["arm" + s])
         parts["twist" + s] = empty(f"{name}_twist{s}", (0, 0, 0), parts["elbow" + s])   # turns the hand, elbow only bends
         put("fore" + s, parts["twist" + s])
+    if "base" in spec.get("acc", ()):   # stands on the round disc of a playing piece (ep36)
+        def disc():
+            import worlds6
+            g = Geo()
+            worlds6.piece_base(g)
+            return g
+        if "base" not in _meshes:
+            _meshes["base"] = disc().mesh("base")
+        o = bpy.data.objects.new(f"{name}_base", _meshes["base"])
+        bpy.context.collection.objects.link(o)
+        o.parent, size.location = size, (0, 0, .30 * h)
+        parts["meshes"].append(o)
     if "backkey" in spec.get("acc", ()):   # turns while its owner runs (render.py, sets.py)
         def make():
             g = Geo()

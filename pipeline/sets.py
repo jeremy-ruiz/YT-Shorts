@@ -14,6 +14,7 @@ import worlds2 as W2
 import worlds3 as W3
 import worlds4 as W4
 import worlds5 as W5
+import worlds6 as W6
 import characters
 from characters import _new_mesh_object, box, material
 
@@ -773,6 +774,15 @@ def build_suburb(ox, rng, night=False):
 #   ep34: lost_thing (kind sock|key|teddy|...|piano, k, turn) · lost_rain (w, d, h, count, clear; needs "drift" axis z) · lost_heap (r, h, count, kinds) · storm_eye (r, hole, power; "spin" z) ·
 #   light_shaft (h, r, r2) · junk_house (k, w, h, roof pitch|flat) · welcome_arch (text) · scrap_tower (deck z 24) · climb_rope (len) · e_torch (on, len) · lost_poster (who, name, line) ·
 #   big_wheel (part stand|wheel) · tin_roof (24 x 18, z 0) · catch_net · lost_box (w, d, h). Accessories "harness", "goggles"; "time": "lostrain" = purple storm light
+#   ep35 (worlds6.py): bed_house (k 0-5, lit, steps, power) · monster_eyes (look, blink, sad) · monster (c 0-7, pose stand|kneel|up, hands, hold, cap, walk) · furry_hand (from, fwd, grip) ·
+#   red_shoes (knot 0-2, one) · dad_photo (who, cap, ribbon) · big_bed (k, bump) · sleeper (who, face, arm) · drop_pit (s, h; "ground": false) · plank (l) · monster_pack (s, count) ·
+#   eye_field (s, count) · big_drum (cart, r). Person/character accessory "nightcap"
+#   ep36: game_board (154 x 154, START at "at") · toy_house (k, lit) · toy_tree (k 0-2) · giant_die (s, top, front) · card_deck (text) · jail_cage · beach_square · dust_fall (w, d, h; needs
+#   "drift" axis z) · dust_cover (w, d, things) · table_plain (z = surface) · big_mug (s, text, face) · big_glasses (r) · table_town (the board as a tiny town, scale) · dust_puff (r) ·
+#   round_table (r) · wait_chair (cushion, dusty) · old_calendar (text) · grandpa_photo (who) · armchair · human_arm (from, skin, sleeve, open). Accessory "dusty". "all_acc": ["base"] = everybody stands on a playing-piece disc ("plain": true = not this one)
+#   ep37: glow_word (text, size, sparks, dir, power; flies on keys) · word_swarm (w, d, h, count; drift axis z) · jar_house (k, lit, r, h, name; lid top at 1.15 h) · jar_light (r, h: a house full of
+#   words) · terraces (n, w, d, s) · jar_hill (r, h) · jar_room (r, h; "ground": false) · school_stage (w) · hush_sign (text) · paint_word (text, size) · mailbox · cat · storybook (open) · word_jar (fill).
+#   Accessories jar_full/jar_half/jar_low/jar_dark = word jar on the chest; holds word_jar, storybook, storybook_open
 #   "keys" may also hold "scale" (size0 = size before the first key)
 #   every piece: "drift": {"axis", "v", "lo", "span"} = endless movement, "spin": {"axis", "dps"} = turns (neither together with "keys")
 #   "rot" is applied here for every piece: a builder in worlds*.py must not turn itself. "all_acc": ["backkey"] in the episode = everybody wears it
@@ -833,6 +843,13 @@ PIECE_TYPES = ["box", "glow", "cylinder", "sphere", "text", "point_light", "hous
                # ep34 it rains everything you ever lost
                "lost_thing", "lost_rain", "lost_heap", "storm_eye", "light_shaft", "junk_house", "welcome_arch", "scrap_tower", "climb_rope", "e_torch", "lost_poster", "big_wheel",
                "tin_roof", "catch_net", "lost_box",
+               # ep35 the town of beds, every bed has a monster (worlds6.py)
+               "bed_house", "monster_eyes", "monster", "furry_hand", "red_shoes", "dad_photo", "big_bed", "sleeper", "drop_pit", "plank", "monster_pack", "eye_field", "big_drum",
+               # ep36 the town that is a board game
+               "game_board", "toy_house", "toy_tree", "giant_die", "card_deck", "jail_cage", "beach_square", "dust_fall", "dust_cover", "table_plain", "big_mug", "big_glasses", "table_town", "dust_puff",
+               "round_table", "wait_chair", "old_calendar", "grandpa_photo", "armchair", "human_arm",
+               # ep37 the town of jars where words glow
+               "glow_word", "word_swarm", "jar_house", "jar_light", "terraces", "jar_hill", "jar_room", "school_stage", "hush_sign", "paint_word", "mailbox", "cat", "storybook", "word_jar",
                # a real figure with its own face, clothes and action (named character or townsperson number)
                "person"]
 
@@ -987,6 +1004,8 @@ def _piece(i, p, ox, rng):
         made += W4.PIECES[t](X, y, z, p, rng)
     elif t in W5.PIECES:
         made += W5.PIECES[t](X, y, z, p, rng)
+    elif t in W6.PIECES:
+        made += W6.PIECES[t](X, y, z, p, rng)
     elif t == "_snowman":
         made.append(P.snowman(X, y, rng, p.get("scale", 1.0)))
     elif t == "box":

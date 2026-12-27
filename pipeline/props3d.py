@@ -705,7 +705,7 @@ def frame(x, y, z, w, h, rng, name="frame", kind=None):
     kind = kind or rng.choice(("hills", "rocket", "stripes", "planet"))
     for sx in (-1, 1):
         g.box((.14, .14, h + .14), (sx * w / 2, -.05, 0), mat(DWOOD, "wood"))
-        g.box((w + .14, .14, .14), (0, -.05, sx * h / 2), mat(DWOOD, "wood"))
+        g.box((w - .14, .14, .14), (0, -.05, sx * h / 2), mat(DWOOD, "wood"))   # between the uprights: overlapping corners render black
     sky = {"hills": (.25, .55, .80), "rocket": (.02, .03, .12), "stripes": (.80, .75, .62), "planet": (.03, .02, .10), "family": (.55, .62, .70)}[kind]
     g.box((w, .04, h), (0, 0, 0), mat(sky))
     P = lambda pts, c, d=.03: g.poly([(a * w, b * h) for a, b in pts], .02, mat(c), at=(0, -.02 - d, 0))

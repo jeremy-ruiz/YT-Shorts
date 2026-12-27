@@ -1,0 +1,217 @@
+{
+ "title": "In this town, you only get 1,000 words. For life 🫙",
+ "logline": "Everybody carries a jar with a thousand glowing words and nobody dares to talk. Milo's jar never gets empty, and the town calls him a thief.",
+ "rule": "You get a thousand words, and when your jar is dark you are silent for ever. In truth words are never used up: they fly to the person you talk to. The town went dark because everybody stopped talking to each other.",
+ "twists_considered": [
+  "Milo really steals words in his sleep",
+  "The Mayor hoards the words in the tower",
+  "The jars are where voices are locked in",
+  "The dead jars belong to the people who lied",
+  "Words go to whoever you talk to, and Grandpa gave Milo all of his",
+  "Milo has never spoken aloud at all"
+ ],
+ "twist": {
+  "believed": "Words get used up, and Milo is stealing other people's.",
+  "truth": "Words move into the jar of the one you speak to. Milo's jar is full because his grandpa read to him every night until he had no words left. Silence was the thing that emptied the town.",
+  "reveal_line": 14,
+  "clue_lines": [
+   4,
+   6
+  ],
+  "image": "Milo in the dark with the jar at his ear, glowing words ONCE UPON A TIME streaming out of it to the silent old man beside his bed.",
+  "camera_idea": "The camera follows one single glowing word on its whole flight across the town, and at the end it does the same journey again with thousands of words, rising until the dark town lights up jar by jar."
+ },
+ "lines": [
+  {
+   "speaker": "Milo",
+   "text": "In this town, you get one thousand WORDS. For your whole life.",
+   "emotion": "creepy",
+   "place": "Jar Town",
+   "see": "Night. A town of glass jars: tall round glass houses with screw lids as roofs, on terraces above black water, everything silent; small glowing words float up here and there."
+  },
+  {
+   "speaker": "Milo",
+   "text": "They glow in a jar. Say one, and it flies away.",
+   "emotion": "mysterious",
+   "place": "Jar Town",
+   "see": "Milo with a glowing jar on his chest says 'hi'; a golden word HI lifts out of the jar and flies off."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Your jar goes dark? You never speak again.",
+   "emotion": "whisper",
+   "place": "Jar Town",
+   "see": "A man opens his mouth, nothing comes; the jar on his chest is black. Neighbours look away."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So nobody talks. Moms wave goodnight. The school choir just stands there.",
+   "emotion": "laugh",
+   "place": "School stage",
+   "see": "A school stage with a curtain: a choir in robes stands with closed mouths, the conductor waves her baton, the audience claps politely."
+  },
+  {
+   "speaker": "Milo",
+   "text": "But me? I never shut up. And my jar never gets empty.",
+   "emotion": "excited",
+   "place": "Milo's street",
+   "see": "Milo chatters to a cat, a lamp and a mailbox, words fly out in all directions, his jar stays bright and full."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then somebody wrote one word on our door. THIEF.",
+   "emotion": "creepy",
+   "place": "Milo's street",
+   "see": "The front door of Milo's jar house with THIEF in big red paint; neighbours with dim jars stare at Milo."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Because that week, my own grandpa went dark.",
+   "emotion": "sad",
+   "place": "Grandpa's room",
+   "see": "Grandpa Bix in his rocking chair beside Milo's bed, a thick book in his lap, a black jar on his chest; he smiles without a word."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I yelled goodnight to Juno, all the way across town. And I ran after it.",
+   "emotion": "nervous",
+   "place": "Milo's street",
+   "see": "Milo shouts from a roof; the glowing word GOODNIGHT shoots away over the lids, Milo runs behind it."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Over the roofs. Over the hill of dead jars.",
+   "emotion": "mysterious",
+   "place": "The hill of dead jars",
+   "see": "A hill made of thousands of dark empty jars, the glowing word flies over it, Milo climbs after it."
+  },
+  {
+   "speaker": "Milo",
+   "text": "It didn't disappear. It landed in HER jar.",
+   "emotion": "shocked",
+   "place": "Jar Town",
+   "see": "Juno at her window on the far side: the word slips into the jar on her chest, which lights up; her eyes go wide."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Words don't run out. They go to whoever you talk to.",
+   "emotion": "story",
+   "place": "Jar Town",
+   "see": "Milo and Juno stare at the bright jar, between them a glowing trail."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So who was filling MINE?",
+   "emotion": "whisper",
+   "place": "Grandpa's room",
+   "see": "Milo alone in the dark bedroom with his jar between his hands, light on his face."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I held it to my ear. Something in there was whispering.",
+   "emotion": "mysterious",
+   "place": "Grandpa's room",
+   "see": "Very close: Milo holds the jar to his ear, golden light flickers on his cheek, his eyes go wide."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Once upon a time... in GRANDPA'S voice.",
+   "emotion": "shocked",
+   "place": "Grandpa's room",
+   "see": "The words ONCE UPON A TIME float out of the jar through the dark room, straight to the silent old man with the thick book in his lap."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Every night, when I was asleep, he read to me. He gave me ALL of them.",
+   "emotion": "sad",
+   "place": "Grandpa's room",
+   "see": "The same room, earlier: Bix reads to the sleeping Milo, word after word flies from his jar into Milo's until his goes black."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I talked to him till sunrise. And his first word was my NAME.",
+   "emotion": "sad",
+   "place": "Grandpa's room",
+   "see": "Milo on the floor in front of the rocking chair, words stream from his jar into Grandpa's, which begins to glow; Bix opens his mouth and a golden MILO floats out."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Who needs to hear YOUR voice tonight?",
+   "emotion": "calm",
+   "place": "Jar Town",
+   "see": "From high above: jar after jar lights up, thousands of words fly between the houses like fireflies, the whole dark town turns golden."
+  }
+ ],
+ "needs": {
+  "places": [
+   {
+    "name": "Jar Town",
+    "look": "Terraces of round glass-jar houses with metal screw lids as roofs, warm or dark inside, wooden doors, ladders and bridges between them, black still water below with reflections, night sky, few lamps. In two states: dark, and golden with thousands of words."
+   },
+   {
+    "name": "School stage",
+    "look": "A school stage with a red curtain, a banner with a crossed-out mouth, a choir on steps, a conductor, rows of audience."
+   },
+   {
+    "name": "Milo's street",
+    "look": "A lane between jar houses, Milo's front door with THIEF on it, a lamp, a mailbox, a cat on a wall."
+   },
+   {
+    "name": "The hill of dead jars",
+    "look": "A hill of thousands of empty dark jars under the moon, a few crooked name tags."
+   },
+   {
+    "name": "Grandpa's room",
+    "look": "A round bedroom inside a glass jar: curved glass wall with the night behind it, bed with quilt, rocking chair, book pile, night lamp, rug."
+   }
+  ],
+  "people": [
+   {
+    "name": "Milo",
+    "look": "the regular Milo with a glowing jar on his chest",
+    "role": "narrator, talks all the time",
+    "detail": "his jar is always full"
+   },
+   {
+    "name": "Grandpa Bix",
+    "look": "the regular Grandpa Bix with a jar on his chest",
+    "role": "gave all his words away",
+    "detail": "always has the thick storybook in his lap"
+   },
+   {
+    "name": "Juno",
+    "look": "the regular Juno, teenage girl with a small dim jar on her chest",
+    "role": "gets the word",
+    "detail": "at her window across the town"
+   },
+   {
+    "name": "The silent choir",
+    "look": "six children in dark red robes with white collars, mouths tightly closed",
+    "role": "shows how silent the town is",
+    "detail": "sing without a sound"
+   }
+  ],
+  "things": [
+   {
+    "name": "Word jars",
+    "look": "small glass jars on the chest with golden light or black",
+    "does": "show how many words are left"
+   },
+   {
+    "name": "Glowing words",
+    "look": "golden 3D letters: HI, GOODNIGHT, ONCE UPON A TIME, MILO",
+    "does": "fly from jar to jar"
+   },
+   {
+    "name": "Storybook",
+    "look": "thick, old, red cover with a gold star",
+    "does": "the clue"
+   },
+   {
+    "name": "THIEF",
+    "look": "big dripping red letters painted across a wooden door",
+    "does": "the accusation"
+   }
+  ]
+ }
+}

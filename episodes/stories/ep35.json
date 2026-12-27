@@ -1,0 +1,214 @@
+{
+ "title": "In this town, every kid has a monster under the bed 🛏️",
+ "logline": "In a town of giant beds every kid must throw out the monster under the bed at thirteen. Milo's kneels down and ties his shoe the way only his dad did.",
+ "rule": "At thirteen you drag your monster to the Drop and throw it out. The town believes that is growing up. In truth the monsters are the people the kids lost, who came back as close as they could; grown-ups made the rule because they could not bear to see them.",
+ "twists_considered": [
+  "The monster guards a worse thing under the floor",
+  "Milo is the monster under somebody else's bed",
+  "The Drop is the space under an even bigger bed",
+  "The monsters are thrown-out kids",
+  "The monsters are the people we lost, Milo's is his dad",
+  "Juno is the monster of someone who lost her"
+ ],
+ "twist": {
+  "believed": "The monster under the bed is a creepy thing Milo has to get rid of to grow up.",
+  "truth": "It is his dead dad, who has tied his shoes every night since he died. Every monster is somebody a kid has lost, and the town throws them away.",
+  "reveal_line": 14,
+  "clue_lines": [
+   2,
+   3,
+   5
+  ],
+  "image": "A huge shaggy monster on its knees at the edge of a black pit, tying a small shoe with two loops; then hundreds of glowing eyes looking up out of the pit, each pair above one little shoe.",
+  "camera_idea": "All episode long the camera stays up at bed height and only looks down at eyes in the dark. At the twist it goes down for the first time: to the shoe, then over the edge into the Drop, until we are the ones being looked at."
+ },
+ "lines": [
+  {
+   "speaker": "Milo",
+   "text": "In this town, every kid has a MONSTER under the bed. And at thirteen, you throw it out.",
+   "emotion": "creepy",
+   "place": "Bed Town",
+   "see": "Night. A whole valley of houses that are giant beds: headboards as gables, patchwork quilts as roofs, pillows, tall wooden bed legs. In the black gap under every house a pair of huge glowing eyes opens."
+  },
+  {
+   "speaker": "Milo",
+   "text": "That's why our houses are beds. And those are the eyes.",
+   "emotion": "mysterious",
+   "place": "Bed Town",
+   "see": "Closer: under one bed house the eyes blink, slow, while people walk past with lanterns as if it was nothing."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Juno never had one. Everyone called her the lucky one.",
+   "emotion": "story",
+   "place": "Bed Town",
+   "see": "Juno sits on the steps of her own bed house with her mom, dad and grandma around her. Under her house: only darkness, no eyes."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Mine showed up when I was four. That was a bad year.",
+   "emotion": "sad",
+   "place": "Milo's room",
+   "see": "Milo's bedroom. A big bed, two eyes under it. On the wall a framed photo of a man in a red cap with a black ribbon over the corner."
+  },
+  {
+   "speaker": "Milo",
+   "text": "It never bit me. It never talked. It just breathed.",
+   "emotion": "whisper",
+   "place": "Milo's room",
+   "see": "Milo lies in bed with the quilt up to his nose; a huge furry hand rests on the floorboards beside the bed."
+  },
+  {
+   "speaker": "Milo",
+   "text": "But every morning, my shoes were tied. With a double knot.",
+   "emotion": "creepy",
+   "place": "Milo's room",
+   "see": "Morning light. Two small red shoes side by side on the rug, laces in a perfect double knot; the furry hand slides back under the bed."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Tonight I turned thirteen. The whole street came with drums.",
+   "emotion": "story",
+   "place": "The street parade",
+   "see": "A lantern parade between the bed houses, drums, a banner with a big 13, the Mayor in front, everybody looks at Milo."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I pulled it out by the hand. It didn't even fight.",
+   "emotion": "nervous",
+   "place": "The street parade",
+   "see": "Milo pulls the monster out from under his house: enormous, shaggy, dark blue, small horns, sad eyes. The crowd steps back."
+  },
+  {
+   "speaker": "Milo",
+   "text": "We walked to the Drop. So deep, nobody's ever heard one land.",
+   "emotion": "mysterious",
+   "place": "The Drop",
+   "see": "A gigantic square black pit at the end of town, lined with old bed boards, a plank sticking out over it, wind."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Rook threw his in two years ago. He hasn't slept since.",
+   "emotion": "creepy",
+   "place": "The Drop",
+   "see": "Rook stands by the pit with dark rings under his eyes and stares into it, holding one old woollen mitten."
+  },
+  {
+   "speaker": "Milo",
+   "text": "I said, go. And then... it knelt down.",
+   "emotion": "whisper",
+   "place": "The Drop",
+   "see": "On the plank the monster turns round to Milo and sinks to its knees; it is still bigger than he is."
+  },
+  {
+   "speaker": "Milo",
+   "text": "It tied my shoe. Double knot. Only ONE person ever did that.",
+   "emotion": "shocked",
+   "place": "The Drop",
+   "see": "Very close: two huge furry hands tie the lace of a small red shoe into a double knot, very gently."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Dad?",
+   "emotion": "whisper",
+   "place": "The Drop",
+   "see": "Milo's face, then the monster's: around its neck hangs a faded red cap, the one from the photo."
+  },
+  {
+   "speaker": "Milo",
+   "text": "And down there, hundreds of eyes. Every one of them holding a little shoe.",
+   "emotion": "creepy",
+   "place": "The Drop",
+   "see": "The camera goes over the edge and looks down into the Drop: hundreds of glowing eyes, monsters of every colour close together, each holding up one little thing: a shoe, a mitten, a teddy."
+  },
+  {
+   "speaker": "Milo",
+   "text": "They're not monsters. They're everyone we ever LOST.",
+   "emotion": "shocked",
+   "place": "The Drop",
+   "see": "The monsters look up into the light, very close; at the edge above Rook kneels and holds out his mitten to a grey monster that wears the other one."
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I took his hand, and I took my dad home.",
+   "emotion": "sad",
+   "place": "Bed Town",
+   "see": "Milo and the monster walk back hand in hand through the bed town; behind them people lower ropes and lanterns into the pit."
+  },
+  {
+   "speaker": "Milo",
+   "text": "Who do you hope is under YOUR bed?",
+   "emotion": "whisper",
+   "place": "Milo's room",
+   "see": "Milo asleep, one arm hanging out of bed, the huge furry hand holding his; two warm eyes in the dark look straight at us."
+  }
+ ],
+ "needs": {
+  "places": [
+   {
+    "name": "Bed Town",
+    "look": "A night valley full of houses that are giant beds: carved headboards as gables with lit windows, patchwork quilts as roofs, pillows as dormers, thick bed legs, a black gap under each with glowing eyes, ladders up to the doors, lanterns on bedposts, a big moon and stars."
+   },
+   {
+    "name": "Milo's room",
+    "look": "A child's room at night: wooden boards, a big old bed with a patchwork quilt, dark gap with eyes, a rug, a night lamp, window with moon, drawings, a framed photo with a black ribbon, birthday balloons with 13."
+   },
+   {
+    "name": "The street parade",
+    "look": "The street between the bed houses on the birthday: strings of lanterns, bunting, drummers, a banner with 13, neighbours in nightcaps and pyjamas."
+   },
+   {
+    "name": "The Drop",
+    "look": "A huge square pit at the end of town, walls of old bed boards and broken headboards, blackness below, a wooden plank over the edge, lantern posts, fog, a sign with a crossed-out monster. Seen from above: hundreds of monsters with glowing eyes."
+   }
+  ],
+  "people": [
+   {
+    "name": "Milo",
+    "look": "the regular Milo, in striped pyjamas if possible, red shoes",
+    "role": "narrator",
+    "detail": "his shoes with the double knot"
+   },
+   {
+    "name": "Juno",
+    "look": "the regular Juno, teenage girl with her usual hair and purple hoodie",
+    "role": "the girl without a monster",
+    "detail": "sits between her whole living family"
+   },
+   {
+    "name": "Rook",
+    "look": "the regular Rook, teenage boy, tired face with dark rings under his eyes",
+    "role": "threw his monster out two years ago",
+    "detail": "always holds one old mitten"
+   },
+   {
+    "name": "The Mayor",
+    "look": "the regular Mayor, round man in a suit with a chain and a striped nightcap",
+    "role": "leads the parade",
+    "detail": "beats the drum"
+   }
+  ],
+  "things": [
+   {
+    "name": "Milo's monster",
+    "look": "twice as tall as a man, round shaggy dark blue body, long arms, huge gentle hands, small horns, big yellow eyes, a faded red cap on a string round the neck",
+    "does": "ties the shoe and turns out to be Dad"
+   },
+   {
+    "name": "Other monsters",
+    "look": "six or more shapes and colours, all with glowing eyes, each holding a small thing",
+    "does": "fill the pit"
+   },
+   {
+    "name": "Red shoes",
+    "look": "small, white laces, clear double knot with four loops",
+    "does": "the clue and the proof"
+   },
+   {
+    "name": "Photo of Dad",
+    "look": "man with a red cap, black ribbon over the corner",
+    "does": "the clue in the picture"
+   }
+  ]
+ }
+}

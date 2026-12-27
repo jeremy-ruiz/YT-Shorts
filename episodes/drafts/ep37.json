@@ -1,0 +1,11001 @@
+{
+ "id": "ep37",
+ "thumbnail_text": "1,000 WORDS LEFT",
+ "description": "In this town you only get one thousand words. My jar never got empty, and somebody wrote THIEF on our door.\n\nWho needs to hear YOUR voice tonight? 🫙\n\nNew Brickhollow story every day.",
+ "tags": [
+  "brickhollow",
+  "in this town",
+  "story",
+  "animation",
+  "plot twist",
+  "sad story",
+  "grandpa",
+  "words",
+  "roblox story",
+  "shorts"
+ ],
+ "set": "jar_town",
+ "time": "night",
+ "music": "sad",
+ "tail": 1.6,
+ "seed": "ep37",
+ "custom_characters": {
+  "JarMilo": {
+   "skin": [
+    0.84,
+    0.52,
+    0.35
+   ],
+   "hair": [
+    0.19,
+    0.075,
+    0.028
+   ],
+   "hair_style": "swoop",
+   "eyes": [
+    0.1,
+    0.3,
+    0.12
+   ],
+   "top": "hoodie",
+   "shirt": [
+    0.95,
+    0.27,
+    0.03
+   ],
+   "bottom": "jeans",
+   "pants": [
+    0.05,
+    0.11,
+    0.3
+   ],
+   "shoes": "sneaker",
+   "shoe_color": [
+    0.68,
+    0.04,
+    0.05
+   ],
+   "shoe_accent": [
+    0.85,
+    0.85,
+    0.83
+   ],
+   "bag": [
+    0.05,
+    0.19,
+    0.6
+   ],
+   "phones": [
+    0.02,
+    0.33,
+    0.85
+   ],
+   "height": 0.97,
+   "voice": "Milo",
+   "acc": [
+    "headphones",
+    "backpack",
+    "bandaid",
+    "jar_full"
+   ]
+  },
+  "HandMilo": {
+   "skin": [
+    0.84,
+    0.52,
+    0.35
+   ],
+   "hair": [
+    0.19,
+    0.075,
+    0.028
+   ],
+   "hair_style": "swoop",
+   "eyes": [
+    0.1,
+    0.3,
+    0.12
+   ],
+   "top": "hoodie",
+   "shirt": [
+    0.95,
+    0.27,
+    0.03
+   ],
+   "bottom": "jeans",
+   "pants": [
+    0.05,
+    0.11,
+    0.3
+   ],
+   "shoes": "sneaker",
+   "shoe_color": [
+    0.68,
+    0.04,
+    0.05
+   ],
+   "shoe_accent": [
+    0.85,
+    0.85,
+    0.83
+   ],
+   "bag": [
+    0.05,
+    0.19,
+    0.6
+   ],
+   "phones": [
+    0.02,
+    0.33,
+    0.85
+   ],
+   "height": 0.97,
+   "voice": "Milo",
+   "acc": [
+    "headphones",
+    "bandaid"
+   ]
+  },
+  "BixDark": {
+   "skin": [
+    0.86,
+    0.57,
+    0.43
+   ],
+   "hair": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "hair_style": "grandpa",
+   "eyes": [
+    0.12,
+    0.28,
+    0.5
+   ],
+   "old": true,
+   "top": "cardigan",
+   "shirt": [
+    0.22,
+    0.33,
+    0.24
+   ],
+   "jacket": [
+    0.32,
+    0.13,
+    0.07
+   ],
+   "collar": [
+    0.8,
+    0.8,
+    0.76
+   ],
+   "bottom": "pants",
+   "pants": [
+    0.2,
+    0.15,
+    0.1
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.18,
+    0.08,
+    0.035
+   ],
+   "tie": [
+    0.55,
+    0.03,
+    0.06
+   ],
+   "height": 0.99,
+   "width": 1.05,
+   "acc": [
+    "beard",
+    "mustache",
+    "bowtie",
+    "round_glasses",
+    "watch",
+    "jar_dark"
+   ]
+  },
+  "BixLit": {
+   "skin": [
+    0.86,
+    0.57,
+    0.43
+   ],
+   "hair": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "hair_style": "grandpa",
+   "eyes": [
+    0.12,
+    0.28,
+    0.5
+   ],
+   "old": true,
+   "top": "cardigan",
+   "shirt": [
+    0.22,
+    0.33,
+    0.24
+   ],
+   "jacket": [
+    0.32,
+    0.13,
+    0.07
+   ],
+   "collar": [
+    0.8,
+    0.8,
+    0.76
+   ],
+   "bottom": "pants",
+   "pants": [
+    0.2,
+    0.15,
+    0.1
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.18,
+    0.08,
+    0.035
+   ],
+   "tie": [
+    0.55,
+    0.03,
+    0.06
+   ],
+   "height": 0.99,
+   "width": 1.05,
+   "acc": [
+    "beard",
+    "mustache",
+    "bowtie",
+    "round_glasses",
+    "watch",
+    "jar_full"
+   ]
+  },
+  "JunoDim": {
+   "skin": [
+    0.62,
+    0.35,
+    0.21
+   ],
+   "hair": [
+    0.03,
+    0.016,
+    0.012
+   ],
+   "hair_style": "long",
+   "eyes": [
+    0.22,
+    0.11,
+    0.03
+   ],
+   "lashes": true,
+   "top": "sweater",
+   "shirt": [
+    0.36,
+    0.16,
+    0.78
+   ],
+   "color2": [
+    0.8,
+    0.68,
+    0.95
+   ],
+   "bottom": "skirt",
+   "pants": [
+    0.05,
+    0.05,
+    0.09
+   ],
+   "socks": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "shoes": "sneaker",
+   "shoe_color": [
+    0.82,
+    0.82,
+    0.8
+   ],
+   "shoe_accent": [
+    0.36,
+    0.16,
+    0.78
+   ],
+   "hat": [
+    0.24,
+    0.05,
+    0.52
+   ],
+   "scarf": [
+    0.95,
+    0.55,
+    0.05
+   ],
+   "height": 0.95,
+   "acc": [
+    "cap",
+    "glasses",
+    "freckles",
+    "pins",
+    "scarf",
+    "jar_low"
+   ]
+  },
+  "JunoLit": {
+   "skin": [
+    0.62,
+    0.35,
+    0.21
+   ],
+   "hair": [
+    0.03,
+    0.016,
+    0.012
+   ],
+   "hair_style": "long",
+   "eyes": [
+    0.22,
+    0.11,
+    0.03
+   ],
+   "lashes": true,
+   "top": "sweater",
+   "shirt": [
+    0.36,
+    0.16,
+    0.78
+   ],
+   "color2": [
+    0.8,
+    0.68,
+    0.95
+   ],
+   "bottom": "skirt",
+   "pants": [
+    0.05,
+    0.05,
+    0.09
+   ],
+   "socks": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "shoes": "sneaker",
+   "shoe_color": [
+    0.82,
+    0.82,
+    0.8
+   ],
+   "shoe_accent": [
+    0.36,
+    0.16,
+    0.78
+   ],
+   "hat": [
+    0.24,
+    0.05,
+    0.52
+   ],
+   "scarf": [
+    0.95,
+    0.55,
+    0.05
+   ],
+   "height": 0.95,
+   "acc": [
+    "cap",
+    "glasses",
+    "freckles",
+    "pins",
+    "scarf",
+    "jar_full"
+   ]
+  },
+  "Silent": {
+   "skin": [
+    0.72,
+    0.44,
+    0.3
+   ],
+   "hair": [
+    0.1,
+    0.05,
+    0.03
+   ],
+   "hair_style": "sidepart",
+   "eyes": [
+    0.2,
+    0.1,
+    0.05
+   ],
+   "stubble": true,
+   "top": "shirt",
+   "shirt": [
+    0.34,
+    0.42,
+    0.4
+   ],
+   "fabric": "plaid",
+   "color2": [
+    0.1,
+    0.16,
+    0.18
+   ],
+   "bottom": "pants",
+   "pants": [
+    0.1,
+    0.09,
+    0.09
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.1,
+    0.05,
+    0.03
+   ],
+   "acc": [
+    "mustache"
+   ],
+   "height": 1.08
+  },
+  "Choir1": {
+   "skin": [
+    0.84,
+    0.52,
+    0.36
+   ],
+   "hair": [
+    0.42,
+    0.13,
+    0.035
+   ],
+   "hair_style": "crop",
+   "eyes": [
+    0.15,
+    0.12,
+    0.08
+   ],
+   "top": "coat",
+   "shirt": [
+    0.85,
+    0.84,
+    0.8
+   ],
+   "jacket": [
+    0.34,
+    0.02,
+    0.035
+   ],
+   "collar": [
+    0.88,
+    0.87,
+    0.82
+   ],
+   "bottom": "skirt",
+   "pants": [
+    0.34,
+    0.02,
+    0.035
+   ],
+   "socks": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.05,
+    0.03,
+    0.03
+   ],
+   "acc": [],
+   "height": 0.84
+  },
+  "Choir2": {
+   "skin": [
+    0.5,
+    0.27,
+    0.15
+   ],
+   "hair": [
+    0.03,
+    0.017,
+    0.013
+   ],
+   "hair_style": "braids",
+   "eyes": [
+    0.15,
+    0.12,
+    0.08
+   ],
+   "top": "coat",
+   "shirt": [
+    0.85,
+    0.84,
+    0.8
+   ],
+   "jacket": [
+    0.34,
+    0.02,
+    0.035
+   ],
+   "collar": [
+    0.88,
+    0.87,
+    0.82
+   ],
+   "bottom": "skirt",
+   "pants": [
+    0.34,
+    0.02,
+    0.035
+   ],
+   "socks": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.05,
+    0.03,
+    0.03
+   ],
+   "acc": [],
+   "height": 0.82,
+   "lashes": true
+  },
+  "Choir3": {
+   "skin": [
+    0.9,
+    0.63,
+    0.5
+   ],
+   "hair": [
+    0.7,
+    0.52,
+    0.25
+   ],
+   "hair_style": "sidepart",
+   "eyes": [
+    0.15,
+    0.12,
+    0.08
+   ],
+   "top": "coat",
+   "shirt": [
+    0.85,
+    0.84,
+    0.8
+   ],
+   "jacket": [
+    0.34,
+    0.02,
+    0.035
+   ],
+   "collar": [
+    0.88,
+    0.87,
+    0.82
+   ],
+   "bottom": "skirt",
+   "pants": [
+    0.34,
+    0.02,
+    0.035
+   ],
+   "socks": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.05,
+    0.03,
+    0.03
+   ],
+   "acc": [],
+   "height": 0.86
+  },
+  "Choir4": {
+   "skin": [
+    0.62,
+    0.35,
+    0.21
+   ],
+   "hair": [
+    0.03,
+    0.016,
+    0.012
+   ],
+   "hair_style": "bob",
+   "eyes": [
+    0.15,
+    0.12,
+    0.08
+   ],
+   "top": "coat",
+   "shirt": [
+    0.85,
+    0.84,
+    0.8
+   ],
+   "jacket": [
+    0.34,
+    0.02,
+    0.035
+   ],
+   "collar": [
+    0.88,
+    0.87,
+    0.82
+   ],
+   "bottom": "skirt",
+   "pants": [
+    0.34,
+    0.02,
+    0.035
+   ],
+   "socks": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.05,
+    0.03,
+    0.03
+   ],
+   "acc": [],
+   "height": 0.88,
+   "lashes": true
+  },
+  "Choir5": {
+   "skin": [
+    0.26,
+    0.135,
+    0.075
+   ],
+   "hair": [
+    0.022,
+    0.015,
+    0.012
+   ],
+   "hair_style": "afro",
+   "eyes": [
+    0.15,
+    0.12,
+    0.08
+   ],
+   "top": "coat",
+   "shirt": [
+    0.85,
+    0.84,
+    0.8
+   ],
+   "jacket": [
+    0.34,
+    0.02,
+    0.035
+   ],
+   "collar": [
+    0.88,
+    0.87,
+    0.82
+   ],
+   "bottom": "skirt",
+   "pants": [
+    0.34,
+    0.02,
+    0.035
+   ],
+   "socks": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.05,
+    0.03,
+    0.03
+   ],
+   "acc": [],
+   "height": 0.88
+  },
+  "Choir6": {
+   "skin": [
+    0.88,
+    0.6,
+    0.46
+   ],
+   "hair": [
+    0.55,
+    0.16,
+    0.04
+   ],
+   "hair_style": "ponytail",
+   "eyes": [
+    0.15,
+    0.12,
+    0.08
+   ],
+   "top": "coat",
+   "shirt": [
+    0.85,
+    0.84,
+    0.8
+   ],
+   "jacket": [
+    0.34,
+    0.02,
+    0.035
+   ],
+   "collar": [
+    0.88,
+    0.87,
+    0.82
+   ],
+   "bottom": "skirt",
+   "pants": [
+    0.34,
+    0.02,
+    0.035
+   ],
+   "socks": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.05,
+    0.03,
+    0.03
+   ],
+   "acc": [],
+   "height": 0.9,
+   "lashes": true
+  },
+  "Conductor": {
+   "skin": [
+    0.8,
+    0.49,
+    0.33
+   ],
+   "hair": [
+    0.1,
+    0.04,
+    0.02
+   ],
+   "hair_style": "bun",
+   "eyes": [
+    0.1,
+    0.28,
+    0.14
+   ],
+   "lashes": true,
+   "top": "blazer",
+   "shirt": [
+    0.82,
+    0.8,
+    0.74
+   ],
+   "jacket": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "bottom": "skirt",
+   "pants": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "socks": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "acc": [
+    "glasses",
+    "necklace"
+   ],
+   "height": 1.02
+  }
+ },
+ "custom_sets": {
+  "jar_town": {
+   "kind": "outdoor",
+   "time": "night",
+   "ground": false,
+   "floor": [
+    0.02,
+    0.03,
+    0.05
+   ],
+   "backdrop": false,
+   "dressing": false,
+   "crowd": 0,
+   "establish": [
+    [
+     0,
+     [
+      -34,
+      -104,
+      58
+     ],
+     [
+      0,
+      34,
+      14
+     ],
+     24
+    ],
+    [
+     0.5,
+     [
+      -14,
+      -60,
+      24
+     ],
+     [
+      0,
+      24,
+      13
+     ],
+     25
+    ],
+    [
+     1,
+     [
+      1.6,
+      -17,
+      5.4
+     ],
+     [
+      0,
+      4,
+      5.0
+     ],
+     26
+    ]
+   ],
+   "pieces": [
+    {
+     "type": "terraces",
+     "at": [
+      0,
+      -4,
+      0
+     ],
+     "n": 5,
+     "w": 190
+    },
+    {
+     "type": "water",
+     "at": [
+      0,
+      -88,
+      -6
+     ],
+     "size": [
+      340,
+      170
+     ],
+     "color": [
+      0.004,
+      0.008,
+      0.016
+     ]
+    },
+    {
+     "type": "boat",
+     "at": [
+      -22,
+      -18,
+      -6
+     ],
+     "kind": "row"
+    },
+    {
+     "type": "boat",
+     "at": [
+      27,
+      -24,
+      -6
+     ],
+     "kind": "row"
+    },
+    {
+     "type": "pier",
+     "at": [
+      14,
+      -15,
+      -1.2
+     ],
+     "length": 20,
+     "w": 4,
+     "h": 5
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -56.8,
+      14,
+      0
+     ],
+     "k": 18,
+     "lit": false,
+     "h": 12
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      -56.8,
+      14,
+      0
+     ],
+     "h": 12,
+     "seed": 0,
+     "count": 5,
+     "show": [
+      16,
+      16
+     ],
+     "power": 1500
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -42.6,
+      14,
+      0
+     ],
+     "k": 21,
+     "lit": false,
+     "h": 12
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      -42.6,
+      14,
+      0
+     ],
+     "h": 12,
+     "seed": 1,
+     "count": 5,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -28.4,
+      14,
+      0
+     ],
+     "k": 24,
+     "lit": false,
+     "h": 12,
+     "name": "MAYOR"
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      -28.4,
+      14,
+      0
+     ],
+     "h": 12,
+     "seed": 2,
+     "count": 5,
+     "show": [
+      16,
+      16
+     ],
+     "power": 1500
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -14.2,
+      14,
+      0
+     ],
+     "k": 27,
+     "lit": false,
+     "h": 12,
+     "name": "ROOK"
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      -14.2,
+      14,
+      0
+     ],
+     "h": 12,
+     "seed": 3,
+     "count": 5,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      0.0,
+      14,
+      0
+     ],
+     "k": 0,
+     "lit": true,
+     "h": 12,
+     "name": "MILO"
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      0.0,
+      14,
+      0
+     ],
+     "h": 12,
+     "seed": 4,
+     "count": 5,
+     "show": [
+      16,
+      16
+     ],
+     "power": 1500
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      14.2,
+      14,
+      0
+     ],
+     "k": 3,
+     "lit": false,
+     "h": 12,
+     "name": "AVA"
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      14.2,
+      14,
+      0
+     ],
+     "h": 12,
+     "seed": 5,
+     "count": 5,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      28.4,
+      14,
+      0
+     ],
+     "k": 6,
+     "lit": false,
+     "h": 12,
+     "name": "THEO"
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      28.4,
+      14,
+      0
+     ],
+     "h": 12,
+     "seed": 6,
+     "count": 5,
+     "show": [
+      16,
+      16
+     ],
+     "power": 1500
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      42.6,
+      14,
+      0
+     ],
+     "k": 9,
+     "lit": false,
+     "h": 12
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      42.6,
+      14,
+      0
+     ],
+     "h": 12,
+     "seed": 7,
+     "count": 5,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      56.8,
+      14,
+      0
+     ],
+     "k": 12,
+     "lit": false,
+     "h": 12
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      56.8,
+      14,
+      0
+     ],
+     "h": 12,
+     "seed": 8,
+     "count": 5,
+     "show": [
+      16,
+      16
+     ],
+     "power": 1500
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -63.636,
+      36,
+      8
+     ],
+     "k": 20,
+     "lit": true,
+     "h": 13.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      -63.636,
+      36,
+      8
+     ],
+     "h": 13.5,
+     "seed": 0,
+     "count": 5,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -49.469,
+      36,
+      8
+     ],
+     "k": 23,
+     "lit": false,
+     "h": 13.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      -49.469,
+      36,
+      8
+     ],
+     "h": 13.5,
+     "seed": 1,
+     "count": 5,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -35.57,
+      36,
+      8
+     ],
+     "k": 26,
+     "lit": false,
+     "h": 12
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      -35.57,
+      36,
+      8
+     ],
+     "h": 12,
+     "seed": 2,
+     "count": 5,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -21.525,
+      36,
+      8
+     ],
+     "k": 29,
+     "lit": false,
+     "h": 13.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      -21.525,
+      36,
+      8
+     ],
+     "h": 13.5,
+     "seed": 3,
+     "count": 5,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -7.286,
+      36,
+      8
+     ],
+     "k": 2,
+     "lit": false,
+     "h": 12
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      -7.286,
+      36,
+      8
+     ],
+     "h": 12,
+     "seed": 4,
+     "count": 5,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      7.946,
+      36,
+      8
+     ],
+     "k": 5,
+     "lit": false,
+     "h": 10.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      7.946,
+      36,
+      8
+     ],
+     "h": 10.5,
+     "seed": 5,
+     "count": 5,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      22.119,
+      36,
+      8
+     ],
+     "k": 8,
+     "lit": false,
+     "h": 10.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      22.119,
+      36,
+      8
+     ],
+     "h": 10.5,
+     "seed": 6,
+     "count": 5,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      34.582,
+      36,
+      8
+     ],
+     "k": 11,
+     "lit": true,
+     "h": 12
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      34.582,
+      36,
+      8
+     ],
+     "h": 12,
+     "seed": 7,
+     "count": 5,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      50.459,
+      36,
+      8
+     ],
+     "k": 14,
+     "lit": false,
+     "h": 12
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      50.459,
+      36,
+      8
+     ],
+     "h": 12,
+     "seed": 8,
+     "count": 5,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      64.454,
+      36,
+      8
+     ],
+     "k": 17,
+     "lit": false,
+     "h": 13.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      64.454,
+      36,
+      8
+     ],
+     "h": 13.5,
+     "seed": 0,
+     "count": 5,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      78.41,
+      36,
+      8
+     ],
+     "k": 20,
+     "lit": false,
+     "h": 13.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      78.41,
+      36,
+      8
+     ],
+     "h": 13.5,
+     "seed": 1,
+     "count": 5,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -70.761,
+      58,
+      16
+     ],
+     "k": 25,
+     "lit": false,
+     "h": 10.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      -70.761,
+      58,
+      16
+     ],
+     "h": 10.5,
+     "seed": 2,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -57.782,
+      58,
+      16
+     ],
+     "k": 28,
+     "lit": false,
+     "h": 12
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      -57.782,
+      58,
+      16
+     ],
+     "h": 12,
+     "seed": 3,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -43.463,
+      58,
+      16
+     ],
+     "k": 1,
+     "lit": false,
+     "h": 10.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      -43.463,
+      58,
+      16
+     ],
+     "h": 10.5,
+     "seed": 4,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -28.752,
+      58,
+      16
+     ],
+     "k": 4,
+     "lit": false,
+     "h": 10.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      -28.752,
+      58,
+      16
+     ],
+     "h": 10.5,
+     "seed": 5,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -13.744,
+      58,
+      16
+     ],
+     "k": 7,
+     "lit": false,
+     "h": 10.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      -13.744,
+      58,
+      16
+     ],
+     "h": 10.5,
+     "seed": 6,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      0.472,
+      58,
+      16
+     ],
+     "k": 10,
+     "lit": false,
+     "h": 10.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      0.472,
+      58,
+      16
+     ],
+     "h": 10.5,
+     "seed": 7,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      14.221,
+      58,
+      16
+     ],
+     "k": 13,
+     "lit": false,
+     "h": 13.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      14.221,
+      58,
+      16
+     ],
+     "h": 13.5,
+     "seed": 8,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      27.484,
+      58,
+      16
+     ],
+     "k": 16,
+     "lit": false,
+     "h": 10.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      27.484,
+      58,
+      16
+     ],
+     "h": 10.5,
+     "seed": 0,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      42.562,
+      58,
+      16
+     ],
+     "k": 19,
+     "lit": false,
+     "h": 13.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      42.562,
+      58,
+      16
+     ],
+     "h": 13.5,
+     "seed": 1,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      57.069,
+      58,
+      16
+     ],
+     "k": 22,
+     "lit": false,
+     "h": 10.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      57.069,
+      58,
+      16
+     ],
+     "h": 10.5,
+     "seed": 2,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      71.114,
+      58,
+      16
+     ],
+     "k": 25,
+     "lit": true,
+     "h": 13.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      71.114,
+      58,
+      16
+     ],
+     "h": 13.5,
+     "seed": 3,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -64.522,
+      80,
+      24
+     ],
+     "k": 0,
+     "lit": false,
+     "h": 10.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      -64.522,
+      80,
+      24
+     ],
+     "h": 10.5,
+     "seed": 4,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -50.118,
+      80,
+      24
+     ],
+     "k": 3,
+     "lit": true,
+     "h": 10.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      -50.118,
+      80,
+      24
+     ],
+     "h": 10.5,
+     "seed": 5,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -36.472,
+      80,
+      24
+     ],
+     "k": 6,
+     "lit": true,
+     "h": 13.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      -36.472,
+      80,
+      24
+     ],
+     "h": 13.5,
+     "seed": 6,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -21.085,
+      80,
+      24
+     ],
+     "k": 9,
+     "lit": false,
+     "h": 12
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      -21.085,
+      80,
+      24
+     ],
+     "h": 12,
+     "seed": 7,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -7.252,
+      80,
+      24
+     ],
+     "k": 12,
+     "lit": false,
+     "h": 13.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      -7.252,
+      80,
+      24
+     ],
+     "h": 13.5,
+     "seed": 8,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      7.756,
+      80,
+      24
+     ],
+     "k": 15,
+     "lit": true,
+     "h": 10.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      7.756,
+      80,
+      24
+     ],
+     "h": 10.5,
+     "seed": 0,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      21.589,
+      80,
+      24
+     ],
+     "k": 18,
+     "lit": false,
+     "h": 13.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      21.589,
+      80,
+      24
+     ],
+     "h": 13.5,
+     "seed": 1,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      35.481,
+      80,
+      24
+     ],
+     "k": 21,
+     "lit": false,
+     "h": 12
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      35.481,
+      80,
+      24
+     ],
+     "h": 12,
+     "seed": 2,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      49.155,
+      80,
+      24
+     ],
+     "k": 24,
+     "lit": false,
+     "h": 10.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      49.155,
+      80,
+      24
+     ],
+     "h": 10.5,
+     "seed": 3,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      63.248,
+      80,
+      24
+     ],
+     "k": 27,
+     "lit": false,
+     "h": 12
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      63.248,
+      80,
+      24
+     ],
+     "h": 12,
+     "seed": 4,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      77.633,
+      80,
+      24
+     ],
+     "k": 0,
+     "lit": false,
+     "h": 12
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      77.633,
+      80,
+      24
+     ],
+     "h": 12,
+     "seed": 5,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -71.907,
+      102,
+      32
+     ],
+     "k": 5,
+     "lit": false,
+     "h": 13.5
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -56.921,
+      102,
+      32
+     ],
+     "k": 8,
+     "lit": false,
+     "h": 12
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      -56.921,
+      102,
+      32
+     ],
+     "h": 12,
+     "seed": 7,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -42.906,
+      102,
+      32
+     ],
+     "k": 11,
+     "lit": false,
+     "h": 13.5
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -29.318,
+      102,
+      32
+     ],
+     "k": 14,
+     "lit": false,
+     "h": 13.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      -29.318,
+      102,
+      32
+     ],
+     "h": 13.5,
+     "seed": 0,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -13.585,
+      102,
+      32
+     ],
+     "k": 17,
+     "lit": false,
+     "h": 12
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      0.279,
+      102,
+      32
+     ],
+     "k": 20,
+     "lit": false,
+     "h": 13.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      0.279,
+      102,
+      32
+     ],
+     "h": 13.5,
+     "seed": 2,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      14.23,
+      102,
+      32
+     ],
+     "k": 23,
+     "lit": true,
+     "h": 13.5
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      29.331,
+      102,
+      32
+     ],
+     "k": 26,
+     "lit": false,
+     "h": 13.5
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      29.331,
+      102,
+      32
+     ],
+     "h": 13.5,
+     "seed": 4,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      42.314,
+      102,
+      32
+     ],
+     "k": 29,
+     "lit": false,
+     "h": 13.5
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      57.52,
+      102,
+      32
+     ],
+     "k": 2,
+     "lit": false,
+     "h": 12
+    },
+    {
+     "type": "jar_light",
+     "at": [
+      57.52,
+      102,
+      32
+     ],
+     "h": 12,
+     "seed": 6,
+     "count": 3,
+     "show": [
+      16,
+      16
+     ],
+     "power": 0
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      70.973,
+      102,
+      32
+     ],
+     "k": 5,
+     "lit": true,
+     "h": 12
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      -35,
+      3.4,
+      0
+     ],
+     "power": 600
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      -7.2,
+      3.4,
+      0
+     ],
+     "power": 600
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      7.2,
+      3.4,
+      0
+     ],
+     "power": 600
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      35,
+      3.4,
+      0
+     ],
+     "power": 600
+    },
+    {
+     "type": "barrel",
+     "at": [
+      -9.6,
+      5.6,
+      0
+     ]
+    },
+    {
+     "type": "crate",
+     "at": [
+      9.4,
+      5.8,
+      0
+     ],
+     "size": 1.7
+    },
+    {
+     "type": "mailbox",
+     "at": [
+      4.6,
+      4.4,
+      0
+     ]
+    },
+    {
+     "type": "bench",
+     "at": [
+      -4.9,
+      5.2,
+      0
+     ]
+    },
+    {
+     "type": "tin_bucket",
+     "at": [
+      10.8,
+      4.8,
+      0
+     ]
+    },
+    {
+     "type": "cat",
+     "at": [
+      -3.6,
+      3.6,
+      0
+     ],
+     "color": [
+      0.55,
+      0.28,
+      0.08
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -30,
+      -60,
+      60
+     ],
+     "power": 60000,
+     "color": [
+      0.45,
+      0.6,
+      1
+     ],
+     "show": [
+      0,
+      9
+     ]
+    },
+    {
+     "type": "word_swarm",
+     "at": [
+      0,
+      0,
+      2
+     ],
+     "w": 46,
+     "d": 9,
+     "h": 24,
+     "count": 9,
+     "size": 0.8,
+     "seed": 3,
+     "drift": {
+      "axis": "z",
+      "v": 1.1,
+      "lo": -22,
+      "span": 24
+     },
+     "show": [
+      0,
+      2
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "HI",
+     "size": 1.0,
+     "keys": [
+      {
+       "line": 1,
+       "t": 0.27,
+       "at": [
+        -0.35,
+        -1.9,
+        2.7
+       ],
+       "dur": 0
+      },
+      {
+       "line": 1,
+       "t": 0.28,
+       "t1": 0.95,
+       "path": [
+        [
+         -0.35,
+         -1.9,
+         2.7
+        ],
+        [
+         -0.5,
+         -2.2,
+         4.2
+        ],
+        [
+         0.1,
+         -2.3,
+         5.6
+        ],
+        [
+         1.0,
+         -2.2,
+         7.0
+        ],
+        [
+         1.9,
+         -1.6,
+         9.0
+        ]
+       ]
+      },
+      {
+       "line": 1,
+       "t": 0.955,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      1,
+      1
+     ],
+     "sparks": 26,
+     "dir": [
+      -0.5,
+      0,
+      -1
+     ],
+     "power": 70
+    },
+    {
+     "type": "person",
+     "who": "Silent",
+     "at": [
+      -20,
+      -1.2,
+      0
+     ],
+     "rot": 0,
+     "action": "shock",
+     "face": "shock",
+     "acc": [
+      "jar_dark"
+     ],
+     "talk": true,
+     "show": [
+      2,
+      2
+     ],
+     "acts": [
+      {
+       "line": 2,
+       "t": 0.55,
+       "action": "sad",
+       "face": "sad"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": 4,
+     "at": [
+      -25,
+      -0.4,
+      0
+     ],
+     "rot": -35,
+     "action": "idle",
+     "face": "look_left",
+     "acc": [
+      "jar_half"
+     ],
+     "show": [
+      2,
+      2
+     ]
+    },
+    {
+     "type": "person",
+     "who": 9,
+     "at": [
+      -14.8,
+      -0.2,
+      0
+     ],
+     "rot": 50,
+     "action": "hush",
+     "face": "nervous",
+     "acc": [
+      "jar_low"
+     ],
+     "show": [
+      2,
+      2
+     ]
+    },
+    {
+     "type": "person",
+     "who": 13,
+     "at": [
+      -12,
+      1.6,
+      0
+     ],
+     "rot": 70,
+     "action": "look_down",
+     "face": "neutral",
+     "acc": [
+      "jar_half"
+     ],
+     "show": [
+      2,
+      2
+     ]
+    },
+    {
+     "type": "person",
+     "who": 2,
+     "at": [
+      -9.5,
+      0.4,
+      0
+     ],
+     "rot": 30,
+     "action": "idle",
+     "face": "neutral",
+     "acc": [
+      "jar_half"
+     ],
+     "show": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "person",
+     "who": 7,
+     "at": [
+      10.6,
+      0.2,
+      0
+     ],
+     "rot": -30,
+     "action": "idle",
+     "face": "neutral",
+     "acc": [
+      "jar_low"
+     ],
+     "show": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "person",
+     "who": 11,
+     "at": [
+      18,
+      0.4,
+      0
+     ],
+     "rot": 0,
+     "action": "look_down",
+     "face": "neutral",
+     "acc": [
+      "jar_half"
+     ],
+     "show": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "person",
+     "who": 14,
+     "at": [
+      -18,
+      0.2,
+      0
+     ],
+     "rot": 10,
+     "action": "idle",
+     "face": "neutral",
+     "acc": [
+      "jar_dark"
+     ],
+     "show": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "person",
+     "who": 5,
+     "at": [
+      27,
+      0,
+      0
+     ],
+     "rot": -10,
+     "action": "idle",
+     "face": "neutral",
+     "acc": [
+      "jar_half"
+     ],
+     "show": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "person",
+     "who": 16,
+     "at": [
+      -28,
+      0.4,
+      0
+     ],
+     "rot": 20,
+     "action": "idle",
+     "face": "neutral",
+     "acc": [
+      "jar_low"
+     ],
+     "show": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "GOODNIGHT",
+     "size": 1.05,
+     "keys": [
+      {
+       "line": 7,
+       "t": 0.29,
+       "at": [
+        0,
+        9.6,
+        18.6
+       ],
+       "dur": 0
+      },
+      {
+       "line": 7,
+       "t": 0.3,
+       "t1": 1.0,
+       "path": [
+        [
+         0,
+         9.6,
+         18.6
+        ],
+        [
+         1.5,
+         8.6,
+         20.5
+        ],
+        [
+         9,
+         12,
+         21.5
+        ],
+        [
+         19,
+         17,
+         20.5
+        ],
+        [
+         27,
+         23,
+         22.5
+        ],
+        [
+         40,
+         34,
+         28
+        ]
+       ]
+      },
+      {
+       "line": 7,
+       "t": 0.995,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      7,
+      7
+     ],
+     "sparks": 60,
+     "dir": [
+      -1,
+      -0.3,
+      -0.05
+     ],
+     "power": 500
+    },
+    {
+     "type": "word_swarm",
+     "at": [
+      0,
+      36,
+      6
+     ],
+     "w": 150,
+     "d": 40,
+     "h": 26,
+     "count": 70,
+     "size": 1.7,
+     "seed": 20,
+     "drift": {
+      "axis": "z",
+      "v": 2.2,
+      "lo": -20,
+      "span": 26
+     },
+     "show": [
+      16,
+      16
+     ]
+    },
+    {
+     "type": "word_swarm",
+     "at": [
+      0,
+      58,
+      14
+     ],
+     "w": 150,
+     "d": 40,
+     "h": 26,
+     "count": 70,
+     "size": 1.7,
+     "seed": 21,
+     "drift": {
+      "axis": "z",
+      "v": 2.6,
+      "lo": -12,
+      "span": 26
+     },
+     "show": [
+      16,
+      16
+     ]
+    },
+    {
+     "type": "word_swarm",
+     "at": [
+      0,
+      80,
+      22
+     ],
+     "w": 150,
+     "d": 40,
+     "h": 26,
+     "count": 70,
+     "size": 1.7,
+     "seed": 22,
+     "drift": {
+      "axis": "z",
+      "v": 3.0,
+      "lo": -4,
+      "span": 26
+     },
+     "show": [
+      16,
+      16
+     ]
+    },
+    {
+     "type": "word_swarm",
+     "at": [
+      0,
+      -2,
+      1
+     ],
+     "w": 110,
+     "d": 12,
+     "h": 30,
+     "count": 60,
+     "size": 1.0,
+     "seed": 31,
+     "drift": {
+      "axis": "z",
+      "v": 2.6,
+      "lo": -29,
+      "span": 30
+     },
+     "show": [
+      16,
+      16
+     ]
+    },
+    {
+     "type": "person",
+     "who": 2,
+     "at": [
+      -9.6,
+      -1,
+      0
+     ],
+     "rot": 40,
+     "action": "wave",
+     "face": "laugh",
+     "acc": [
+      "jar_full"
+     ],
+     "show": [
+      16,
+      16
+     ],
+     "talk": true
+    },
+    {
+     "type": "person",
+     "who": 7,
+     "at": [
+      -6.2,
+      -0.6,
+      0
+     ],
+     "rot": -40,
+     "action": "laugh",
+     "face": "laugh",
+     "acc": [
+      "jar_full"
+     ],
+     "show": [
+      16,
+      16
+     ],
+     "talk": true
+    },
+    {
+     "type": "person",
+     "who": 11,
+     "at": [
+      8.4,
+      -1,
+      0
+     ],
+     "rot": 40,
+     "action": "clap",
+     "face": "laugh",
+     "acc": [
+      "jar_full"
+     ],
+     "show": [
+      16,
+      16
+     ],
+     "talk": true
+    },
+    {
+     "type": "person",
+     "who": 14,
+     "at": [
+      11.8,
+      -0.6,
+      0
+     ],
+     "rot": -40,
+     "action": "wave",
+     "face": "laugh",
+     "acc": [
+      "jar_full"
+     ],
+     "show": [
+      16,
+      16
+     ],
+     "talk": true
+    },
+    {
+     "type": "person",
+     "who": 5,
+     "at": [
+      24,
+      -1,
+      0
+     ],
+     "rot": 30,
+     "action": "wave",
+     "face": "laugh",
+     "acc": [
+      "jar_full"
+     ],
+     "show": [
+      16,
+      16
+     ],
+     "talk": true
+    },
+    {
+     "type": "person",
+     "who": 16,
+     "at": [
+      27.4,
+      -0.6,
+      0
+     ],
+     "rot": -40,
+     "action": "laugh",
+     "face": "laugh",
+     "acc": [
+      "jar_full"
+     ],
+     "show": [
+      16,
+      16
+     ],
+     "talk": true
+    },
+    {
+     "type": "person",
+     "who": 4,
+     "at": [
+      -24,
+      -1,
+      0
+     ],
+     "rot": 40,
+     "action": "hug",
+     "face": "laugh",
+     "acc": [
+      "jar_full"
+     ],
+     "show": [
+      16,
+      16
+     ],
+     "talk": true
+    },
+    {
+     "type": "person",
+     "who": 9,
+     "at": [
+      -22.2,
+      -0.6,
+      0
+     ],
+     "rot": -50,
+     "action": "hug",
+     "face": "laugh",
+     "acc": [
+      "jar_full"
+     ],
+     "show": [
+      16,
+      16
+     ],
+     "talk": true
+    },
+    {
+     "type": "point_light",
+     "at": [
+      0,
+      -26,
+      26
+     ],
+     "power": 26000,
+     "color": [
+      1,
+      0.62,
+      0.25
+     ],
+     "show": [
+      16,
+      16
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -50,
+      -20,
+      30
+     ],
+     "power": 16000,
+     "color": [
+      1,
+      0.62,
+      0.25
+     ],
+     "show": [
+      16,
+      16
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      50,
+      -20,
+      30
+     ],
+     "power": 16000,
+     "color": [
+      1,
+      0.62,
+      0.25
+     ],
+     "show": [
+      16,
+      16
+     ]
+    },
+    {
+     "type": "person",
+     "who": "BixLit",
+     "at": [
+      1.8,
+      -1.0,
+      0
+     ],
+     "rot": -12,
+     "action": "laugh",
+     "face": "laugh",
+     "show": [
+      16,
+      16
+     ],
+     "talk": true
+    }
+   ]
+  },
+  "school": {
+   "kind": "room",
+   "size": [
+    33,
+    15,
+    21
+   ],
+   "wall": [
+    0.34,
+    0.25,
+    0.17
+   ],
+   "floor": [
+    0.3,
+    0.18,
+    0.08
+   ],
+   "floor_pattern": "planks",
+   "light": "warm",
+   "pieces": [
+    {
+     "type": "school_stage",
+     "at": [
+      0,
+      2,
+      0
+     ]
+    },
+    {
+     "type": "hush_sign",
+     "at": [
+      0,
+      12.2,
+      12.6
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -6,
+      -7,
+      15
+     ],
+     "power": 2600,
+     "color": [
+      1,
+      0.8,
+      0.55
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      7,
+      -6,
+      14
+     ],
+     "power": 1600,
+     "color": [
+      0.8,
+      0.85,
+      1
+     ]
+    },
+    {
+     "type": "clock",
+     "at": [
+      -14.2,
+      14.8,
+      12
+     ],
+     "r": 1.2,
+     "hour": 7
+    },
+    {
+     "type": "person",
+     "who": "Choir1",
+     "at": [
+      -4.6,
+      4.7,
+      2.7
+     ],
+     "rot": 0,
+     "action": "idle",
+     "face": "neutral",
+     "acc": [
+      "jar_half"
+     ],
+     "plain": true
+    },
+    {
+     "type": "person",
+     "who": "Choir2",
+     "at": [
+      0,
+      4.7,
+      2.7
+     ],
+     "rot": 0,
+     "action": "idle",
+     "face": "sad",
+     "acc": [
+      "jar_low"
+     ],
+     "plain": true
+    },
+    {
+     "type": "person",
+     "who": "Choir3",
+     "at": [
+      4.6,
+      4.7,
+      2.7
+     ],
+     "rot": 0,
+     "action": "idle",
+     "face": "neutral",
+     "acc": [
+      "jar_half"
+     ],
+     "plain": true
+    },
+    {
+     "type": "person",
+     "who": "Choir4",
+     "at": [
+      -2.4,
+      6.55,
+      3.6
+     ],
+     "rot": 0,
+     "action": "idle",
+     "face": "sad",
+     "acc": [
+      "jar_low"
+     ],
+     "plain": true
+    },
+    {
+     "type": "person",
+     "who": "Choir5",
+     "at": [
+      2.4,
+      6.55,
+      3.6
+     ],
+     "rot": 0,
+     "action": "idle",
+     "face": "neutral",
+     "acc": [
+      "jar_half"
+     ],
+     "plain": true
+    },
+    {
+     "type": "person",
+     "who": "Choir6",
+     "at": [
+      0,
+      8.4,
+      4.5
+     ],
+     "rot": 0,
+     "action": "idle",
+     "face": "sad",
+     "acc": [
+      "jar_dark"
+     ],
+     "plain": true
+    },
+    {
+     "type": "person",
+     "who": "Conductor",
+     "at": [
+      0,
+      0.9,
+      2.05
+     ],
+     "rot": 180,
+     "action": "wave",
+     "face": "neutral"
+    },
+    {
+     "type": "chair",
+     "at": [
+      -11.0,
+      -5.4,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "person",
+     "who": 16,
+     "at": [
+      -11.0,
+      -5.4,
+      0
+     ],
+     "rot": 180,
+     "action": "sit+clap",
+     "face": "neutral",
+     "seat": 1.2
+    },
+    {
+     "type": "chair",
+     "at": [
+      -8.25,
+      -5.4,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "person",
+     "who": 3,
+     "at": [
+      -8.25,
+      -5.4,
+      0
+     ],
+     "rot": 180,
+     "action": "sit+clap",
+     "face": "neutral",
+     "seat": 1.2
+    },
+    {
+     "type": "chair",
+     "at": [
+      -5.5,
+      -5.4,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "person",
+     "who": 8,
+     "at": [
+      -5.5,
+      -5.4,
+      0
+     ],
+     "rot": 180,
+     "action": "sit+clap",
+     "face": "neutral",
+     "seat": 1.2
+    },
+    {
+     "type": "chair",
+     "at": [
+      -2.75,
+      -5.4,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "person",
+     "who": 13,
+     "at": [
+      -2.75,
+      -5.4,
+      0
+     ],
+     "rot": 180,
+     "action": "sit+clap",
+     "face": "neutral",
+     "seat": 1.2
+    },
+    {
+     "type": "chair",
+     "at": [
+      0.0,
+      -5.4,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "chair",
+     "at": [
+      2.75,
+      -5.4,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "person",
+     "who": 5,
+     "at": [
+      2.75,
+      -5.4,
+      0
+     ],
+     "rot": 180,
+     "action": "sit+clap",
+     "face": "neutral",
+     "seat": 1.2
+    },
+    {
+     "type": "chair",
+     "at": [
+      5.5,
+      -5.4,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "person",
+     "who": 10,
+     "at": [
+      5.5,
+      -5.4,
+      0
+     ],
+     "rot": 180,
+     "action": "sit+clap",
+     "face": "neutral",
+     "seat": 1.2
+    },
+    {
+     "type": "chair",
+     "at": [
+      8.25,
+      -5.4,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "person",
+     "who": 15,
+     "at": [
+      8.25,
+      -5.4,
+      0
+     ],
+     "rot": 180,
+     "action": "sit+clap",
+     "face": "neutral",
+     "seat": 1.2
+    },
+    {
+     "type": "chair",
+     "at": [
+      11.0,
+      -5.4,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "person",
+     "who": 2,
+     "at": [
+      11.0,
+      -5.4,
+      0
+     ],
+     "rot": 180,
+     "action": "sit+clap",
+     "face": "neutral",
+     "seat": 1.2
+    },
+    {
+     "type": "chair",
+     "at": [
+      -10.1,
+      -8.6,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "chair",
+     "at": [
+      -7.35,
+      -8.6,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "person",
+     "who": 10,
+     "at": [
+      -7.35,
+      -8.6,
+      0
+     ],
+     "rot": 180,
+     "action": "sit+clap",
+     "face": "neutral",
+     "seat": 1.2
+    },
+    {
+     "type": "chair",
+     "at": [
+      -4.6,
+      -8.6,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "person",
+     "who": 15,
+     "at": [
+      -4.6,
+      -8.6,
+      0
+     ],
+     "rot": 180,
+     "action": "sit+clap",
+     "face": "neutral",
+     "seat": 1.2
+    },
+    {
+     "type": "chair",
+     "at": [
+      -1.85,
+      -8.6,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "person",
+     "who": 2,
+     "at": [
+      -1.85,
+      -8.6,
+      0
+     ],
+     "rot": 180,
+     "action": "sit+clap",
+     "face": "neutral",
+     "seat": 1.2
+    },
+    {
+     "type": "chair",
+     "at": [
+      0.9,
+      -8.6,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "chair",
+     "at": [
+      3.65,
+      -8.6,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "person",
+     "who": 12,
+     "at": [
+      3.65,
+      -8.6,
+      0
+     ],
+     "rot": 180,
+     "action": "sit+clap",
+     "face": "neutral",
+     "seat": 1.2
+    },
+    {
+     "type": "chair",
+     "at": [
+      6.4,
+      -8.6,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "person",
+     "who": 17,
+     "at": [
+      6.4,
+      -8.6,
+      0
+     ],
+     "rot": 180,
+     "action": "sit+clap",
+     "face": "neutral",
+     "seat": 1.2
+    },
+    {
+     "type": "chair",
+     "at": [
+      9.15,
+      -8.6,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "chair",
+     "at": [
+      11.9,
+      -8.6,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "person",
+     "who": 9,
+     "at": [
+      11.9,
+      -8.6,
+      0
+     ],
+     "rot": 180,
+     "action": "sit+clap",
+     "face": "neutral",
+     "seat": 1.2
+    },
+    {
+     "type": "chair",
+     "at": [
+      -11.0,
+      -11.8,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "person",
+     "who": 12,
+     "at": [
+      -11.0,
+      -11.8,
+      0
+     ],
+     "rot": 180,
+     "action": "sit+clap",
+     "face": "neutral",
+     "seat": 1.2
+    },
+    {
+     "type": "chair",
+     "at": [
+      -8.25,
+      -11.8,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "chair",
+     "at": [
+      -5.5,
+      -11.8,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "person",
+     "who": 4,
+     "at": [
+      -5.5,
+      -11.8,
+      0
+     ],
+     "rot": 180,
+     "action": "sit+clap",
+     "face": "neutral",
+     "seat": 1.2
+    },
+    {
+     "type": "chair",
+     "at": [
+      -2.75,
+      -11.8,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "person",
+     "who": 9,
+     "at": [
+      -2.75,
+      -11.8,
+      0
+     ],
+     "rot": 180,
+     "action": "sit+clap",
+     "face": "neutral",
+     "seat": 1.2
+    },
+    {
+     "type": "chair",
+     "at": [
+      0.0,
+      -11.8,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "chair",
+     "at": [
+      2.75,
+      -11.8,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "chair",
+     "at": [
+      5.5,
+      -11.8,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "person",
+     "who": 6,
+     "at": [
+      5.5,
+      -11.8,
+      0
+     ],
+     "rot": 180,
+     "action": "sit+clap",
+     "face": "neutral",
+     "seat": 1.2
+    },
+    {
+     "type": "chair",
+     "at": [
+      8.25,
+      -11.8,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "person",
+     "who": 11,
+     "at": [
+      8.25,
+      -11.8,
+      0
+     ],
+     "rot": 180,
+     "action": "sit+clap",
+     "face": "neutral",
+     "seat": 1.2
+    },
+    {
+     "type": "chair",
+     "at": [
+      11.0,
+      -11.8,
+      0
+     ],
+     "rot": 180
+    },
+    {
+     "type": "person",
+     "who": 16,
+     "at": [
+      11.0,
+      -11.8,
+      0
+     ],
+     "rot": 180,
+     "action": "sit+clap",
+     "face": "neutral",
+     "seat": 1.2
+    },
+    {
+     "type": "string_lights",
+     "at": [
+      -16,
+      -2,
+      16.5
+     ],
+     "to": [
+      -12.4,
+      -2,
+      17.2
+     ],
+     "sag": 0.4
+    },
+    {
+     "type": "plant",
+     "at": [
+      -14.6,
+      -3,
+      0
+     ]
+    },
+    {
+     "type": "plant",
+     "at": [
+      14.6,
+      -3,
+      0
+     ]
+    },
+    {
+     "type": "banner",
+     "at": [
+      0,
+      -1.0,
+      19.6
+     ],
+     "text": "SILENT CONCERT",
+     "w": 12,
+     "color": [
+      0.05,
+      0.12,
+      0.32
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -15.2,
+      14.88,
+      9
+     ],
+     "size": [
+      0.3,
+      0.1,
+      18
+     ],
+     "color": [
+      0.32,
+      0.2,
+      0.12
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -13.4,
+      14.88,
+      9
+     ],
+     "size": [
+      0.3,
+      0.1,
+      18
+     ],
+     "color": [
+      0.32,
+      0.2,
+      0.12
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      13.4,
+      14.88,
+      9
+     ],
+     "size": [
+      0.3,
+      0.1,
+      18
+     ],
+     "color": [
+      0.32,
+      0.2,
+      0.12
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      15.2,
+      14.88,
+      9
+     ],
+     "size": [
+      0.3,
+      0.1,
+      18
+     ],
+     "color": [
+      0.32,
+      0.2,
+      0.12
+     ]
+    },
+    {
+     "type": "frame",
+     "at": [
+      14.3,
+      14.8,
+      11
+     ],
+     "w": 1.7,
+     "h": 2.1,
+     "kind": "hills"
+    }
+   ]
+  },
+  "milo_street": {
+   "kind": "outdoor",
+   "time": "night",
+   "floor": [
+    0.1,
+    0.11,
+    0.13
+   ],
+   "floor_pattern": "stone",
+   "backdrop": false,
+   "dressing": false,
+   "crowd": 0,
+   "pieces": [
+    {
+     "type": "jar_house",
+     "at": [
+      0,
+      12,
+      0
+     ],
+     "k": 5,
+     "lit": true,
+     "name": "MILO"
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -13.6,
+      13.4,
+      0
+     ],
+     "k": 2
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      13.6,
+      13.4,
+      0
+     ],
+     "k": 8
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -27,
+      16,
+      0
+     ],
+     "k": 3
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      27,
+      16,
+      0
+     ],
+     "k": 10
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -34,
+      37.7,
+      0
+     ],
+     "k": 11,
+     "lit": false,
+     "h": 13
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -20,
+      37.0,
+      0
+     ],
+     "k": 12,
+     "lit": false,
+     "h": 13
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -7,
+      36.35,
+      0
+     ],
+     "k": 13,
+     "lit": false,
+     "h": 13
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      7,
+      36.35,
+      0
+     ],
+     "k": 14,
+     "lit": true,
+     "h": 13
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      20,
+      37.0,
+      0
+     ],
+     "k": 15,
+     "lit": false,
+     "h": 13
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      34,
+      37.7,
+      0
+     ],
+     "k": 16,
+     "lit": false,
+     "h": 13
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -42,
+      58,
+      0
+     ],
+     "k": 17,
+     "h": 15
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -28,
+      58,
+      0
+     ],
+     "k": 18,
+     "h": 15
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -14,
+      58,
+      0
+     ],
+     "k": 19,
+     "h": 15
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      0,
+      58,
+      0
+     ],
+     "k": 20,
+     "h": 15
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      14,
+      58,
+      0
+     ],
+     "k": 21,
+     "h": 15
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      28,
+      58,
+      0
+     ],
+     "k": 22,
+     "h": 15
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      42,
+      58,
+      0
+     ],
+     "k": 23,
+     "h": 15
+    },
+    {
+     "type": "stone_wall",
+     "at": [
+      -9.0,
+      5.2,
+      0
+     ],
+     "w": 6,
+     "h": 2.2
+    },
+    {
+     "type": "stone_wall",
+     "at": [
+      9.4,
+      5.2,
+      0
+     ],
+     "w": 6,
+     "h": 2.2
+    },
+    {
+     "type": "cat",
+     "at": [
+      -7.4,
+      5.0,
+      2.3
+     ],
+     "color": [
+      0.55,
+      0.28,
+      0.08
+     ],
+     "rot": 35
+    },
+    {
+     "type": "mailbox",
+     "at": [
+      4.7,
+      3.4,
+      0
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      -12.6,
+      2.8,
+      0
+     ],
+     "power": 900
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      14,
+      1.8,
+      0
+     ],
+     "power": 700
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      -18,
+      2.4,
+      0
+     ],
+     "power": 700
+    },
+    {
+     "type": "bench",
+     "at": [
+      12.4,
+      3.4,
+      0
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      -11.6,
+      4.2,
+      0
+     ],
+     "size": 1.2
+    },
+    {
+     "type": "bush",
+     "at": [
+      7.6,
+      3.8,
+      0
+     ],
+     "size": 1.1
+    },
+    {
+     "type": "flower",
+     "at": [
+      -3.2,
+      5.0,
+      0
+     ],
+     "h": 1.8
+    },
+    {
+     "type": "flower",
+     "at": [
+      3.0,
+      5.0,
+      0
+     ],
+     "h": 1.9
+    },
+    {
+     "type": "barrel",
+     "at": [
+      18.6,
+      5,
+      0
+     ]
+    },
+    {
+     "type": "crate",
+     "at": [
+      -15.6,
+      4.4,
+      0
+     ],
+     "size": 1.7
+    },
+    {
+     "type": "bike",
+     "at": [
+      20,
+      3.0,
+      0
+     ]
+    },
+    {
+     "type": "bin",
+     "at": [
+      -20.6,
+      4,
+      0
+     ]
+    },
+    {
+     "type": "sign",
+     "at": [
+      9.4,
+      1.4,
+      0
+     ],
+     "text": "SHHH!"
+    },
+    {
+     "type": "bush",
+     "at": [
+      -20,
+      24,
+      0
+     ],
+     "size": 1.5
+    },
+    {
+     "type": "bush",
+     "at": [
+      -7,
+      25,
+      0
+     ],
+     "size": 1.5
+    },
+    {
+     "type": "bush",
+     "at": [
+      7,
+      24.6,
+      0
+     ],
+     "size": 1.5
+    },
+    {
+     "type": "bush",
+     "at": [
+      20,
+      25,
+      0
+     ],
+     "size": 1.5
+    },
+    {
+     "type": "tree",
+     "at": [
+      -28,
+      27,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      0,
+      27,
+      0
+     ]
+    },
+    {
+     "type": "tree",
+     "at": [
+      28,
+      27,
+      0
+     ]
+    },
+    {
+     "type": "string_lights",
+     "at": [
+      -18,
+      2.4,
+      10
+     ],
+     "to": [
+      -12.6,
+      2.8,
+      10
+     ],
+     "sag": 0.8
+    },
+    {
+     "type": "string_lights",
+     "at": [
+      -12.6,
+      2.8,
+      10
+     ],
+     "to": [
+      14,
+      1.8,
+      10
+     ],
+     "sag": 2.4
+    },
+    {
+     "type": "tin_bucket",
+     "at": [
+      6.2,
+      2.6,
+      0
+     ]
+    },
+    {
+     "type": "hydrant",
+     "at": [
+      -14.2,
+      1.6,
+      0
+     ]
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      -9,
+      2.4,
+      0
+     ],
+     "w": 6,
+     "d": 2,
+     "count": 22
+    },
+    {
+     "type": "grass_tufts",
+     "at": [
+      9.6,
+      2.6,
+      0
+     ],
+     "w": 6,
+     "d": 2,
+     "count": 22
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "HEY CAT",
+     "size": 0.72,
+     "keys": [
+      {
+       "line": 4,
+       "t": 0.01,
+       "at": [
+        1.0,
+        -1.6,
+        5.3
+       ],
+       "dur": 0
+      },
+      {
+       "line": 4,
+       "t": 0.02,
+       "t1": 0.44,
+       "path": [
+        [
+         1.0,
+         -1.6,
+         5.3
+        ],
+        [
+         -0.25,
+         -1.15,
+         6.24
+        ],
+        [
+         -1.5,
+         -0.7,
+         7.03
+        ],
+        [
+         -2.75,
+         -0.25,
+         7.66
+        ],
+        [
+         -4.0,
+         0.2,
+         8.15
+        ],
+        [
+         -5.25,
+         0.65,
+         8.49
+        ],
+        [
+         -6.5,
+         1.1,
+         8.67
+        ],
+        [
+         -7.75,
+         1.55,
+         8.71
+        ],
+        [
+         -9.0,
+         2.0,
+         8.6
+        ]
+       ]
+      },
+      {
+       "line": 4,
+       "t": 0.445,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      4,
+      4
+     ],
+     "sparks": 12,
+     "dir": [
+      0.4,
+      0,
+      -0.8
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "LAMP",
+     "size": 0.72,
+     "keys": [
+      {
+       "line": 4,
+       "t": 0.085,
+       "at": [
+        1.0,
+        -1.6,
+        5.3
+       ],
+       "dur": 0
+      },
+      {
+       "line": 4,
+       "t": 0.095,
+       "t1": 0.515,
+       "path": [
+        [
+         1.0,
+         -1.6,
+         5.3
+        ],
+        [
+         0.06,
+         -1.28,
+         6.36
+        ],
+        [
+         -0.88,
+         -0.95,
+         7.38
+        ],
+        [
+         -1.81,
+         -0.62,
+         8.34
+        ],
+        [
+         -2.75,
+         -0.3,
+         9.25
+        ],
+        [
+         -3.69,
+         0.02,
+         10.11
+        ],
+        [
+         -4.62,
+         0.35,
+         10.93
+        ],
+        [
+         -5.56,
+         0.67,
+         11.69
+        ],
+        [
+         -6.5,
+         1.0,
+         12.4
+        ]
+       ]
+      },
+      {
+       "line": 4,
+       "t": 0.52,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      4,
+      4
+     ],
+     "sparks": 12,
+     "dir": [
+      0.4,
+      0,
+      -0.8
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "SOUP",
+     "size": 0.72,
+     "keys": [
+      {
+       "line": 4,
+       "t": 0.16,
+       "at": [
+        1.0,
+        -1.6,
+        5.3
+       ],
+       "dur": 0
+      },
+      {
+       "line": 4,
+       "t": 0.17,
+       "t1": 0.59,
+       "path": [
+        [
+         1.0,
+         -1.6,
+         5.3
+        ],
+        [
+         1.43,
+         -1.4,
+         6.29
+        ],
+        [
+         1.85,
+         -1.2,
+         7.18
+        ],
+        [
+         2.28,
+         -1.0,
+         7.96
+        ],
+        [
+         2.7,
+         -0.8,
+         8.65
+        ],
+        [
+         3.12,
+         -0.6,
+         9.24
+        ],
+        [
+         3.55,
+         -0.4,
+         9.72
+        ],
+        [
+         3.98,
+         -0.2,
+         10.11
+        ],
+        [
+         4.4,
+         0.0,
+         10.4
+        ]
+       ]
+      },
+      {
+       "line": 4,
+       "t": 0.595,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      4,
+      4
+     ],
+     "sparks": 12,
+     "dir": [
+      -0.4,
+      0,
+      -0.8
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "ALSO",
+     "size": 0.72,
+     "keys": [
+      {
+       "line": 4,
+       "t": 0.235,
+       "at": [
+        1.0,
+        -1.6,
+        5.3
+       ],
+       "dur": 0
+      },
+      {
+       "line": 4,
+       "t": 0.245,
+       "t1": 0.665,
+       "path": [
+        [
+         1.0,
+         -1.6,
+         5.3
+        ],
+        [
+         0.45,
+         -1.65,
+         6.21
+        ],
+        [
+         -0.1,
+         -1.7,
+         7.07
+        ],
+        [
+         -0.65,
+         -1.75,
+         7.89
+        ],
+        [
+         -1.2,
+         -1.8,
+         8.65
+        ],
+        [
+         -1.75,
+         -1.85,
+         9.36
+        ],
+        [
+         -2.3,
+         -1.9,
+         10.03
+        ],
+        [
+         -2.85,
+         -1.95,
+         10.64
+        ],
+        [
+         -3.4,
+         -2.0,
+         11.2
+        ]
+       ]
+      },
+      {
+       "line": 4,
+       "t": 0.67,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      4,
+      4
+     ],
+     "sparks": 12,
+     "dir": [
+      0.4,
+      0,
+      -0.8
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "FUNNY",
+     "size": 0.72,
+     "keys": [
+      {
+       "line": 4,
+       "t": 0.31,
+       "at": [
+        1.0,
+        -1.6,
+        5.3
+       ],
+       "dur": 0
+      },
+      {
+       "line": 4,
+       "t": 0.32,
+       "t1": 0.74,
+       "path": [
+        [
+         1.0,
+         -1.6,
+         5.3
+        ],
+        [
+         1.75,
+         -1.28,
+         6.0
+        ],
+        [
+         2.5,
+         -0.95,
+         6.58
+        ],
+        [
+         3.25,
+         -0.62,
+         7.03
+        ],
+        [
+         4.0,
+         -0.3,
+         7.35
+        ],
+        [
+         4.75,
+         0.02,
+         7.55
+        ],
+        [
+         5.5,
+         0.35,
+         7.62
+        ],
+        [
+         6.25,
+         0.67,
+         7.58
+        ],
+        [
+         7.0,
+         1.0,
+         7.4
+        ]
+       ]
+      },
+      {
+       "line": 4,
+       "t": 0.745,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      4,
+      4
+     ],
+     "sparks": 12,
+     "dir": [
+      -0.4,
+      0,
+      -0.8
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "AND",
+     "size": 0.72,
+     "keys": [
+      {
+       "line": 4,
+       "t": 0.385,
+       "at": [
+        1.0,
+        -1.6,
+        5.3
+       ],
+       "dur": 0
+      },
+      {
+       "line": 4,
+       "t": 0.395,
+       "t1": 0.815,
+       "path": [
+        [
+         1.0,
+         -1.6,
+         5.3
+        ],
+        [
+         0.07,
+         -1.78,
+         5.6
+        ],
+        [
+         -0.85,
+         -1.95,
+         5.83
+        ],
+        [
+         -1.78,
+         -2.12,
+         5.97
+        ],
+        [
+         -2.7,
+         -2.3,
+         6.05
+        ],
+        [
+         -3.62,
+         -2.48,
+         6.05
+        ],
+        [
+         -4.55,
+         -2.65,
+         5.97
+        ],
+        [
+         -5.48,
+         -2.83,
+         5.83
+        ],
+        [
+         -6.4,
+         -3.0,
+         5.6
+        ]
+       ]
+      },
+      {
+       "line": 4,
+       "t": 0.82,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      4,
+      4
+     ],
+     "sparks": 12,
+     "dir": [
+      0.4,
+      0,
+      -0.8
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "WAIT",
+     "size": 0.72,
+     "keys": [
+      {
+       "line": 4,
+       "t": 0.46,
+       "at": [
+        1.0,
+        -1.6,
+        5.3
+       ],
+       "dur": 0
+      },
+      {
+       "line": 4,
+       "t": 0.47,
+       "t1": 0.89,
+       "path": [
+        [
+         1.0,
+         -1.6,
+         5.3
+        ],
+        [
+         1.15,
+         -1.73,
+         6.3
+        ],
+        [
+         1.3,
+         -1.85,
+         7.28
+        ],
+        [
+         1.45,
+         -1.98,
+         8.22
+        ],
+        [
+         1.6,
+         -2.1,
+         9.15
+        ],
+        [
+         1.75,
+         -2.23,
+         10.05
+        ],
+        [
+         1.9,
+         -2.35,
+         10.92
+        ],
+        [
+         2.05,
+         -2.48,
+         11.78
+        ],
+        [
+         2.2,
+         -2.6,
+         12.6
+        ]
+       ]
+      },
+      {
+       "line": 4,
+       "t": 0.895,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      4,
+      4
+     ],
+     "sparks": 12,
+     "dir": [
+      -0.4,
+      0,
+      -0.8
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "GUESS WHAT",
+     "size": 0.62,
+     "keys": [
+      {
+       "line": 4,
+       "t": 0.535,
+       "at": [
+        1.0,
+        -1.6,
+        5.3
+       ],
+       "dur": 0
+      },
+      {
+       "line": 4,
+       "t": 0.545,
+       "t1": 0.965,
+       "path": [
+        [
+         1.0,
+         -1.6,
+         5.3
+        ],
+        [
+         1.68,
+         -1.53,
+         6.53
+        ],
+        [
+         2.35,
+         -1.45,
+         7.67
+        ],
+        [
+         3.03,
+         -1.38,
+         8.75
+        ],
+        [
+         3.7,
+         -1.3,
+         9.75
+        ],
+        [
+         4.38,
+         -1.23,
+         10.68
+        ],
+        [
+         5.05,
+         -1.15,
+         11.52
+        ],
+        [
+         5.73,
+         -1.07,
+         12.3
+        ],
+        [
+         6.4,
+         -1.0,
+         13.0
+        ]
+       ]
+      },
+      {
+       "line": 4,
+       "t": 0.97,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      4,
+      4
+     ],
+     "sparks": 12,
+     "dir": [
+      -0.4,
+      0,
+      -0.8
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "BECAUSE",
+     "size": 0.72,
+     "keys": [
+      {
+       "line": 4,
+       "t": 0.61,
+       "at": [
+        1.0,
+        -1.6,
+        5.3
+       ],
+       "dur": 0
+      },
+      {
+       "line": 4,
+       "t": 0.62,
+       "t1": 1.0,
+       "path": [
+        [
+         1.0,
+         -1.6,
+         5.3
+        ],
+        [
+         0.57,
+         -1.21,
+         6.59
+        ],
+        [
+         0.15,
+         -0.83,
+         7.85
+        ],
+        [
+         -0.27,
+         -0.44,
+         9.07
+        ],
+        [
+         -0.7,
+         -0.05,
+         10.25
+        ],
+        [
+         -1.12,
+         0.34,
+         11.39
+        ],
+        [
+         -1.55,
+         0.73,
+         12.5
+        ],
+        [
+         -1.98,
+         1.11,
+         13.57
+        ],
+        [
+         -2.4,
+         1.5,
+         14.6
+        ]
+       ]
+      },
+      {
+       "line": 4,
+       "t": 0.995,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      4,
+      4
+     ],
+     "sparks": 12,
+     "dir": [
+      0.4,
+      0,
+      -0.8
+     ]
+    },
+    {
+     "type": "paint_word",
+     "at": [
+      0,
+      6.02,
+      4.1
+     ],
+     "size": 1.55,
+     "show": [
+      5,
+      null
+     ]
+    },
+    {
+     "type": "lantern",
+     "at": [
+      -2.9,
+      4.4,
+      0
+     ],
+     "scale": 1.1,
+     "lit": true,
+     "power": 260,
+     "show": [
+      5,
+      5
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      2.4,
+      -2.6,
+      7.4
+     ],
+     "power": 420,
+     "color": [
+      1,
+      0.78,
+      0.5
+     ]
+    },
+    {
+     "type": "person",
+     "who": 3,
+     "at": [
+      -6.6,
+      -0.6,
+      0
+     ],
+     "rot": 75,
+     "action": "cross",
+     "face": "angry",
+     "acc": [
+      "jar_low"
+     ],
+     "show": [
+      5,
+      5
+     ]
+    },
+    {
+     "type": "person",
+     "who": 6,
+     "at": [
+      -5.0,
+      -4.4,
+      0
+     ],
+     "rot": 125,
+     "action": "hush",
+     "face": "nervous",
+     "acc": [
+      "jar_half"
+     ],
+     "show": [
+      5,
+      5
+     ]
+    },
+    {
+     "type": "person",
+     "who": 8,
+     "at": [
+      5.0,
+      -0.4,
+      0
+     ],
+     "rot": -70,
+     "action": "cross",
+     "face": "angry",
+     "acc": [
+      "jar_low"
+     ],
+     "show": [
+      5,
+      5
+     ]
+    },
+    {
+     "type": "person",
+     "who": 10,
+     "at": [
+      4.6,
+      -4.6,
+      0
+     ],
+     "rot": -125,
+     "action": "idle",
+     "face": "nervous",
+     "acc": [
+      "jar_dark"
+     ],
+     "show": [
+      5,
+      5
+     ]
+    },
+    {
+     "type": "person",
+     "who": 12,
+     "at": [
+      -8.6,
+      -2.4,
+      0
+     ],
+     "rot": 80,
+     "action": "point",
+     "face": "angry",
+     "acc": [
+      "jar_low"
+     ],
+     "show": [
+      5,
+      5
+     ]
+    },
+    {
+     "type": "person",
+     "who": 17,
+     "at": [
+      8.4,
+      -2.4,
+      0
+     ],
+     "rot": -80,
+     "action": "hush",
+     "face": "nervous",
+     "acc": [
+      "jar_half"
+     ],
+     "show": [
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  "hill": {
+   "kind": "outdoor",
+   "time": "night",
+   "floor": [
+    0.035,
+    0.045,
+    0.06
+   ],
+   "backdrop": false,
+   "dressing": false,
+   "crowd": 0,
+   "pieces": [
+    {
+     "type": "jar_hill",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "r": 34,
+     "h": 20
+    },
+    {
+     "type": "rock",
+     "at": [
+      -30,
+      -24,
+      0
+     ],
+     "size": 2.2
+    },
+    {
+     "type": "rock",
+     "at": [
+      24,
+      -27,
+      0
+     ],
+     "size": 1.7
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -48,
+      10,
+      0
+     ],
+     "k": 3,
+     "h": 11
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -62,
+      22,
+      0
+     ],
+     "k": 4,
+     "h": 11
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -54,
+      38,
+      0
+     ],
+     "k": 5,
+     "h": 11
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      48,
+      12,
+      0
+     ],
+     "k": 6,
+     "h": 11
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -30,
+      52,
+      0
+     ],
+     "k": 7,
+     "h": 11
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -12,
+      56,
+      0
+     ],
+     "k": 8,
+     "h": 11
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      8,
+      58,
+      0
+     ],
+     "k": 9,
+     "h": 11
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      26,
+      54,
+      0
+     ],
+     "k": 10,
+     "h": 11
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      -26,
+      -28,
+      0
+     ],
+     "on": false
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      30,
+      -25,
+      0
+     ],
+     "on": false
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -34,
+      -52,
+      44
+     ],
+     "power": 42000,
+     "color": [
+      0.55,
+      0.7,
+      1
+     ],
+     "show": [
+      8,
+      8
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "GOODNIGHT",
+     "size": 1.7,
+     "keys": [
+      {
+       "line": 8,
+       "t": 0,
+       "at": [
+        -13,
+        -26,
+        9
+       ],
+       "dur": 0
+      },
+      {
+       "line": 8,
+       "t": 0.0,
+       "t1": 1.0,
+       "path": [
+        [
+         -13,
+         -26,
+         9
+        ],
+        [
+         -8,
+         -22,
+         15
+        ],
+        [
+         0,
+         -14,
+         21.5
+        ],
+        [
+         7,
+         -4,
+         25.5
+        ],
+        [
+         18,
+         14,
+         27
+        ]
+       ]
+      },
+      {
+       "line": 8,
+       "t": 0.995,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      8,
+      8
+     ],
+     "sparks": 70,
+     "dir": [
+      -1,
+      -0.5,
+      -0.5
+     ],
+     "power": 1500
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      110,
+      14,
+      0
+     ],
+     "k": 9,
+     "name": "JUNO"
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      95.6,
+      15,
+      0
+     ],
+     "k": 12
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      124.4,
+      15,
+      0
+     ],
+     "k": 7
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      75,
+      37,
+      0
+     ],
+     "k": 13,
+     "h": 14
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      89,
+      37,
+      0
+     ],
+     "k": 14,
+     "h": 14
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      103,
+      37,
+      0
+     ],
+     "k": 15,
+     "h": 14
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      117,
+      37,
+      0
+     ],
+     "k": 16,
+     "h": 14
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      131,
+      37,
+      0
+     ],
+     "k": 17,
+     "h": 14
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      145,
+      37,
+      0
+     ],
+     "k": 18,
+     "h": 14
+    },
+    {
+     "type": "box",
+     "at": [
+      110,
+      1.6,
+      -0.1
+     ],
+     "size": [
+      22,
+      9.4,
+      0.4
+     ],
+     "color": [
+      0.24,
+      0.13,
+      0.06
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      99.5,
+      1.6,
+      0.12
+     ],
+     "size": [
+      1.42,
+      9.4,
+      0.06
+     ],
+     "color": [
+      0.27,
+      0.15,
+      0.07
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      101.0,
+      1.6,
+      0.12
+     ],
+     "size": [
+      1.42,
+      9.4,
+      0.06
+     ],
+     "color": [
+      0.23,
+      0.13,
+      0.07
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      102.5,
+      1.6,
+      0.12
+     ],
+     "size": [
+      1.42,
+      9.4,
+      0.06
+     ],
+     "color": [
+      0.27,
+      0.15,
+      0.07
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      104.0,
+      1.6,
+      0.12
+     ],
+     "size": [
+      1.42,
+      9.4,
+      0.06
+     ],
+     "color": [
+      0.23,
+      0.13,
+      0.07
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      105.5,
+      1.6,
+      0.12
+     ],
+     "size": [
+      1.42,
+      9.4,
+      0.06
+     ],
+     "color": [
+      0.27,
+      0.15,
+      0.07
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      107.0,
+      1.6,
+      0.12
+     ],
+     "size": [
+      1.42,
+      9.4,
+      0.06
+     ],
+     "color": [
+      0.23,
+      0.13,
+      0.07
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      108.5,
+      1.6,
+      0.12
+     ],
+     "size": [
+      1.42,
+      9.4,
+      0.06
+     ],
+     "color": [
+      0.27,
+      0.15,
+      0.07
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      110.0,
+      1.6,
+      0.12
+     ],
+     "size": [
+      1.42,
+      9.4,
+      0.06
+     ],
+     "color": [
+      0.23,
+      0.13,
+      0.07
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      111.5,
+      1.6,
+      0.12
+     ],
+     "size": [
+      1.42,
+      9.4,
+      0.06
+     ],
+     "color": [
+      0.27,
+      0.15,
+      0.07
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      113.0,
+      1.6,
+      0.12
+     ],
+     "size": [
+      1.42,
+      9.4,
+      0.06
+     ],
+     "color": [
+      0.23,
+      0.13,
+      0.07
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      114.5,
+      1.6,
+      0.12
+     ],
+     "size": [
+      1.42,
+      9.4,
+      0.06
+     ],
+     "color": [
+      0.27,
+      0.15,
+      0.07
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      116.0,
+      1.6,
+      0.12
+     ],
+     "size": [
+      1.42,
+      9.4,
+      0.06
+     ],
+     "color": [
+      0.23,
+      0.13,
+      0.07
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      117.5,
+      1.6,
+      0.12
+     ],
+     "size": [
+      1.42,
+      9.4,
+      0.06
+     ],
+     "color": [
+      0.27,
+      0.15,
+      0.07
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      119.0,
+      1.6,
+      0.12
+     ],
+     "size": [
+      1.42,
+      9.4,
+      0.06
+     ],
+     "color": [
+      0.23,
+      0.13,
+      0.07
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      120.5,
+      1.6,
+      0.12
+     ],
+     "size": [
+      1.42,
+      9.4,
+      0.06
+     ],
+     "color": [
+      0.27,
+      0.15,
+      0.07
+     ]
+    },
+    {
+     "type": "fence",
+     "at": [
+      101,
+      -2.6,
+      0.1
+     ],
+     "length": 4.4
+    },
+    {
+     "type": "fence",
+     "at": [
+      119,
+      -2.6,
+      0.1
+     ],
+     "length": 4.4
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      101.4,
+      4.6,
+      0
+     ],
+     "power": 600
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      118.8,
+      4.8,
+      0
+     ],
+     "power": 600
+    },
+    {
+     "type": "mailbox",
+     "at": [
+      114.8,
+      4.8,
+      0.1
+     ],
+     "color": [
+      0.36,
+      0.16,
+      0.6
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      107,
+      6.2,
+      0.1
+     ],
+     "h": 1.8
+    },
+    {
+     "type": "flower",
+     "at": [
+      113,
+      6.2,
+      0.1
+     ],
+     "h": 1.7
+    },
+    {
+     "type": "bench",
+     "at": [
+      103.4,
+      5.2,
+      0.1
+     ]
+    },
+    {
+     "type": "cat",
+     "at": [
+      116.4,
+      2.4,
+      0.12
+     ]
+    },
+    {
+     "type": "bush",
+     "at": [
+      97.4,
+      3,
+      0
+     ],
+     "size": 1.5
+    },
+    {
+     "type": "bush",
+     "at": [
+      122.8,
+      3,
+      0
+     ],
+     "size": 1.5
+    },
+    {
+     "type": "barrel",
+     "at": [
+      120.6,
+      1.8,
+      0
+     ]
+    },
+    {
+     "type": "string_lights",
+     "at": [
+      101.4,
+      4.6,
+      10
+     ],
+     "to": [
+      118.8,
+      4.8,
+      10
+     ],
+     "sag": 1.6
+    },
+    {
+     "type": "person",
+     "who": "JunoDim",
+     "at": [
+      111.7,
+      -0.4,
+      0.12
+     ],
+     "rot": -12,
+     "action": "idle",
+     "face": "sad",
+     "show": [
+      9,
+      9
+     ],
+     "acts": [
+      {
+       "line": 9,
+       "t": 0.3,
+       "action": "look_up",
+       "face": "shock"
+      },
+      {
+       "line": 9,
+       "t": 0.62,
+       "to": [
+        111.7,
+        -0.4,
+        -60
+       ],
+       "dur": 0.01,
+       "action": "idle",
+       "face": "shock"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "JunoLit",
+     "at": [
+      111.7,
+      -0.4,
+      -60
+     ],
+     "rot": -12,
+     "action": "idle",
+     "face": "shock",
+     "show": [
+      9,
+      10
+     ],
+     "acts": [
+      {
+       "line": 9,
+       "t": 0.62,
+       "to": [
+        111.7,
+        -0.4,
+        0.12
+       ],
+       "dur": 0.01,
+       "action": "look_down",
+       "face": "shock"
+      },
+      {
+       "line": 10,
+       "t": 0.02,
+       "action": "look_down",
+       "face": "smile",
+       "rot": -40
+      }
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "GOODNIGHT",
+     "size": 0.85,
+     "keys": [
+      {
+       "line": 9,
+       "t": 0,
+       "at": [
+        96,
+        -10,
+        14
+       ],
+       "dur": 0
+      },
+      {
+       "line": 9,
+       "t": 0.0,
+       "t1": 0.62,
+       "path": [
+        [
+         96,
+         -10,
+         14
+        ],
+        [
+         102,
+         -6,
+         12.5
+        ],
+        [
+         108,
+         -4,
+         9.4
+        ],
+        [
+         111.3,
+         -2.6,
+         5.6
+        ],
+        [
+         111.45,
+         -1.5,
+         2.9
+        ]
+       ]
+      },
+      {
+       "line": 9,
+       "t": 0.625,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      9,
+      9
+     ],
+     "sparks": 50,
+     "dir": [
+      -0.8,
+      -0.2,
+      0.6
+     ],
+     "power": 300
+    },
+    {
+     "type": "point_light",
+     "at": [
+      111.4,
+      -2.2,
+      3.4
+     ],
+     "power": 90,
+     "color": [
+      1,
+      0.66,
+      0.28
+     ],
+     "show": [
+      10,
+      10
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "HELLO",
+     "size": 0.42,
+     "keys": [
+      {
+       "line": 10,
+       "t": 0.01,
+       "at": [
+        108.3,
+        -1.7,
+        4.9
+       ],
+       "dur": 0
+      },
+      {
+       "line": 10,
+       "t": 0.02,
+       "t1": 0.3,
+       "path": [
+        [
+         108.3,
+         -1.7,
+         4.9
+        ],
+        [
+         108.69,
+         -1.68,
+         5.28
+        ],
+        [
+         109.08,
+         -1.65,
+         5.48
+        ],
+        [
+         109.46,
+         -1.62,
+         5.5
+        ],
+        [
+         109.85,
+         -1.6,
+         5.35
+        ],
+        [
+         110.24,
+         -1.57,
+         5.03
+        ],
+        [
+         110.62,
+         -1.55,
+         4.53
+        ],
+        [
+         111.01,
+         -1.52,
+         3.85
+        ],
+        [
+         111.4,
+         -1.5,
+         3.0
+        ]
+       ]
+      },
+      {
+       "line": 10,
+       "t": 0.305,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      10,
+      10
+     ],
+     "sparks": 16,
+     "dir": [
+      -1,
+      0,
+      0.2
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "JUNO",
+     "size": 0.42,
+     "keys": [
+      {
+       "line": 10,
+       "t": 0.21,
+       "at": [
+        108.3,
+        -1.7,
+        4.9
+       ],
+       "dur": 0
+      },
+      {
+       "line": 10,
+       "t": 0.22,
+       "t1": 0.52,
+       "path": [
+        [
+         108.3,
+         -1.7,
+         4.9
+        ],
+        [
+         108.69,
+         -1.68,
+         5.28
+        ],
+        [
+         109.08,
+         -1.65,
+         5.48
+        ],
+        [
+         109.46,
+         -1.62,
+         5.5
+        ],
+        [
+         109.85,
+         -1.6,
+         5.35
+        ],
+        [
+         110.24,
+         -1.57,
+         5.03
+        ],
+        [
+         110.62,
+         -1.55,
+         4.53
+        ],
+        [
+         111.01,
+         -1.52,
+         3.85
+        ],
+        [
+         111.4,
+         -1.5,
+         3.0
+        ]
+       ]
+      },
+      {
+       "line": 10,
+       "t": 0.525,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      10,
+      10
+     ],
+     "sparks": 16,
+     "dir": [
+      -1,
+      0,
+      0.2
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "LOOK",
+     "size": 0.42,
+     "keys": [
+      {
+       "line": 10,
+       "t": 0.43,
+       "at": [
+        108.3,
+        -1.7,
+        4.9
+       ],
+       "dur": 0
+      },
+      {
+       "line": 10,
+       "t": 0.44,
+       "t1": 0.74,
+       "path": [
+        [
+         108.3,
+         -1.7,
+         4.9
+        ],
+        [
+         108.69,
+         -1.68,
+         5.28
+        ],
+        [
+         109.08,
+         -1.65,
+         5.48
+        ],
+        [
+         109.46,
+         -1.62,
+         5.5
+        ],
+        [
+         109.85,
+         -1.6,
+         5.35
+        ],
+        [
+         110.24,
+         -1.57,
+         5.03
+        ],
+        [
+         110.62,
+         -1.55,
+         4.53
+        ],
+        [
+         111.01,
+         -1.52,
+         3.85
+        ],
+        [
+         111.4,
+         -1.5,
+         3.0
+        ]
+       ]
+      },
+      {
+       "line": 10,
+       "t": 0.745,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      10,
+      10
+     ],
+     "sparks": 16,
+     "dir": [
+      -1,
+      0,
+      0.2
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "WORDS",
+     "size": 0.42,
+     "keys": [
+      {
+       "line": 10,
+       "t": 0.65,
+       "at": [
+        108.3,
+        -1.7,
+        4.9
+       ],
+       "dur": 0
+      },
+      {
+       "line": 10,
+       "t": 0.66,
+       "t1": 0.96,
+       "path": [
+        [
+         108.3,
+         -1.7,
+         4.9
+        ],
+        [
+         108.69,
+         -1.68,
+         5.28
+        ],
+        [
+         109.08,
+         -1.65,
+         5.48
+        ],
+        [
+         109.46,
+         -1.62,
+         5.5
+        ],
+        [
+         109.85,
+         -1.6,
+         5.35
+        ],
+        [
+         110.24,
+         -1.57,
+         5.03
+        ],
+        [
+         110.62,
+         -1.55,
+         4.53
+        ],
+        [
+         111.01,
+         -1.52,
+         3.85
+        ],
+        [
+         111.4,
+         -1.5,
+         3.0
+        ]
+       ]
+      },
+      {
+       "line": 10,
+       "t": 0.965,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      10,
+      10
+     ],
+     "sparks": 16,
+     "dir": [
+      -1,
+      0,
+      0.2
+     ]
+    }
+   ]
+  },
+  "grandpa_room": {
+   "kind": "outdoor",
+   "time": "night",
+   "ground": false,
+   "floor": [
+    0.02,
+    0.03,
+    0.05
+   ],
+   "backdrop": false,
+   "dressing": false,
+   "crowd": 0,
+   "pieces": [
+    {
+     "type": "jar_room",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "big_bed",
+     "at": [
+      -5.0,
+      4.0,
+      0
+     ],
+     "k": 2
+    },
+    {
+     "type": "rug",
+     "at": [
+      1.6,
+      -0.6,
+      0.02
+     ],
+     "size": [
+      9,
+      6.4
+     ],
+     "color": [
+      0.36,
+      0.07,
+      0.08
+     ]
+    },
+    {
+     "type": "rocking_chair",
+     "at": [
+      2.6,
+      3.0,
+      0
+     ],
+     "rot": -38
+    },
+    {
+     "type": "nightstand",
+     "at": [
+      -1.3,
+      7.7,
+      0
+     ],
+     "power": 300
+    },
+    {
+     "type": "shelf",
+     "at": [
+      6.4,
+      7.0,
+      0
+     ],
+     "w": 2.8,
+     "h": 6.6,
+     "rot": -35
+    },
+    {
+     "type": "chest",
+     "at": [
+      8.0,
+      1.6,
+      0
+     ],
+     "rot": -80
+    },
+    {
+     "type": "plant",
+     "at": [
+      8.6,
+      -2.4,
+      0
+     ]
+    },
+    {
+     "type": "stool",
+     "at": [
+      -9.0,
+      -1.4,
+      0
+     ]
+    },
+    {
+     "type": "basket",
+     "at": [
+      5.4,
+      5.2,
+      0
+     ],
+     "text": "BOOKS"
+    },
+    {
+     "type": "soccer_ball",
+     "at": [
+      -8.6,
+      -3.6,
+      0
+     ]
+    },
+    {
+     "type": "pendant_lamp",
+     "at": [
+      0,
+      2.2,
+      12.6
+     ],
+     "h": 2.4,
+     "power": 420,
+     "color": [
+      0.45,
+      0.12,
+      0.08
+     ]
+    },
+    {
+     "type": "cup",
+     "at": [
+      -1.6,
+      7.3,
+      2.2
+     ]
+    },
+    {
+     "type": "star_light",
+     "at": [
+      -3,
+      9.9,
+      9.6
+     ],
+     "strength": 3,
+     "scale": 0.6
+    },
+    {
+     "type": "star_light",
+     "at": [
+      0,
+      10.3,
+      10.3
+     ],
+     "strength": 3,
+     "scale": 0.6
+    },
+    {
+     "type": "star_light",
+     "at": [
+      3,
+      9.9,
+      9.6
+     ],
+     "strength": 3,
+     "scale": 0.6
+    },
+    {
+     "type": "string_lights",
+     "at": [
+      -8.2,
+      6.6,
+      9.6
+     ],
+     "to": [
+      8.2,
+      6.6,
+      9.6
+     ],
+     "sag": 1.6
+    },
+    {
+     "type": "lost_thing",
+     "at": [
+      -7.9,
+      7.2,
+      3.9
+     ],
+     "kind": "teddy",
+     "k": 0,
+     "rot": 25,
+     "scale": 0.7
+    },
+    {
+     "type": "lost_thing",
+     "at": [
+      4.6,
+      -2.6,
+      0.25
+     ],
+     "kind": "book",
+     "k": 1,
+     "rot": 30,
+     "scale": 0.8
+    },
+    {
+     "type": "lost_thing",
+     "at": [
+      4.8,
+      -2.4,
+      0.6
+     ],
+     "kind": "book",
+     "k": 2,
+     "rot": 62,
+     "scale": 0.8
+    },
+    {
+     "type": "lost_thing",
+     "at": [
+      6.6,
+      3.6,
+      0.25
+     ],
+     "kind": "book",
+     "k": 3,
+     "rot": 10,
+     "scale": 0.8
+    },
+    {
+     "type": "lost_thing",
+     "at": [
+      -7.8,
+      -2.4,
+      0.6
+     ],
+     "kind": "duck",
+     "k": 4,
+     "rot": -20,
+     "scale": 0.7
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -30,
+      34,
+      -9
+     ],
+     "k": 4,
+     "lit": false,
+     "h": 12
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -16,
+      38,
+      -7
+     ],
+     "k": 5,
+     "lit": false,
+     "h": 12
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -2,
+      36,
+      -9
+     ],
+     "k": 6,
+     "lit": true,
+     "h": 12
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      12,
+      38,
+      -7
+     ],
+     "k": 7,
+     "lit": false,
+     "h": 12
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      26,
+      34,
+      -9
+     ],
+     "k": 8,
+     "lit": false,
+     "h": 12
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -23,
+      58,
+      0
+     ],
+     "k": 9,
+     "lit": false,
+     "h": 12
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      -9,
+      60,
+      1
+     ],
+     "k": 10,
+     "lit": false,
+     "h": 12
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      6,
+      60,
+      0
+     ],
+     "k": 11,
+     "lit": true,
+     "h": 12
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      20,
+      58,
+      1
+     ],
+     "k": 12,
+     "lit": false,
+     "h": 12
+    },
+    {
+     "type": "jar_house",
+     "at": [
+      34,
+      56,
+      0
+     ],
+     "k": 13,
+     "lit": false,
+     "h": 12
+    },
+    {
+     "type": "terraces",
+     "at": [
+      0,
+      45,
+      0
+     ],
+     "n": 2,
+     "w": 120
+    },
+    {
+     "type": "word_jar",
+     "at": [
+      6.0,
+      6.8,
+      6.7
+     ],
+     "fill": null,
+     "scale": 1.0,
+     "rot": 10
+    },
+    {
+     "type": "word_jar",
+     "at": [
+      7.2,
+      6.2,
+      6.7
+     ],
+     "fill": null,
+     "scale": 1.0,
+     "rot": 50
+    },
+    {
+     "type": "frame",
+     "at": [
+      6.5,
+      6.55,
+      3.2
+     ],
+     "w": 1.0,
+     "h": 0.8,
+     "kind": "rocket",
+     "rot": -35
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -2,
+      -7,
+      8.6
+     ],
+     "power": 520,
+     "color": [
+      0.58,
+      0.7,
+      1
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      4.0,
+      -3.4,
+      6.4
+     ],
+     "power": 170,
+     "color": [
+      1,
+      0.76,
+      0.46
+     ]
+    },
+    {
+     "type": "person",
+     "who": "BixDark",
+     "at": [
+      2.6,
+      3.0,
+      0
+     ],
+     "rot": -38,
+     "action": "sit",
+     "face": "smile",
+     "show": [
+      6,
+      6
+     ],
+     "seat": 1.36
+    },
+    {
+     "type": "person",
+     "who": "BixDark",
+     "at": [
+      2.6,
+      3.0,
+      0
+     ],
+     "rot": -38,
+     "action": "sit",
+     "face": "neutral",
+     "show": [
+      13,
+      13
+     ],
+     "seat": 1.36,
+     "acts": [
+      {
+       "line": 13,
+       "t": 0.55,
+       "action": "sit",
+       "face": "shock"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "BixLit",
+     "at": [
+      2.6,
+      3.0,
+      0
+     ],
+     "rot": -38,
+     "action": "sit",
+     "face": "smile",
+     "show": [
+      14,
+      14
+     ],
+     "seat": 1.36,
+     "talk": true,
+     "acts": [
+      {
+       "line": 14,
+       "t": 0.74,
+       "to": [
+        2.6,
+        3.0,
+        -60
+       ],
+       "dur": 0.01
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "BixDark",
+     "at": [
+      2.6,
+      3.0,
+      -60
+     ],
+     "rot": -38,
+     "action": "sit",
+     "face": "sad",
+     "show": [
+      14,
+      14
+     ],
+     "seat": 1.36,
+     "acts": [
+      {
+       "line": 14,
+       "t": 0.74,
+       "to": [
+        2.6,
+        3.0,
+        0
+       ],
+       "dur": 0.01,
+       "action": "sit",
+       "face": "past"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "BixDark",
+     "at": [
+      2.6,
+      3.0,
+      0
+     ],
+     "rot": -38,
+     "action": "sit",
+     "face": "tear",
+     "show": [
+      15,
+      15
+     ],
+     "seat": 1.36,
+     "acts": [
+      {
+       "line": 15,
+       "t": 0.45,
+       "to": [
+        2.6,
+        3.0,
+        -60
+       ],
+       "dur": 0.01
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "BixLit",
+     "at": [
+      2.6,
+      3.0,
+      -60
+     ],
+     "rot": -38,
+     "action": "sit",
+     "face": "tear",
+     "show": [
+      15,
+      15
+     ],
+     "seat": 1.36,
+     "talk": true,
+     "acts": [
+      {
+       "line": 15,
+       "t": 0.45,
+       "to": [
+        2.6,
+        3.0,
+        0
+       ],
+       "dur": 0.01,
+       "action": "sit",
+       "face": "tear"
+      },
+      {
+       "line": 15,
+       "t": 0.62,
+       "action": "sit",
+       "face": "smile"
+      }
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "ONCE",
+     "size": 0.62,
+     "keys": [
+      {
+       "line": 13,
+       "t": 0.04,
+       "at": [
+        -1.2,
+        -1.9,
+        5.0
+       ],
+       "dur": 0
+      },
+      {
+       "line": 13,
+       "t": 0.05,
+       "t1": 0.72,
+       "path": [
+        [
+         -1.2,
+         -1.9,
+         5.0
+        ],
+        [
+         -0.84,
+         -1.49,
+         6.03
+        ],
+        [
+         -0.47,
+         -1.07,
+         6.7
+        ],
+        [
+         -0.11,
+         -0.66,
+         7.01
+        ],
+        [
+         0.25,
+         -0.25,
+         6.95
+        ],
+        [
+         0.61,
+         0.16,
+         6.53
+        ],
+        [
+         0.98,
+         0.57,
+         5.75
+        ],
+        [
+         1.34,
+         0.99,
+         4.61
+        ],
+        [
+         1.7,
+         1.4,
+         3.1
+        ]
+       ]
+      },
+      {
+       "line": 13,
+       "t": 0.725,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      13,
+      13
+     ],
+     "sparks": 14,
+     "dir": [
+      -1,
+      -0.4,
+      0
+     ],
+     "power": 26
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "UPON",
+     "size": 0.62,
+     "keys": [
+      {
+       "line": 13,
+       "t": 0.16,
+       "at": [
+        -1.2,
+        -1.9,
+        5.0
+       ],
+       "dur": 0
+      },
+      {
+       "line": 13,
+       "t": 0.17,
+       "t1": 0.82,
+       "path": [
+        [
+         -1.2,
+         -1.9,
+         5.0
+        ],
+        [
+         -0.84,
+         -1.49,
+         6.03
+        ],
+        [
+         -0.47,
+         -1.07,
+         6.7
+        ],
+        [
+         -0.11,
+         -0.66,
+         7.01
+        ],
+        [
+         0.25,
+         -0.25,
+         6.95
+        ],
+        [
+         0.61,
+         0.16,
+         6.53
+        ],
+        [
+         0.98,
+         0.57,
+         5.75
+        ],
+        [
+         1.34,
+         0.99,
+         4.61
+        ],
+        [
+         1.7,
+         1.4,
+         3.1
+        ]
+       ]
+      },
+      {
+       "line": 13,
+       "t": 0.825,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      13,
+      13
+     ],
+     "sparks": 14,
+     "dir": [
+      -1,
+      -0.4,
+      0
+     ],
+     "power": 26
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "A",
+     "size": 0.62,
+     "keys": [
+      {
+       "line": 13,
+       "t": 0.26,
+       "at": [
+        -1.2,
+        -1.9,
+        5.0
+       ],
+       "dur": 0
+      },
+      {
+       "line": 13,
+       "t": 0.27,
+       "t1": 0.88,
+       "path": [
+        [
+         -1.2,
+         -1.9,
+         5.0
+        ],
+        [
+         -0.84,
+         -1.49,
+         6.03
+        ],
+        [
+         -0.47,
+         -1.07,
+         6.7
+        ],
+        [
+         -0.11,
+         -0.66,
+         7.01
+        ],
+        [
+         0.25,
+         -0.25,
+         6.95
+        ],
+        [
+         0.61,
+         0.16,
+         6.53
+        ],
+        [
+         0.98,
+         0.57,
+         5.75
+        ],
+        [
+         1.34,
+         0.99,
+         4.61
+        ],
+        [
+         1.7,
+         1.4,
+         3.1
+        ]
+       ]
+      },
+      {
+       "line": 13,
+       "t": 0.885,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      13,
+      13
+     ],
+     "sparks": 14,
+     "dir": [
+      -1,
+      -0.4,
+      0
+     ],
+     "power": 26
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "TIME",
+     "size": 0.62,
+     "keys": [
+      {
+       "line": 13,
+       "t": 0.34,
+       "at": [
+        -1.2,
+        -1.9,
+        5.0
+       ],
+       "dur": 0
+      },
+      {
+       "line": 13,
+       "t": 0.35,
+       "t1": 0.96,
+       "path": [
+        [
+         -1.2,
+         -1.9,
+         5.0
+        ],
+        [
+         -0.84,
+         -1.49,
+         6.03
+        ],
+        [
+         -0.47,
+         -1.07,
+         6.7
+        ],
+        [
+         -0.11,
+         -0.66,
+         7.01
+        ],
+        [
+         0.25,
+         -0.25,
+         6.95
+        ],
+        [
+         0.61,
+         0.16,
+         6.53
+        ],
+        [
+         0.98,
+         0.57,
+         5.75
+        ],
+        [
+         1.34,
+         0.99,
+         4.61
+        ],
+        [
+         1.7,
+         1.4,
+         3.1
+        ]
+       ]
+      },
+      {
+       "line": 13,
+       "t": 0.965,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      13,
+      13
+     ],
+     "sparks": 14,
+     "dir": [
+      -1,
+      -0.4,
+      0
+     ],
+     "power": 26
+    },
+    {
+     "type": "sleeper",
+     "at": [
+      -5.0,
+      6.75,
+      4.62
+     ],
+     "face": "sleep",
+     "show": [
+      14,
+      14
+     ],
+     "pitch": 52,
+     "look": 30
+    },
+    {
+     "type": "word_jar",
+     "at": [
+      -5.0,
+      3.2,
+      3.0
+     ],
+     "fill": 0.35,
+     "scale": 1.25,
+     "show": [
+      14,
+      14
+     ],
+     "keys": [
+      {
+       "line": 14,
+       "t": 0.5,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ]
+    },
+    {
+     "type": "word_jar",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "fill": 1.0,
+     "scale": 1.25,
+     "show": [
+      14,
+      14
+     ],
+     "keys": [
+      {
+       "line": 14,
+       "t": 0.5,
+       "at": [
+        -5.0,
+        3.2,
+        3.0
+       ],
+       "dur": 0
+      }
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -4.6,
+      2.0,
+      5.0
+     ],
+     "power": 60,
+     "color": [
+      1,
+      0.66,
+      0.28
+     ],
+     "show": [
+      14,
+      14
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "DRAGON",
+     "size": 0.5,
+     "keys": [
+      {
+       "line": 14,
+       "t": 0,
+       "at": [
+        1.8,
+        1.7,
+        3.2
+       ],
+       "dur": 0
+      },
+      {
+       "line": 14,
+       "t": 0,
+       "t1": 0.26,
+       "path": [
+        [
+         1.8,
+         1.7,
+         3.2
+        ],
+        [
+         0.95,
+         1.89,
+         4.27
+        ],
+        [
+         0.1,
+         2.08,
+         5.05
+        ],
+        [
+         -0.75,
+         2.26,
+         5.54
+        ],
+        [
+         -1.6,
+         2.45,
+         5.75
+        ],
+        [
+         -2.45,
+         2.64,
+         5.67
+        ],
+        [
+         -3.3,
+         2.83,
+         5.3
+        ],
+        [
+         -4.15,
+         3.01,
+         4.64
+        ],
+        [
+         -5.0,
+         3.2,
+         3.7
+        ]
+       ]
+      },
+      {
+       "line": 14,
+       "t": 0.265,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      14,
+      14
+     ],
+     "sparks": 14,
+     "dir": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "STAR",
+     "size": 0.5,
+     "keys": [
+      {
+       "line": 14,
+       "t": 0.08,
+       "at": [
+        1.8,
+        1.7,
+        3.2
+       ],
+       "dur": 0
+      },
+      {
+       "line": 14,
+       "t": 0.09,
+       "t1": 0.35,
+       "path": [
+        [
+         1.8,
+         1.7,
+         3.2
+        ],
+        [
+         0.95,
+         1.89,
+         4.27
+        ],
+        [
+         0.1,
+         2.08,
+         5.05
+        ],
+        [
+         -0.75,
+         2.26,
+         5.54
+        ],
+        [
+         -1.6,
+         2.45,
+         5.75
+        ],
+        [
+         -2.45,
+         2.64,
+         5.67
+        ],
+        [
+         -3.3,
+         2.83,
+         5.3
+        ],
+        [
+         -4.15,
+         3.01,
+         4.64
+        ],
+        [
+         -5.0,
+         3.2,
+         3.7
+        ]
+       ]
+      },
+      {
+       "line": 14,
+       "t": 0.355,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      14,
+      14
+     ],
+     "sparks": 14,
+     "dir": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "BRAVE",
+     "size": 0.5,
+     "keys": [
+      {
+       "line": 14,
+       "t": 0.17,
+       "at": [
+        1.8,
+        1.7,
+        3.2
+       ],
+       "dur": 0
+      },
+      {
+       "line": 14,
+       "t": 0.18,
+       "t1": 0.44,
+       "path": [
+        [
+         1.8,
+         1.7,
+         3.2
+        ],
+        [
+         0.95,
+         1.89,
+         4.27
+        ],
+        [
+         0.1,
+         2.08,
+         5.05
+        ],
+        [
+         -0.75,
+         2.26,
+         5.54
+        ],
+        [
+         -1.6,
+         2.45,
+         5.75
+        ],
+        [
+         -2.45,
+         2.64,
+         5.67
+        ],
+        [
+         -3.3,
+         2.83,
+         5.3
+        ],
+        [
+         -4.15,
+         3.01,
+         4.64
+        ],
+        [
+         -5.0,
+         3.2,
+         3.7
+        ]
+       ]
+      },
+      {
+       "line": 14,
+       "t": 0.445,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      14,
+      14
+     ],
+     "sparks": 14,
+     "dir": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "MOON",
+     "size": 0.5,
+     "keys": [
+      {
+       "line": 14,
+       "t": 0.26,
+       "at": [
+        1.8,
+        1.7,
+        3.2
+       ],
+       "dur": 0
+      },
+      {
+       "line": 14,
+       "t": 0.27,
+       "t1": 0.53,
+       "path": [
+        [
+         1.8,
+         1.7,
+         3.2
+        ],
+        [
+         0.95,
+         1.89,
+         4.27
+        ],
+        [
+         0.1,
+         2.08,
+         5.05
+        ],
+        [
+         -0.75,
+         2.26,
+         5.54
+        ],
+        [
+         -1.6,
+         2.45,
+         5.75
+        ],
+        [
+         -2.45,
+         2.64,
+         5.67
+        ],
+        [
+         -3.3,
+         2.83,
+         5.3
+        ],
+        [
+         -4.15,
+         3.01,
+         4.64
+        ],
+        [
+         -5.0,
+         3.2,
+         3.7
+        ]
+       ]
+      },
+      {
+       "line": 14,
+       "t": 0.535,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      14,
+      14
+     ],
+     "sparks": 14,
+     "dir": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "HOME",
+     "size": 0.5,
+     "keys": [
+      {
+       "line": 14,
+       "t": 0.35,
+       "at": [
+        1.8,
+        1.7,
+        3.2
+       ],
+       "dur": 0
+      },
+      {
+       "line": 14,
+       "t": 0.36,
+       "t1": 0.62,
+       "path": [
+        [
+         1.8,
+         1.7,
+         3.2
+        ],
+        [
+         0.95,
+         1.89,
+         4.27
+        ],
+        [
+         0.1,
+         2.08,
+         5.05
+        ],
+        [
+         -0.75,
+         2.26,
+         5.54
+        ],
+        [
+         -1.6,
+         2.45,
+         5.75
+        ],
+        [
+         -2.45,
+         2.64,
+         5.67
+        ],
+        [
+         -3.3,
+         2.83,
+         5.3
+        ],
+        [
+         -4.15,
+         3.01,
+         4.64
+        ],
+        [
+         -5.0,
+         3.2,
+         3.7
+        ]
+       ]
+      },
+      {
+       "line": 14,
+       "t": 0.625,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      14,
+      14
+     ],
+     "sparks": 14,
+     "dir": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "LOVE",
+     "size": 0.5,
+     "keys": [
+      {
+       "line": 14,
+       "t": 0.44,
+       "at": [
+        1.8,
+        1.7,
+        3.2
+       ],
+       "dur": 0
+      },
+      {
+       "line": 14,
+       "t": 0.45,
+       "t1": 0.71,
+       "path": [
+        [
+         1.8,
+         1.7,
+         3.2
+        ],
+        [
+         0.95,
+         1.89,
+         4.27
+        ],
+        [
+         0.1,
+         2.08,
+         5.05
+        ],
+        [
+         -0.75,
+         2.26,
+         5.54
+        ],
+        [
+         -1.6,
+         2.45,
+         5.75
+        ],
+        [
+         -2.45,
+         2.64,
+         5.67
+        ],
+        [
+         -3.3,
+         2.83,
+         5.3
+        ],
+        [
+         -4.15,
+         3.01,
+         4.64
+        ],
+        [
+         -5.0,
+         3.2,
+         3.7
+        ]
+       ]
+      },
+      {
+       "line": 14,
+       "t": 0.715,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      14,
+      14
+     ],
+     "sparks": 14,
+     "dir": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "MILO",
+     "size": 0.5,
+     "keys": [
+      {
+       "line": 14,
+       "t": 0.49,
+       "at": [
+        1.8,
+        1.7,
+        3.2
+       ],
+       "dur": 0
+      },
+      {
+       "line": 14,
+       "t": 0.5,
+       "t1": 0.76,
+       "path": [
+        [
+         1.8,
+         1.7,
+         3.2
+        ],
+        [
+         0.95,
+         1.89,
+         4.27
+        ],
+        [
+         0.1,
+         2.08,
+         5.05
+        ],
+        [
+         -0.75,
+         2.26,
+         5.54
+        ],
+        [
+         -1.6,
+         2.45,
+         5.75
+        ],
+        [
+         -2.45,
+         2.64,
+         5.67
+        ],
+        [
+         -3.3,
+         2.83,
+         5.3
+        ],
+        [
+         -4.15,
+         3.01,
+         4.64
+        ],
+        [
+         -5.0,
+         3.2,
+         3.7
+        ]
+       ]
+      },
+      {
+       "line": 14,
+       "t": 0.765,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      14,
+      14
+     ],
+     "sparks": 14,
+     "dir": [
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "HEY",
+     "size": 0.46,
+     "keys": [
+      {
+       "line": 15,
+       "t": 0,
+       "at": [
+        -1.1,
+        -2.0,
+        2.7
+       ],
+       "dur": 0
+      },
+      {
+       "line": 15,
+       "t": 0,
+       "t1": 0.22,
+       "path": [
+        [
+         -1.1,
+         -2.0,
+         2.7
+        ],
+        [
+         -0.73,
+         -1.52,
+         3.34
+        ],
+        [
+         -0.36,
+         -1.04,
+         3.8
+        ],
+        [
+         0.01,
+         -0.56,
+         4.07
+        ],
+        [
+         0.38,
+         -0.07,
+         4.15
+        ],
+        [
+         0.74,
+         0.41,
+         4.04
+        ],
+        [
+         1.11,
+         0.89,
+         3.75
+        ],
+        [
+         1.48,
+         1.37,
+         3.27
+        ],
+        [
+         1.85,
+         1.85,
+         2.6
+        ]
+       ]
+      },
+      {
+       "line": 15,
+       "t": 0.225,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      15,
+      15
+     ],
+     "sparks": 12,
+     "dir": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "GRANDPA",
+     "size": 0.46,
+     "keys": [
+      {
+       "line": 15,
+       "t": 0.07,
+       "at": [
+        -1.1,
+        -2.0,
+        2.7
+       ],
+       "dur": 0
+      },
+      {
+       "line": 15,
+       "t": 0.08,
+       "t1": 0.3,
+       "path": [
+        [
+         -1.1,
+         -2.0,
+         2.7
+        ],
+        [
+         -0.73,
+         -1.52,
+         3.34
+        ],
+        [
+         -0.36,
+         -1.04,
+         3.8
+        ],
+        [
+         0.01,
+         -0.56,
+         4.07
+        ],
+        [
+         0.38,
+         -0.07,
+         4.15
+        ],
+        [
+         0.74,
+         0.41,
+         4.04
+        ],
+        [
+         1.11,
+         0.89,
+         3.75
+        ],
+        [
+         1.48,
+         1.37,
+         3.27
+        ],
+        [
+         1.85,
+         1.85,
+         2.6
+        ]
+       ]
+      },
+      {
+       "line": 15,
+       "t": 0.305,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      15,
+      15
+     ],
+     "sparks": 12,
+     "dir": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "AND",
+     "size": 0.46,
+     "keys": [
+      {
+       "line": 15,
+       "t": 0.16,
+       "at": [
+        -1.1,
+        -2.0,
+        2.7
+       ],
+       "dur": 0
+      },
+      {
+       "line": 15,
+       "t": 0.17,
+       "t1": 0.39,
+       "path": [
+        [
+         -1.1,
+         -2.0,
+         2.7
+        ],
+        [
+         -0.73,
+         -1.52,
+         3.34
+        ],
+        [
+         -0.36,
+         -1.04,
+         3.8
+        ],
+        [
+         0.01,
+         -0.56,
+         4.07
+        ],
+        [
+         0.38,
+         -0.07,
+         4.15
+        ],
+        [
+         0.74,
+         0.41,
+         4.04
+        ],
+        [
+         1.11,
+         0.89,
+         3.75
+        ],
+        [
+         1.48,
+         1.37,
+         3.27
+        ],
+        [
+         1.85,
+         1.85,
+         2.6
+        ]
+       ]
+      },
+      {
+       "line": 15,
+       "t": 0.395,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      15,
+      15
+     ],
+     "sparks": 12,
+     "dir": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "THEN",
+     "size": 0.46,
+     "keys": [
+      {
+       "line": 15,
+       "t": 0.24,
+       "at": [
+        -1.1,
+        -2.0,
+        2.7
+       ],
+       "dur": 0
+      },
+      {
+       "line": 15,
+       "t": 0.25,
+       "t1": 0.47,
+       "path": [
+        [
+         -1.1,
+         -2.0,
+         2.7
+        ],
+        [
+         -0.73,
+         -1.52,
+         3.34
+        ],
+        [
+         -0.36,
+         -1.04,
+         3.8
+        ],
+        [
+         0.01,
+         -0.56,
+         4.07
+        ],
+        [
+         0.38,
+         -0.07,
+         4.15
+        ],
+        [
+         0.74,
+         0.41,
+         4.04
+        ],
+        [
+         1.11,
+         0.89,
+         3.75
+        ],
+        [
+         1.48,
+         1.37,
+         3.27
+        ],
+        [
+         1.85,
+         1.85,
+         2.6
+        ]
+       ]
+      },
+      {
+       "line": 15,
+       "t": 0.475,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      15,
+      15
+     ],
+     "sparks": 12,
+     "dir": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "SO",
+     "size": 0.46,
+     "keys": [
+      {
+       "line": 15,
+       "t": 0.32,
+       "at": [
+        -1.1,
+        -2.0,
+        2.7
+       ],
+       "dur": 0
+      },
+      {
+       "line": 15,
+       "t": 0.33,
+       "t1": 0.55,
+       "path": [
+        [
+         -1.1,
+         -2.0,
+         2.7
+        ],
+        [
+         -0.73,
+         -1.52,
+         3.34
+        ],
+        [
+         -0.36,
+         -1.04,
+         3.8
+        ],
+        [
+         0.01,
+         -0.56,
+         4.07
+        ],
+        [
+         0.38,
+         -0.07,
+         4.15
+        ],
+        [
+         0.74,
+         0.41,
+         4.04
+        ],
+        [
+         1.11,
+         0.89,
+         3.75
+        ],
+        [
+         1.48,
+         1.37,
+         3.27
+        ],
+        [
+         1.85,
+         1.85,
+         2.6
+        ]
+       ]
+      },
+      {
+       "line": 15,
+       "t": 0.555,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      15,
+      15
+     ],
+     "sparks": 12,
+     "dir": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "LISTEN",
+     "size": 0.46,
+     "keys": [
+      {
+       "line": 15,
+       "t": 0.39,
+       "at": [
+        -1.1,
+        -2.0,
+        2.7
+       ],
+       "dur": 0
+      },
+      {
+       "line": 15,
+       "t": 0.4,
+       "t1": 0.62,
+       "path": [
+        [
+         -1.1,
+         -2.0,
+         2.7
+        ],
+        [
+         -0.73,
+         -1.52,
+         3.34
+        ],
+        [
+         -0.36,
+         -1.04,
+         3.8
+        ],
+        [
+         0.01,
+         -0.56,
+         4.07
+        ],
+        [
+         0.38,
+         -0.07,
+         4.15
+        ],
+        [
+         0.74,
+         0.41,
+         4.04
+        ],
+        [
+         1.11,
+         0.89,
+         3.75
+        ],
+        [
+         1.48,
+         1.37,
+         3.27
+        ],
+        [
+         1.85,
+         1.85,
+         2.6
+        ]
+       ]
+      },
+      {
+       "line": 15,
+       "t": 0.625,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      15,
+      15
+     ],
+     "sparks": 12,
+     "dir": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "ALSO",
+     "size": 0.46,
+     "keys": [
+      {
+       "line": 15,
+       "t": 0.47,
+       "at": [
+        -1.1,
+        -2.0,
+        2.7
+       ],
+       "dur": 0
+      },
+      {
+       "line": 15,
+       "t": 0.48,
+       "t1": 0.7,
+       "path": [
+        [
+         -1.1,
+         -2.0,
+         2.7
+        ],
+        [
+         -0.73,
+         -1.52,
+         3.34
+        ],
+        [
+         -0.36,
+         -1.04,
+         3.8
+        ],
+        [
+         0.01,
+         -0.56,
+         4.07
+        ],
+        [
+         0.38,
+         -0.07,
+         4.15
+        ],
+        [
+         0.74,
+         0.41,
+         4.04
+        ],
+        [
+         1.11,
+         0.89,
+         3.75
+        ],
+        [
+         1.48,
+         1.37,
+         3.27
+        ],
+        [
+         1.85,
+         1.85,
+         2.6
+        ]
+       ]
+      },
+      {
+       "line": 15,
+       "t": 0.705,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      }
+     ],
+     "show": [
+      15,
+      15
+     ],
+     "sparks": 12,
+     "dir": [
+      -1,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "glow_word",
+     "at": [
+      0,
+      0,
+      -300
+     ],
+     "text": "MILO",
+     "size": 1.0,
+     "keys": [
+      {
+       "line": 15,
+       "t": 0.61,
+       "at": [
+        2.05,
+        1.6,
+        4.3
+       ],
+       "dur": 0
+      },
+      {
+       "line": 15,
+       "t": 0.62,
+       "t1": 0.99,
+       "path": [
+        [
+         2.05,
+         1.6,
+         4.3
+        ],
+        [
+         1.45,
+         1.0,
+         5.0
+        ],
+        [
+         0.65,
+         0.7,
+         5.7
+        ],
+        [
+         0.05,
+         0.6,
+         6.2
+        ]
+       ]
+      }
+     ],
+     "show": [
+      15,
+      15
+     ],
+     "sparks": 24,
+     "dir": [
+      0.6,
+      0,
+      -0.8
+     ],
+     "power": 90
+    },
+    {
+     "type": "glow",
+     "at": [
+      0,
+      120,
+      -4
+     ],
+     "size": [
+      330,
+      0.1,
+      7.05
+     ],
+     "color": [
+      1.0,
+      0.4,
+      0.12
+     ],
+     "strength": 0.75,
+     "show": [
+      15,
+      15
+     ]
+    },
+    {
+     "type": "glow",
+     "at": [
+      0,
+      120,
+      3
+     ],
+     "size": [
+      330,
+      0.1,
+      7.05
+     ],
+     "color": [
+      0.895,
+      0.38,
+      0.165
+     ],
+     "strength": 0.6,
+     "show": [
+      15,
+      15
+     ]
+    },
+    {
+     "type": "glow",
+     "at": [
+      0,
+      120,
+      10
+     ],
+     "size": [
+      330,
+      0.1,
+      7.05
+     ],
+     "color": [
+      0.79,
+      0.36,
+      0.21
+     ],
+     "strength": 0.48,
+     "show": [
+      15,
+      15
+     ]
+    },
+    {
+     "type": "glow",
+     "at": [
+      0,
+      120,
+      17
+     ],
+     "size": [
+      330,
+      0.1,
+      7.05
+     ],
+     "color": [
+      0.685,
+      0.34,
+      0.255
+     ],
+     "strength": 0.384,
+     "show": [
+      15,
+      15
+     ]
+    },
+    {
+     "type": "glow",
+     "at": [
+      0,
+      120,
+      24
+     ],
+     "size": [
+      330,
+      0.1,
+      7.05
+     ],
+     "color": [
+      0.58,
+      0.32,
+      0.3
+     ],
+     "strength": 0.307,
+     "show": [
+      15,
+      15
+     ]
+    },
+    {
+     "type": "glow",
+     "at": [
+      0,
+      120,
+      31
+     ],
+     "size": [
+      330,
+      0.1,
+      7.05
+     ],
+     "color": [
+      0.475,
+      0.3,
+      0.345
+     ],
+     "strength": 0.246,
+     "show": [
+      15,
+      15
+     ]
+    },
+    {
+     "type": "glow",
+     "at": [
+      0,
+      120,
+      38
+     ],
+     "size": [
+      330,
+      0.1,
+      7.05
+     ],
+     "color": [
+      0.37,
+      0.28,
+      0.39
+     ],
+     "strength": 0.197,
+     "show": [
+      15,
+      15
+     ]
+    },
+    {
+     "type": "glow",
+     "at": [
+      0,
+      120,
+      45
+     ],
+     "size": [
+      330,
+      0.1,
+      7.05
+     ],
+     "color": [
+      0.265,
+      0.26,
+      0.435
+     ],
+     "strength": 0.157,
+     "show": [
+      15,
+      15
+     ]
+    },
+    {
+     "type": "glow",
+     "at": [
+      0,
+      120,
+      52
+     ],
+     "size": [
+      330,
+      0.1,
+      7.05
+     ],
+     "color": [
+      0.16,
+      0.24,
+      0.48
+     ],
+     "strength": 0.126,
+     "show": [
+      15,
+      15
+     ]
+    },
+    {
+     "type": "word_jar",
+     "at": [
+      -0.98,
+      -1.42,
+      4.0
+     ],
+     "fill": 0.95,
+     "scale": 0.92,
+     "show": [
+      12,
+      12
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -0.8,
+      -2.6,
+      4.6
+     ],
+     "power": 40,
+     "color": [
+      1,
+      0.66,
+      0.28
+     ],
+     "show": [
+      12,
+      12
+     ]
+    },
+    {
+     "type": "storybook",
+     "at": [
+      1.86,
+      2.05,
+      1.92
+     ],
+     "rot": -38,
+     "scale": 0.8,
+     "show": [
+      6,
+      13
+     ]
+    },
+    {
+     "type": "storybook",
+     "at": [
+      1.86,
+      2.05,
+      1.92
+     ],
+     "rot": -38,
+     "scale": 0.8,
+     "show": [
+      15,
+      16
+     ]
+    },
+    {
+     "type": "storybook",
+     "at": [
+      1.62,
+      1.74,
+      1.92
+     ],
+     "rot": -38,
+     "scale": 0.85,
+     "open": true,
+     "show": [
+      14,
+      14
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -7,
+      24,
+      12
+     ],
+     "power": 9000,
+     "color": [
+      1,
+      0.58,
+      0.26
+     ],
+     "show": [
+      15,
+      15
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -3,
+      -6,
+      7
+     ],
+     "power": 420,
+     "color": [
+      1,
+      0.72,
+      0.42
+     ],
+     "show": [
+      15,
+      15
+     ]
+    }
+   ]
+  }
+ },
+ "kit_check": [
+  {
+   "need": "Jar Town",
+   "answer": "new",
+   "how": "custom set jar_town: new jar_house (glass, papered rooms, screw lids) on new terraces over black water; new jar_light and word_swarm turn it golden"
+  },
+  {
+   "need": "School stage",
+   "answer": "new",
+   "how": "custom set school with new school_stage and hush_sign, silent choir, conductor, audience"
+  },
+  {
+   "need": "Milo's street",
+   "answer": "new",
+   "how": "custom set milo_street: Milo's jar house, neighbours, new mailbox and cat"
+  },
+  {
+   "need": "The hill of dead jars",
+   "answer": "new",
+   "how": "new jar_hill, 1500 dark jars and name tags"
+  },
+  {
+   "need": "Grandpa's room",
+   "answer": "new",
+   "how": "custom set grandpa_room inside the new jar_room, bed, rocking chair, night town behind the glass"
+  },
+  {
+   "need": "Milo",
+   "answer": "adapt",
+   "how": "Milo with the new word jar on his chest (accessory jar_full) or in his hands"
+  },
+  {
+   "need": "Grandpa Bix",
+   "answer": "adapt",
+   "how": "Bix with a dark or lit jar and the new storybook"
+  },
+  {
+   "need": "Juno",
+   "answer": "adapt",
+   "how": "Juno with a dim, then bright jar"
+  },
+  {
+   "need": "The silent choir",
+   "answer": "new",
+   "how": "six custom characters in dark red robes and a conductor"
+  },
+  {
+   "need": "Word jars",
+   "answer": "new",
+   "how": "small_jar: chest accessory, held thing, piece word_jar"
+  },
+  {
+   "need": "Glowing words",
+   "answer": "new",
+   "how": "glow_word that flies on paths, with light and sparks"
+  },
+  {
+   "need": "Storybook",
+   "answer": "new",
+   "how": "storybook, closed and open, red with a gold star"
+  },
+  {
+   "need": "THIEF",
+   "answer": "new",
+   "how": "paint_word with drips on the door"
+  }
+ ],
+ "beats": [
+  {
+   "line": 0,
+   "event": "dark town of glass jars",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 1,
+   "event": "HI flies out of the jar",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 2,
+   "event": "a man's jar is black",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 3,
+   "event": "the choir stands silent",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 4,
+   "event": "Milo talks to cat and lamp, words fly",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 5,
+   "event": "THIEF on the door",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 6,
+   "event": "Bix with a black jar",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 7,
+   "event": "GOODNIGHT shoots over the lids",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 8,
+   "event": "the hill of dead jars",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 9,
+   "event": "the word lands in Juno's jar",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 10,
+   "event": "words go from Milo to Juno",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 11,
+   "event": "Milo alone with his jar",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 12,
+   "event": "the jar at his ear",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 13,
+   "event": "ONCE UPON A TIME floats to Bix",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 14,
+   "event": "Bix reads, his words fill Milo's jar",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 15,
+   "event": "words fly back, MILO comes out",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 16,
+   "event": "the whole town turns golden",
+   "how": "see the shots of this line"
+  }
+ ],
+ "lines": [
+  {
+   "speaker": "Milo",
+   "text": "In this town, you get one thousand WORDS. For your whole life.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "jar_town",
+     "weight": 1.0,
+     "actors": {
+      "JarMilo": {
+       "x": 0,
+       "y": -1.4,
+       "action": "nervous",
+       "face": "front",
+       "emotion": "nervous"
+      }
+     },
+     "sfx": [
+      [
+       "drone_creepy",
+       0,
+       0.35
+      ]
+     ],
+     "camera": "establish",
+     "amb": "amb_night"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "They glow in a jar. Say one, and it flies away.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "set": "jar_town",
+     "weight": 1.0,
+     "actors": {
+      "JarMilo": {
+       "x": -0.6,
+       "y": -1.2,
+       "action": "look_up",
+       "face": "front",
+       "emotion": "smile"
+      }
+     },
+     "sfx": [
+      [
+       "appear",
+       0.3,
+       0.35
+      ],
+      [
+       "magic",
+       1.0,
+       0.3
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        1.0,
+        -9.8,
+        4.6
+       ],
+       [
+        0,
+        -1,
+        3.8
+       ],
+       31
+      ],
+      [
+       0.5,
+       [
+        0.9,
+        -9.0,
+        4.4
+       ],
+       [
+        0.1,
+        -1,
+        4.2
+       ],
+       32
+      ],
+      [
+       1,
+       [
+        -0.4,
+        -11.0,
+        4.2
+       ],
+       [
+        1.4,
+        -1,
+        6.2
+       ],
+       29
+      ]
+     ],
+     "amb": "amb_night"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Your jar goes dark? You never speak again.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "jar_town",
+     "weight": 1.0,
+     "actors": {
+      "JarMilo": {
+       "x": 0,
+       "y": -600,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "switch_off",
+       0.1,
+       0.5
+      ],
+      [
+       "vanish",
+       0.5,
+       0.3
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -18.6,
+        -14.5,
+        5.4
+       ],
+       [
+        -19.8,
+        -1,
+        4.0
+       ],
+       26
+      ],
+      [
+       1,
+       [
+        -19.4,
+        -11.6,
+        4.8
+       ],
+       [
+        -19.9,
+        -1,
+        3.9
+       ],
+       28
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So nobody talks. Moms wave goodnight. The school choir just stands there.",
+   "emotion": "laugh",
+   "shots": [
+    {
+     "set": "school",
+     "weight": 1.1,
+     "actors": {
+      "JarMilo": {
+       "x": 0,
+       "y": -600,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "sfx": [],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -2,
+        -20.5,
+        8.6
+       ],
+       [
+        0,
+        5,
+        7.4
+       ],
+       23
+      ],
+      [
+       1,
+       [
+        -0.8,
+        -15.5,
+        8.4
+       ],
+       [
+        0,
+        6,
+        6.6
+       ],
+       25
+      ]
+     ],
+     "amb": "amb_room"
+    },
+    {
+     "set": "school",
+     "weight": 0.9,
+     "actors": {
+      "JarMilo": {
+       "x": 0,
+       "y": -600,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "clock",
+       0,
+       0.4
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        6.4,
+        -1.8,
+        6.6
+       ],
+       [
+        -0.6,
+        6.4,
+        5.9
+       ],
+       23
+      ],
+      [
+       1,
+       [
+        4.4,
+        -0.6,
+        6.6
+       ],
+       [
+        -0.6,
+        6.4,
+        6.0
+       ],
+       23
+      ]
+     ],
+     "amb": "amb_room"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "But me? I never shut up. And my jar never gets empty.",
+   "emotion": "excited",
+   "shots": [
+    {
+     "set": "milo_street",
+     "weight": 1.2,
+     "actors": {
+      "JarMilo": {
+       "x": 0.4,
+       "y": -1.0,
+       "action": "hand_r",
+       "face": "front",
+       "emotion": "laugh"
+      }
+     },
+     "sfx": [
+      [
+       "appear",
+       0.1,
+       0.25
+      ],
+      [
+       "appear",
+       1.1,
+       0.25
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -2.6,
+        -16,
+        5.6
+       ],
+       [
+        0,
+        2,
+        6.6
+       ],
+       26
+      ],
+      [
+       1,
+       [
+        2.0,
+        -14,
+        5.2
+       ],
+       [
+        0,
+        2,
+        7.4
+       ],
+       25
+      ]
+     ],
+     "amb": "amb_night"
+    },
+    {
+     "set": "milo_street",
+     "weight": 0.7,
+     "actors": {
+      "JarMilo": {
+       "x": -4.4,
+       "y": 2.0,
+       "action": "hand_r",
+       "face": "full_left",
+       "emotion": "laugh"
+      }
+     },
+     "sfx": [],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -9.6,
+        -4.2,
+        5.0
+       ],
+       [
+        -6.0,
+        3.6,
+        3.7
+       ],
+       27
+      ],
+      [
+       1,
+       [
+        -9.2,
+        -3.0,
+        4.8
+       ],
+       [
+        -6.0,
+        3.6,
+        3.7
+       ],
+       29
+      ]
+     ],
+     "amb": "amb_night"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then somebody wrote one word on our door. THIEF.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "milo_street",
+     "weight": 0.9,
+     "actors": {
+      "JarMilo": {
+       "x": 0,
+       "y": -600,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "hit_creepy",
+       0,
+       0.35
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        1.4,
+        -1.4,
+        4.6
+       ],
+       [
+        0,
+        6,
+        4.1
+       ],
+       25
+      ],
+      [
+       1,
+       [
+        0.6,
+        -3.0,
+        4.5
+       ],
+       [
+        0,
+        6,
+        4.0
+       ],
+       25
+      ]
+     ],
+     "amb": "amb_wind"
+    },
+    {
+     "set": "milo_street",
+     "weight": 1.1,
+     "actors": {
+      "JarMilo": {
+       "x": -3.0,
+       "y": -0.8,
+       "action": "nervous",
+       "face": "front",
+       "emotion": "sad"
+      }
+     },
+     "sfx": [
+      [
+       "whispers",
+       0.1,
+       0.4
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        0.4,
+        -17.5,
+        7.4
+       ],
+       [
+        0,
+        1,
+        3.7
+       ],
+       23
+      ],
+      [
+       1,
+       [
+        0.3,
+        -15.5,
+        6.8
+       ],
+       [
+        0,
+        1,
+        3.9
+       ],
+       24
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Because that week, my own grandpa went dark.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "set": "grandpa_room",
+     "weight": 1.0,
+     "actors": {
+      "JarMilo": {
+       "x": -1.75,
+       "y": 0.6,
+       "action": "sit",
+       "face": "right",
+       "seat": 2.85,
+       "emotion": "sad"
+      }
+     },
+     "sfx": [
+      [
+       "creak",
+       0.3,
+       0.4
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        1.6,
+        -10.4,
+        6.2
+       ],
+       [
+        -0.2,
+        2.6,
+        3.4
+       ],
+       23
+      ],
+      [
+       1,
+       [
+        1.9,
+        -8.2,
+        5.4
+       ],
+       [
+        0,
+        2.6,
+        3.3
+       ],
+       23
+      ]
+     ],
+     "amb": "amb_room"
+    },
+    {
+     "set": "grandpa_room",
+     "weight": 0.9,
+     "actors": {
+      "JarMilo": {
+       "x": 0,
+       "y": -600,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "clock",
+       0,
+       0.35
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -1.4,
+        -3.6,
+        4.4
+       ],
+       [
+        2.6,
+        3.0,
+        3.3
+       ],
+       31
+      ],
+      [
+       1,
+       [
+        -0.9,
+        -2.6,
+        4.0
+       ],
+       [
+        2.6,
+        3.0,
+        3.1
+       ],
+       35
+      ]
+     ],
+     "amb": "amb_room"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I yelled goodnight to Juno, all the way across town. And I ran after it.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "jar_town",
+     "weight": 1.0,
+     "actors": {
+      "JarMilo": {
+       "x": 0,
+       "y": 11.4,
+       "action": "call",
+       "face": "front",
+       "z": 13.9,
+       "air": true,
+       "emotion": "excited"
+      }
+     },
+     "sfx": [
+      [
+       "whoosh_real",
+       0.9,
+       0.4
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        1.6,
+        -6,
+        17.4
+       ],
+       [
+        0,
+        14,
+        17.6
+       ],
+       26
+      ],
+      [
+       1,
+       [
+        1.2,
+        -8,
+        18.0
+       ],
+       [
+        0.4,
+        14,
+        18.4
+       ],
+       26
+      ]
+     ],
+     "amb": "amb_wind"
+    },
+    {
+     "set": "jar_town",
+     "weight": 1.1,
+     "actors": {
+      "JarMilo": {
+       "x": 11.4,
+       "y": 13.0,
+       "action": "run",
+       "face": "right",
+       "z": 13.9,
+       "air": true,
+       "to": 17.4,
+       "emotion": "excited"
+      }
+     },
+     "sfx": [
+      [
+       "run_wood",
+       0.1,
+       0.5
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        3.0,
+        1.0,
+        18.6
+       ],
+       [
+        15,
+        17,
+        17.0
+       ],
+       25
+      ],
+      [
+       1,
+       [
+        6.4,
+        1.4,
+        19.0
+       ],
+       [
+        19.5,
+        18,
+        17.6
+       ],
+       25
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Over the roofs. Over the hill of dead jars.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "set": "hill",
+     "weight": 1.0,
+     "actors": {
+      "JarMilo": {
+       "x": -6.0,
+       "y": -19.5,
+       "action": "run",
+       "face": "away",
+       "z": 9.597913062283736,
+       "air": true,
+       "to": -1.5,
+       "to_y": -15.5,
+       "to_z": 13.966425173010382,
+       "emotion": "excited"
+      }
+     },
+     "sfx": [
+      [
+       "glass_touch",
+       0.3,
+       0.4
+      ],
+      [
+       "glass_touch",
+       1.0,
+       0.35
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -17,
+        -50,
+        7
+       ],
+       [
+        -3,
+        -6,
+        13
+       ],
+       25
+      ],
+      [
+       1,
+       [
+        -8,
+        -47,
+        9
+       ],
+       [
+        3,
+        -4,
+        16
+       ],
+       25
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "It didn't disappear. It landed in HER jar.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "hill",
+     "weight": 1.0,
+     "actors": {
+      "JarMilo": {
+       "x": 0,
+       "y": -600,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "magic",
+       1.7,
+       0.45
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        106.6,
+        -12.8,
+        5.0
+       ],
+       [
+        110.6,
+        1,
+        5.2
+       ],
+       27
+      ],
+      [
+       0.6,
+       [
+        109.2,
+        -9.8,
+        4.4
+       ],
+       [
+        111.5,
+        0,
+        3.9
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        110.6,
+        -8.0,
+        4.0
+       ],
+       [
+        111.6,
+        0,
+        3.5
+       ],
+       32
+      ]
+     ],
+     "amb": "amb_night"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Words don't run out. They go to whoever you talk to.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "hill",
+     "weight": 1.0,
+     "actors": {
+      "JarMilo": {
+       "x": 107.4,
+       "y": -0.5,
+       "action": "point",
+       "face": "right",
+       "z": 0.12,
+       "air": true,
+       "emotion": "shocked"
+      }
+     },
+     "sfx": [
+      [
+       "appear",
+       0.2,
+       0.25
+      ],
+      [
+       "appear",
+       1.4,
+       0.25
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        109.4,
+        -10.6,
+        4.6
+       ],
+       [
+        109.6,
+        0,
+        3.6
+       ],
+       29
+      ],
+      [
+       1,
+       [
+        109.5,
+        -8.6,
+        4.3
+       ],
+       [
+        109.7,
+        0,
+        3.5
+       ],
+       31
+      ]
+     ],
+     "amb": "amb_night"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So who was filling MINE?",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "grandpa_room",
+     "weight": 1.0,
+     "actors": {
+      "HandMilo": {
+       "x": -1.9,
+       "y": 0.2,
+       "action": "sit+hold",
+       "face": "front",
+       "seat": 2.85,
+       "holds": "word_jar",
+       "emotion": "sad"
+      }
+     },
+     "sfx": [],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        3.0,
+        -7.0,
+        5.4
+       ],
+       [
+        -1.9,
+        0.6,
+        3.9
+       ],
+       29
+      ],
+      [
+       1,
+       [
+        1.9,
+        -4.8,
+        4.8
+       ],
+       [
+        -1.9,
+        0.4,
+        4.0
+       ],
+       33
+      ]
+     ],
+     "amb": "amb_room",
+     "music": "stop"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I held it to my ear. Something in there was whispering.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "set": "grandpa_room",
+     "weight": 1.0,
+     "actors": {
+      "HandMilo": {
+       "x": -1.6,
+       "y": -1.0,
+       "action": "listen",
+       "face": "front",
+       "emotion": "shocked"
+      }
+     },
+     "sfx": [
+      [
+       "whispers",
+       0.2,
+       0.8
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -1.2,
+        -7.4,
+        4.8
+       ],
+       [
+        -1.55,
+        -1.0,
+        4.35
+       ],
+       35
+      ],
+      [
+       1,
+       [
+        -1.3,
+        -6.0,
+        4.7
+       ],
+       [
+        -1.5,
+        -1.0,
+        4.4
+       ],
+       37
+      ]
+     ],
+     "amb": "amb_room"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Once upon a time... in GRANDPA'S voice.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "grandpa_room",
+     "weight": 1.0,
+     "actors": {
+      "HandMilo": {
+       "x": -1.6,
+       "y": -1.0,
+       "action": "hold",
+       "face": "full_right",
+       "holds": "word_jar",
+       "emotion": "shocked"
+      }
+     },
+     "sfx": [
+      [
+       "magic",
+       0.2,
+       0.5
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -5.2,
+        -9.4,
+        5.6
+       ],
+       [
+        0.2,
+        1.4,
+        4.6
+       ],
+       26
+      ],
+      [
+       1,
+       [
+        -2.2,
+        -8.6,
+        5.0
+       ],
+       [
+        1.4,
+        2,
+        4.2
+       ],
+       27
+      ]
+     ],
+     "amb": "amb_room"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Every night, when I was asleep, he read to me. He gave me ALL of them.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "set": "grandpa_room",
+     "weight": 1.2,
+     "actors": {
+      "JarMilo": {
+       "x": 0,
+       "y": -600,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "page_turn",
+       0.3,
+       0.5
+      ],
+      [
+       "creak",
+       1.2,
+       0.35
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        0.9,
+        -9.8,
+        7.2
+       ],
+       [
+        -1.1,
+        3.8,
+        3.2
+       ],
+       21
+      ],
+      [
+       1,
+       [
+        0.8,
+        -8.4,
+        6.8
+       ],
+       [
+        -1.1,
+        3.8,
+        3.2
+       ],
+       21
+      ]
+     ],
+     "amb": "amb_room",
+     "grade": "dream"
+    },
+    {
+     "set": "grandpa_room",
+     "weight": 0.8,
+     "actors": {
+      "JarMilo": {
+       "x": 0,
+       "y": -600,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "vanish",
+       0.7,
+       0.4
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -1.0,
+        -2.4,
+        4.6
+       ],
+       [
+        2.6,
+        3.0,
+        3.2
+       ],
+       32
+      ],
+      [
+       1,
+       [
+        -0.6,
+        -1.6,
+        4.2
+       ],
+       [
+        2.6,
+        3.0,
+        2.9
+       ],
+       36
+      ]
+     ],
+     "amb": "amb_room",
+     "grade": "dream"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So I talked to him till sunrise. And his first word was my NAME.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "set": "grandpa_room",
+     "weight": 1.0,
+     "actors": {
+      "JarMilo": {
+       "x": -1.7,
+       "y": -1.3,
+       "action": "sit",
+       "face": "right",
+       "seat": 0.35,
+       "emotion": "smile"
+      }
+     },
+     "sfx": [
+      [
+       "appear",
+       0.2,
+       0.3
+      ],
+      [
+       "appear",
+       0.8,
+       0.3
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -4.6,
+        -8.8,
+        5.4
+       ],
+       [
+        0.6,
+        1,
+        3.0
+       ],
+       26
+      ],
+      [
+       1,
+       [
+        -3.6,
+        -8.0,
+        5.0
+       ],
+       [
+        0.8,
+        1.4,
+        3.2
+       ],
+       27
+      ]
+     ],
+     "amb": "amb_forest"
+    },
+    {
+     "set": "grandpa_room",
+     "weight": 1.0,
+     "actors": {
+      "JarMilo": {
+       "x": 0,
+       "y": -600,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "magic",
+       0.4,
+       0.5
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -1.6,
+        -3.4,
+        4.6
+       ],
+       [
+        2.1,
+        3.0,
+        3.9
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        -1.8,
+        -4.2,
+        4.9
+       ],
+       [
+        1.4000000000000001,
+        3.0,
+        4.6
+       ],
+       28
+      ]
+     ],
+     "amb": "amb_forest"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Who needs to hear YOUR voice tonight?",
+   "emotion": "calm",
+   "shots": [
+    {
+     "set": "jar_town",
+     "weight": 1.0,
+     "actors": {
+      "JarMilo": {
+       "x": -1.6,
+       "y": -1.2,
+       "action": "wave",
+       "face": "front",
+       "emotion": "smile"
+      }
+     },
+     "sfx": [
+      [
+       "magic",
+       0.2,
+       0.4
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        0.4,
+        -14,
+        5.2
+       ],
+       [
+        0.6,
+        4,
+        5.4
+       ],
+       26
+      ],
+      [
+       0.45,
+       [
+        2,
+        -44,
+        20
+       ],
+       [
+        0,
+        22,
+        13
+       ],
+       25
+      ],
+      [
+       1,
+       [
+        6,
+        -66,
+        36
+       ],
+       [
+        0,
+        34,
+        15
+       ],
+       24
+      ]
+     ],
+     "amb": "amb_night"
+    }
+   ]
+  }
+ ],
+ "title": "In this town, you only get 1,000 words. For life 🫙",
+ "twist": {
+  "believed": "Words get used up, and Milo is stealing other people's.",
+  "truth": "Words move into the jar of the one you speak to. Milo's jar is full because his grandpa read to him every night until he had no words left. Silence was the thing that emptied the town.",
+  "reveal_line": 14,
+  "clue_lines": [
+   4,
+   6
+  ],
+  "image": "Milo in the dark with the jar at his ear, glowing words ONCE UPON A TIME streaming out of it to the silent old man beside his bed.",
+  "camera_idea": "The camera follows one single glowing word on its whole flight across the town, and at the end it does the same journey again with thousands of words, rising until the dark town lights up jar by jar."
+ },
+ "review_warnings": [],
+ "sound_notes": "A town without voices: wind, clock and glass; every word that flies gets one soft chime, more of them only at the end."
+}

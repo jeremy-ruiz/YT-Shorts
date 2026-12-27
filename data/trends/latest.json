@@ -1,96 +1,101 @@
 {
- "summary": "No YouTube API data today, so this is based on the public vidIQ list of the 48 newest uploads of one competitor channel in the same format (@inthistown-q5v, read 26 Dec 2026; one channel only, lifetime views). Its biggest hits are all about 50 to 65 seconds with a rule you get in one sentence that hits family or childhood: 'You Forget Everything When You Turn 12' (2.79M), 'It's Illegal to Finish a...' (552K), 'Candy Is Illegal... But Mom Smells Like Strawberries' (428K), 'the Sea Disappeared' (386K), 'at 40 You Get a Call From Yourself at 80' (356K). Multi-part series and romance from the last days are far lower (4K to 36K), and so are Santa stories published right around Christmas.",
+ "summary": "No YouTube API data today, so this is based on the public vidIQ list of one competitor channel in the same format (@inthistown-q5v, read 27 Dec 2026; one channel, lifetime views, so older uploads had more time). Rule stories of 50 to 66 seconds lead: 'You Forget Everything When You Turn 12' (2.95M, 0:50), 'It's Illegal to Finish a…' (743K), 'the Sea Disappeared' (395K), 'a Call From Yourself at 80' (393K). Among the uploads since 22 December the best are one impossible world ('Our Whole Town Lives on a Ceiling Fan', 91K) and a creepy rule with a sad reason ('Something Walks Behind Us Every 7 Steps', 73K). The five-part monster series with 2-minute parts got only 11K to 39K per part, love stories 38K to 39K.",
  "themes": [
   {
-   "theme": "Age and birthdays with a price",
-   "why": "Everybody has an age, so everybody puts themselves into the rule",
+   "theme": "Childhood rule with a deadline",
+   "why": "By far the biggest hit; everybody had that birthday",
    "examples": [
-    "In This Town, You Forget Everything When You Turn 12",
-    "In This Town, at 40 You Get a Call From Yourself at 80… Mine Asked One Thing"
+    "In This Town, You Forget Everything When You Turn 12"
    ]
   },
   {
-   "theme": "A parent with a secret inside the rule",
-   "why": "The rule becomes personal in the second sentence",
+   "theme": "Family inside the rule",
+   "why": "The rule turns personal in the second sentence",
    "examples": [
-    "In This Town, Candy Is Illegal… But Mom Smells Like Strawberries",
+    "In This Town, at 40 You Get a Call From Yourself at 80… Mine Asked One Thing",
     "In This Town, You Can Rent a Dad for $12 an Hour"
    ]
   },
   {
-   "theme": "One impossible big picture",
-   "why": "The world itself stops the scroll",
+   "theme": "One impossible world",
+   "why": "The picture alone stops the scroll, and it still worked in Christmas week",
    "examples": [
-    "In This Town, the Sea Disappeared… and Only I Could Swim Down",
-    "In This Town, There's a City Above Our City… a Girl Held Up \"HELP US\"",
-    "In This Town, It Only Rains on the Rich Side… So I Climbed the Wall"
+    "In this town Our Whole Town Lives on a Ceiling Fan. I Said We're the Ones Spinning",
+    "In This Town, the Sea Disappeared… and Only I Could Swim Down"
+   ]
+  },
+  {
+   "theme": "Something creepy that turns out sad",
+   "why": "Best mix of dread and feeling in the last days",
+   "examples": [
+    "Something Walks Behind Us Every 7 Steps in This Town (Roblox Sad Story)"
    ]
   }
  ],
  "hook_patterns": [
-  "Rule in one breath, then 'but' plus somebody from the family",
-  "A normal thing turned illegal or upside down",
-  "The narrator is the exception to the rule"
+  "The rule in one breath, then the narrator's own exception",
+  "A normal thing that is illegal or counted",
+  "The whole strange world visible in the first second"
  ],
  "twist_patterns": [
-  "The rule itself proves the opposite of what everybody believed",
-  "The narrator is the one who was missing",
-  "The feared ending is really a beginning"
+  "The scary thing is somebody who loves the narrator",
+  "The camera leaves the world and shows what it really is",
+  "The rule works the opposite way round"
  ],
  "title_patterns": [
-  "'In this town, ...' then a personal second half",
+  "'In this town, …' plus a personal second half",
   "Under 70 characters, one emoji",
-  "A concrete family member in the title"
+  "A concrete number, age or family member"
  ],
  "avoid": [
   "Santa and Christmas after 25 December",
-  "Multi-part cliffhangers that need part 1",
-  "Numbers over heads (our ep31 and several competitors)",
-  "Time loops",
-  "Our recent worlds: sun on a rope, fog harbor, box post office"
+  "Multi-part series",
+  "Romance",
+  "Numbers over heads and time loops",
+  "Our own recent twists: Milo is the missing one (ep29, ep34), the feared end is a birth (ep32), Mom gave him her eyes (ep31)"
  ],
  "ideas": [
   {
-   "title": "In this town, you grow younger. This baby is my dad 👶",
-   "hook": "In this town, we're born OLD and we grow younger. This baby is my dad.",
-   "premise": "Everybody starts at eighty and counts down, and at zero a giant stork takes you away for ever. Tonight Milo's dad turns zero, and Milo holds on to the stork.",
-   "twist": "The stork brings the babies to our world: every newborn has already lived a whole life.",
-   "cliffhanger": "His dad looks at him through the hospital window and still knows him.",
-   "based_on": "Age and birthdays with a price"
+   "title": "In this town, every kid has a monster under the bed 🛏️",
+   "hook": "In this town, every kid has a MONSTER under the bed. And at thirteen, you have to throw it out.",
+   "premise": "A town of houses shaped like giant beds, with eyes glowing under every one. Tonight Milo turns thirteen and drags his monster to the Drop.",
+   "twist": "The monsters are the people we lost: Milo's is his dad, who has tied his shoes with a double knot every night.",
+   "cliffhanger": "Hundreds of thrown-out monsters still wait down there, each holding one thing of their kid.",
+   "based_on": "Childhood rule with a deadline, creepy that turns out sad"
   },
   {
-   "title": "In this town, every lie makes our bubble smaller 🫧",
-   "hook": "In this town, every LIE makes our bubble smaller.",
-   "premise": "The town lives in an air bubble on the sea floor. Somebody lies every single night, and Milo follows the shrinking glass to his own house, where Dad says that Mom is coming home.",
-   "twist": "When Dad finally admits that Mom is never coming back, the bubble shrinks again. So that is a lie too: she is alive.",
-   "cliffhanger": "A lamp is coming through the black water.",
-   "based_on": "The rule itself proves the opposite of what everybody believed"
+   "title": "Our town is a board game. I haven't moved in nine years 🎲",
+   "hook": "Our whole town is a board game. And I haven't moved in NINE years.",
+   "premise": "Giant dice fall from the sky and everybody moves, only Milo never gets a turn, and it only snows on his square.",
+   "twist": "The snow is dust: his player stopped coming, and an old man still keeps the game set up for his grandson.",
+   "cliffhanger": "The door opens and somebody sits down on the empty chair.",
+   "based_on": "One impossible world, the camera leaves the world"
   },
   {
-   "title": "In this town, it rains everything you ever lost ☂️",
-   "hook": "In this town, it rains everything you ever LOST.",
-   "premise": "Once a year socks, keys and teddy bears fall on a desert town. Milo waits every year for his lost brother.",
-   "twist": "His brother comes down with a missing poster, and the face on it is Milo's: he is the one who got lost, and so is everybody here.",
-   "cliffhanger": "The rope is going back up and there is room for one more.",
-   "based_on": "The narrator is the one who was missing"
+   "title": "In this town, you only get 1,000 words. For life 🫙",
+   "hook": "In this town, you get one thousand WORDS. For your whole life.",
+   "premise": "Everybody carries a jar of glowing words and nobody talks. Milo's jar never gets empty.",
+   "twist": "Words are not used up, they move into the jar of the person you talk to: silence is what empties the town.",
+   "cliffhanger": "The girl nobody ever talked to says her first word.",
+   "based_on": "A normal thing that is counted, the rule works the opposite way round"
   },
   {
-   "title": "In this tower, every floor up costs you a friend 🛗",
-   "hook": "In this tower, every floor up costs you one FRIEND.",
-   "premise": "A whole city lives in one tower with a lift that asks for a name before it moves.",
-   "twist": "The people at the top are the ones whose names were given.",
-   "cliffhanger": "The lift opens and asks for Milo's own name.",
-   "based_on": "One impossible big picture"
+   "title": "In this desert, your shadow is your water 🌵",
+   "hook": "Out here, you drink your own SHADOW.",
+   "premise": "A caravan town moves after the shade and pays with pieces of shadow.",
+   "twist": "The people without shadows are the shade everybody walks in.",
+   "cliffhanger": "The sun stands still.",
+   "based_on": "One impossible world"
   },
   {
-   "title": "In this jungle, you never wake the drums 🥁",
-   "hook": "We sleep in the trees, because the ground is only ours when the drums are quiet.",
-   "premise": "A treetop village moves its bridges each night when drums start below.",
-   "twist": "The drums are the heartbeat of the tree that carries them, and it is getting slower.",
-   "cliffhanger": "One beat is missing, and Milo puts his ear to the bark.",
-   "based_on": "A normal thing turned upside down"
+   "title": "In this museum, you must not be the last one looking 🖼️",
+   "hook": "In this museum, a picture only lives while someone LOOKS at it.",
+   "premise": "Guards take turns staring at the paintings all night.",
+   "twist": "The guards are the painting, and the visitors have stopped coming.",
+   "cliffhanger": "The lights go out one room at a time.",
+   "based_on": "The camera leaves the world"
   }
  ],
- "date": "2026-12-26",
- "top_videos": []
+ "top_videos": [],
+ "date": "2026-12-27"
 }

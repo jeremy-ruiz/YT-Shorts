@@ -1,0 +1,5722 @@
+{
+ "id": "ep36",
+ "thumbnail_text": "IT ONLY SNOWS ON ME",
+ "description": "Our whole town is a board game. I haven't moved in nine years, and it only snows on my square. Then I ran to the edge.\n\nWho is still waiting for YOUR turn? Call them 🎲\n\nNew Brickhollow story every day.",
+ "tags": [
+  "brickhollow",
+  "in this town",
+  "story",
+  "animation",
+  "plot twist",
+  "sad story",
+  "board game",
+  "grandpa",
+  "roblox story",
+  "shorts"
+ ],
+ "set": "board_town",
+ "time": "day",
+ "music": "sad",
+ "tail": 1.6,
+ "seed": "ep36",
+ "all_acc": [
+  "base"
+ ],
+ "custom_characters": {
+  "OldMan": {
+   "skin": [
+    0.86,
+    0.57,
+    0.43
+   ],
+   "hair": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "hair_style": "grandpa",
+   "eyes": [
+    0.12,
+    0.28,
+    0.5
+   ],
+   "old": true,
+   "top": "cardigan",
+   "shirt": [
+    0.62,
+    0.52,
+    0.36
+   ],
+   "jacket": [
+    0.13,
+    0.24,
+    0.17
+   ],
+   "collar": [
+    0.8,
+    0.8,
+    0.76
+   ],
+   "bottom": "pants",
+   "pants": [
+    0.16,
+    0.11,
+    0.08
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.18,
+    0.08,
+    0.035
+   ],
+   "acc": [
+    "beard",
+    "mustache",
+    "round_glasses",
+    "watch"
+   ],
+   "height": 1.06,
+   "width": 1.08,
+   "plain": true
+  },
+  "GiantGrandpa": {
+   "skin": [
+    0.86,
+    0.57,
+    0.43
+   ],
+   "hair": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "hair_style": "grandpa",
+   "eyes": [
+    0.12,
+    0.28,
+    0.5
+   ],
+   "old": true,
+   "top": "cardigan",
+   "shirt": [
+    0.62,
+    0.52,
+    0.36
+   ],
+   "jacket": [
+    0.13,
+    0.24,
+    0.17
+   ],
+   "collar": [
+    0.8,
+    0.8,
+    0.76
+   ],
+   "bottom": "pants",
+   "pants": [
+    0.16,
+    0.11,
+    0.08
+   ],
+   "shoes": "boot",
+   "shoe_color": [
+    0.18,
+    0.08,
+    0.035
+   ],
+   "acc": [
+    "beard",
+    "mustache",
+    "round_glasses",
+    "watch"
+   ],
+   "height": 22,
+   "width": 1.08,
+   "plain": true
+  },
+  "Grandson": {
+   "skin": [
+    0.84,
+    0.52,
+    0.35
+   ],
+   "hair": [
+    0.19,
+    0.075,
+    0.028
+   ],
+   "hair_style": "swoop",
+   "eyes": [
+    0.1,
+    0.3,
+    0.12
+   ],
+   "top": "jacket",
+   "shirt": [
+    0.3,
+    0.34,
+    0.38
+   ],
+   "bottom": "jeans",
+   "pants": [
+    0.06,
+    0.06,
+    0.08
+   ],
+   "shoes": "sneaker",
+   "shoe_color": [
+    0.16,
+    0.08,
+    0.04
+   ],
+   "shoe_accent": [
+    0.85,
+    0.85,
+    0.83
+   ],
+   "bag": [
+    0.05,
+    0.19,
+    0.6
+   ],
+   "phones": [
+    0.02,
+    0.33,
+    0.85
+   ],
+   "height": 1.13,
+   "jacket": [
+    0.05,
+    0.12,
+    0.2
+   ],
+   "scarf": [
+    0.68,
+    0.04,
+    0.05
+   ],
+   "stubble": true,
+   "plain": true,
+   "acc": [
+    "scarf",
+    "watch"
+   ]
+  },
+  "Boy": {
+   "skin": [
+    0.84,
+    0.52,
+    0.35
+   ],
+   "hair": [
+    0.19,
+    0.075,
+    0.028
+   ],
+   "hair_style": "swoop",
+   "eyes": [
+    0.1,
+    0.3,
+    0.12
+   ],
+   "top": "sweater",
+   "shirt": [
+    0.88,
+    0.66,
+    0.2
+   ],
+   "bottom": "jeans",
+   "pants": [
+    0.05,
+    0.11,
+    0.3
+   ],
+   "shoes": "sneaker",
+   "shoe_color": [
+    0.68,
+    0.04,
+    0.05
+   ],
+   "shoe_accent": [
+    0.85,
+    0.85,
+    0.83
+   ],
+   "bag": [
+    0.05,
+    0.19,
+    0.6
+   ],
+   "phones": [
+    0.02,
+    0.33,
+    0.85
+   ],
+   "height": 0.8,
+   "scarf": [
+    0.68,
+    0.04,
+    0.05
+   ],
+   "acc": [
+    "scarf"
+   ]
+  },
+  "TinyMilo": {
+   "skin": [
+    0.84,
+    0.52,
+    0.35
+   ],
+   "hair": [
+    0.19,
+    0.075,
+    0.028
+   ],
+   "hair_style": "swoop",
+   "eyes": [
+    0.1,
+    0.3,
+    0.12
+   ],
+   "top": "hoodie",
+   "shirt": [
+    0.95,
+    0.27,
+    0.03
+   ],
+   "bottom": "jeans",
+   "pants": [
+    0.05,
+    0.11,
+    0.3
+   ],
+   "shoes": "sneaker",
+   "shoe_color": [
+    0.68,
+    0.04,
+    0.05
+   ],
+   "shoe_accent": [
+    0.85,
+    0.85,
+    0.83
+   ],
+   "bag": [
+    0.05,
+    0.19,
+    0.6
+   ],
+   "phones": [
+    0.02,
+    0.33,
+    0.85
+   ],
+   "height": 0.11,
+   "acc": [
+    "headphones",
+    "backpack",
+    "bandaid",
+    "dusty"
+   ],
+   "voice": "Milo"
+  },
+  "TinyMilo2": {
+   "skin": [
+    0.84,
+    0.52,
+    0.35
+   ],
+   "hair": [
+    0.19,
+    0.075,
+    0.028
+   ],
+   "hair_style": "swoop",
+   "eyes": [
+    0.1,
+    0.3,
+    0.12
+   ],
+   "top": "hoodie",
+   "shirt": [
+    0.95,
+    0.27,
+    0.03
+   ],
+   "bottom": "jeans",
+   "pants": [
+    0.05,
+    0.11,
+    0.3
+   ],
+   "shoes": "sneaker",
+   "shoe_color": [
+    0.68,
+    0.04,
+    0.05
+   ],
+   "shoe_accent": [
+    0.85,
+    0.85,
+    0.83
+   ],
+   "bag": [
+    0.05,
+    0.19,
+    0.6
+   ],
+   "phones": [
+    0.02,
+    0.33,
+    0.85
+   ],
+   "height": 0.11,
+   "acc": [
+    "headphones",
+    "backpack",
+    "bandaid"
+   ],
+   "voice": "Milo"
+  },
+  "JunoBeach": {
+   "skin": [
+    0.62,
+    0.35,
+    0.21
+   ],
+   "hair": [
+    0.03,
+    0.016,
+    0.012
+   ],
+   "hair_style": "long",
+   "eyes": [
+    0.22,
+    0.11,
+    0.03
+   ],
+   "lashes": true,
+   "top": "sweater",
+   "shirt": [
+    0.36,
+    0.16,
+    0.78
+   ],
+   "color2": [
+    0.8,
+    0.68,
+    0.95
+   ],
+   "bottom": "skirt",
+   "pants": [
+    0.05,
+    0.05,
+    0.09
+   ],
+   "socks": [
+    0.8,
+    0.8,
+    0.78
+   ],
+   "shoes": "sneaker",
+   "shoe_color": [
+    0.82,
+    0.82,
+    0.8
+   ],
+   "shoe_accent": [
+    0.36,
+    0.16,
+    0.78
+   ],
+   "hat": [
+    0.24,
+    0.05,
+    0.52
+   ],
+   "acc": [
+    "cap",
+    "sunglasses"
+   ],
+   "height": 0.95
+  }
+ },
+ "custom_sets": {
+  "board_town": {
+   "kind": "outdoor",
+   "time": "day",
+   "ground": false,
+   "floor": [
+    0.1,
+    0.3,
+    0.15
+   ],
+   "backdrop": false,
+   "dressing": false,
+   "crowd": 0,
+   "establish": [
+    [
+     0,
+     [
+      34,
+      -104,
+      88
+     ],
+     [
+      -50,
+      46,
+      0
+     ],
+     24
+    ],
+    [
+     0.45,
+     [
+      20,
+      -52,
+      40
+     ],
+     [
+      -16,
+      14,
+      0
+     ],
+     25
+    ],
+    [
+     1,
+     [
+      2.2,
+      -18,
+      6.2
+     ],
+     [
+      -0.4,
+      4,
+      3.6
+     ],
+     27
+    ]
+   ],
+   "pieces": [
+    {
+     "type": "game_board",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "dust_cover",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "jail_cage",
+     "at": [
+      -38.5,
+      1.5,
+      0
+     ]
+    },
+    {
+     "type": "beach_square",
+     "at": [
+      -21.5,
+      2.2,
+      0
+     ]
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -15.8,
+      5.2,
+      0.4
+     ],
+     "k": 2,
+     "scale": 0.95
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -27.4,
+      6.4,
+      0.4
+     ],
+     "k": 2,
+     "scale": 0.8
+    },
+    {
+     "type": "deck_chair",
+     "at": [
+      -23.2,
+      -1.2,
+      0.45
+     ]
+    },
+    {
+     "type": "parasol",
+     "at": [
+      -19.4,
+      0.6,
+      0.4
+     ]
+    },
+    {
+     "type": "soccer_ball",
+     "at": [
+      -17.6,
+      -3.4,
+      0.5
+     ]
+    },
+    {
+     "type": "fountain",
+     "at": [
+      -64,
+      96,
+      0.05
+     ]
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -24,
+      33,
+      0
+     ],
+     "k": 0,
+     "lit": false,
+     "rot": 0
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -39,
+      33,
+      0
+     ],
+     "k": 5,
+     "lit": false,
+     "rot": 0
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -90,
+      33,
+      0
+     ],
+     "k": 10,
+     "lit": false,
+     "rot": 0
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -105,
+      33,
+      0
+     ],
+     "k": 15,
+     "lit": false,
+     "rot": 0
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -24,
+      49,
+      0
+     ],
+     "k": 4,
+     "lit": false,
+     "rot": -90
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -24,
+      66,
+      0
+     ],
+     "k": 9,
+     "lit": false,
+     "rot": -90
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -24,
+      83,
+      0
+     ],
+     "k": 14,
+     "lit": false,
+     "rot": -90
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -24,
+      100,
+      0
+     ],
+     "k": 3,
+     "lit": false,
+     "rot": -90
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -104,
+      49,
+      0
+     ],
+     "k": 8,
+     "lit": false,
+     "rot": 90
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -104,
+      66,
+      0
+     ],
+     "k": 13,
+     "lit": false,
+     "rot": 90
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -104,
+      83,
+      0
+     ],
+     "k": 2,
+     "lit": false,
+     "rot": 90
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -104,
+      100,
+      0
+     ],
+     "k": 7,
+     "lit": false,
+     "rot": 90
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -36,
+      113,
+      0
+     ],
+     "k": 12,
+     "lit": false,
+     "rot": 0
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -53,
+      113,
+      0
+     ],
+     "k": 1,
+     "lit": false,
+     "rot": 0
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -70,
+      113,
+      0
+     ],
+     "k": 6,
+     "lit": false,
+     "rot": 0
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -87,
+      113,
+      0
+     ],
+     "k": 11,
+     "lit": false,
+     "rot": 0
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -104,
+      113,
+      0
+     ],
+     "k": 0,
+     "lit": false,
+     "rot": 0
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -44,
+      84,
+      0
+     ],
+     "k": 5,
+     "lit": false,
+     "rot": -60
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -86,
+      84,
+      0
+     ],
+     "k": 10,
+     "lit": false,
+     "rot": 60
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -16,
+      20,
+      0
+     ],
+     "k": 0,
+     "scale": 0.93
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -32,
+      24.5,
+      0
+     ],
+     "k": 0,
+     "scale": 1.33
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -48,
+      23.5,
+      0
+     ],
+     "k": 0,
+     "scale": 1.29
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -52,
+      33,
+      0
+     ],
+     "k": 0,
+     "scale": 1.13
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -80,
+      34,
+      0
+     ],
+     "k": 0,
+     "scale": 1.01
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -97,
+      24,
+      0
+     ],
+     "k": 1,
+     "scale": 1.19
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -112,
+      30,
+      0
+     ],
+     "k": 0,
+     "scale": 1.15
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -15,
+      41,
+      0
+     ],
+     "k": 1,
+     "scale": 0.93
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -15,
+      58,
+      0
+     ],
+     "k": 0,
+     "scale": 1.27
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -15,
+      75,
+      0
+     ],
+     "k": 0,
+     "scale": 1.06
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -33,
+      58,
+      0
+     ],
+     "k": 0,
+     "scale": 1.3
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -96,
+      58,
+      0
+     ],
+     "k": 0,
+     "scale": 0.98
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -95,
+      75,
+      0
+     ],
+     "k": 1,
+     "scale": 1.12
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -113,
+      58,
+      0
+     ],
+     "k": 0,
+     "scale": 1.14
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -113,
+      84,
+      0
+     ],
+     "k": 0,
+     "scale": 1.12
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -30,
+      100,
+      0
+     ],
+     "k": 1,
+     "scale": 1.05
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -52,
+      120,
+      0
+     ],
+     "k": 1,
+     "scale": 0.98
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -74,
+      121,
+      0
+     ],
+     "k": 1,
+     "scale": 1.35
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -98,
+      108,
+      0
+     ],
+     "k": 0,
+     "scale": 0.96
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -42,
+      70,
+      0
+     ],
+     "k": 0,
+     "scale": 1.09
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -88,
+      68,
+      0
+     ],
+     "k": 0,
+     "scale": 1.26
+    },
+    {
+     "type": "card_deck",
+     "at": [
+      -34,
+      93,
+      0
+     ],
+     "text": "LUCK",
+     "size": 4,
+     "color": [
+      0.05,
+      0.25,
+      0.6
+     ]
+    },
+    {
+     "type": "card_deck",
+     "at": [
+      -94,
+      93,
+      0
+     ],
+     "text": "FATE",
+     "size": 4
+    },
+    {
+     "type": "bench",
+     "at": [
+      -54,
+      -2,
+      0
+     ]
+    },
+    {
+     "type": "card_deck",
+     "at": [
+      -57,
+      5,
+      0
+     ],
+     "text": "?",
+     "size": 6,
+     "scale": 1
+    },
+    {
+     "type": "school_desk",
+     "at": [
+      -70,
+      1,
+      0
+     ]
+    },
+    {
+     "type": "text_board",
+     "at": [
+      -73,
+      7,
+      0
+     ],
+     "text": "A B C",
+     "w": 6,
+     "h": 3.4
+    },
+    {
+     "type": "bread_shop",
+     "at": [
+      -90,
+      7,
+      0
+     ],
+     "w": 11
+    },
+    {
+     "type": "chest",
+     "at": [
+      -106,
+      3,
+      0
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      -30,
+      -10.5,
+      0
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      -98,
+      -10.5,
+      0
+     ]
+    },
+    {
+     "type": "giant_die",
+     "at": [
+      -60.5,
+      54,
+      -300
+     ],
+     "top": 5,
+     "front": 3,
+     "s": 8,
+     "show": [
+      1,
+      2
+     ],
+     "keys": [
+      {
+       "line": 1,
+       "t": 0.1,
+       "at": [
+        -52,
+        66,
+        38
+       ],
+       "dur": 0
+      },
+      {
+       "line": 1,
+       "t": 0.12000000000000001,
+       "at": [
+        -55.25,
+        59.0,
+        5.2
+       ],
+       "tilt": 150,
+       "dur": 0.55
+      },
+      {
+       "line": 1,
+       "t": 0.37,
+       "at": [
+        -56.875,
+        55.5,
+        11.5
+       ],
+       "tilt": 265,
+       "dur": 0.35
+      },
+      {
+       "line": 1,
+       "t": 0.53,
+       "at": [
+        -58.5,
+        52,
+        4.05
+       ],
+       "tilt": 360,
+       "dur": 0.4
+      }
+     ]
+    },
+    {
+     "type": "giant_die",
+     "at": [
+      -71,
+      50,
+      -300
+     ],
+     "top": 2,
+     "front": 6,
+     "s": 8,
+     "show": [
+      1,
+      2
+     ],
+     "keys": [
+      {
+       "line": 1,
+       "t": 0.2,
+       "at": [
+        -80,
+        64,
+        38
+       ],
+       "dur": 0
+      },
+      {
+       "line": 1,
+       "t": 0.22,
+       "at": [
+        -75.75,
+        59.0,
+        5.2
+       ],
+       "tilt": 150,
+       "dur": 0.55
+      },
+      {
+       "line": 1,
+       "t": 0.47000000000000003,
+       "at": [
+        -73.625,
+        56.5,
+        11.5
+       ],
+       "tilt": 265,
+       "dur": 0.35
+      },
+      {
+       "line": 1,
+       "t": 0.63,
+       "at": [
+        -71.5,
+        54,
+        4.05
+       ],
+       "tilt": 360,
+       "dur": 0.4
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": 1,
+     "at": [
+      -66,
+      40,
+      0
+     ],
+     "rot": 180,
+     "action": "shock",
+     "face": "shock",
+     "show": [
+      1,
+      1
+     ],
+     "acts": [
+      {
+       "line": 1,
+       "t": 0.42,
+       "action": "run",
+       "to": [
+        -76,
+        38
+       ]
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": 4,
+     "at": [
+      -57,
+      41,
+      0
+     ],
+     "rot": 160,
+     "action": "look_up",
+     "face": "shock",
+     "show": [
+      1,
+      1
+     ],
+     "acts": [
+      {
+       "line": 1,
+       "t": 0.38,
+       "action": "run",
+       "to": [
+        -50,
+        38
+       ]
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": 7,
+     "at": [
+      -76.5,
+      43,
+      0
+     ],
+     "rot": 150,
+     "action": "shock",
+     "face": "shock",
+     "show": [
+      1,
+      1
+     ]
+    },
+    {
+     "type": "person",
+     "who": 10,
+     "at": [
+      -50.5,
+      46,
+      0
+     ],
+     "rot": -140,
+     "action": "shock",
+     "face": "nervous",
+     "show": [
+      1,
+      1
+     ]
+    },
+    {
+     "type": "person",
+     "who": 13,
+     "at": [
+      -62,
+      37.5,
+      0
+     ],
+     "rot": 180,
+     "action": "look_up",
+     "face": "nervous",
+     "show": [
+      1,
+      1
+     ]
+    },
+    {
+     "type": "person",
+     "who": 2,
+     "at": [
+      -52.4,
+      43.2,
+      0
+     ],
+     "rot": -150,
+     "action": "look_up",
+     "face": "nervous",
+     "show": [
+      2,
+      2
+     ],
+     "acts": []
+    },
+    {
+     "type": "person",
+     "who": 5,
+     "at": [
+      -57.4,
+      40.6,
+      0
+     ],
+     "rot": -165,
+     "action": "look_up",
+     "face": "neutral",
+     "show": [
+      2,
+      2
+     ],
+     "acts": []
+    },
+    {
+     "type": "person",
+     "who": 8,
+     "at": [
+      -62.6,
+      39.6,
+      0
+     ],
+     "rot": 178,
+     "action": "look_up",
+     "face": "smile",
+     "show": [
+      2,
+      2
+     ],
+     "acts": [
+      {
+       "line": 2,
+       "t": 0.55,
+       "action": "walk",
+       "to": [
+        -62.6,
+        31.5
+       ],
+       "rot": 0
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": 11,
+     "at": [
+      -67.8,
+      40.0,
+      0
+     ],
+     "rot": 170,
+     "action": "look_up",
+     "face": "nervous",
+     "show": [
+      2,
+      2
+     ],
+     "acts": []
+    },
+    {
+     "type": "person",
+     "who": 14,
+     "at": [
+      -73,
+      41.6,
+      0
+     ],
+     "rot": 155,
+     "action": "look_up",
+     "face": "neutral",
+     "show": [
+      2,
+      2
+     ],
+     "acts": []
+    },
+    {
+     "type": "person",
+     "who": 16,
+     "at": [
+      -77.8,
+      44.6,
+      0
+     ],
+     "rot": 140,
+     "action": "look_up",
+     "face": "smile",
+     "show": [
+      2,
+      2
+     ],
+     "acts": []
+    },
+    {
+     "type": "person",
+     "who": 3,
+     "at": [
+      -55,
+      -3.5,
+      0
+     ],
+     "rot": 0,
+     "action": "wave",
+     "face": "smile",
+     "show": [
+      0,
+      6
+     ]
+    },
+    {
+     "type": "person",
+     "who": 6,
+     "at": [
+      -70,
+      -4,
+      0
+     ],
+     "rot": 0,
+     "action": "think",
+     "face": "smile",
+     "show": [
+      0,
+      6
+     ]
+    },
+    {
+     "type": "person",
+     "who": 9,
+     "at": [
+      -88,
+      -4,
+      0
+     ],
+     "rot": 0,
+     "action": "eat",
+     "face": "smile",
+     "show": [
+      0,
+      6
+     ]
+    },
+    {
+     "type": "person",
+     "who": 12,
+     "at": [
+      -104,
+      -4,
+      0
+     ],
+     "rot": 20,
+     "action": "clap",
+     "face": "smile",
+     "show": [
+      0,
+      6
+     ]
+    },
+    {
+     "type": "person",
+     "who": 15,
+     "at": [
+      -126,
+      2,
+      0
+     ],
+     "rot": 30,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      0,
+      6
+     ]
+    },
+    {
+     "type": "person",
+     "who": 17,
+     "at": [
+      -130,
+      24,
+      0
+     ],
+     "rot": 60,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      0,
+      6
+     ]
+    },
+    {
+     "type": "person",
+     "who": 0,
+     "at": [
+      -126,
+      62,
+      0
+     ],
+     "rot": 90,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      0,
+      6
+     ]
+    },
+    {
+     "type": "person",
+     "who": 2,
+     "at": [
+      2,
+      38,
+      0
+     ],
+     "rot": -60,
+     "action": "wave",
+     "face": "smile",
+     "show": [
+      0,
+      6
+     ]
+    },
+    {
+     "type": "person",
+     "who": 5,
+     "at": [
+      -2,
+      56,
+      0
+     ],
+     "rot": -70,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      0,
+      6
+     ]
+    },
+    {
+     "type": "person",
+     "who": 8,
+     "at": [
+      1,
+      88,
+      0
+     ],
+     "rot": -60,
+     "action": "dance",
+     "face": "smile",
+     "show": [
+      0,
+      6
+     ]
+    },
+    {
+     "type": "person",
+     "who": 11,
+     "at": [
+      -60,
+      126,
+      0
+     ],
+     "rot": 0,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      0,
+      6
+     ]
+    },
+    {
+     "type": "person",
+     "who": 14,
+     "at": [
+      -90,
+      128,
+      0
+     ],
+     "rot": 0,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      0,
+      6
+     ]
+    },
+    {
+     "type": "person",
+     "who": 1,
+     "at": [
+      -46,
+      18,
+      0
+     ],
+     "rot": 0,
+     "action": "walk",
+     "face": "smile",
+     "show": [
+      0,
+      6
+     ]
+    },
+    {
+     "type": "person",
+     "who": 4,
+     "at": [
+      -80,
+      20,
+      0
+     ],
+     "rot": 0,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      0,
+      6
+     ]
+    },
+    {
+     "type": "flower",
+     "at": [
+      -56,
+      90,
+      0
+     ],
+     "h": 2.2
+    },
+    {
+     "type": "flower",
+     "at": [
+      -72,
+      90,
+      0
+     ],
+     "h": 2.2
+    },
+    {
+     "type": "flower",
+     "at": [
+      -56,
+      102,
+      0
+     ],
+     "h": 2.2
+    },
+    {
+     "type": "flower",
+     "at": [
+      -72,
+      102,
+      0
+     ],
+     "h": 2.2
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -118,
+      60,
+      0
+     ],
+     "k": 0,
+     "scale": 1.1
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -20,
+      112,
+      0
+     ],
+     "k": 1,
+     "scale": 1.1
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -108,
+      112,
+      0
+     ],
+     "k": 0,
+     "scale": 1.1
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -64,
+      121,
+      0
+     ],
+     "k": 1,
+     "scale": 1.1
+    },
+    {
+     "type": "person",
+     "who": "JunoBeach",
+     "at": [
+      -23.2,
+      -1.1,
+      0.5
+     ],
+     "rot": 0,
+     "action": "sit",
+     "face": "smile",
+     "show": [
+      3,
+      6
+     ]
+    },
+    {
+     "type": "person",
+     "who": "Rook",
+     "at": [
+      -38.5,
+      0.6,
+      0.4
+     ],
+     "rot": 0,
+     "action": "cross",
+     "face": "angry",
+     "show": [
+      3,
+      7
+     ]
+    },
+    {
+     "type": "cup",
+     "at": [
+      -21.2,
+      -2.6,
+      1.3
+     ],
+     "show": [
+      3,
+      6
+     ]
+    },
+    {
+     "type": "crate",
+     "at": [
+      -21.2,
+      -2.6,
+      0.45
+     ],
+     "size": 0.9,
+     "show": [
+      3,
+      6
+     ]
+    },
+    {
+     "type": "dust_fall",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "w": 23,
+     "d": 23,
+     "h": 26,
+     "count": 300,
+     "size": 0.15,
+     "drift": {
+      "axis": "z",
+      "v": -2.2,
+      "lo": -26,
+      "span": 26
+     }
+    },
+    {
+     "type": "person",
+     "who": 3,
+     "at": [
+      -17.0,
+      -9,
+      0
+     ],
+     "rot": 180,
+     "action": "walk",
+     "face": "nervous",
+     "show": [
+      6,
+      6
+     ],
+     "acts": [
+      {
+       "line": 6,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        -16.4,
+        8
+       ],
+       "dur": 2.2
+      },
+      {
+       "line": 6,
+       "t": 0.5,
+       "action": "walk",
+       "to": [
+        -5,
+        17.6
+       ],
+       "dur": 2.2
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": 6,
+     "at": [
+      -19.2,
+      -5.6,
+      0
+     ],
+     "rot": 180,
+     "action": "walk",
+     "face": "look_right",
+     "show": [
+      6,
+      6
+     ],
+     "acts": [
+      {
+       "line": 6,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        -16.4,
+        11.4
+       ],
+       "dur": 2.2
+      },
+      {
+       "line": 6,
+       "t": 0.5,
+       "action": "walk",
+       "to": [
+        -1.6,
+        17.6
+       ],
+       "dur": 2.2
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": 16,
+     "at": [
+      -21.4,
+      -2.2,
+      0
+     ],
+     "rot": 180,
+     "action": "walk",
+     "face": "look_right",
+     "show": [
+      6,
+      6
+     ],
+     "acts": [
+      {
+       "line": 6,
+       "t": 0,
+       "action": "walk",
+       "to": [
+        -16.4,
+        14.8
+       ],
+       "dur": 2.2
+      },
+      {
+       "line": 6,
+       "t": 0.5,
+       "action": "walk",
+       "to": [
+        1.7999999999999998,
+        17.6
+       ],
+       "dur": 2.2
+      }
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -38.5,
+      -6,
+      7
+     ],
+     "power": 900,
+     "color": [
+      1,
+      0.8,
+      0.5
+     ],
+     "show": [
+      7,
+      7
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -14,
+      -12,
+      9
+     ],
+     "power": 2600,
+     "color": [
+      0.6,
+      0.72,
+      1
+     ],
+     "show": [
+      7,
+      7
+     ]
+    }
+   ]
+  },
+  "grandpa_room": {
+   "kind": "room",
+   "size": [
+    23,
+    13,
+    13
+   ],
+   "wall": [
+    0.3,
+    0.165,
+    0.105
+   ],
+   "floor": [
+    0.2,
+    0.1,
+    0.045
+   ],
+   "floor_pattern": "planks",
+   "light": "dark",
+   "pieces": [
+    {
+     "type": "round_table",
+     "at": [
+      0,
+      3,
+      0
+     ],
+     "r": 4.95
+    },
+    {
+     "type": "table_town",
+     "at": [
+      2.885,
+      5.885,
+      2.95
+     ],
+     "scale": 0.045,
+     "turn": 90
+    },
+    {
+     "type": "armchair",
+     "at": [
+      -1.0,
+      9.7,
+      0
+     ],
+     "rot": -4,
+     "color": [
+      0.3,
+      0.12,
+      0.06
+     ]
+    },
+    {
+     "type": "wait_chair",
+     "at": [
+      6.9,
+      5.2,
+      0
+     ],
+     "rot": -78,
+     "dusty": true,
+     "show": [
+      11,
+      14
+     ]
+    },
+    {
+     "type": "wait_chair",
+     "at": [
+      6.9,
+      5.2,
+      0
+     ],
+     "rot": -78,
+     "show": [
+      15,
+      null
+     ]
+    },
+    {
+     "type": "pendant_lamp",
+     "at": [
+      1.0,
+      4.4,
+      13.0
+     ],
+     "h": 4.6,
+     "power": 1350,
+     "color": [
+      0.1,
+      0.22,
+      0.16
+     ]
+    },
+    {
+     "type": "light_shaft",
+     "at": [
+      1.0,
+      4.4,
+      8.0
+     ],
+     "h": 5,
+     "r": 0.9,
+     "r2": 3.6,
+     "strength": 0.1
+    },
+    {
+     "type": "grandpa_photo",
+     "at": [
+      5.2,
+      12.78,
+      7.6
+     ],
+     "who": [
+      "OldMan",
+      "Boy"
+     ],
+     "scale": 0.92
+    },
+    {
+     "type": "old_calendar",
+     "at": [
+      8.9,
+      12.8,
+      7.5
+     ],
+     "text": "MAY"
+    },
+    {
+     "type": "grandfather_clock",
+     "at": [
+      -8.4,
+      11.9,
+      0
+     ],
+     "hour": 9
+    },
+    {
+     "type": "shelf",
+     "at": [
+      -4.8,
+      12.2,
+      0
+     ],
+     "w": 3.6,
+     "h": 8.4
+    },
+    {
+     "type": "rug",
+     "at": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      15,
+      12
+     ],
+     "color": [
+      0.34,
+      0.07,
+      0.06
+     ]
+    },
+    {
+     "type": "plant",
+     "at": [
+      -9.4,
+      7.2,
+      0
+     ]
+    },
+    {
+     "type": "nightstand",
+     "at": [
+      -5.3,
+      9.7,
+      0
+     ],
+     "power": 170
+    },
+    {
+     "type": "fireplace",
+     "at": [
+      -9.9,
+      1.6,
+      0
+     ],
+     "rot": 90
+    },
+    {
+     "type": "sofa",
+     "at": [
+      9.6,
+      -1.6,
+      0
+     ],
+     "rot": -90,
+     "color": [
+      0.14,
+      0.22,
+      0.18
+     ]
+    },
+    {
+     "type": "cup",
+     "at": [
+      -1.9,
+      7.2,
+      2.7
+     ]
+    },
+    {
+     "type": "cup",
+     "at": [
+      3.9,
+      2.2,
+      2.7
+     ]
+    },
+    {
+     "type": "giant_die",
+     "at": [
+      -1.4,
+      6.95,
+      2.93
+     ],
+     "s": 0.42,
+     "top": 4,
+     "front": 2,
+     "show": [
+      12,
+      null
+     ]
+    },
+    {
+     "type": "glow",
+     "at": [
+      9.6,
+      12.92,
+      3.3
+     ],
+     "size": [
+      3.0,
+      0.06,
+      6.3
+     ],
+     "color": [
+      1,
+      0.74,
+      0.4
+     ],
+     "strength": 5,
+     "show": [
+      15,
+      null
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      9.0,
+      9.8,
+      5.6
+     ],
+     "power": 700,
+     "color": [
+      1,
+      0.74,
+      0.42
+     ],
+     "show": [
+      15,
+      null
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      8.02,
+      12.85,
+      3.35
+     ],
+     "size": [
+      0.3,
+      0.3,
+      6.9
+     ],
+     "color": [
+      0.5,
+      0.4,
+      0.27
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      11.2,
+      12.85,
+      3.35
+     ],
+     "size": [
+      0.3,
+      0.3,
+      6.9
+     ],
+     "color": [
+      0.5,
+      0.4,
+      0.27
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      9.6,
+      12.85,
+      6.75
+     ],
+     "size": [
+      3.5,
+      0.32,
+      0.32
+     ],
+     "color": [
+      0.5,
+      0.4,
+      0.27
+     ]
+    },
+    {
+     "type": "door",
+     "at": [
+      9.6,
+      12.8,
+      0
+     ],
+     "color": [
+      0.24,
+      0.1,
+      0.04
+     ],
+     "show": [
+      null,
+      14
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      8.1,
+      11.4,
+      3.15
+     ],
+     "size": [
+      0.18,
+      2.9,
+      6.3
+     ],
+     "color": [
+      0.24,
+      0.1,
+      0.04
+     ],
+     "show": [
+      15,
+      null
+     ]
+    },
+    {
+     "type": "window",
+     "at": [
+      -1.2,
+      12.85,
+      7.4
+     ],
+     "view": "night",
+     "w": 3.0,
+     "h": 3.8
+    },
+    {
+     "type": "basket",
+     "at": [
+      -6.6,
+      5.6,
+      0
+     ],
+     "text": "YARN"
+    },
+    {
+     "type": "stool",
+     "at": [
+      7.8,
+      -4.6,
+      0
+     ]
+    },
+    {
+     "type": "cobweb",
+     "at": [
+      10.6,
+      12.3,
+      12.2
+     ],
+     "r": 1.8
+    },
+    {
+     "type": "cobweb",
+     "at": [
+      6.9,
+      6.4,
+      1.0
+     ],
+     "r": 0.8,
+     "show": [
+      11,
+      14
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      6.5,
+      -5,
+      9.5
+     ],
+     "power": 1000,
+     "color": [
+      0.55,
+      0.68,
+      1
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      4.6,
+      3.6,
+      6.0
+     ],
+     "power": 120,
+     "color": [
+      1,
+      0.8,
+      0.55
+     ],
+     "show": [
+      12,
+      14
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      4.4,
+      10.6,
+      9.8
+     ],
+     "power": 230,
+     "color": [
+      1,
+      0.78,
+      0.5
+     ],
+     "show": [
+      13,
+      13
+     ]
+    },
+    {
+     "type": "dust_fall",
+     "at": [
+      2.885,
+      5.885,
+      2.95
+     ],
+     "w": 1.1,
+     "d": 1.1,
+     "h": 4.2,
+     "count": 150,
+     "size": 0.017,
+     "glow": 1.2,
+     "drift": {
+      "axis": "z",
+      "v": -0.42,
+      "lo": -1.25,
+      "span": 4.2
+     },
+     "show": [
+      11,
+      15
+     ]
+    },
+    {
+     "type": "candle",
+     "at": [
+      3.4,
+      0.4,
+      2.7
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -11.6,
+      12.94,
+      6.5
+     ],
+     "size": [
+      0.5,
+      0.05,
+      13
+     ],
+     "color": [
+      0.23,
+      0.115,
+      0.075
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -10.15,
+      12.94,
+      6.5
+     ],
+     "size": [
+      0.5,
+      0.05,
+      13
+     ],
+     "color": [
+      0.23,
+      0.115,
+      0.075
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -8.7,
+      12.94,
+      6.5
+     ],
+     "size": [
+      0.5,
+      0.05,
+      13
+     ],
+     "color": [
+      0.23,
+      0.115,
+      0.075
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -7.25,
+      12.94,
+      6.5
+     ],
+     "size": [
+      0.5,
+      0.05,
+      13
+     ],
+     "color": [
+      0.23,
+      0.115,
+      0.075
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -5.8,
+      12.94,
+      6.5
+     ],
+     "size": [
+      0.5,
+      0.05,
+      13
+     ],
+     "color": [
+      0.23,
+      0.115,
+      0.075
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -4.35,
+      12.94,
+      6.5
+     ],
+     "size": [
+      0.5,
+      0.05,
+      13
+     ],
+     "color": [
+      0.23,
+      0.115,
+      0.075
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -2.9,
+      12.94,
+      6.5
+     ],
+     "size": [
+      0.5,
+      0.05,
+      13
+     ],
+     "color": [
+      0.23,
+      0.115,
+      0.075
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      -1.45,
+      12.94,
+      6.5
+     ],
+     "size": [
+      0.5,
+      0.05,
+      13
+     ],
+     "color": [
+      0.23,
+      0.115,
+      0.075
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      0.0,
+      12.94,
+      6.5
+     ],
+     "size": [
+      0.5,
+      0.05,
+      13
+     ],
+     "color": [
+      0.23,
+      0.115,
+      0.075
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      1.45,
+      12.94,
+      6.5
+     ],
+     "size": [
+      0.5,
+      0.05,
+      13
+     ],
+     "color": [
+      0.23,
+      0.115,
+      0.075
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      2.9,
+      12.94,
+      6.5
+     ],
+     "size": [
+      0.5,
+      0.05,
+      13
+     ],
+     "color": [
+      0.23,
+      0.115,
+      0.075
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      4.35,
+      12.94,
+      6.5
+     ],
+     "size": [
+      0.5,
+      0.05,
+      13
+     ],
+     "color": [
+      0.23,
+      0.115,
+      0.075
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      5.8,
+      12.94,
+      6.5
+     ],
+     "size": [
+      0.5,
+      0.05,
+      13
+     ],
+     "color": [
+      0.23,
+      0.115,
+      0.075
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      7.25,
+      12.94,
+      6.5
+     ],
+     "size": [
+      0.5,
+      0.05,
+      13
+     ],
+     "color": [
+      0.23,
+      0.115,
+      0.075
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      8.7,
+      12.94,
+      6.5
+     ],
+     "size": [
+      0.5,
+      0.05,
+      13
+     ],
+     "color": [
+      0.23,
+      0.115,
+      0.075
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      10.15,
+      12.94,
+      6.5
+     ],
+     "size": [
+      0.5,
+      0.05,
+      13
+     ],
+     "color": [
+      0.23,
+      0.115,
+      0.075
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      11.6,
+      12.94,
+      6.5
+     ],
+     "size": [
+      0.5,
+      0.05,
+      13
+     ],
+     "color": [
+      0.23,
+      0.115,
+      0.075
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      0,
+      12.9,
+      0.45
+     ],
+     "size": [
+      24,
+      0.2,
+      0.9
+     ],
+     "color": [
+      0.2,
+      0.09,
+      0.04
+     ]
+    },
+    {
+     "type": "box",
+     "at": [
+      0,
+      12.88,
+      4.0
+     ],
+     "size": [
+      24,
+      0.12,
+      0.22
+     ],
+     "color": [
+      0.2,
+      0.09,
+      0.04
+     ]
+    },
+    {
+     "type": "frame",
+     "at": [
+      -1.2,
+      12.8,
+      11.2
+     ],
+     "w": 1.8,
+     "h": 1.3,
+     "kind": "hills"
+    },
+    {
+     "type": "frame",
+     "at": [
+      -4.8,
+      12.8,
+      10.4
+     ],
+     "w": 1.7,
+     "h": 1.4,
+     "kind": "stripes"
+    },
+    {
+     "type": "frame",
+     "at": [
+      2.0,
+      12.8,
+      10.6
+     ],
+     "w": 1.5,
+     "h": 1.9,
+     "kind": "planet"
+    },
+    {
+     "type": "frame",
+     "at": [
+      5.2,
+      12.8,
+      11.2
+     ],
+     "w": 2.2,
+     "h": 1.4,
+     "kind": "hills"
+    },
+    {
+     "type": "person",
+     "who": "TinyMilo",
+     "at": [
+      3.3049999999999997,
+      5.635,
+      2.95
+     ],
+     "rot": 20,
+     "action": "idle",
+     "face": "shock",
+     "show": [
+      11,
+      11
+     ]
+    },
+    {
+     "type": "person",
+     "who": "TinyMilo",
+     "at": [
+      2.885,
+      5.885,
+      2.95
+     ],
+     "rot": 0,
+     "action": "look_up",
+     "face": "sad",
+     "show": [
+      12,
+      13
+     ]
+    },
+    {
+     "type": "person",
+     "who": "TinyMilo",
+     "at": [
+      2.885,
+      5.885,
+      2.95
+     ],
+     "rot": -20,
+     "action": "idle",
+     "face": "sad",
+     "show": [
+      14,
+      14
+     ]
+    },
+    {
+     "type": "person",
+     "who": "TinyMilo",
+     "at": [
+      2.885,
+      5.885,
+      2.95
+     ],
+     "rot": 0,
+     "action": "look_up",
+     "face": "shock",
+     "show": [
+      15,
+      15
+     ]
+    },
+    {
+     "type": "person",
+     "who": "TinyMilo2",
+     "at": [
+      2.885,
+      5.734999999999999,
+      2.95
+     ],
+     "rot": 0,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      16,
+      16
+     ],
+     "acts": [
+      {
+       "line": 16,
+       "t": 0.12,
+       "to": [
+        2.885,
+        4.885
+       ],
+       "dur": 0.7,
+       "action": "idle",
+       "face": "laugh"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "OldMan",
+     "at": [
+      -1.0,
+      9.35,
+      0
+     ],
+     "rot": 0,
+     "action": "sit+hold",
+     "face": "neutral",
+     "holds": "die",
+     "show": [
+      11,
+      11
+     ],
+     "plain": true,
+     "acts": [
+      {
+       "line": 11,
+       "t": 0.62,
+       "action": "sit",
+       "face": "sad",
+       "rot": 55
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "OldMan",
+     "at": [
+      -1.0,
+      9.35,
+      0
+     ],
+     "rot": 42,
+     "action": "sit",
+     "face": "sad",
+     "show": [
+      12,
+      13
+     ],
+     "plain": true
+    },
+    {
+     "type": "person",
+     "who": "OldMan",
+     "at": [
+      -0.5,
+      9.0,
+      0
+     ],
+     "rot": 42,
+     "action": "sit",
+     "face": "sad",
+     "show": [
+      14,
+      14
+     ],
+     "plain": true,
+     "acts": [
+      {
+       "line": 14,
+       "t": 0.42,
+       "action": "sit+reach",
+       "face": "sad"
+      },
+      {
+       "line": 14,
+       "t": 0.8,
+       "action": "sit",
+       "face": "tear"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "OldMan",
+     "at": [
+      -1.0,
+      9.35,
+      0
+     ],
+     "rot": 35,
+     "action": "sit",
+     "face": "shock",
+     "show": [
+      15,
+      15
+     ],
+     "plain": true,
+     "acts": [
+      {
+       "line": 15,
+       "t": 0.55,
+       "action": "sit",
+       "face": "tear"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "OldMan",
+     "at": [
+      -1.0,
+      9.35,
+      0
+     ],
+     "rot": 20,
+     "action": "sit+laugh",
+     "face": "laugh",
+     "show": [
+      16,
+      16
+     ],
+     "plain": true
+    },
+    {
+     "type": "person",
+     "who": "Grandson",
+     "at": [
+      9.5,
+      11.9,
+      0
+     ],
+     "rot": -20,
+     "action": "idle",
+     "face": "smile",
+     "show": [
+      15,
+      15
+     ],
+     "plain": true,
+     "acts": [
+      {
+       "line": 15,
+       "t": 0.06,
+       "action": "walk",
+       "to": [
+        8.3,
+        8.4
+       ],
+       "dur": 1.0
+      },
+      {
+       "line": 15,
+       "t": 0.42,
+       "action": "idle",
+       "to": [
+        8.3,
+        -60
+       ],
+       "dur": 0.01
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "Grandson",
+     "at": [
+      6.7,
+      5.25,
+      -60
+     ],
+     "rot": -78,
+     "action": "sit+lean",
+     "face": "shock",
+     "show": [
+      15,
+      15
+     ],
+     "plain": true,
+     "acts": [
+      {
+       "line": 15,
+       "t": 0.44,
+       "to": [
+        6.55,
+        5.35,
+        0.35
+       ],
+       "dur": 0.01,
+       "action": "sit+lean",
+       "face": "shock"
+      }
+     ]
+    },
+    {
+     "type": "person",
+     "who": "Grandson",
+     "at": [
+      6.6,
+      5.25,
+      0.3
+     ],
+     "rot": -55,
+     "action": "sit+reach",
+     "face": "laugh",
+     "show": [
+      16,
+      16
+     ],
+     "plain": true
+    },
+    {
+     "type": "dust_puff",
+     "at": [
+      2.785,
+      5.885,
+      2.95
+     ],
+     "r": 1.0,
+     "show": [
+      15,
+      15
+     ],
+     "keys": [
+      {
+       "line": 15,
+       "t": 0,
+       "at": [
+        0,
+        0,
+        -300
+       ],
+       "dur": 0
+      },
+      {
+       "line": 15,
+       "t": 0.6,
+       "at": [
+        2.7849999999999997,
+        5.885,
+        2.95
+       ],
+       "scale": 0.25,
+       "dur": 0
+      },
+      {
+       "line": 15,
+       "t": 0.61,
+       "at": [
+        1.2849999999999997,
+        5.984999999999999,
+        3.3
+       ],
+       "scale": 2.3,
+       "dur": 1.3
+      }
+     ]
+    },
+    {
+     "type": "human_arm",
+     "at": [
+      2.885,
+      5.735,
+      3.56
+     ],
+     "from": [
+      3.3,
+      0.9,
+      1.9
+     ],
+     "skin": [
+      0.84,
+      0.52,
+      0.35
+     ],
+     "sleeve": [
+      0.05,
+      0.12,
+      0.2
+     ],
+     "scale": 0.55,
+     "show": [
+      16,
+      16
+     ],
+     "keys": [
+      {
+       "line": 16,
+       "t": 0.12,
+       "at": [
+        2.885,
+        4.885,
+        3.56
+       ],
+       "dur": 0.7
+      },
+      {
+       "line": 16,
+       "t": 0.46,
+       "at": [
+        2.885,
+        5.885,
+        -300
+       ],
+       "dur": 0
+      }
+     ]
+    }
+   ]
+  },
+  "board_edge": {
+   "kind": "outdoor",
+   "time": "abyss",
+   "ground": false,
+   "floor": [
+    0.05,
+    0.03,
+    0.02
+   ],
+   "backdrop": false,
+   "dressing": false,
+   "crowd": 0,
+   "pieces": [
+    {
+     "type": "game_board",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "dust_cover",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "jail_cage",
+     "at": [
+      -38.5,
+      1.5,
+      0
+     ]
+    },
+    {
+     "type": "beach_square",
+     "at": [
+      -21.5,
+      2.2,
+      0
+     ]
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -15.8,
+      5.2,
+      0.4
+     ],
+     "k": 2,
+     "scale": 0.95
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -27.4,
+      6.4,
+      0.4
+     ],
+     "k": 2,
+     "scale": 0.8
+    },
+    {
+     "type": "deck_chair",
+     "at": [
+      -23.2,
+      -1.2,
+      0.45
+     ]
+    },
+    {
+     "type": "parasol",
+     "at": [
+      -19.4,
+      0.6,
+      0.4
+     ]
+    },
+    {
+     "type": "soccer_ball",
+     "at": [
+      -17.6,
+      -3.4,
+      0.5
+     ]
+    },
+    {
+     "type": "fountain",
+     "at": [
+      -64,
+      96,
+      0.05
+     ]
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -24,
+      33,
+      0
+     ],
+     "k": 0,
+     "lit": true,
+     "rot": 0
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -39,
+      33,
+      0
+     ],
+     "k": 5,
+     "lit": true,
+     "rot": 0
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -90,
+      33,
+      0
+     ],
+     "k": 10,
+     "lit": true,
+     "rot": 0
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -105,
+      33,
+      0
+     ],
+     "k": 15,
+     "lit": true,
+     "rot": 0
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -24,
+      49,
+      0
+     ],
+     "k": 4,
+     "lit": true,
+     "rot": -90
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -24,
+      66,
+      0
+     ],
+     "k": 9,
+     "lit": true,
+     "rot": -90
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -24,
+      83,
+      0
+     ],
+     "k": 14,
+     "lit": true,
+     "rot": -90
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -24,
+      100,
+      0
+     ],
+     "k": 3,
+     "lit": true,
+     "rot": -90
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -104,
+      49,
+      0
+     ],
+     "k": 8,
+     "lit": true,
+     "rot": 90
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -104,
+      66,
+      0
+     ],
+     "k": 13,
+     "lit": true,
+     "rot": 90
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -104,
+      83,
+      0
+     ],
+     "k": 2,
+     "lit": true,
+     "rot": 90
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -104,
+      100,
+      0
+     ],
+     "k": 7,
+     "lit": true,
+     "rot": 90
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -36,
+      113,
+      0
+     ],
+     "k": 12,
+     "lit": true,
+     "rot": 0
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -53,
+      113,
+      0
+     ],
+     "k": 1,
+     "lit": true,
+     "rot": 0
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -70,
+      113,
+      0
+     ],
+     "k": 6,
+     "lit": true,
+     "rot": 0
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -87,
+      113,
+      0
+     ],
+     "k": 11,
+     "lit": true,
+     "rot": 0
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -104,
+      113,
+      0
+     ],
+     "k": 0,
+     "lit": true,
+     "rot": 0
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -44,
+      84,
+      0
+     ],
+     "k": 5,
+     "lit": true,
+     "rot": -60
+    },
+    {
+     "type": "toy_house",
+     "at": [
+      -86,
+      84,
+      0
+     ],
+     "k": 10,
+     "lit": true,
+     "rot": 60
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -16,
+      20,
+      0
+     ],
+     "k": 0,
+     "scale": 0.93
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -32,
+      24.5,
+      0
+     ],
+     "k": 0,
+     "scale": 1.33
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -48,
+      23.5,
+      0
+     ],
+     "k": 0,
+     "scale": 1.29
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -52,
+      33,
+      0
+     ],
+     "k": 0,
+     "scale": 1.13
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -80,
+      34,
+      0
+     ],
+     "k": 0,
+     "scale": 1.01
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -97,
+      24,
+      0
+     ],
+     "k": 1,
+     "scale": 1.19
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -112,
+      30,
+      0
+     ],
+     "k": 0,
+     "scale": 1.15
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -15,
+      41,
+      0
+     ],
+     "k": 1,
+     "scale": 0.93
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -15,
+      58,
+      0
+     ],
+     "k": 0,
+     "scale": 1.27
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -15,
+      75,
+      0
+     ],
+     "k": 0,
+     "scale": 1.06
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -33,
+      58,
+      0
+     ],
+     "k": 0,
+     "scale": 1.3
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -96,
+      58,
+      0
+     ],
+     "k": 0,
+     "scale": 0.98
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -95,
+      75,
+      0
+     ],
+     "k": 1,
+     "scale": 1.12
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -113,
+      58,
+      0
+     ],
+     "k": 0,
+     "scale": 1.14
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -113,
+      84,
+      0
+     ],
+     "k": 0,
+     "scale": 1.12
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -30,
+      100,
+      0
+     ],
+     "k": 1,
+     "scale": 1.05
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -52,
+      120,
+      0
+     ],
+     "k": 1,
+     "scale": 0.98
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -74,
+      121,
+      0
+     ],
+     "k": 1,
+     "scale": 1.35
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -98,
+      108,
+      0
+     ],
+     "k": 0,
+     "scale": 0.96
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -42,
+      70,
+      0
+     ],
+     "k": 0,
+     "scale": 1.09
+    },
+    {
+     "type": "toy_tree",
+     "at": [
+      -88,
+      68,
+      0
+     ],
+     "k": 0,
+     "scale": 1.26
+    },
+    {
+     "type": "card_deck",
+     "at": [
+      -34,
+      93,
+      0
+     ],
+     "text": "LUCK",
+     "size": 4,
+     "color": [
+      0.05,
+      0.25,
+      0.6
+     ]
+    },
+    {
+     "type": "card_deck",
+     "at": [
+      -94,
+      93,
+      0
+     ],
+     "text": "FATE",
+     "size": 4
+    },
+    {
+     "type": "bench",
+     "at": [
+      -54,
+      -2,
+      0
+     ]
+    },
+    {
+     "type": "card_deck",
+     "at": [
+      -57,
+      5,
+      0
+     ],
+     "text": "?",
+     "size": 6,
+     "scale": 1
+    },
+    {
+     "type": "school_desk",
+     "at": [
+      -70,
+      1,
+      0
+     ]
+    },
+    {
+     "type": "text_board",
+     "at": [
+      -73,
+      7,
+      0
+     ],
+     "text": "A B C",
+     "w": 6,
+     "h": 3.4
+    },
+    {
+     "type": "bread_shop",
+     "at": [
+      -90,
+      7,
+      0
+     ],
+     "w": 11
+    },
+    {
+     "type": "chest",
+     "at": [
+      -106,
+      3,
+      0
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      -30,
+      -10.5,
+      0
+     ]
+    },
+    {
+     "type": "lamp_post",
+     "at": [
+      -98,
+      -10.5,
+      0
+     ]
+    },
+    {
+     "type": "table_plain",
+     "at": [
+      -64,
+      0,
+      -5.6
+     ],
+     "d": [
+      -112,
+      170
+     ]
+    },
+    {
+     "type": "big_mug",
+     "at": [
+      -45,
+      -72,
+      -5.6
+     ],
+     "s": 25,
+     "face": 186
+    },
+    {
+     "type": "big_glasses",
+     "at": [
+      -94,
+      -58,
+      -5.6
+     ],
+     "r": 11,
+     "rot": 20
+    },
+    {
+     "type": "giant_die",
+     "at": [
+      -71,
+      -84,
+      -1.5
+     ],
+     "s": 8,
+     "top": 3,
+     "front": 1,
+     "rot": 25
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -60,
+      -60,
+      70
+     ],
+     "power": 230000,
+     "color": [
+      1,
+      0.74,
+      0.42
+     ],
+     "show": [
+      9,
+      null
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -34,
+      -20,
+      60
+     ],
+     "power": 60000,
+     "color": [
+      0.55,
+      0.68,
+      1
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -56,
+      -24,
+      9
+     ],
+     "power": 2600,
+     "color": [
+      0.75,
+      0.82,
+      1
+     ],
+     "show": [
+      8,
+      8
+     ]
+    },
+    {
+     "type": "point_light",
+     "at": [
+      -58,
+      -98,
+      34
+     ],
+     "power": 26000,
+     "color": [
+      1,
+      0.72,
+      0.42
+     ],
+     "show": [
+      10,
+      10
+     ]
+    },
+    {
+     "type": "person",
+     "who": "GiantGrandpa",
+     "at": [
+      -64,
+      -134,
+      -64
+     ],
+     "rot": 180,
+     "action": "hold",
+     "face": "sad",
+     "holds": "die",
+     "show": [
+      10,
+      10
+     ],
+     "plain": true
+    },
+    {
+     "type": "person",
+     "who": 9,
+     "at": [
+      -90,
+      -2,
+      0
+     ],
+     "rot": 0,
+     "action": "idle",
+     "face": "sleep"
+    },
+    {
+     "type": "person",
+     "who": 12,
+     "at": [
+      -106,
+      -3,
+      0
+     ],
+     "rot": 0,
+     "action": "idle",
+     "face": "sleep"
+    }
+   ]
+  }
+ },
+ "kit_check": [
+  {
+   "need": "Board Town",
+   "answer": "new",
+   "how": "custom set board_town with the new models game_board, toy_house, toy_tree, giant_die, card_deck; plaza, fountain, 28 squares"
+  },
+  {
+   "need": "Milo's Start square",
+   "answer": "new",
+   "how": "new dust_cover (heaps, bench, mailbox, tent) and dust_fall, only on the START corner"
+  },
+  {
+   "need": "Jail and beach squares",
+   "answer": "new",
+   "how": "new jail_cage and beach_square with sand castle, waves, palm; deck chair and parasol from the kit"
+  },
+  {
+   "need": "The edge of the board",
+   "answer": "new",
+   "how": "custom set board_edge: cardboard edge of game_board, new table_plain, big_mug, big_glasses at night"
+  },
+  {
+   "need": "Grandpa's room",
+   "answer": "new",
+   "how": "custom set grandpa_room: new round_table, table_town, armchair, wait_chair, old_calendar, grandpa_photo"
+  },
+  {
+   "need": "Milo",
+   "answer": "adapt",
+   "how": "Milo on a round base (new accessory base); tiny dusty Milo in the room (new accessory dusty)"
+  },
+  {
+   "need": "Juno",
+   "answer": "adapt",
+   "how": "Juno on a base with sunglasses in the deck chair"
+  },
+  {
+   "need": "Rook",
+   "answer": "adapt",
+   "how": "Rook on a base behind bars, annoyed"
+  },
+  {
+   "need": "The old man",
+   "answer": "new",
+   "how": "custom character OldMan and the same man 22 times larger behind the table"
+  },
+  {
+   "need": "The grandson",
+   "answer": "new",
+   "how": "custom character Grandson, tall, Milo's hair, red scarf, and Boy for the photo"
+  },
+  {
+   "need": "Giant dice",
+   "answer": "new",
+   "how": "new giant_die, tumbles with keys"
+  },
+  {
+   "need": "Round bases",
+   "answer": "new",
+   "how": "accessory base for everybody on the board"
+  },
+  {
+   "need": "Dust",
+   "answer": "new",
+   "how": "dust_fall, dust_cover, dusty, dust_puff"
+  },
+  {
+   "need": "Tiny board",
+   "answer": "new",
+   "how": "table_town, the same board as a small lit model"
+  }
+ ],
+ "beats": [
+  {
+   "line": 0,
+   "event": "the whole board town from above, one grey corner",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 1,
+   "event": "two dice as big as houses fall and bounce",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 2,
+   "event": "five and two, people look up",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 3,
+   "event": "Juno on the beach, Rook in jail",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 5,
+   "event": "grey flakes only on the START square",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 6,
+   "event": "people walk around him",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 7,
+   "event": "Milo runs at night",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 8,
+   "event": "the cardboard edge",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 9,
+   "event": "the table with mug and glasses",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 10,
+   "event": "the giant old man",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 11,
+   "event": "the room with the empty chair",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 12,
+   "event": "dust on the tiny Milo",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 13,
+   "event": "photo and old calendar",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 14,
+   "event": "the hand reaches and goes back",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 15,
+   "event": "the grandson blows the dust off",
+   "how": "see the shots of this line"
+  },
+  {
+   "line": 16,
+   "event": "Milo's piece moves one square",
+   "how": "see the shots of this line"
+  }
+ ],
+ "lines": [
+  {
+   "speaker": "Milo",
+   "text": "Our whole town is a BOARD GAME. And I haven't moved in nine years.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "board_town",
+     "weight": 1.0,
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -1.0,
+       "action": "sad",
+       "face": "front",
+       "z": 0.3,
+       "emotion": "sad"
+      }
+     },
+     "sfx": [
+      [
+       "whoosh_real",
+       0.1,
+       0.35
+      ]
+     ],
+     "camera": "establish",
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Every morning, two giant dice fall out of the sky.",
+   "emotion": "excited",
+   "shots": [
+    {
+     "set": "board_town",
+     "weight": 1.0,
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -300,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "reverse_whoosh",
+       0,
+       0.3
+      ],
+      [
+       "impact",
+       0.75,
+       0.45
+      ],
+      [
+       "wood_drop",
+       1.4,
+       0.5
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -64,
+        17,
+        7.5
+       ],
+       [
+        -65,
+        56,
+        14
+       ],
+       24
+      ],
+      [
+       0.5,
+       [
+        -64,
+        19,
+        6.5
+       ],
+       [
+        -65,
+        54,
+        9
+       ],
+       24
+      ],
+      [
+       1,
+       [
+        -64.5,
+        21,
+        6
+       ],
+       [
+        -65,
+        53,
+        6
+       ],
+       25
+      ]
+     ],
+     "amb": "amb_forest"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Whatever they show, somebody has to walk. No matter what's waiting there.",
+   "emotion": "mysterious",
+   "shots": [
+    {
+     "set": "board_town",
+     "weight": 1.0,
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -300,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "steps_street",
+       1.2,
+       0.3
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -50,
+        28,
+        15
+       ],
+       [
+        -65,
+        48,
+        4
+       ],
+       26
+      ],
+      [
+       1,
+       [
+        -54,
+        29,
+        13
+       ],
+       [
+        -65,
+        48,
+        4
+       ],
+       27
+      ]
+     ],
+     "amb": "amb_forest"
+    },
+    {
+     "set": "board_town",
+     "weight": 0.9,
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -300,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "sfx": [],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -65,
+        61,
+        9.4
+       ],
+       [
+        -65,
+        40,
+        3.4
+       ],
+       25
+      ],
+      [
+       1,
+       [
+        -65,
+        59,
+        8.6
+       ],
+       [
+        -64.5,
+        40,
+        3.4
+       ],
+       29
+      ]
+     ],
+     "amb": "amb_forest"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Juno landed on the beach. Rook landed in jail. Twice.",
+   "emotion": "laugh",
+   "shots": [
+    {
+     "set": "board_town",
+     "weight": 1.0,
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -300,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "sfx": [],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -20.6,
+        -13.5,
+        5.0
+       ],
+       [
+        -21.8,
+        1,
+        3.4
+       ],
+       29
+      ],
+      [
+       1,
+       [
+        -21.0,
+        -11.5,
+        4.6
+       ],
+       [
+        -22.2,
+        1,
+        3.2
+       ],
+       30
+      ]
+     ],
+     "amb": "amb_waves"
+    },
+    {
+     "set": "board_town",
+     "weight": 1.0,
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -300,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "chains",
+       0.1,
+       0.4
+      ],
+      [
+       "door_lock",
+       0.7,
+       0.5
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -36.6,
+        -17.5,
+        5.4
+       ],
+       [
+        -38.5,
+        1,
+        5.4
+       ],
+       28
+      ],
+      [
+       1,
+       [
+        -37.4,
+        -14.8,
+        4.8
+       ],
+       [
+        -38.5,
+        1,
+        5.0
+       ],
+       30
+      ]
+     ],
+     "amb": "amb_city"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And me? My number never comes. I'm still on Start.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "set": "board_town",
+     "weight": 1.0,
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -1.4,
+       "action": "sad",
+       "face": "front",
+       "z": 0.3,
+       "emotion": "sad"
+      }
+     },
+     "sfx": [],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        3.6,
+        -14.5,
+        6.4
+       ],
+       [
+        -0.5,
+        3,
+        2.8
+       ],
+       28
+      ],
+      [
+       1,
+       [
+        2.2,
+        -10.5,
+        4.6
+       ],
+       [
+        -0.3,
+        2,
+        2.8
+       ],
+       31
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "It snows here, too. Only on MY square.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "board_town",
+     "weight": 1.0,
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -2.4,
+       "action": "look_up",
+       "face": "away",
+       "z": 0.3,
+       "emotion": "sad"
+      }
+     },
+     "sfx": [],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -9,
+        27,
+        12
+       ],
+       [
+        0,
+        -1,
+        8
+       ],
+       26
+      ],
+      [
+       1,
+       [
+        -7.6,
+        21,
+        8.6
+       ],
+       [
+        0,
+        -1.5,
+        6
+       ],
+       27
+      ]
+     ],
+     "amb": "amb_wind"
+    },
+    {
+     "set": "board_town",
+     "weight": 0.9,
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -6,
+       "action": "idle",
+       "face": "front",
+       "z": 0.3,
+       "emotion": "sad"
+      }
+     },
+     "sfx": [
+      [
+       "clock_creepy",
+       0,
+       0.25
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        8.6,
+        -5.0,
+        6.4
+       ],
+       [
+        5.6,
+        5.6,
+        2.6
+       ],
+       31
+      ],
+      [
+       1,
+       [
+        1.5,
+        -5.0,
+        6.0
+       ],
+       [
+        -4.6,
+        6.4,
+        2.2
+       ],
+       31
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "People say I'm cursed. They walk all the way around me.",
+   "emotion": "story",
+   "shots": [
+    {
+     "set": "board_town",
+     "weight": 1.0,
+     "actors": {
+      "Milo": {
+       "x": 2.6,
+       "y": -3.4,
+       "action": "idle",
+       "face": "away",
+       "z": 0.3,
+       "emotion": "sad"
+      }
+     },
+     "sfx": [
+      [
+       "steps_street",
+       0.1,
+       0.35
+      ],
+      [
+       "whispers",
+       0.6,
+       0.3
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        6.5,
+        -12.5,
+        7.4
+       ],
+       [
+        -10,
+        6,
+        2.2
+       ],
+       25
+      ],
+      [
+       1,
+       [
+        5.6,
+        -11.6,
+        7.0
+       ],
+       [
+        -9,
+        8,
+        2.4
+       ],
+       25
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "So last night, I cheated. I RAN.",
+   "emotion": "excited",
+   "shots": [
+    {
+     "set": "board_town",
+     "weight": 1.0,
+     "actors": {
+      "Milo": {
+       "x": -14,
+       "y": -8.6,
+       "action": "run",
+       "face": "left",
+       "z": 0,
+       "to": -29,
+       "emotion": "excited"
+      }
+     },
+     "sfx": [
+      [
+       "run_wood",
+       0.1,
+       0.5
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -17,
+        -26,
+        7
+       ],
+       [
+        -16,
+        -3,
+        3.2
+       ],
+       28
+      ],
+      [
+       1,
+       [
+        -29,
+        -25,
+        6.4
+       ],
+       [
+        -28,
+        -6,
+        3.0
+       ],
+       28
+      ]
+     ],
+     "amb": "amb_night",
+     "time": "night"
+    },
+    {
+     "set": "board_town",
+     "weight": 1.0,
+     "actors": {
+      "Milo": {
+       "x": -30,
+       "y": -8,
+       "action": "run",
+       "face": "left",
+       "z": 0,
+       "to": -46,
+       "emotion": "excited"
+      }
+     },
+     "sfx": [
+      [
+       "run_wood",
+       0,
+       0.5
+      ],
+      [
+       "wood_drop",
+       0.9,
+       0.35
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -37,
+        -21,
+        5.6
+       ],
+       [
+        -36,
+        -2,
+        3.6
+       ],
+       28
+      ],
+      [
+       1,
+       [
+        -41,
+        -20,
+        5.2
+       ],
+       [
+        -41,
+        -2,
+        3.6
+       ],
+       28
+      ]
+     ],
+     "amb": "amb_night",
+     "time": "night"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Past the jail. Past the beach. Right to the edge of the world.",
+   "emotion": "nervous",
+   "shots": [
+    {
+     "set": "board_edge",
+     "weight": 1.2,
+     "actors": {
+      "Milo": {
+       "x": -46,
+       "y": -8.6,
+       "action": "run",
+       "face": "left",
+       "z": 0,
+       "to": -62,
+       "emotion": "nervous"
+      }
+     },
+     "sfx": [
+      [
+       "run_wood",
+       0,
+       0.5
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -52,
+        -34,
+        3.6
+       ],
+       [
+        -49,
+        -6,
+        2.4
+       ],
+       26
+      ],
+      [
+       1,
+       [
+        -66,
+        -33,
+        1.6
+       ],
+       [
+        -62,
+        -8,
+        1.8
+       ],
+       26
+      ]
+     ],
+     "amb": "amb_wind"
+    },
+    {
+     "set": "board_edge",
+     "weight": 0.9,
+     "actors": {
+      "Milo": {
+       "x": -64,
+       "y": -11.8,
+       "action": "tremble",
+       "face": "front",
+       "z": 0,
+       "emotion": "shocked"
+      }
+     },
+     "sfx": [
+      [
+       "creak",
+       0.2,
+       0.4
+      ],
+      [
+       "breathing",
+       0.4,
+       0.5
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -62.4,
+        -23,
+        1.0
+       ],
+       [
+        -64,
+        -10,
+        2.0
+       ],
+       29
+      ],
+      [
+       1,
+       [
+        -63.0,
+        -20.5,
+        2.0
+       ],
+       [
+        -64,
+        -10,
+        3.4
+       ],
+       30
+      ]
+     ],
+     "amb": "amb_wind"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "There's no ocean out there. There's a TABLE.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "board_edge",
+     "weight": 1.0,
+     "actors": {
+      "Milo": {
+       "x": -64,
+       "y": -11.8,
+       "action": "idle",
+       "face": "away",
+       "z": 0,
+       "emotion": "shocked"
+      }
+     },
+     "sfx": [
+      [
+       "sub_drop",
+       0.9,
+       0.5
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -60.6,
+        2.5,
+        8.4
+       ],
+       [
+        -64,
+        -16,
+        1.5
+       ],
+       26
+      ],
+      [
+       1,
+       [
+        -62.4,
+        3.0,
+        9.4
+       ],
+       [
+        -66,
+        -62,
+        -1
+       ],
+       24
+      ]
+     ],
+     "amb": "amb_room",
+     "music": "stop"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "And an old man, as big as a mountain, sitting in the dark.",
+   "emotion": "creepy",
+   "shots": [
+    {
+     "set": "board_edge",
+     "weight": 1.0,
+     "actors": {
+      "Milo": {
+       "x": -64,
+       "y": -11.8,
+       "action": "look_up",
+       "face": "away",
+       "z": 0,
+       "emotion": "shocked"
+      }
+     },
+     "sfx": [
+      [
+       "drone_creepy",
+       0,
+       0.5
+      ],
+      [
+       "rumble",
+       0.8,
+       0.4
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -61.6,
+        1.0,
+        5.0
+       ],
+       [
+        -64,
+        -60,
+        0
+       ],
+       24
+      ],
+      [
+       0.45,
+       [
+        -61.8,
+        2.0,
+        5.0
+       ],
+       [
+        -64,
+        -110,
+        20
+       ],
+       24
+      ],
+      [
+       1,
+       [
+        -62.0,
+        3.4,
+        4.6
+       ],
+       [
+        -64,
+        -122,
+        22
+       ],
+       23
+      ]
+     ],
+     "amb": "amb_room"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "He rolls for Juno. He rolls for Rook. Then he looks at the empty chair... and waits.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "grandpa_room",
+     "weight": 1.25,
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -300,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "whoosh_real",
+       0.1,
+       0.35
+      ],
+      [
+       "tick",
+       1.6,
+       0.4
+      ],
+      [
+       "clock",
+       2.0,
+       0.5
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        4.5,
+        1.6,
+        4.4
+       ],
+       [
+        3.1,
+        5.7,
+        3.1
+       ],
+       34
+      ],
+      [
+       0.4,
+       [
+        2.6,
+        -7.0,
+        7.0
+       ],
+       [
+        1.2,
+        4.6,
+        4.0
+       ],
+       21
+      ],
+      [
+       1,
+       [
+        2.2,
+        -10.8,
+        8.6
+       ],
+       [
+        1.5,
+        5.4,
+        3.5
+       ],
+       19
+      ]
+     ],
+     "amb": "amb_room",
+     "cut": true
+    },
+    {
+     "set": "grandpa_room",
+     "weight": 0.75,
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -300,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "clock",
+       0,
+       0.5
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        0.4,
+        3.4,
+        5.2
+       ],
+       [
+        -0.8,
+        9.3,
+        4.3
+       ],
+       34
+      ],
+      [
+       1,
+       [
+        0.4,
+        4.0,
+        5.0
+       ],
+       [
+        -0.8,
+        9.3,
+        4.3
+       ],
+       37
+      ]
+     ],
+     "amb": "amb_room"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "That's not snow on me. It's DUST.",
+   "emotion": "shocked",
+   "shots": [
+    {
+     "set": "grandpa_room",
+     "weight": 1.0,
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -300,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "hit_creepy",
+       0,
+       0.35
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        3.6,
+        3.0,
+        4.1
+       ],
+       [
+        2.885,
+        5.885,
+        3.25
+       ],
+       30
+      ],
+      [
+       1,
+       [
+        3.35,
+        4.0,
+        3.75
+       ],
+       [
+        2.885,
+        5.885,
+        3.28
+       ],
+       33
+      ]
+     ],
+     "amb": "amb_room"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "There's a photo on the wall. Him, and a little boy, playing US.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "grandpa_room",
+     "weight": 1.0,
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -300,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "clock",
+       0,
+       0.45
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        2.6,
+        1.0,
+        7.2
+       ],
+       [
+        5.4,
+        12.8,
+        7.3
+       ],
+       24
+      ],
+      [
+       0.55,
+       [
+        4.4,
+        5.4,
+        7.6
+       ],
+       [
+        5.2,
+        12.8,
+        7.6
+       ],
+       28
+      ],
+      [
+       0.8,
+       [
+        6.8,
+        3.0,
+        7.5
+       ],
+       [
+        6.8,
+        12.8,
+        7.5
+       ],
+       23
+      ],
+      [
+       1,
+       [
+        6.9,
+        3.2,
+        7.5
+       ],
+       [
+        6.9,
+        12.8,
+        7.5
+       ],
+       23
+      ]
+     ],
+     "amb": "amb_room"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "I'm not cursed. I'm that boy's piece. And he stopped coming.",
+   "emotion": "sad",
+   "shots": [
+    {
+     "set": "grandpa_room",
+     "weight": 0.8,
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -300,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "sfx": [],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        -1.6,
+        1.4,
+        5.6
+       ],
+       [
+        5.4,
+        5.7,
+        2.6
+       ],
+       27
+      ],
+      [
+       1,
+       [
+        -0.9,
+        1.9,
+        5.2
+       ],
+       [
+        5.4,
+        5.7,
+        2.6
+       ],
+       28
+      ]
+     ],
+     "amb": "amb_room"
+    },
+    {
+     "set": "grandpa_room",
+     "weight": 1.2,
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -300,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "cloth",
+       0.4,
+       0.4
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        4.9,
+        2.8,
+        4.5
+       ],
+       [
+        1.8,
+        6.9,
+        3.7
+       ],
+       28
+      ],
+      [
+       1,
+       [
+        4.7,
+        3.0,
+        4.4
+       ],
+       [
+        1.7,
+        7.0,
+        3.7
+       ],
+       29
+      ]
+     ],
+     "amb": "amb_room"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Then the door opened. Somebody tall sat down, and blew the dust off me.",
+   "emotion": "whisper",
+   "shots": [
+    {
+     "set": "grandpa_room",
+     "weight": 0.7,
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -300,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "door_open",
+       0,
+       0.7
+      ],
+      [
+       "steps_wood",
+       0.8,
+       0.4
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        1.0,
+        1.2,
+        5.0
+       ],
+       [
+        8.2,
+        11,
+        4.0
+       ],
+       25
+      ],
+      [
+       1,
+       [
+        1.6,
+        1.8,
+        5.0
+       ],
+       [
+        8.0,
+        10.4,
+        4.0
+       ],
+       26
+      ]
+     ],
+     "amb": "amb_room"
+    },
+    {
+     "set": "grandpa_room",
+     "weight": 1.1,
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -300,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "breathing",
+       0.2,
+       0.8
+      ],
+      [
+       "magic",
+       0.7,
+       0.35
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        0.9,
+        3.9,
+        4.6
+       ],
+       [
+        5.0,
+        5.8,
+        3.9
+       ],
+       27
+      ],
+      [
+       1,
+       [
+        0.4,
+        3.6,
+        4.8
+       ],
+       [
+        4.7,
+        5.8,
+        3.8
+       ],
+       26
+      ]
+     ],
+     "amb": "amb_room"
+    }
+   ]
+  },
+  {
+   "speaker": "Milo",
+   "text": "Who's still waiting for YOUR turn?",
+   "emotion": "calm",
+   "shots": [
+    {
+     "set": "grandpa_room",
+     "weight": 1.0,
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -300,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "sfx": [
+      [
+       "wood_drop",
+       0.95,
+       0.45
+      ]
+     ],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        2.0,
+        2.0,
+        4.7
+       ],
+       [
+        2.85,
+        5.4,
+        3.3
+       ],
+       31
+      ],
+      [
+       1,
+       [
+        2.0,
+        1.9,
+        4.6
+       ],
+       [
+        2.85,
+        5.1,
+        3.3
+       ],
+       32
+      ]
+     ],
+     "amb": "amb_room"
+    },
+    {
+     "set": "grandpa_room",
+     "weight": 1.1,
+     "actors": {
+      "Milo": {
+       "x": 0,
+       "y": -300,
+       "action": "idle",
+       "face": "front"
+      }
+     },
+     "sfx": [],
+     "camera": "path",
+     "path": [
+      [
+       0,
+       [
+        2.9,
+        -4.6,
+        6.2
+       ],
+       [
+        2.4,
+        6,
+        4.0
+       ],
+       24
+      ],
+      [
+       1,
+       [
+        2.7,
+        -8.4,
+        7.4
+       ],
+       [
+        2.2,
+        6,
+        3.9
+       ],
+       23
+      ]
+     ],
+     "amb": "amb_room"
+    }
+   ]
+  }
+ ],
+ "title": "Our town is a board game. I haven't moved in nine years 🎲",
+ "twist": {
+  "believed": "Milo is cursed: his number never comes and it only snows on him.",
+  "truth": "The snow is dust. He is the piece of a boy who stopped visiting his grandpa, and the old man has waited nine years for that turn instead of taking it himself.",
+  "reveal_line": 14,
+  "clue_lines": [
+   4,
+   5
+  ],
+  "image": "A dark living room: a tiny glowing board town on a table, a giant old man leaning over it, an empty chair on the other side, and one single square covered in grey dust.",
+  "camera_idea": "The camera runs with Milo to the edge and then simply keeps going: off the board, back across the table, until the whole town is a little lit board under a lamp and the empty chair comes into the picture."
+ },
+ "review_warnings": [],
+ "sound_notes": "A toy world with wooden clacks and dice; silence at the table edge, then only a ticking clock until the grandson blows the dust off."
+}
