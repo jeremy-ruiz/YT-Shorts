@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      matrix: {voice: [ryan, teen]}
+      matrix: {voice: [ryan, teen], seed: [7, 21, 35]}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,12 +24,13 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq sox ffmpeg
           pip install torch==2.16.0 torchaudio==2.11.1 --index-url https://download.pytorch.org/whl/cpu
           pip install qwen-tts==0.1.1 faster-whisper soundfile numpy
-      - run: for i in 1 2 3 4; do python nightloop/voice/speak.py ${{ matrix.voice }} out && break; sleep 40; done
+      - env: {SEEDS: "${{ matrix.seed }}"}
+        run: for i in 1 2 3 4; do python nightloop/voice/speak.py ${{ matrix.voice }} out && break; sleep 40; done
       - run: for i in 1 2 3 4; do python nightloop/voice/speak.py report out && break; sleep 40; done
       - name: Save on nightloop-work
         run: |
           git config user.name "brickhollow-bot"; git config user.email "brickhollow-bot@users.noreply.github.com"
-          for i in 1 2 3 4; do
+          for i in 1 2 3 4 5 6 7 8; do
             rm -rf /tmp/w; git worktree prune
             if git fetch -q origin nightloop-work; then git worktree add -q --detach /tmp/w FETCH_HEAD
             else git worktree add -q --detach /tmp/w; (cd /tmp/w && git checkout -q --orphan nl && git rm -rfq .); fi

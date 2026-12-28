@@ -29,7 +29,7 @@ from qwen_tts import Qwen3TTSModel  # noqa: E402
 
 kind = "CustomVoice" if job == "ryan" else "VoiceDesign"
 m = Qwen3TTSModel.from_pretrained(f"Qwen/Qwen3-TTS-12Hz-1.7B-{kind}", device_map="cpu", dtype=torch.float32)
-for seed in (7, 21, 35):
+for seed in map(int, os.environ.get("SEEDS", "7 21 35").split()):
     torch.manual_seed(seed)
     if job == "ryan":
         w, sr = m.generate_custom_voice(text=text, speaker="Ryan", language="English", instruct=MOOD)
