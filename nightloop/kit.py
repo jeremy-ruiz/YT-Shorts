@@ -247,7 +247,7 @@ def photo(c,w,h):
     """Framed family photo; returns (parts, mix factor): 0 = with Wren, 1 = without her."""
     bef=set(col.objects); g=.045
     for a,b,p,q in((0,h/2,w+g,g),(0,-h/2,w+g,g),(-w/2,0,g,h+g),(w/2,0,g,h+g)): box((c[0]+a,c[1],c[2]+b),(p,.04,q),BRASS,.008)
-    m=M('photo',rough=.4,Coat_Weight=.6,Coat_Roughness=.06); a=m.tex('photo1'); b=m.tex('photo0'); x=m.node('ShaderNodeMix',data_type='RGBA'); m.link(a.outputs[0],x.inputs[6]); m.link(b.outputs[0],x.inputs[7]); m.link(x.outputs[2],m.b.inputs['Base Color']); m.link(x.outputs[2],m.b.inputs['Emission Color']); m.b.inputs['Emission Strength'].default_value=.12
+    m=M('photo',rough=.4,Coat_Weight=.6,Coat_Roughness=.06); a=m.tex('photo1'); b=m.tex('photo0'); x=m.node('ShaderNodeMix',data_type='RGBA'); m.link(a.outputs[0],x.inputs[6]); m.link(b.outputs[0],x.inputs[7]); dim=m.node('ShaderNodeMix',data_type='RGBA'); dim.inputs[0].default_value=.9; m.link(x.outputs[2],dim.inputs[6]); dim.inputs[7].default_value=(0,0,0,1); m.link(dim.outputs[2],m.b.inputs['Base Color']); m.link(x.outputs[2],m.b.inputs['Emission Color']); m.b.inputs['Emission Strength'].default_value=.62
     plane((c[0],c[1]+.012,c[2]),w,h,m.m,(math.pi/2,0,0)); return set(col.objects)-bef,x.inputs[0]
 def votepanel():
     V={}
