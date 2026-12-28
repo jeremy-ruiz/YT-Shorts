@@ -14,6 +14,8 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SR, FPS = 48000, 24
+# one fixed gain: automatic levelling would pull the quiet pauses, and with them the effects, up again
+LEVEL = "volume=3dB,alimiter=limit=0.84:level=false"
 LIB = os.path.join(HERE, "..", "sfx", "lib")
 EP = json.load(open(os.path.join(HERE, "nl01.json")))
 TEMPO = float(os.environ.get("NL_TEMPO", 1.0))
@@ -250,7 +252,11 @@ def sound(T, voice):
     v = v + .10 * (verb(v, .5, 1.0, 8))  # a hint of the small metal cabin
     e = np.convolve(np.abs(v), np.ones(4800) / 4800, "same")
     duck = 1 - .5 * np.clip(e / .05, 0, 1)
-    rest = bus["amb"] * (1 - .35 * (1 - duck)) + bus["fx"] * .55 * duck + bus["mus"] * duck
+    # Jeremy, 28.12.: sounds were too loud. Effects sit far under the voice and are capped, also between the lines.
+    fx = bus["fx"] * .20 * duck
+    loud = np.sqrt(np.convolve(fx ** 2, np.ones(2400) / 2400, "same"))
+    fx = fx * np.minimum(1, .030 / (loud + 1e-9))
+    rest = bus["amb"] * .45 * (1 - .35 * (1 - duck)) + fx + bus["mus"] * .65 * duck
     mix = v + rest
     f = int(.06 * SR)
     mix[-f:] *= np.linspace(1, 0, f)
@@ -338,7 +344,7 @@ def video(build, frames, out):
     vf = (f"scale=1080:1920:flags=lanczos,unsharp=5:5:0.5,noise=alls=3:allf=t,vignette=PI/8,eq=gamma=1.13:saturation=1.05,"
           f"ass={ass}:fontsdir={os.path.join(HERE, 'fonts')}")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(FPS), "-i", os.path.join(frames, "%05d.jpg"),
-                    "-i", os.path.join(build, "mix.wav"), "-vf", vf, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
+                    "-i", os.path.join(build, "mix.wav"), "-vf", vf, "-af", LEVEL, "-ar", "48000",
                     "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
                     "-movflags", "+faststart", "-t", str(T["duration"]), out], check=True)
 
