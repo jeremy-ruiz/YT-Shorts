@@ -186,7 +186,7 @@ def sound(T, voice):
     D, op, shut = T["duration"], cue("s5", "open"), cue("s2", "shut")
     bed("amb_room", 0, shut + 1.6, .012)
     bed("amb_hum", shut, D, .020)
-    bed("amb_waves", op, S["s11"]["start"] + 1.0, .045, 1.2, 1.0)
+    bed("amb_waves", op, S["s11"]["start"] + 1.0, .021, 1.2, 1.0)
     bed("amb_wind", op, S["s11"]["start"] + 1.0, .012, 1.0, 1.0)
     # effects
     ding = verb(tone(1046, 2.2, 3.2) + .8 * np.pad(tone(831, 2.0, 3.0), (int(.2 * SR), 0))[:int(2.2 * SR)], 1.6, .3) * .5
@@ -202,7 +202,7 @@ def sound(T, voice):
     put("fx", clip("creak", .22), cue("s4", "jump") + .35)
     put("fx", ding, op - .75, .8)
     put("fx", lowpass(clip("servo", .6, 0, 1.6), 1800), op, .6)
-    put("fx", clip("riser_real", .28), op - .2)
+    put("fx", clip("riser_real", .2), op - .2)
     put("fx", clip("switch_off", .75), cue("s8", "off") + .1)
     put("fx", clip("sub_drop", .42), cue("s8", "off") + .22)
     rng = np.random.default_rng(5)
@@ -309,5 +309,9 @@ def video(build, frames, out):
 
 if sys.argv[1] == "timing":
     timing(*sys.argv[2:5])
+elif sys.argv[1] == "mix":
+    b = sys.argv[2]
+    T = json.load(open(b + "/timing.json"))
+    write(b + "/mix.wav", sound(T, load(b + "/voice.wav")))
 else:
     video(*sys.argv[2:5])

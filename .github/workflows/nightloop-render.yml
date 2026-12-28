@@ -5,7 +5,7 @@ name: Nightloop render
 on:
   push:
     branches: [nightloop-posting]
-    paths: ["nightloop/timeline/**", ".github/workflows/nightloop-render.yml"]
+    paths: ["nightloop/timeline/**", "nightloop/kit.py", "nightloop/render.py", "nightloop/tex/**", ".github/workflows/nightloop-render.yml"]
 
 permissions:
   contents: write
