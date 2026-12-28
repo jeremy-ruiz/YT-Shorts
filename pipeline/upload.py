@@ -13,7 +13,8 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
-CHANNEL = json.load(open(os.path.join(os.path.dirname(__file__), "..", "channel.json")))
+# CHANNEL_FILE picks another channel (nightloop/channel.json); default is Brickhollow
+CHANNEL = json.load(open(os.path.join(os.path.dirname(__file__), "..", os.environ.get("CHANNEL_FILE") or "channel.json")))
 
 
 def main():

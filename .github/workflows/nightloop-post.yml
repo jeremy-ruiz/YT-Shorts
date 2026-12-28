@@ -1,0 +1,61 @@
+name: Nightloop post
+
+# Second channel "Nightloop" (accounts nightloop_story). Started by hand only; independent of the Brickhollow
+# autopilot, its issues and its queue. mode=check shows which account each NL_* secret belongs to and posts
+# nothing. mode=post first runs the same check and stops if any account is not a Nightloop one.
+# Episodes: nightloop/<id>.json, videos: renders/<id>.mp4 on the renders branch. TikTok gets an inbox draft.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "check = only test the secrets, post = really post", type: choice, options: [check, post], default: check}
+      episode: {description: "Episode id (nightloop/<id>.json)", default: "nl01"}
+      platforms: {description: "Comma separated", default: "youtube,instagram,tiktok"}
+      privacy: {description: "YouTube privacy (Instagram is always public)", type: choice, options: [private, unlisted, public], default: private}
+
+permissions:
+  contents: read
+
+concurrency: nightloop-post
+
+jobs:
+  nightloop:
+    runs-on: ubuntu-latest
+    env:
+      CHANNEL_FILE: nightloop/channel.json
+      EP: ${{ inputs.episode }}
+      PLATFORMS: ${{ inputs.platforms }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.NL_YT_REFRESH_TOKEN }}
+      YT_PUBLISH_PRIVACY: ${{ inputs.privacy }}
+      META_PAGE_TOKEN: ${{ secrets.NL_META_PAGE_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.NL_FB_PAGE_ID }}
+      IG_USER_ID: ${{ secrets.NL_IG_USER_ID }}
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+      TIKTOK_REFRESH_TOKEN: ${{ secrets.NL_TIKTOK_REFRESH_TOKEN }}
+      TIKTOK_TOKEN_SECRET: NL_TIKTOK_REFRESH_TOKEN
+      TIKTOK_MODE: inbox
+      GH_ADMIN_TOKEN: ${{ secrets.GH_ADMIN_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install requests google-api-python-client google-auth
+      - name: Check accounts
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m tools.account_check nightloop | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Post
+        if: inputs.mode == 'post'
+        shell: bash
+        run: |
+          set -o pipefail
+          [[ "$EP" =~ ^nl[0-9]+[a-z]?$ ]] || { echo "Episode id must look like nl01"; exit 1; }
+          mkdir -p /tmp/nl
+          git fetch -q --depth=1 origin renders
+          git show "FETCH_HEAD:renders/$EP.mp4" > /tmp/nl/final.mp4
+          export VIDEO_URL="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/renders/renders/$EP.mp4"
+          python -m agents.publish.run "nightloop/$EP.json" /tmp/nl/final.mp4 "$PLATFORMS" | tee -a "$GITHUB_STEP_SUMMARY"

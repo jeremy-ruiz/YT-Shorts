@@ -33,11 +33,13 @@ def access_token():
     new = tok.get("refresh_token")
     if new and new != os.environ["TIKTOK_REFRESH_TOKEN"]:
         # keep the rotated refresh token, if a token that may write secrets is available
+        # TIKTOK_TOKEN_SECRET names the secret of the account in use, so two accounts never overwrite each other
+        secret = os.environ.get("TIKTOK_TOKEN_SECRET") or "TIKTOK_REFRESH_TOKEN"
         if os.environ.get("GH_ADMIN_TOKEN"):
-            subprocess.run(["gh", "secret", "set", "TIKTOK_REFRESH_TOKEN", "--body", new],
+            subprocess.run(["gh", "secret", "set", secret, "--body", new],
                            env=dict(os.environ, GH_TOKEN=os.environ["GH_ADMIN_TOKEN"]), check=False)
         else:
-            print("::warning::TikTok issued a new refresh token; update the TIKTOK_REFRESH_TOKEN secret")
+            print("::warning::TikTok issued a new refresh token; update the " + secret + " secret")
     return tok["access_token"]
 
 

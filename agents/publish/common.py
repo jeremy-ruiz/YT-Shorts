@@ -5,8 +5,14 @@ import os
 from agents import common
 
 
+def hashtags():
+    """The hashtags of the channel in CHANNEL_FILE, else the Brickhollow ones."""
+    path = os.environ.get("CHANNEL_FILE")
+    return json.load(open(path))["hashtags"] if path else common.CONFIG["hashtags"]
+
+
 def caption(ep, limit=2200):
-    tags = " ".join(common.CONFIG["hashtags"])
+    tags = " ".join(hashtags())
     text = f"{ep.get('title', '')}\n\n{ep.get('description', '')}\n\n{tags}"
     return text[:limit]
 
