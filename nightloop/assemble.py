@@ -299,8 +299,10 @@ def captions(T, path):
 def glow(job):
     """Light spreading softly from lamps, displays and the eclipse."""
     from PIL import Image, ImageChops, ImageFilter
-    src, dst = job
+    src, dst, gain = job
     im = Image.open(src).convert("RGB")
+    if abs(gain - 1) > .02:
+        im = im.point(lambda v: min(255, int(v * gain)))
     w, h = im.size
     hi = im.resize((w // 4, h // 4), Image.BOX).point(lambda v: max(0, v - 150) * 255 // 105)
     acc = np.zeros((h // 4, w // 4, 3), np.float32)
@@ -310,15 +312,25 @@ def glow(job):
     ImageChops.screen(im, g).save(dst, quality=95)
 
 
+def calm(T, frames):
+    """Brightness factor per frame: softens the flickering cabin light in s4, so that it never becomes a strobe."""
+    from PIL import Image
+    s = next(x for x in T["shots"] if x["id"] == "s4")
+    a, b = round(s["start"] * FPS) + 1, round(s["end"] * FPS)
+    m = np.array([np.asarray(Image.open(os.path.join(frames, f"{f:05d}.jpg")).convert("L").resize((45, 80))).mean() for f in range(a, b + 1)])
+    soft = np.convolve(np.pad(m, 4, "edge"), np.ones(9) / 9, "valid")
+    return {f"{f:05d}.jpg": float(np.clip((t / v) ** .75, .5, 2.2)) for f, v, t in zip(range(a, b + 1), m, soft)}
+
+
 def video(build, frames, out):
     from multiprocessing import Pool
     lit = os.path.join(build, "lit")
     os.makedirs(lit, exist_ok=True)
-    names = sorted(f for f in os.listdir(frames) if f.endswith(".jpg"))
-    with Pool(4) as p:
-        p.map(glow, [(os.path.join(frames, f), os.path.join(lit, f)) for f in names], 16)
-    frames = lit
     T = json.load(open(os.path.join(build, "timing.json")))
+    names, gain = sorted(f for f in os.listdir(frames) if f.endswith(".jpg")), calm(T, frames)
+    with Pool(4) as p:
+        p.map(glow, [(os.path.join(frames, f), os.path.join(lit, f), gain.get(f, 1.0)) for f in names], 16)
+    frames = lit
     voice = load(os.path.join(build, "voice.wav"))
     write(os.path.join(build, "mix.wav"), sound(T, voice))
     ass = os.path.join(build, "captions.ass")
