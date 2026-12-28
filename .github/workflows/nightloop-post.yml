@@ -11,6 +11,7 @@ on:
       episode: {description: "Episode id (nightloop/<id>.json)", default: "nl01"}
       platforms: {description: "Comma separated", default: "youtube,instagram,tiktok"}
       privacy: {description: "YouTube privacy (Instagram is always public)", type: choice, options: [private, unlisted, public], default: private}
+  push: {branches: [nightloop-posting]}   # check only: inputs are empty, so nothing is posted
 
 permissions:
   contents: read
