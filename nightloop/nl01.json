@@ -1,0 +1,21 @@
+{
+  "id": "nl01",
+  "series": "Passenger 2",
+  "title": "Don't get in this elevator. (Floor -1) A or B?",
+  "description": "Theo's sister took this elevator nine days ago. Now nobody remembers her.\nSomeone just got in with him. A: TURN AROUND or B: KEEP GOING DOWN? The most votes become Episode 2.",
+  "tags": ["elevator", "horror story", "choose your own adventure", "series", "episode 1"],
+  "lines": [
+    "My mom forgot she has a daughter.",
+    "Nine days ago, my little sister Wren got into this elevator. Now her picture is gone, and I'm the only one who remembers her.",
+    "Our building doesn't have a basement. But the elevator does.",
+    "Floor minus one.",
+    "That's her room. That's her bed. And that's... an ocean.",
+    "She left me a message.",
+    "Then why is her lamp still on?",
+    "Wait. Those footprints weren't there before.",
+    "They don't go out. They come in.",
+    "This thing says two passengers.",
+    "If I turn around, I'll see who it is. If I don't, we ride down together.",
+    "A or B. What would you do?"
+  ]
+}
