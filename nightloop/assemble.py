@@ -116,6 +116,9 @@ def timing(take, words, build):
     c("s1", "fade", w(0, "forgot") - .1)
     c("s2", "off", w(1, "gone") - .05)
     c("s2", "shut", by["s2"]["end"] - 2.05)
+    # a cut to her boots while he talks about her, back to the wall for "now her picture is gone"
+    by["s2"]["cues"]["boots"] = [round(q(lines[1]["words"][3][1] - .08) - by["s2"]["start"], 3),
+                                 round(q(w(1, "now") - .10) - by["s2"]["start"], 3)]
     c("s3", "on", w(2, "basement") - .2)
     c("s4", "jump", w(2, "does") - .15)
     c("s5", "open", w(3, "one") - .1)
@@ -267,8 +270,8 @@ def captions(T, path):
     head = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n\n[V4+ Styles]\n"
             "Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,"
             "StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n"
-            "Style: W,Anton,126,&H00F0FAFF,&H0,&H00100804,&H90000000,0,0,0,0,100,100,2,0,1,7,4,5,60,60,0,1\n"
-            "Style: S,Anton,54,&H00F0FAFF,&H0,&H00100804,&H90000000,0,0,0,0,100,100,2,0,1,5,3,5,60,60,0,1\n\n"
+            "Style: W,Anton,138,&H00F0FAFF,&H0,&H00100804,&H90000000,0,0,0,0,100,100,2,0,1,7,4,5,60,60,0,1\n"
+            "Style: S,Anton,84,&H00F0FAFF,&H0,&H00100804,&H90000000,0,0,0,0,100,100,2,0,1,5,3,5,60,60,0,1\n\n"
             "[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
     ev = []
     for li, l in enumerate(T["lines"]):
@@ -279,7 +282,7 @@ def captions(T, path):
                 chunks.append(cur)
                 cur = []
         chunks += [cur] if cur else []
-        y = 1330 if li < 10 else 1530
+        y = 1330 if li < 10 else 1500
         for ci, c in enumerate(chunks):
             end = chunks[ci + 1][0][1] if ci + 1 < len(chunks) else l["end"] + .15
             for i, w in enumerate(c):
@@ -289,25 +292,48 @@ def captions(T, path):
                 pop = r"\fscx88\fscy88\t(0,90,\fscx100\fscy100)" if i == 0 else ""
                 ev.append(f"Dialogue: 0,{ts(a)},{ts(b)},W,,0,0,0,,{{\\pos(540,{y}){pop}}}{txt}")
     a = T["lines"][11]["start"]
-    ev.append(f"Dialogue: 0,{ts(a)},{ts(T['duration'])},S,,0,0,0,,{{\\pos(540,1665)\\fad(200,0)}}MOST VOTES = EPISODE 2")
+    ev.append(f"Dialogue: 0,{ts(a)},{ts(T['duration'])},S,,0,0,0,,{{\\pos(540,1660)\\fad(200,0)}}MOST VOTES = EPISODE 2")
     open(path, "w").write(head + "\n".join(ev) + "\n")
 
 
+def glow(job):
+    """Light spreading softly from lamps, displays and the eclipse."""
+    from PIL import Image, ImageChops, ImageFilter
+    src, dst = job
+    im = Image.open(src).convert("RGB")
+    w, h = im.size
+    hi = im.resize((w // 4, h // 4), Image.BOX).point(lambda v: max(0, v - 150) * 255 // 105)
+    acc = np.zeros((h // 4, w // 4, 3), np.float32)
+    for r, a in ((w / 4 * .006, .5), (w / 4 * .02, .35), (w / 4 * .06, .3)):
+        acc += a * np.asarray(hi.filter(ImageFilter.GaussianBlur(r)), np.float32)
+    g = Image.fromarray(np.clip(acc * .45, 0, 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)
+    ImageChops.screen(im, g).save(dst, quality=95)
+
+
 def video(build, frames, out):
+    from multiprocessing import Pool
+    lit = os.path.join(build, "lit")
+    os.makedirs(lit, exist_ok=True)
+    names = sorted(f for f in os.listdir(frames) if f.endswith(".jpg"))
+    with Pool(4) as p:
+        p.map(glow, [(os.path.join(frames, f), os.path.join(lit, f)) for f in names], 16)
+    frames = lit
     T = json.load(open(os.path.join(build, "timing.json")))
     voice = load(os.path.join(build, "voice.wav"))
     write(os.path.join(build, "mix.wav"), sound(T, voice))
     ass = os.path.join(build, "captions.ass")
     captions(T, ass)
-    vf = (f"scale=1080:1920:flags=lanczos,unsharp=5:5:0.5,noise=alls=3:allf=t,vignette=PI/5.5,"
+    vf = (f"scale=1080:1920:flags=lanczos,unsharp=5:5:0.5,noise=alls=3:allf=t,vignette=PI/8,eq=gamma=1.13:saturation=1.05,"
           f"ass={ass}:fontsdir={os.path.join(HERE, 'fonts')}")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(FPS), "-i", os.path.join(frames, "%05d.jpg"),
                     "-i", os.path.join(build, "mix.wav"), "-vf", vf, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
-                    "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
                     "-movflags", "+faststart", "-t", str(T["duration"]), out], check=True)
 
 
-if sys.argv[1] == "timing":
+if __name__ != "__main__":
+    pass
+elif sys.argv[1] == "timing":
     timing(*sys.argv[2:5])
 elif sys.argv[1] == "mix":
     b = sys.argv[2]

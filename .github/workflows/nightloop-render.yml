@@ -10,7 +10,8 @@ on:
 permissions:
   contents: write
 
-env: {EP: nl01, PARTS: 20}
+# RANGE "85-145" renders only these frames again and keeps the others; empty = the whole episode
+env: {EP: nl01, PARTS: 20, RANGE: "85-145"}
 
 jobs:
   frames:
@@ -30,8 +31,9 @@ jobs:
           python - <<'P' > range.txt
           import json, os
           n = round(json.load(open(f"nightloop/timeline/{os.environ['EP']}.json"))["duration"] * 24)
-          p, k = int(os.environ["PARTS"]), ${{ matrix.part }}
-          print(f"{n * k // p + 1}-{n * (k + 1) // p}")
+          a, b = map(int, (os.environ["RANGE"] or f"1-{n}").split("-"))
+          n, p, k = b - a + 1, int(os.environ["PARTS"]), ${{ matrix.part }}
+          print(f"{a + n * k // p}-{a + n * (k + 1) // p - 1}")
           P
           python nightloop/render.py nightloop/timeline/$EP.json out $(cat range.txt) 100 24 | grep -E "done|Error"
           test "$(ls out | wc -l)" = "$(( $(cut -d- -f2 range.txt) - $(cut -d- -f1 range.txt) + 1 ))"
@@ -47,7 +49,8 @@ jobs:
         with: {pattern: frames-*, path: all, merge-multiple: true}
       - run: |
           git config user.name "brickhollow-bot"; git config user.email "brickhollow-bot@users.noreply.github.com"
-          cd all; for i in $(seq 0 9); do ls | grep -E "[0-9]{4}$i.jpg" | tar cf ../f$i.tar -T -; done; cd ..
           git fetch -q origin nightloop-work && git worktree add -q --detach /tmp/w FETCH_HEAD
+          if [ -n "$RANGE" ]; then mkdir old; for t in /tmp/w/$EP/frames/*.tar; do tar xf $t -C old; done; cp -n old/*.jpg all/; fi
+          cd all; for i in $(seq 0 9); do ls | grep -E "[0-9]{4}$i.jpg" | tar cf ../f$i.tar -T -; done; cd ..
           mkdir -p /tmp/w/$EP/frames && mv f?.tar /tmp/w/$EP/frames/
           cd /tmp/w && git add -A && git commit -qm "$EP frames" && git push -q origin HEAD:refs/heads/nightloop-work

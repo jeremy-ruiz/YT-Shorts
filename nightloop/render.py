@@ -152,6 +152,12 @@ def s2(D, cue):  # her boots are still there; the doors close
         doors(L, 1.13 * (1 - ease(t, shut, shut + 1.9)))
         look = lerp3(lerp3((.0, 3.3, 1.25), (.0, 3.3, .62), ease(t, off + .4, off + 1.8)), (.06, 0, 1.38), ease(t, shut - 1.0, shut + .8))
         c.at(t, lerp3((.05, -.5, 1.5), (.08, -1.45, 1.5), ease(t, 0, shut + .8)), look, lerp(46, 77, ease(t, shut - 1.2, shut + .9)))
+        a, b = cue.get("boots", (9e9, 9e9))
+        if a <= t < b:  # close on the boots she left behind, drifting in
+            k = (t - a) / (b - a)
+            c.at(t, lerp3((.42, 2.10, .50), (.26, 2.42, .34), k), lerp3((.02, 3.3, .30), (0, 3.3, .20), k), 40, .7)
+            c.c.dof.use_dof = True
+            c.c.dof.focus_distance, c.c.dof.aperture_fstop = lerp(1.25, .92, k), 1.6
     return upd
 
 
